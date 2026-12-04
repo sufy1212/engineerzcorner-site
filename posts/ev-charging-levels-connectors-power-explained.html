@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23C1662B'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Charging: Levels and Connectors | Engineerz CorneR</title>
+<meta name="description" content="A visual guide to EV charging: power levels, NACS/CCS/MCS connectors, why 800 V matters, ISO 15118 and OCPP, plus a charging time and cost calculator.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/ev-charging-levels-connectors-power-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="EV Charging Explained: Levels, Connectors, Power and What a Station Needs">
+<meta property="og:description" content="A visual guide to EV charging: power levels, NACS/CCS/MCS connectors, why 800 V matters, ISO 15118 and OCPP, plus a charging time and cost calculator.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/ev-charging-levels-connectors-power-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-ev.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EV Charging Explained: Levels, Connectors, Power and What a Station Needs">
+<meta name="twitter:description" content="A visual guide to EV charging: power levels, NACS/CCS/MCS connectors, why 800 V matters, ISO 15118 and OCPP, plus a charging time and cost calculator.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-ev.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="ev-charging-levels-connectors-power-explained.inline.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.engineerzcorner.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Posts",
+      "item": "https://www.engineerzcorner.com/posts/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EV Charging Explained: Levels, Connectors, Power and What a Station Needs",
+      "item": "https://www.engineerzcorner.com/posts/ev-charging-levels-connectors-power-explained"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "EV Charging Explained: Levels, Connectors, Power and What a Station Needs",
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-11-25",
+  "description": "A visual guide to EV charging: power levels, NACS/CCS/MCS connectors, why 800 V matters, ISO 15118 and OCPP, plus a charging time and cost calculator.",
+  "url": "https://www.engineerzcorner.com/posts/ev-charging-levels-connectors-power-explained",
+  "author": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.engineerzcorner.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.engineerzcorner.com/posts/ev-charging-levels-connectors-power-explained"
+  }
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">EV Charging Explained: Levels, Connectors, Power and What a Station Needs</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">&#9889; Electrical &middot; Trending</span>
+    <h1>EV Charging Explained: Levels, Connectors, Power and What a Station Needs</h1>
+    <p class="hero-sub">Level 1, Level 2, DC fast and megawatt charging explained as pictures, with the connectors, the protocols that sit above them, why 800 V helps, and a calculator for time and cost.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Visual guide &middot; Electrical / EV Infrastructure</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">AC charging is limited by the small charger inside the car, up to 19.2 kW in North America and 22 kW three-phase in Europe.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">DC fast charging runs from 50 to 350 kW for cars, and the Megawatt Charging System is rated at 3.75 MW for trucks.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Nearly all new cars in North America now use the NACS (SAE J3400) connector, while Europe uses CCS2.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">ISO 15118 handles car-to-charger communication and Plug and Charge, and OCPP links chargers to the operator.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <p>Every new electric car shifts a small amount of demand from the petrol pump to the power grid, and the electrical industry is scrambling to keep up. Charging can be a socket in the garage, a wall box at the office or a motorway site with ten dispensers that together draw as much as a factory. This post draws the options as pictures, explains the plugs and protocols, and gives you a calculator for charge time and cost.</p>
+    <div class="ev-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0">
+  <div class="ev-stat"><b>19.2 kW</b><span>top AC rate (North America)</span></div>
+  <div class="ev-stat"><b>350 kW</b><span>common DC fast ceiling for cars</span></div>
+  <div class="ev-stat"><b>3.75 MW</b><span>truck charging (MCS) rating</span></div>
+</div>
+
+    <h2><span class="h2-dot"></span>How fast can a car charge?</h2>
+    <p>Charging speed depends on where the charger sits. In AC charging (Level 1 and 2) the charger is inside the car and is small, so the power is limited. In DC charging the large charger is in the station and feeds the battery directly. Level 1 gives 1.4 to 1.9 kW from a household socket. Level 2 ranges from about 3 kW to 19.2 kW in North America (240 V at up to 80 A), and Europe&rsquo;s three-phase AC reaches 22 kW. DC fast charging runs from 50 to 350 kW for cars.</p>
+    <div class="ev-card">
+  <h3>The charging power ladder</h3>
+  <p class="ev-sub">Charging power in kW on a logarithmic scale. Each gridline is ten times the last.</p>
+  <div class="ev-lad"><div class="ev-r"><span class="n">Level 1<small>household socket</small></span><span class="t" style="background:linear-gradient(to right,#D7DAE3 1px,transparent 1px) 0 0/25% 100%,#F3F4FA"><i class="b ac" style="--l:3.7%;--w:3.3%"></i><span class="v" style="left:8.5%">1.4&ndash;1.9 kW</span></span></div><div class="ev-r"><span class="n">Level 2<small>home to public AC</small></span><span class="t" style="background:linear-gradient(to right,#D7DAE3 1px,transparent 1px) 0 0/25% 100%,#F3F4FA"><i class="b ac" style="--l:12.3%;--w:19.8%"></i><span class="v" style="left:33.6%">3.1&ndash;19.2 kW</span></span></div><div class="ev-r"><span class="n">DC fast<small>rapid public</small></span><span class="t" style="background:linear-gradient(to right,#D7DAE3 1px,transparent 1px) 0 0/25% 100%,#F3F4FA"><i class="b dc" style="--l:42.5%;--w:11.9%"></i><span class="v" style="left:55.9%">50&ndash;150 kW</span></span></div><div class="ev-r"><span class="n">DC high power<small>highway corridors</small></span><span class="t" style="background:linear-gradient(to right,#D7DAE3 1px,transparent 1px) 0 0/25% 100%,#F3F4FA"><i class="b dc" style="--l:54.4%;--w:9.2%"></i><span class="v" style="right:47.1%">150&ndash;350 kW</span></span></div><div class="ev-r"><span class="n">MCS<small>heavy trucks and buses</small></span><span class="t" style="background:linear-gradient(to right,#D7DAE3 1px,transparent 1px) 0 0/25% 100%,#F3F4FA"><i class="b mcs" style="--l:67.5%;--w:21.9%"></i><span class="v" style="right:34.0%">up to 3,750 kW</span></span></div></div>
+  <div class="ev-axis"><div></div><div><span style="left:0%">1</span><span style="left:25%">10</span><span style="left:50%">100</span><span style="left:75%">1k</span><span style="left:99%;transform:translateX(-100%)">10k</span></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11.5px;color:#374151"><span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#3B82F6;vertical-align:-2px"></i> AC (charger inside the car)</span><span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#F59E0B;vertical-align:-2px"></i> DC (charger in the station)</span></div>
+  <p class="ev-note">AC power is limited by the car&rsquo;s onboard charger. DC fast chargers bypass it and feed the battery directly. Europe&rsquo;s three-phase AC reaches 22 kW, and public AC up to 43 kW exists.</p>
+</div>
+
+    <h2><span class="h2-dot"></span>Plugs: a map of the connectors</h2>
+    <p>The connector decides which stations a car can use. The picture has been simplifying: in North America, nearly all major makers have moved to Tesla&rsquo;s design, standardised as SAE J3400 (NACS), while Europe uses CCS2. Adapters bridge the gaps.</p>
+    <div class="ev-conn">
+  <div class="ev-cn na"><div class="p">NACS<br>J3400</div><div><b>North America</b><small>AC + DC, one small port</small>Tesla&rsquo;s design, standardised as SAE J3400 and now adopted by nearly all major makers. AC up to 19.2 kW and DC fast charging.</div></div>
+  <div class="ev-cn c1"><div class="p">CCS1</div><div><b>North America, legacy</b><small>J1772 + two DC pins</small>Up to 350 kW. Still supported at public stations, and adapters link it with NACS.</div></div>
+  <div class="ev-cn c2"><div class="p">CCS2</div><div><b>Europe, Australia and others</b><small>Type 2 + two DC pins</small>AC up to 22 kW and DC up to 350 kW. Combines both on one plug.</div></div>
+  <div class="ev-cn jp"><div class="p">CHAdeMO</div><div><b>Japan, legacy</b><small>DC only</small>The original DC fast standard. Newer versions reach 200 kW and it supports vehicle-to-grid.</div></div>
+  <div class="ev-cn cn"><div class="p">GB/T</div><div><b>China</b><small>AC and DC versions</small>The national standard with a separate DC plug. Rated up to 250 kW in one summary.</div></div>
+  <div class="ev-cn mc"><div class="p">MCS</div><div><b>Heavy vehicles</b><small>3,000 A &times; 1,250 V</small>The Megawatt Charging System for trucks, buses and ships. A theoretical 3.75 MW through a seven-pin connector.</div></div>
+</div>
+
+    <h2><span class="h2-dot"></span>Charge time and cost</h2>
+    <p>Time is energy divided by power, with two catches. The car limits the rate it will accept, and the rate falls as the battery fills. For a 75 kWh battery charged from 10% to 80%, the battery gains 52.5 kWh. At a steady 150 kW that would take 21 minutes, and with the average at about 75% of peak because of tapering, about 28 minutes. At an 11 kW home wall box the same energy takes about five hours. Try other cases below.</p>
+    <div class="ev-card ev-calc">
+  <h3>How long, and how much?</h3>
+  <p class="ev-sub">Charge time and cost for one session. Move the sliders.</p>
+  <div class="row"><label for="eB">Battery size</label><output id="oB">75 kWh</output><input type="range" id="eB" min="30" max="120" step="1" value="75"></div>
+  <div class="row"><label for="eS">Start charge</label><output id="oS">10%</output><input type="range" id="eS" min="0" max="90" step="1" value="10"></div>
+  <div class="row"><label for="eE">End charge</label><output id="oE">80%</output><input type="range" id="eE" min="20" max="100" step="1" value="80"></div>
+  <div class="row"><label for="eC">Charger power</label><output id="oC">150 kW</output><input type="range" id="eC" min="3" max="350" step="1" value="150"></div>
+  <div class="row"><label for="eV">Car can accept up to</label><output id="oV">200 kW</output><input type="range" id="eV" min="3" max="350" step="1" value="200"></div>
+  <div class="row"><label for="eT">Average vs peak power (taper)</label><output id="oT">75%</output><input type="range" id="eT" min="40" max="100" step="1" value="75"></div>
+  <div class="row"><label for="eP">Price per kWh</label><output id="oP">0.45</output><input type="range" id="eP" min="0.05" max="1" step="0.01" value="0.45"></div>
+  <div class="ev-out" aria-live="polite">
+    <div><b id="rA">52.5 kWh</b><span>energy added to the battery</span></div>
+    <div><b id="rL">150 kW</b><span>limiting power (lower of the two)</span></div>
+    <div class="hi"><b id="rT">28 min</b><span>charging time</span></div>
+    <div class="hi"><b id="rK">25.7</b><span>cost of the session</span></div>
+  </div>
+  <p class="ev-note">Cost assumes 92% charging efficiency, so the meter reads about 8% more than the battery gains. Real sessions taper as the battery fills, which the taper slider approximates. Cold batteries charge more slowly.</p>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function f(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function u(){
+var B=+$('eB').value,S=+$('eS').value,E=+$('eE').value,C=+$('eC').value,V=+$('eV').value,T=+$('eT').value/100,P=+$('eP').value;
+$('oB').textContent=B+' kWh';$('oS').textContent=S+'%';$('oE').textContent=E+'%';$('oC').textContent=C+' kW';$('oV').textContent=V+' kW';$('oT').textContent=Math.round(T*100)+'%';$('oP').textContent=P.toFixed(2);
+var pct=Math.max(E-S,0),A=B*pct/100,L=Math.min(C,V),h=A/(L*T),m=h*60,cost=A/0.92*P;
+$('rA').textContent=f(A,1)+' kWh';$('rL').textContent=f(L)+' kW';
+$('rT').textContent=(E<=S)?'no charge needed':(m>=120?f(h,1)+' h':f(m)+' min');
+$('rK').textContent=f(cost,1);}
+['eB','eS','eE','eC','eV','eT','eP'].forEach(function(i){$(i).addEventListener('input',u)});u();
+})();
+</script>
+
+    <h2><span class="h2-dot"></span>Voltage and current</h2>
+    <p>A 350 kW charger supplying 400 V would need 875 A, which is too much for a practical cable. At 800 V the current is half, which is why high-power systems use higher battery voltages.</p>
+    <div class="ev-card">
+  <h3>Why 800 V cars charge faster</h3>
+  <p class="ev-sub">Current needed for a 350 kW charge: I = P &divide; V</p>
+  <div class="ev-amps"><div class="ev-a"><span class="n">400 V DC</span><span class="t"><i style="--w:100.0%;--bs:100%"></i><span style="right:8px;color:#fff">875 A</span></span></div><div class="ev-a"><span class="n">800 V DC</span><span class="t"><i style="--w:50.0%;--bs:200%"></i><span style="left:calc(50.0% + 8px)">438 A</span></span></div><div class="ev-a"><span class="n">1,000 V DC</span><span class="t"><i style="--w:40.0%;--bs:250%"></i><span style="left:calc(40.0% + 8px)">350 A</span></span></div></div>
+  <p class="ev-note">Cable heating follows I&sup2;R. Doubling the voltage halves the current and cuts heating in the same cable to a quarter, which is why high-power chargers use liquid-cooled cables and why 800 V battery systems sustain high rates.</p>
+</div>
+
+    <h2><span class="h2-dot"></span>The grid side of a station</h2>
+    <p>One 350 kW charger draws about 505 A from a 400 V three-phase supply, before losses. A site with eight 150 kW chargers has 1.2 MW of connected load, and ten 350 kW chargers is 3.5 MW. Not all of them run flat out at once, so station designers apply a diversity factor, as described in <a href="maximum-demand-demand-factor-diversity-explained">maximum demand and demand factor</a>. Even so, the utility connection, transformer and switchgear are often the largest cost and the longest wait.</p>
+    <ul>
+      <li><b>Demand charges.</b> A few chargers running at once can create a high peak, which a utility may charge for. A battery buffer can shave it, as discussed in <a href="bess-battery-energy-storage-mw-mwh-efficiency-safety-explained">battery energy storage</a>.</li>
+      <li><b>Load management.</b> Software shares the available power between connected cars, so more dispensers can be fitted than the supply could run at full power.</li>
+      <li><b>Protection.</b> Chargers can leak smooth DC into the supply, which a basic RCD may miss. Installations commonly use a type B RCD or a charger with built-in 6 mA DC fault detection. See <a href="rcd-rccb-rcbo-residual-current-protection-explained">RCD, RCCB and RCBO explained</a>.</li>
+      <li><b>Enclosures.</b> Outdoor chargers need a suitable IP rating and impact protection, as covered in <a href="ip-ik-ratings-enclosure-protection-explained">IP and IK ratings</a>.</li>
+    </ul>
+    <div class="ev-card">
+  <h3>Three layers of a charging session</h3>
+  <p class="ev-sub">The plug is only the bottom layer. Two protocols sit above it.</p>
+  <div class="ev-stack">
+    <div class="l l1"><b>OCPP: charger to back office</b>The Open Charge Point Protocol links each charger to the operator, for status, pricing, authorisation and billing.</div>
+    <div class="l l2"><b>ISO 15118: car to charger</b>Negotiates power, enables Plug and Charge (the car authenticates itself) and supports smart charging and, in later parts, two-way power.</div>
+    <div class="l l3"><b>Connector and power: the hardware</b>NACS, CCS, CHAdeMO, GB/T or MCS, with the safety interlocks and the power electronics.</div>
+  </div>
+</div>
+    <p>Specifications and incentive rules change fast, and they differ by country. Take connector, power and communication requirements from the standards and the funding conditions that apply to your project. Figures here come from published summaries of SAE, IEC and ISO standards and from vendor and agency guides.</p>
+
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Charge time is energy divided by power, but the car limits the rate and it tapers as the battery fills.</span></li>
+      <li><span class="tk-check">✓</span><span>Match the connector and standard to the market, and check adapters for older vehicles.</span></li>
+      <li><span class="tk-check">✓</span><span>Higher voltage means lower current, which allows more power through the same cable.</span></li>
+      <li><span class="tk-check">✓</span><span>Plan the grid connection, demand charges, DC fault protection and enclosure rating early.</span></li>
+    </ul>
+
+  </div>
+
+  <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it &mdash;</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=EV%20Charging%20Explained%3A%20Levels%2C%20Connectors%2C%20Power%20and%20What%20a%20Station%20Needs&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fev-charging-levels-connectors-power-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fev-charging-levels-connectors-power-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=EV%20Charging%20Explained%3A%20Levels%2C%20Connectors%2C%20Power%20and%20What%20a%20Station%20Needs&text=A%20visual%20guide%20to%20EV%20charging%3A%20power%20levels%2C%20NACS/CCS/MCS%20connectors%2C%20why%20800%20V%20matters%2C%20ISO%2015118%20and%20OCPP%2C%20plus%20a%20charging%20time%20and%20cost%20calculator.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fev-charging-levels-connectors-power-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=EV%20Charging%20Explained%3A%20Levels%2C%20Connectors%2C%20Power%20and%20What%20a%20Station%20Needs&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0AEV%20Charging%20Explained%3A%20Levels%2C%20Connectors%2C%20Power%20and%20What%20a%20Station%20Needs%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fev-charging-levels-connectors-power-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="rcd-rccb-rcbo-residual-current-protection-explained">RCD, RCCB and RCBO Explained</a></li><li><a href="maximum-demand-demand-factor-diversity-explained">Maximum Demand and Demand Factor</a></li><li><a href="bess-battery-energy-storage-mw-mwh-efficiency-safety-explained">BESS Explained: MW, MWh and Efficiency</a></li><li><a href="ip-ik-ratings-enclosure-protection-explained">IP and IK Ratings Explained</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
