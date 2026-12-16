@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23C1662B'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Hydrogen: Power and Cost | Engineerz CorneR</title>
+<meta name="description" content="A visual guide to green hydrogen: the 33 kWh energy content, 50-55 kWh/kg electrolysers, PEM vs alkaline vs SOEC, and a live cost-per-kg calculator.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/green-hydrogen-electrolysis-energy-cost-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs">
+<meta property="og:description" content="A visual guide to green hydrogen: the 33 kWh energy content, 50-55 kWh/kg electrolysers, PEM vs alkaline vs SOEC, and a live cost-per-kg calculator.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/green-hydrogen-electrolysis-energy-cost-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-hydrogen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs">
+<meta name="twitter:description" content="A visual guide to green hydrogen: the 33 kWh energy content, 50-55 kWh/kg electrolysers, PEM vs alkaline vs SOEC, and a live cost-per-kg calculator.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-hydrogen.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="green-hydrogen-electrolysis-energy-cost-explained.inline.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.engineerzcorner.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Posts",
+      "item": "https://www.engineerzcorner.com/posts/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs",
+      "item": "https://www.engineerzcorner.com/posts/green-hydrogen-electrolysis-energy-cost-explained"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs",
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-11-25",
+  "description": "A visual guide to green hydrogen: the 33 kWh energy content, 50-55 kWh/kg electrolysers, PEM vs alkaline vs SOEC, and a live cost-per-kg calculator.",
+  "url": "https://www.engineerzcorner.com/posts/green-hydrogen-electrolysis-energy-cost-explained",
+  "author": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.engineerzcorner.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.engineerzcorner.com/posts/green-hydrogen-electrolysis-energy-cost-explained"
+  }
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">⚗ Process &middot; Trending</span>
+    <h1>Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs</h1>
+    <p class="hero-sub">Green hydrogen is made by splitting water with electricity. Here is the energy arithmetic, the three electrolyser types, and a calculator that shows how electricity price and plant cost build a price per kilogram.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Visual guide &middot; Process / Hydrogen</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">A kilogram of hydrogen holds 33.3 kWh (LHV) or 39.4 kWh (HHV), but making it takes about 50 to 55 kWh in commercial systems.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">That is about 60 to 67% efficient, and no electrolyser can use less than 39.4 kWh per kg.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">At 53 kWh per kg, every 10 per MWh on electricity adds about 0.53 per kg.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Capacity factor matters because an idle plant spreads its cost over less hydrogen.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <p>Hydrogen burns to water, which makes it a tidy fuel on paper. The catch is making it without fossil fuels. Splitting water with renewable electricity, called green hydrogen, is one of the most talked-about technologies in energy, and also one of the most misunderstood. This post puts the energy and cost numbers on one page, with a calculator to test your own assumptions.</p>
+    <div class="hy-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0">
+  <div class="hy-stat"><b>33.3</b><span>kWh of energy in 1 kg of H&#8322; (LHV)</span></div>
+  <div class="hy-stat"><b>50&ndash;55</b><span>kWh of electricity to make it</span></div>
+  <div class="hy-stat"><b>9 kg</b><span>water per kg of hydrogen (minimum)</span></div>
+</div>
+
+    <h2><span class="h2-dot"></span>The energy arithmetic</h2>
+    <p>A kilogram of hydrogen contains about 33.3 kWh of usable energy on the lower heating value (LHV), or 39.4 kWh on the higher heating value (HHV), which counts the heat from condensing the steam. Electrolysis cannot make it for less than the higher value. Real plants need more, because of losses in the stack, the power electronics, the water treatment, the gas drying and the cooling.</p>
+    <div class="hy-card">
+  <h3>Where the electricity goes</h3>
+  <p class="hy-sub">For every 53 kWh into a typical electrolyser system, about 33 kWh come out as hydrogen energy.</p>
+  <div class="hy-energy"><div class="h">63% in the hydrogen</div><div class="l">37% heat and losses</div></div>
+  <p class="hy-note">53 kWh per kg is a mid-range figure for commercial PEM and alkaline systems including their auxiliary loads. The share is 33.3 &divide; 53 = 63% on the lower heating value. The theoretical minimum is 39.4 kWh per kg, the higher heating value, which even a perfect electrolyser cannot beat. Stack-only figures are lower, around 47 to 50 kWh/kg.</p>
+</div>
+    <p>Commercial alkaline and PEM systems typically use 50 to 55 kWh per kg, including their balance of plant, and an industry brief puts the range at 48 to 58. That is 60 to 67% efficient on the LHV. High-temperature solid oxide cells can reach about 37 to 42 kWh per kg when waste heat is available. The best systems in development target 45 to 48 kWh per kg.</p>
+
+    <h2><span class="h2-dot"></span>Three kinds of electrolyser</h2>
+    <div class="hy-types">
+  <div class="hy-t a"><h3>Alkaline</h3><div class="k">mature, large scale</div><ul><li>The oldest commercial technology, with a liquid alkaline electrolyte.</li><li>Well suited to steady, large plants.</li><li>Slower to follow fast swings in renewable power.</li></ul></div>
+  <div class="hy-t p"><h3>PEM</h3><div class="k">fast response</div><ul><li>A solid polymer membrane and compact stacks.</li><li>Ramps quickly, so it suits variable wind and solar.</li><li>Uses precious-metal catalysts such as iridium.</li></ul></div>
+  <div class="hy-t s"><h3>SOEC</h3><div class="k">high temperature</div><ul><li>Splits steam at 650 to 1,000 &deg;C using a ceramic electrolyte.</li><li>Heat does part of the work, so electricity use can fall to about 37 to 42 kWh/kg.</li><li>Needs a heat source and is less mature.</li></ul></div>
+</div>
+
+    <h2><span class="h2-dot"></span>What it costs: play with the numbers</h2>
+    <p>Two things set the price of green hydrogen: electricity and the plant. At 53 kWh per kg, every 10 per MWh on the power price adds about 0.53 per kg. Industry estimates put electricity at roughly 55 to 70% of the total cost. The plant matters too, and it gets worse when it sits idle: a plant that runs half the time spreads its cost over half as much hydrogen, which is why the capacity factor slider matters so much.</p>
+    <div class="hy-card hy-calc">
+  <h3>What does a kilogram cost?</h3>
+  <p class="hy-sub">A simple levelised cost. Move the sliders and watch where the money goes.</p>
+  <div class="row"><label for="hP">Electrolyser size</label><output id="oP">100 MW</output><input type="range" id="hP" min="1" max="500" step="1" value="100"></div>
+  <div class="row"><label for="hK">Electricity use</label><output id="oK">53 kWh/kg</output><input type="range" id="hK" min="40" max="65" step="1" value="53"></div>
+  <div class="row"><label for="hF">Capacity factor</label><output id="oF">50%</output><input type="range" id="hF" min="10" max="100" step="1" value="50"></div>
+  <div class="row"><label for="hE">Electricity price</label><output id="oE">40 $/MWh</output><input type="range" id="hE" min="10" max="150" step="1" value="40"></div>
+  <div class="row"><label for="hC">Installed cost</label><output id="oC">1,500 $/kW</output><input type="range" id="hC" min="700" max="3000" step="50" value="1500"></div>
+  <div class="hy-out" aria-live="polite">
+    <div><b id="rH">1,887 kg/h</b><span>hydrogen at full load</span></div>
+    <div><b id="rY">8,264 t</b><span>hydrogen per year</span></div>
+    <div><b id="rEc">2.12</b><span>electricity cost per kg</span></div>
+    <div><b id="rCc">2.39</b><span>capital and upkeep per kg</span></div>
+    <div class="hi"><b id="rL">4.51 $/kg</b><span>total cost of hydrogen</span></div>
+    <div><b id="rW">74 k m&sup3;</b><span>water per year (minimum)</span></div>
+  </div>
+  <div class="hy-split" aria-hidden="true"><div class="e" id="sE" style="width:47%">electricity 47%</div><div class="c" id="sC" style="width:53%">plant 53%</div></div>
+  <p class="hy-note">Plant cost spreads installed cost over 20 years at 8% (a capital recovery factor of 0.102) plus 3% a year for operation, divided by the hydrogen made. It leaves out water, compression, storage, stack replacement and transport, so real delivered costs are higher.</p>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function f(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function u(){
+var P=+$('hP').value,K=+$('hK').value,F=+$('hF').value/100,E=+$('hE').value,C=+$('hC').value;
+$('oP').textContent=P+' MW';$('oK').textContent=K+' kWh/kg';$('oF').textContent=Math.round(F*100)+'%';$('oE').textContent=E+' $/MWh';$('oC').textContent=f(C)+' $/kW';
+var kgh=P*1000/K,year=kgh*8760*F,ec=K*E/1000,crf=0.08/(1-Math.pow(1.08,-20)),cap=C*P*1000*(crf+0.03)/year,tot=ec+cap;
+$('rH').textContent=f(kgh)+' kg/h';$('rY').textContent=f(year/1000)+' t';$('rEc').textContent=f(ec,2);$('rCc').textContent=f(cap,2);$('rL').textContent=f(tot,2)+' $/kg';
+$('rW').textContent=f(year*9/1e6,0)+' k m³';
+var se=ec/tot*100;$('sE').style.width=se+'%';$('sC').style.width=(100-se)+'%';$('sE').textContent='electricity '+Math.round(se)+'%';$('sC').textContent='plant '+Math.round(100-se)+'%';}
+['hP','hK','hF','hE','hC'].forEach(function(i){$(i).addEventListener('input',u)});u();
+})();
+</script>
+    <p>Published ranges for renewable hydrogen run from a little over 3 per kg in the cheapest regions to above 10, as summarised in an industry brief citing the IEA. Fossil-based (grey) hydrogen is commonly quoted at about 1 to 2.3 per kg, which is the gap the industry is trying to close.</p>
+
+    <h2><span class="h2-dot"></span>Water and the other inputs</h2>
+    <p>Splitting water needs at least 9 kg of water per kg of hydrogen, and real plants use more once purification and cooling are included, with 14 kg per kg reported in one study. Compressing the gas for storage or pipelines adds further energy, so the number delivered to a customer is higher than at the stack. A plant also needs a steady, large electrical connection, which makes it a significant load for the grid, as in the <a href="maximum-demand-demand-factor-diversity-explained">maximum demand</a> discussion.</p>
+
+    <h2><span class="h2-dot"></span>Where the hydrogen goes</h2>
+    <p>Most hydrogen today feeds industry, and clean hydrogen mainly aims to replace the fossil-derived hydrogen in those uses first. An ammonia plant needs about 0.18 tonnes of hydrogen for every tonne of ammonia.</p>
+    <div class="hy-use"><span>Ammonia and fertiliser</span><span>Oil refining</span><span>Steelmaking (direct reduction)</span><span>Methanol and e-fuels</span><span>Heavy transport</span><span>Seasonal energy storage</span></div>
+
+    <h2><span class="h2-dot"></span>The honest outlook</h2>
+    <ul>
+      <li><b>Electricity dominates.</b> Cheap, abundant renewable power is the main lever, which is why projects cluster in sunny and windy regions.</li>
+      <li><b>Efficiency has a floor.</b> No electrolyser can use less than about 39.4 kWh per kg, so the remaining gains are modest compared with cost reductions in electricity and equipment.</li>
+      <li><b>Round trips are lossy.</b> Making hydrogen and turning it back into electricity loses a large share of the original energy, so it is best used where batteries or direct electrification cannot do the job. Compare it with <a href="bess-battery-energy-storage-mw-mwh-efficiency-safety-explained">battery storage</a>, which returns 85 to 90%.</li>
+      <li><b>Infrastructure matters.</b> Compression, storage, pipework and safety need their own design. See <a href="vessel-purging-dilution-turnovers-loc-explained">vessel purging and inerting</a> and <a href="hydrostatic-pneumatic-leak-test-asme-b31-3-explained">piping pressure tests</a>.</li>
+    </ul>
+    <p class="hy-note" style="margin-top:14px">Figures come from published technical papers, agency summaries and industry briefs, and costs vary widely by project and region. The calculator is a teaching model, not a project estimate.</p>
+
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Know the energy floor: 33.3 kWh per kg on the LHV and 39.4 on the HHV.</span></li>
+      <li><span class="tk-check">✓</span><span>Quote electrolyser performance as system kWh per kg, including balance of plant.</span></li>
+      <li><span class="tk-check">✓</span><span>Electricity price and capacity factor are the biggest levers on cost per kg.</span></li>
+      <li><span class="tk-check">✓</span><span>Use hydrogen where batteries and direct electrification cannot do the job, because the round trip is lossy.</span></li>
+    </ul>
+
+  </div>
+
+  <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it &mdash;</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Green%20Hydrogen%20Explained%3A%20How%20Much%20Electricity%20Makes%20a%20Kilogram%2C%20and%20What%20It%20Costs&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fgreen-hydrogen-electrolysis-energy-cost-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fgreen-hydrogen-electrolysis-energy-cost-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Green%20Hydrogen%20Explained%3A%20How%20Much%20Electricity%20Makes%20a%20Kilogram%2C%20and%20What%20It%20Costs&text=A%20visual%20guide%20to%20green%20hydrogen%3A%20the%2033%20kWh%20energy%20content%2C%2050-55%20kWh/kg%20electrolysers%2C%20PEM%20vs%20alkaline%20vs%20SOEC%2C%20and%20a%20live%20cost-per-kg%20calculator.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fgreen-hydrogen-electrolysis-energy-cost-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Green%20Hydrogen%20Explained%3A%20How%20Much%20Electricity%20Makes%20a%20Kilogram%2C%20and%20What%20It%20Costs&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0AGreen%20Hydrogen%20Explained%3A%20How%20Much%20Electricity%20Makes%20a%20Kilogram%2C%20and%20What%20It%20Costs%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fgreen-hydrogen-electrolysis-energy-cost-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="bess-battery-energy-storage-mw-mwh-efficiency-safety-explained">BESS Explained: MW, MWh and Efficiency</a></li><li><a href="maximum-demand-demand-factor-diversity-explained">Maximum Demand and Demand Factor</a></li><li><a href="vessel-purging-dilution-turnovers-loc-explained">Vessel Purging and Inerting</a></li><li><a href="hydrostatic-pneumatic-leak-test-asme-b31-3-explained">Piping Pressure Tests (Hydrostatic and Pneumatic)</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
