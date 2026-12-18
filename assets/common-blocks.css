@@ -67,3 +67,50 @@ body .ec-about-creator{flex-wrap:wrap;box-sizing:border-box;max-width:100%;backg
 @media (max-width:640px){
   body .ec-about-creator{flex-direction:column;gap:10px}
 }
+
+/* ===== Floating buttons: one mobile bottom row (2026-12-19, follow-up) =====
+   Why the previous block did not win everywhere: .ec-search-fab is styled
+   in assets/sidebars.css (left:18px;bottom:118px, and left:14px;bottom:110px
+   under 520px), and on article/contact/about pages sidebars.css loads AFTER
+   this file. Equal specificity (single class) means the later sheet won, so
+   search stayed in the old left-edge column there; on electrical/homepage
+   this file loads last, so the row appeared. The homepage mail button
+   (.c-contact, index.inline.css: right:18px;bottom:74px) was not covered
+   at all. Fix: prefix with `body` to raise specificity above every
+   single-class rule in sidebars.css / per-page inline CSS, regardless of
+   stylesheet order. Desktop (>640px) is untouched.
+   Row (left to right): theme pill 58px, home 42px, search 42px, mail 44px,
+   8px gaps starting at 12px = ends at 222px, fully on-screen at 320px.
+   Back-to-top (.c-totop, homepage) stays bottom-right. */
+@media (max-width:640px){
+  body{padding-bottom:76px}
+  body .ec-theme-toggle,body .ecr-home-fab,body .ec-search-fab,
+  body .c-contact,body .contact-fab,body .c-totop{box-sizing:border-box}
+  body .ec-theme-toggle{
+    left:12px;right:auto;width:58px;
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  }
+  body .ecr-home-fab{
+    left:78px;right:auto;height:42px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  body .ecr-home-fab-icon{width:42px;height:42px}
+  body .ec-search-fab{
+    left:128px;right:auto;width:42px;height:42px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  /* Homepage mail button joins the row instead of floating mid-right;
+     .contact-fab (currently unused markup) gets the same slot. */
+  body .c-contact,body .contact-fab{
+    left:178px;right:auto;height:42px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  body .c-contact-icon{width:42px;height:42px}
+  body .c-totop{
+    right:12px;left:auto;width:42px;height:42px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media print{
+  .c-contact,.c-totop{display:none!important}
+}
