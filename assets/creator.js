@@ -80,7 +80,12 @@
         '<div><h2>About the creator</h2><p><strong>' + esc(CREATOR.name) + '</strong>' + (CREATOR.jobTitle ? ' &mdash; ' + esc(CREATOR.jobTitle) : '') + '</p><p>' + esc(CREATOR.bio) + '</p>' +
         (links.length ? '<p>' + links.join(' &middot; ') + '</p>' : '') + '</div>');
       var h2 = document.querySelector("main h2, article h2, h2");
-      if (h2) h2.parentNode.insertBefore(sec, h2); else document.body.appendChild(sec);
+      // Insert before the whole first section, not inside its flex
+      // .step-head header row (that squeezed the card beside the heading).
+      var anchor = h2 && h2.closest ? (h2.closest(".step") || h2.parentNode) : null;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor);
+      else if (h2) h2.parentNode.insertBefore(sec, h2);
+      else document.body.appendChild(sec);
     }
 
     // Minimal styles using the site's CSS variables (with fallbacks)

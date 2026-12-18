@@ -2,3 +2,68 @@
 .site-footer a{color:var(--ink-dim,#5B6470);text-decoration:none}
 .site-footer a:hover{color:var(--ink,#181B29);text-decoration:underline}
 .ec-theme-toggle{position:fixed;left:18px;bottom:18px;z-index:160;width:58px;height:30px;padding:2px;border:1px solid rgba(255,255,255,.16);border-radius:999px;cursor:pointer;background:linear-gradient(135deg,#FFC978,#6EC6FF);box-shadow:0 6px 18px rgba(24,27,41,.28),0 2px 6px rgba(24,27,41,.18);transition:background .4s ease,box-shadow .2s ease,transform .15s ease;display:inline-flex;align-items:center;-webkit-tap-highlight-color:transparent;}.ec-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,27,41,.34);}.ec-theme-toggle:active{transform:translateY(0) scale(.96);}.ec-theme-toggle:focus-visible{outline:2px solid #4C3FC7;outline-offset:3px;}html[data-theme=dark] .ec-theme-toggle{background:linear-gradient(135deg,#23273D,#12142A);border-color:rgba(255,255,255,.1);}.ec-theme-toggle .ec-tt-stars{position:absolute;inset:0;border-radius:999px;overflow:hidden;opacity:0;transition:opacity .4s ease;pointer-events:none;}.ec-theme-toggle .ec-tt-stars span{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 3px #fff;}.ec-theme-toggle .ec-tt-stars span:nth-child(1){top:6px;left:9px;}.ec-theme-toggle .ec-tt-stars span:nth-child(2){top:17px;left:16px;}.ec-theme-toggle .ec-tt-stars span:nth-child(3){top:10px;left:23px;}html[data-theme=dark] .ec-theme-toggle .ec-tt-stars{opacity:1;}.ec-theme-toggle .ec-tt-thumb{position:relative;width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transform:translateX(0);transition:transform .34s cubic-bezier(.34,1.56,.64,1),background .35s ease;box-shadow:0 2px 5px rgba(0,0,0,.25);color:#E8A23D;flex:none;}html[data-theme=dark] .ec-theme-toggle .ec-tt-thumb{transform:translateX(28px);background:#2A2E4A;color:#C7C9E5;}.ec-theme-toggle svg{position:absolute;width:14px;height:14px;transition:opacity .25s ease,transform .35s ease;}.ec-theme-toggle .ec-tt-sun{opacity:1;transform:scale(1) rotate(0deg);}.ec-theme-toggle .ec-tt-moon{opacity:0;transform:scale(.5) rotate(-80deg);}html[data-theme=dark] .ec-theme-toggle .ec-tt-sun{opacity:0;transform:scale(.5) rotate(80deg);}html[data-theme=dark] .ec-theme-toggle .ec-tt-moon{opacity:1;transform:scale(1) rotate(0deg);}@media(max-width:520px){.ec-theme-toggle{left:14px;bottom:14px;}.ecr-home-fab{left:14px;bottom:58px;}}@media print{.ec-theme-toggle{display:none!important;}}@media(prefers-reduced-motion:reduce){.ec-theme-toggle,.ec-theme-toggle *{transition:none!important;}}html{transition:background-color .35s ease}body{transition:background-color .35s ease}body,.wrap,.sheet,.step,.db-card,.tool-card,.discipline-card,.intro,footer,table,.reftable-wrap,.cmp-table-wrap,.pm-table-wrap{transition:background-color .3s ease,border-color .3s ease,color .3s ease}@media(prefers-reduced-motion:reduce){html,body,.wrap,.sheet,.step,.db-card,.tool-card,.discipline-card,.intro,footer,table,.reftable-wrap,.cmp-table-wrap,.pm-table-wrap{transition:none}}
+/* ===== Mobile + night-mode fixes (2026-12-19) =====
+   Root cause of the white-on-white text: the dark theme remapped
+   --paper/--sheet/--ink but not --bg/--bg-2 (or the homepage --c-*
+   aliases), so cards using var(--bg) stayed white while their text
+   switched to near-white var(--ink). Remap those tokens for dark. */
+html[data-theme="dark"]{
+  --bg:#1A1D33; --bg-2:#20233A;
+  --c-bg:#1A1D33; --c-bg-2:#20233A;
+  --c-ink:#F2F2FA; --c-ink-dim:#C7C9E5; --c-ink-faint:#9A9CC0; --c-line:#3A3D5A;
+  --ink-faint:#9A9CC0; --gold-dim:#F2B84B;
+}
+/* The shared sheet also forces html,body{background:#fff!important},
+   which kept the page background white in night mode while text turned
+   near-white. Restore the themed paper colour in dark mode. */
+html[data-theme="dark"],html[data-theme="dark"] body{background-color:var(--paper)!important}
+/* Belt-and-braces for the specific cards reported invisible in night mode */
+html[data-theme="dark"] .hl-card{background:var(--sheet);color:var(--ink)}
+html[data-theme="dark"] .hl-text{color:var(--ink)}
+html[data-theme="dark"] .contact-email-card{background:var(--sheet-2)}
+html[data-theme="dark"] .contact-email-card a{color:var(--ink)}
+html[data-theme="dark"] .tk-check{color:#181B2E}
+/* Links that used the deep brand purple (#4C3FC7, ~2.4:1 on the dark
+   background) get a readable lavender in night mode only. */
+html[data-theme="dark"] .back-link,
+html[data-theme="dark"] a:not([class]){color:#A99CFF}
+html[data-theme="dark"] .post-related a{color:var(--blue)}
+/* Breadcrumb / discipline bar links sit on an always-dark strip;
+   brighten them in both themes. */
+.ec-crumb-inner a,.disc-bar a{color:#B9BBD9}
+.ec-crumb-sep,.disc-bar .disc-sep{color:#7C7FA3}
+
+/* Discipline menu: one swipeable row on mobile instead of wrapping
+   to ~4 rows and eating the first screen. */
+@media (max-width:640px){
+  .site-nav{padding:0 8px}
+  .site-nav .site-nav-inner{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:6px 2px;
+  }
+  .site-nav .site-nav-inner::-webkit-scrollbar{display:none}
+  .site-nav .site-nav-inner a{flex:none;white-space:nowrap;padding:8px 10px}
+}
+
+/* Floating rail (theme / home / search): on mobile lay it out as a
+   short bottom-left row instead of a tall left-edge column covering
+   body text, and reserve space so the footer end stays reachable. */
+@media (max-width:640px){
+  body{padding-bottom:72px}
+  .ec-theme-toggle{left:10px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .ecr-home-fab{left:76px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:42px}
+  .ecr-home-fab-icon{width:42px;height:42px}
+  .ec-search-fab{left:126px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:42px;height:42px}
+}
+@media print{
+  .ecr-home-fab,.ec-search-fab,.contact-fab{display:none!important}
+}
+
+/* About page: the creator card must stack full-width on mobile
+   instead of squeezing beside the section heading. */
+body .ec-about-creator{flex-wrap:wrap;box-sizing:border-box;max-width:100%;background:var(--sheet);color:var(--ink)}
+.step-head:has(> .ec-about-creator){flex-wrap:wrap}
+.step-head > .ec-about-creator{flex:1 1 100%}
+@media (max-width:640px){
+  body .ec-about-creator{flex-direction:column;gap:10px}
+}
