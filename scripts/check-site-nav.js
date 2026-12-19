@@ -36,6 +36,7 @@ const CANONICAL_LINKS = [
   ["general/", "General Tools"],
   ["study-abroad/", "Study Abroad"],
   ["interview/", "Interview Prep"],
+  ["calculators", "Calculators"],
 ];
 
 const SKIP_DIRS = new Set(["assets", "scripts", ".git", ".github", "node_modules"]);
@@ -67,6 +68,7 @@ function prefixFor(depth) {
 // Which canonical link (by slug) should be marked current for this file.
 function currentSlugFor(relPath) {
   if (relPath === "index.html") return "";
+  if (relPath === "calculators.html") return "calculators";
   const top = relPath.split("/")[0];
   const match = CANONICAL_LINKS.find(([slug]) => slug === top + "/");
   return match ? match[0] : null; // null = none should be marked current
@@ -81,7 +83,7 @@ function buildNav(relPath) {
     // The current section always self-references with "./" regardless of
     // depth (matches the site's existing hand-written convention) — every
     // other link uses the normal depth-prefixed path.
-    const href = isCurrent ? "./" : (slug === "" ? (prefix || "./") : prefix + slug);
+    const href = (isCurrent && (slug === "" || slug.endsWith("/"))) ? "./" : (slug === "" ? (prefix || "./") : prefix + slug);
     const cls = isCurrent ? ` class="current"` : "";
     return `  <a href="${href}"${cls}>${label}</a>`;
   });
