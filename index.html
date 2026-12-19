@@ -245,6 +245,24 @@
 @keyframes gamesBlink{0%,100%{opacity:.4}50%{opacity:1}}
 
 @media(prefers-reduced-motion:reduce){.card-grid-v2 *{animation:none!important}}
+
+/* ===== Start here — popular tools & posts ===== */
+.popular-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.popular-head h2{font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:0}
+.popular-sub{font-size:13px;line-height:1.6;color:var(--ink-dim);margin:4px 0 16px;max-width:62ch}
+.popular-all{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-deep);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:9px 14px;white-space:nowrap}
+.popular-all:hover{border-color:var(--amber)}
+html[data-theme="dark"] .popular-all{color:var(--amber)}
+.popular-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 30px}
+@media(min-width:680px){.popular-grid{grid-template-columns:1fr 1fr}}
+.popular-card{display:block;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;box-shadow:0 1px 3px #181b290f;transition:transform .18s ease,border-color .18s ease}
+.popular-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.popular-tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.popular-title{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.popular-desc{font-size:12.5px;line-height:1.6;color:var(--ink-dim);margin:0}
+.popular-cta{margin-top:12px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-deep)}
+html[data-theme="dark"] .popular-cta{color:var(--amber)}
+@media(prefers-reduced-motion:reduce){.popular-card{transition:none}.popular-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -733,6 +751,64 @@
           <div class="card-cta">Play <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
         </div>
       </div>
+    </a>
+  </div>
+
+  <div class="c-divider"><i></i><i></i><i></i></div>
+  <div class="sheet-label"><span class="sheet-label-num">03</span> Start here</div>
+  <div class="popular-head">
+    <h2>Popular tools &amp; posts</h2>
+    <a class="popular-all" href="calculators">Browse all 135 calculators →</a>
+  </div>
+  <p class="popular-sub">New here? Start with the calculators engineers reach for most, plus our latest deep-dive posts.</p>
+  <div class="popular-grid">
+    <a class="popular-card" href="electrical/cable-sizing-calculator">
+      <div class="popular-tag">Electrical · Calculator</div>
+      <div class="popular-title">Cable Sizing Calculator</div>
+      <p class="popular-desc">Size cables for load current, derating and voltage drop in one pass.</p>
+      <div class="popular-cta">Open calculator →</div>
+    </a>
+    <a class="popular-card" href="electrical/short-circuit-calculator">
+      <div class="popular-tag">Electrical · Calculator</div>
+      <div class="popular-title">Short Circuit Calculator</div>
+      <p class="popular-desc">Estimate fault levels so breakers and switchgear are rated safely.</p>
+      <div class="popular-cta">Open calculator →</div>
+    </a>
+    <a class="popular-card" href="electrical/voltage-drop-calculator">
+      <div class="popular-tag">Electrical · Calculator</div>
+      <div class="popular-title">Voltage Drop Calculator</div>
+      <p class="popular-desc">Check voltage drop over a cable run against allowable limits.</p>
+      <div class="popular-cta">Open calculator →</div>
+    </a>
+    <a class="popular-card" href="solar/solar-sizing-calculator">
+      <div class="popular-tag">Solar · Calculator</div>
+      <div class="popular-title">Solar Sizing Calculator</div>
+      <p class="popular-desc">Work out panel, battery and inverter sizes for your load.</p>
+      <div class="popular-cta">Open calculator →</div>
+    </a>
+    <a class="popular-card" href="hvac/cooling-load-calculator">
+      <div class="popular-tag">HVAC · Calculator</div>
+      <div class="popular-title">Cooling Load Calculator</div>
+      <p class="popular-desc">Estimate room cooling load before selecting AC capacity.</p>
+      <div class="popular-cta">Open calculator →</div>
+    </a>
+    <a class="popular-card" href="posts/ring-main-unit-rmu-explained">
+      <div class="popular-tag">Electrical · Post</div>
+      <div class="popular-title">Ring Main Unit (RMU) Explained</div>
+      <p class="popular-desc">How RMUs keep medium-voltage ring networks supplied during faults.</p>
+      <div class="popular-cta">Read post →</div>
+    </a>
+    <a class="popular-card" href="posts/bifacial-solar-panels-explained">
+      <div class="popular-tag">Solar · Post</div>
+      <div class="popular-title">Bifacial Solar Panels Explained</div>
+      <p class="popular-desc">Rear-side gain, albedo and when bifacial panels are worth it.</p>
+      <div class="popular-cta">Read post →</div>
+    </a>
+    <a class="popular-card" href="posts/pile-foundation-types-explained">
+      <div class="popular-tag">Civil · Post</div>
+      <div class="popular-title">Pile Foundation Types Explained</div>
+      <p class="popular-desc">End bearing vs skin friction, pile types and a worked capacity example.</p>
+      <div class="popular-cta">Read post →</div>
     </a>
   </div>
 
