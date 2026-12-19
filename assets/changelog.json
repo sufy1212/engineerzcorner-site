@@ -28,6 +28,566 @@
   "a": "added"
  },
  {
+  "t": "RFI Log",
+  "u": "pm/rfi-log",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Instrument Index / I/O List Builder",
+  "u": "process/instrument-index-io-list-builder",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Punch List / Snag Tracker",
+  "u": "pm/punch-list",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Meeting Cost Calculator",
+  "u": "pm/meeting-cost-calculator",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Meeting Minutes & Action Items",
+  "u": "pm/meeting-minutes",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Incoterms",
+  "u": "pm/incoterms",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Alarm Setpoint Band Calculator",
+  "u": "automation/alarm-setpoints",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Deadband / Hysteresis Calculator",
+  "u": "automation/deadband-hysteresis",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Signal Scaling",
+  "u": "automation/signal-scaling",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Control Valve Sizing",
+  "u": "automation/valve-sizing",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Beam Bending & Deflection",
+  "u": "civil/beam-bending",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Earned Value Management",
+  "u": "pm/evm",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "DP Level Transmitter Ranging",
+  "u": "automation/level-transmitter",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Circular Pipe Flow Capacity (Manning's Equation)",
+  "u": "civil/pipe-flow-capacity",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Staircase Geometry Check",
+  "u": "civil/staircase-geometry",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Trench Excavation Safe Slope (OSHA Soil Type)",
+  "u": "civil/trench-safe-slope",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Relay / Contactor Coil Current & Duty Cycle",
+  "u": "automation/relay-coil-sizing",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "RTD (Pt100) Temperature ↔ Resistance",
+  "u": "automation/rtd-conversion",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Dilution Purge Gas Sizing",
+  "u": "process/purge-gas-sizing",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Risk Register",
+  "u": "pm/risk-register",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Control Valve Cavitation/Flashing Check",
+  "u": "process/cavitation-flashing-check",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Date & Business-Day Calculator",
+  "u": "general/date-calculator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Tank Breathing / Venting Loss Calculator (API 2000)",
+  "u": "process/tank-breathing-loss-api2000",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Intrinsic Safety Entity / Loop Checker",
+  "u": "automation/is-entity-loop-calculator",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Orifice Plate (DP Flow) Sizing",
+  "u": "automation/orifice-flow-sizing",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Change Order Impact Calculator",
+  "u": "pm/change-order-impact-calculator",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Resource Loading & Utilization Calculator",
+  "u": "pm/resource-loading-calculator",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Vessel/Tank Volume & Level",
+  "u": "process/vessel-volume-level",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Thermocouple (Type K) Reference",
+  "u": "automation/thermocouple-reference",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Number Base Converter",
+  "u": "general/base-converter",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Fraction ↔ Decimal (Feet-Inches)",
+  "u": "general/fraction-decimal",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Markup, Margin & % Change",
+  "u": "general/markup-margin",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Password Generator",
+  "u": "general/password-generator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Percentage Calculator",
+  "u": "general/percentage-calculator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Time Duration Calculator",
+  "u": "general/time-duration-calculator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Unit Converter",
+  "u": "general/unit-converter",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Engineering Sanity-Checker",
+  "u": "general/sanity-checker",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Cost Contingency & Management Reserve Calculator",
+  "u": "pm/cost-contingency-calculator",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Pipe Wall Thickness — ASME B31.3",
+  "u": "process/pipe-wall-thickness-asme-b31-3",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "SIL Verification (PFDavg) Calculator",
+  "u": "automation/sil-verification-calculator",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Modbus RTU Timing / Baud Rate Calculator",
+  "u": "automation/modbus-timing",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "PID Tuning (Reaction Curve)",
+  "u": "automation/pid-tuning",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "VFD Frequency / Speed Scaling",
+  "u": "automation/vfd-scaling",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Instrument/Sensor Selector",
+  "u": "automation/instrument-selector",
+  "d": "2026-12-19",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Concrete Volume & Material Estimator",
+  "u": "civil/concrete-volume-estimator",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Slab-on-Grade Quick Thickness",
+  "u": "civil/slab-on-grade-thickness",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Column Axial Capacity",
+  "u": "civil/column-capacity",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Cut & Fill Volume (Average End Area)",
+  "u": "civil/cut-fill-volume",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Footing Bearing Sizing",
+  "u": "civil/footing-sizing",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Grade / Slope Calculator",
+  "u": "civil/grade-slope",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Rebar Development Length & Weight",
+  "u": "civil/rebar-development",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Retaining Wall Stability",
+  "u": "civil/retaining-wall",
+  "d": "2026-12-19",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Age Calculator",
+  "u": "general/age-calculator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "BMI Calculator",
+  "u": "general/bmi-calculator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Site Term Translator",
+  "u": "general/term-translator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Text Case Converter",
+  "u": "general/text-case-converter",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Tip Calculator",
+  "u": "general/tip-calculator",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "Engineering Glossary",
+  "u": "general/engineering-glossary",
+  "d": "2026-12-19",
+  "c": "General Tools",
+  "a": "updated"
+ },
+ {
+  "t": "PM Glossary",
+  "u": "pm/glossary",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Commercial Terms of Project",
+  "u": "pm/commercial-terms",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Permit to Work / LOTO Checklist",
+  "u": "pm/permit-to-work",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "PMP / PMBOK Reference",
+  "u": "pm/pmp-pmbok-reference",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "RACI Matrix Builder",
+  "u": "pm/raci-matrix",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Action / Task Tracker",
+  "u": "pm/task-tracker",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Team Directory",
+  "u": "pm/team-directory",
+  "d": "2026-12-19",
+  "c": "Project Management",
+  "a": "updated"
+ },
+ {
+  "t": "Heat Exchanger Sizing (LMTD)",
+  "u": "process/heat-exchanger-lmtd-sizing",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "NPSH Available Calculator",
+  "u": "process/npsh-available-calculator",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Relief Valve (PSV) Sizing",
+  "u": "process/relief-valve-sizing",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Valve Type Selector",
+  "u": "process/valve-type-selector",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Process Line Sizing",
+  "u": "process/line-sizing-velocity",
+  "d": "2026-12-19",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Education Loan EMI Calculator",
+  "u": "study-abroad/education-loan-emi-calculator",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "Application Timeline Planner",
+  "u": "study-abroad/application-timeline-planner",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "Cost of Living Calculator",
+  "u": "study-abroad/cost-of-living-calculator",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "Currency Converter",
+  "u": "study-abroad/currency-converter",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "GPA / CGPA Converter",
+  "u": "study-abroad/gpa-converter",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "Proof of Funds Calculator",
+  "u": "study-abroad/proof-of-funds-calculator",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "Score Calculator",
+  "u": "study-abroad/score-calculator",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "SOP / Essay Word Checker",
+  "u": "study-abroad/sop-word-checker",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "University Fee Comparison",
+  "u": "study-abroad/university-fee-comparison",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "updated"
+ },
+ {
+  "t": "Visa Points Calculator",
+  "u": "study-abroad/visa-points-calculator",
+  "d": "2026-12-19",
+  "c": "Study Abroad",
+  "a": "added"
+ },
+ {
   "t": "Battery Energy Storage (BESS) Explained: MW vs MWh, Round-Trip Efficiency and Safety",
   "u": "posts/bess-battery-energy-storage-mw-mwh-efficiency-safety-explained",
   "d": "2026-12-16",
@@ -511,31 +1071,10 @@
   "a": "updated"
  },
  {
-  "t": "RFI Log",
-  "u": "pm/rfi-log",
-  "d": "2026-11-13",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Instrument Index / I/O List Builder",
-  "u": "process/instrument-index-io-list-builder",
-  "d": "2026-11-13",
-  "c": "Process",
-  "a": "updated"
- },
- {
   "t": "Pipe Thermal Expansion: Why a 100m Run Moves More Than You'd Guess",
   "u": "posts/pipe-thermal-expansion-why-long-runs-move-more",
   "d": "2026-11-13",
   "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Punch List / Snag Tracker",
-  "u": "pm/punch-list",
-  "d": "2026-11-13",
-  "c": "Project Management",
   "a": "updated"
  },
  {
@@ -578,20 +1117,6 @@
   "u": "mechanical/shaft-diameter-calculator",
   "d": "2026-11-13",
   "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Meeting Cost Calculator",
-  "u": "pm/meeting-cost-calculator",
-  "d": "2026-11-13",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Meeting Minutes & Action Items",
-  "u": "pm/meeting-minutes",
-  "d": "2026-11-13",
-  "c": "Project Management",
   "a": "updated"
  },
  {
@@ -742,13 +1267,6 @@
   "a": "updated"
  },
  {
-  "t": "Incoterms",
-  "u": "pm/incoterms",
-  "d": "2026-11-07",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
   "t": "How to Select the Right DC Cable Size in PV Systems",
   "u": "posts/dc-cable-size-selection-pv-systems",
   "d": "2026-11-07",
@@ -833,41 +1351,6 @@
   "a": "updated"
  },
  {
-  "t": "Alarm Setpoint Band Calculator",
-  "u": "automation/alarm-setpoints",
-  "d": "2026-10-28",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Deadband / Hysteresis Calculator",
-  "u": "automation/deadband-hysteresis",
-  "d": "2026-10-28",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Signal Scaling",
-  "u": "automation/signal-scaling",
-  "d": "2026-10-28",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Control Valve Sizing",
-  "u": "automation/valve-sizing",
-  "d": "2026-10-28",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Beam Bending & Deflection",
-  "u": "civil/beam-bending",
-  "d": "2026-10-28",
-  "c": "Civil",
-  "a": "updated"
- },
- {
   "t": "Motor FLC / Starting Current",
   "u": "electrical/motor-flc-starting-current",
   "d": "2026-10-28",
@@ -893,13 +1376,6 @@
   "u": "mechanical/thermal-expansion-calculator",
   "d": "2026-10-28",
   "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Earned Value Management",
-  "u": "pm/evm",
-  "d": "2026-10-28",
-  "c": "Project Management",
   "a": "updated"
  },
  {
@@ -938,13 +1414,6 @@
   "a": "updated"
  },
  {
-  "t": "DP Level Transmitter Ranging",
-  "u": "automation/level-transmitter",
-  "d": "2026-10-25",
-  "c": "Automation",
-  "a": "updated"
- },
- {
   "t": "Earthing vs. Grounding: Same Earth Connection, Different Job",
   "u": "posts/earthing-vs-grounding-explained",
   "d": "2026-10-25",
@@ -966,27 +1435,6 @@
   "a": "added"
  },
  {
-  "t": "Circular Pipe Flow Capacity (Manning's Equation)",
-  "u": "civil/pipe-flow-capacity",
-  "d": "2026-10-25",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Staircase Geometry Check",
-  "u": "civil/staircase-geometry",
-  "d": "2026-10-25",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Trench Excavation Safe Slope (OSHA Soil Type)",
-  "u": "civil/trench-safe-slope",
-  "d": "2026-10-25",
-  "c": "Civil",
-  "a": "updated"
- },
- {
   "t": "Panel GA Maker",
   "u": "electrical/panel-ga-maker",
   "d": "2026-10-25",
@@ -998,20 +1446,6 @@
   "u": "hvac/air-changes-per-hour-calculator",
   "d": "2026-10-25",
   "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Relay / Contactor Coil Current & Duty Cycle",
-  "u": "automation/relay-coil-sizing",
-  "d": "2026-10-25",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "RTD (Pt100) Temperature ↔ Resistance",
-  "u": "automation/rtd-conversion",
-  "d": "2026-10-25",
-  "c": "Automation",
   "a": "updated"
  },
  {
@@ -1029,31 +1463,10 @@
   "a": "updated"
  },
  {
-  "t": "Dilution Purge Gas Sizing",
-  "u": "process/purge-gas-sizing",
-  "d": "2026-10-25",
-  "c": "Process",
-  "a": "updated"
- },
- {
   "t": "Belt / Pulley Drive",
   "u": "mechanical/belt-drive-calculator",
   "d": "2026-10-25",
   "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Risk Register",
-  "u": "pm/risk-register",
-  "d": "2026-10-25",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Control Valve Cavitation/Flashing Check",
-  "u": "process/cavitation-flashing-check",
-  "d": "2026-10-25",
-  "c": "Process",
   "a": "updated"
  },
  {
@@ -1069,13 +1482,6 @@
   "d": "2026-10-20",
   "c": "Game",
   "a": "added"
- },
- {
-  "t": "Date & Business-Day Calculator",
-  "u": "general/date-calculator",
-  "d": "2026-10-20",
-  "c": "General Tools",
-  "a": "updated"
  },
  {
   "t": "Purge Run",
@@ -1117,13 +1523,6 @@
   "u": "electrical/vfd-cable-reflected-wave",
   "d": "2026-10-17",
   "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Tank Breathing / Venting Loss Calculator (API 2000)",
-  "u": "process/tank-breathing-loss-api2000",
-  "d": "2026-10-17",
-  "c": "Process",
   "a": "updated"
  },
  {
@@ -1330,13 +1729,6 @@
   "a": "updated"
  },
  {
-  "t": "Intrinsic Safety Entity / Loop Checker",
-  "u": "automation/is-entity-loop-calculator",
-  "d": "2026-10-16",
-  "c": "Automation",
-  "a": "updated"
- },
- {
   "t": "Resource Loading and Utilization",
   "u": "posts/resource-loading-utilization-leveling-vs-smoothing-explained",
   "d": "2026-10-16",
@@ -1348,13 +1740,6 @@
   "u": "electrical/guides",
   "d": "2026-10-16",
   "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Orifice Plate (DP Flow) Sizing",
-  "u": "automation/orifice-flow-sizing",
-  "d": "2026-10-16",
-  "c": "Automation",
   "a": "updated"
  },
  {
@@ -1372,31 +1757,10 @@
   "a": "updated"
  },
  {
-  "t": "Change Order Impact Calculator",
-  "u": "pm/change-order-impact-calculator",
-  "d": "2026-10-16",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Resource Loading & Utilization Calculator",
-  "u": "pm/resource-loading-calculator",
-  "d": "2026-10-16",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
   "t": "Fractions to Decimals Explained",
   "u": "posts/tape-measure-fractions-to-decimals-explained",
   "d": "2026-10-15",
   "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Vessel/Tank Volume & Level",
-  "u": "process/vessel-volume-level",
-  "d": "2026-10-15",
-  "c": "Process",
   "a": "updated"
  },
  {
@@ -1419,83 +1783,6 @@
   "d": "2026-10-15",
   "c": "Blog",
   "a": "added"
- },
- {
-  "t": "Thermocouple (Type K) Reference",
-  "u": "automation/thermocouple-reference",
-  "d": "2026-10-15",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Number Base Converter",
-  "u": "general/base-converter",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Fraction ↔ Decimal (Feet-Inches)",
-  "u": "general/fraction-decimal",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Markup, Margin & % Change",
-  "u": "general/markup-margin",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Password Generator",
-  "u": "general/password-generator",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Percentage Calculator",
-  "u": "general/percentage-calculator",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Time Duration Calculator",
-  "u": "general/time-duration-calculator",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Unit Converter",
-  "u": "general/unit-converter",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Engineering Sanity-Checker",
-  "u": "general/sanity-checker",
-  "d": "2026-10-15",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Cost Contingency & Management Reserve Calculator",
-  "u": "pm/cost-contingency-calculator",
-  "d": "2026-10-15",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Pipe Wall Thickness — ASME B31.3",
-  "u": "process/pipe-wall-thickness-asme-b31-3",
-  "d": "2026-10-15",
-  "c": "Process",
-  "a": "updated"
  },
  {
   "t": "Lighting / Illumination Sizing",
@@ -1538,97 +1825,6 @@
   "d": "2026-10-12",
   "c": "Blog",
   "a": "added"
- },
- {
-  "t": "SIL Verification (PFDavg) Calculator",
-  "u": "automation/sil-verification-calculator",
-  "d": "2026-10-05",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Modbus RTU Timing / Baud Rate Calculator",
-  "u": "automation/modbus-timing",
-  "d": "2026-10-05",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "PID Tuning (Reaction Curve)",
-  "u": "automation/pid-tuning",
-  "d": "2026-10-05",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "VFD Frequency / Speed Scaling",
-  "u": "automation/vfd-scaling",
-  "d": "2026-10-05",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Instrument/Sensor Selector",
-  "u": "automation/instrument-selector",
-  "d": "2026-10-05",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Concrete Volume & Material Estimator",
-  "u": "civil/concrete-volume-estimator",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Slab-on-Grade Quick Thickness",
-  "u": "civil/slab-on-grade-thickness",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Column Axial Capacity",
-  "u": "civil/column-capacity",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Cut & Fill Volume (Average End Area)",
-  "u": "civil/cut-fill-volume",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Footing Bearing Sizing",
-  "u": "civil/footing-sizing",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Grade / Slope Calculator",
-  "u": "civil/grade-slope",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Rebar Development Length & Weight",
-  "u": "civil/rebar-development",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Retaining Wall Stability",
-  "u": "civil/retaining-wall",
-  "d": "2026-10-05",
-  "c": "Civil",
-  "a": "updated"
  },
  {
   "t": "CT Sizing & Burden Calculator",
@@ -1771,48 +1967,6 @@
   "a": "updated"
  },
  {
-  "t": "Age Calculator",
-  "u": "general/age-calculator",
-  "d": "2026-10-05",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "BMI Calculator",
-  "u": "general/bmi-calculator",
-  "d": "2026-10-05",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Site Term Translator",
-  "u": "general/term-translator",
-  "d": "2026-10-05",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Text Case Converter",
-  "u": "general/text-case-converter",
-  "d": "2026-10-05",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Tip Calculator",
-  "u": "general/tip-calculator",
-  "d": "2026-10-05",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Engineering Glossary",
-  "u": "general/engineering-glossary",
-  "d": "2026-10-05",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
   "t": "Refrigerant Charge — Superheat / Subcooling",
   "u": "hvac/refrigerant-charge-superheat-subcooling-calculator",
   "d": "2026-10-05",
@@ -1918,97 +2072,6 @@
   "a": "updated"
  },
  {
-  "t": "PM Glossary",
-  "u": "pm/glossary",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Commercial Terms of Project",
-  "u": "pm/commercial-terms",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Permit to Work / LOTO Checklist",
-  "u": "pm/permit-to-work",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "PMP / PMBOK Reference",
-  "u": "pm/pmp-pmbok-reference",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "RACI Matrix Builder",
-  "u": "pm/raci-matrix",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Action / Task Tracker",
-  "u": "pm/task-tracker",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Team Directory",
-  "u": "pm/team-directory",
-  "d": "2026-10-05",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Heat Exchanger Sizing (LMTD)",
-  "u": "process/heat-exchanger-lmtd-sizing",
-  "d": "2026-10-05",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "NPSH Available Calculator",
-  "u": "process/npsh-available-calculator",
-  "d": "2026-10-05",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Relief Valve (PSV) Sizing",
-  "u": "process/relief-valve-sizing",
-  "d": "2026-10-05",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Valve Type Selector",
-  "u": "process/valve-type-selector",
-  "d": "2026-10-05",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Process Line Sizing",
-  "u": "process/line-sizing-velocity",
-  "d": "2026-10-05",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Education Loan EMI Calculator",
-  "u": "study-abroad/education-loan-emi-calculator",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
   "t": "Battery State-of-Charge Simulator",
   "u": "solar/battery-soc-simulator",
   "d": "2026-10-05",
@@ -2034,69 +2097,6 @@
   "u": "solar/solar-payback-calculator",
   "d": "2026-10-05",
   "c": "Solar",
-  "a": "added"
- },
- {
-  "t": "Solar Sizing Calculator",
-  "u": "solar/solar-sizing-calculator",
-  "d": "2026-10-05",
-  "c": "Solar",
-  "a": "added"
- },
- {
-  "t": "Application Timeline Planner",
-  "u": "study-abroad/application-timeline-planner",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "Cost of Living Calculator",
-  "u": "study-abroad/cost-of-living-calculator",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "Currency Converter",
-  "u": "study-abroad/currency-converter",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "GPA / CGPA Converter",
-  "u": "study-abroad/gpa-converter",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "Proof of Funds Calculator",
-  "u": "study-abroad/proof-of-funds-calculator",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "Score Calculator",
-  "u": "study-abroad/score-calculator",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "SOP / Essay Word Checker",
-  "u": "study-abroad/sop-word-checker",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "University Fee Comparison",
-  "u": "study-abroad/university-fee-comparison",
-  "d": "2026-10-05",
-  "c": "Study Abroad",
   "a": "added"
  }
 ]
