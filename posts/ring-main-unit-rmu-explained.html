@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ring Main Unit (RMU) Explained | Engineerz CorneR</title>
+<meta name="description" content="What a ring main unit (RMU) is, why the ring keeps supply alive during a fault, typical 2+1 configuration, ratings, fuse vs VCB tee-off, and safe switching.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Ring Main Unit (RMU) Explained">
+<meta property="og:description" content="The compact switchgear at the heart of 11 kV ring distribution: loop in, loop out, tee off to the transformer — and how a fault is isolated without losing the whole ring.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ring Main Unit (RMU) Explained">
+<meta name="twitter:description" content="Loop in, loop out, tee off to the transformer: how an RMU works, typical ratings, fuse vs VCB, and safe switching.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.engineerzcorner.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Posts",
+      "item": "https://www.engineerzcorner.com/posts/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ring Main Unit (RMU) Explained",
+      "item": "https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ring Main Unit (RMU) Explained",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "What a ring main unit (RMU) is, why ring distribution keeps supply alive during a fault, the typical 2 ring switches + 1 tee-off configuration, typical ratings, fuse-switch vs VCB tee-off, and safe switching practice.",
+  "url": "https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.engineerzcorner.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does RMU stand for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "RMU stands for Ring Main Unit — compact medium-voltage switchgear used at a node of a ring distribution network, typically with two ring (loop in / loop out) switches and one or more tee-off feeders to a transformer or load." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a load-break switch in an RMU clear a fault?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A load-break switch is rated to make and break normal load current, and to close onto (make) a fault current, but not to interrupt a fault. Faults are cleared by the tee-off fuse or circuit breaker, or by protection at the source substation." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the typical current rating of an RMU ring switch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "630 A is the most common ring-switch rating for 11/12 kV and 24 kV RMUs. Tee-off units are typically 200 A for switch-fuse combinations (limited by the fuse) or up to 630 A for a vacuum circuit breaker tee-off. Always verify against the manufacturer datasheet." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between extensible and non-extensible RMUs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A non-extensible RMU is a fixed, factory-sealed block of functions (for example 2 ring switches + 1 tee-off) that cannot be expanded. An extensible RMU has busbar extension provisions so extra feeder, metering or bus-section units can be added later." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the ring normally operated with an open point?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Running the ring open at one point keeps fault levels and protection grading simple, because each section is fed from one direction at a time. When a cable section faults, it is isolated and the open point is closed so healthy sections are re-fed from the other side." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are SF6 RMUs being phased out?",
+      "acceptedAnswer": { "@type": "Answer", "text": "SF6 is a potent greenhouse gas, so regulations such as the EU F-gas rules are progressively restricting new SF6 switchgear at medium voltage, and manufacturers now offer air-insulated, solid-insulated and alternative-gas RMUs. Existing SF6 units remain in service but need careful gas handling and leak monitoring." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .rmu-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .rmu-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .rmu-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .rmu-fig .fig-box{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.post-body .rmu-fig .fig-open{stroke:#B5502D;stroke-width:2.4}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Ring Main Unit (RMU) Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">⚡ Electrical &middot; Switchgear</span>
+    <h1>Ring Main Unit (RMU) Explained</h1>
+    <p class="hero-sub">Loop in, loop out, tee off to the transformer. The RMU is the compact switchgear that lets an 11 kV ring feed a whole neighbourhood &mdash; and lose one cable section to a fault without losing the supply.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Power Distribution</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">An RMU is compact, factory-built medium-voltage switchgear installed at a node of a <b>ring</b> distribution network &mdash; typically two ring switches plus a tee-off feeder.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">The ring gives every load <b>two possible supply paths</b>. Isolate the faulted cable section, close the open point, and healthy sections are re-fed from the other side.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Ring switches are <b>load-break switches</b> (commonly 630 A) &mdash; they switch load current but cannot clear a fault. Faults are cleared by the tee-off fuse or breaker.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Most RMUs in service are SF&#8326;-insulated; air-insulated, solid-insulated and alternative-gas designs are taking over as F-gas rules tighten.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What is an RMU?</h2>
+    <p>A <b>Ring Main Unit (RMU)</b> is a compact, metal-enclosed assembly of medium-voltage switching devices &mdash; load-break switches, earthing switches and a fused or circuit-breaker feeder &mdash; built as one factory-tested unit. It sits at a distribution substation or customer intake, usually feeding one or more distribution transformers, and it is the standard building block of urban 11 kV (and 24 kV / 33 kV) cable networks worldwide. RMUs are a form of metal-enclosed switchgear covered generally by <b>IEC 62271-200</b>, with switch-fuse combinations covered by <b>IEC 62271-105</b>.</p>
+    <p>Instead of assembling separate switchgear panels on site, the utility or customer drops in one sealed unit, terminates three cables &mdash; ring in, ring out, and the transformer feeder &mdash; and the substation is ready. That factory-built, sealed construction is why RMUs dominate secondary distribution: small footprint, minimal site work, and very little routine maintenance.</p>
+
+    <h2><span class="h2-dot"></span>Why &ldquo;ring&rdquo;? How ring distribution works</h2>
+    <p>In a radial network, each substation is fed by a single cable from the source. One cable fault and everything downstream goes dark until the cable is repaired. A <b>ring main</b> instead loops the cable from the source substation through a series of RMUs and back to the source (or to a second source), so every RMU can be fed from either direction.</p>
+    <p>The ring is normally operated with one switch left <b>open</b> &mdash; the &ldquo;open point&rdquo; &mdash; so each section is fed from one side only. That keeps fault levels predictable and protection grading simple. When a cable section faults, protection at the source trips, operators (or automation) open the switches either side of the faulted section to isolate it, then close the open point. Every healthy substation is back on supply, fed the long way round the ring, while the faulted cable is repaired at leisure.</p>
+
+    <svg class="rmu-fig" viewBox="0 0 760 300" role="img" aria-label="Single-line diagram of an 11 kV ring main: source substation feeding three RMUs in a loop, each teeing off to a transformer, with one open point in the ring">
+      <rect class="fig-box" x="20" y="110" width="110" height="70" rx="8"/>
+      <text x="75" y="140" text-anchor="middle" font-size="14" font-weight="700">SOURCE</text>
+      <text x="75" y="160" text-anchor="middle" font-size="11">33/11 kV S/S</text>
+      <path class="fig-line" d="M130 125 H600 V60 H230 V110"/>
+      <path class="fig-line" d="M130 165 H230"/>
+      <g>
+        <rect class="fig-box" x="230" y="110" width="110" height="70" rx="8"/>
+        <text x="285" y="140" text-anchor="middle" font-size="14" font-weight="700">RMU 1</text>
+        <text x="285" y="160" text-anchor="middle" font-size="11">2 ring + 1 tee</text>
+        <path class="fig-line" d="M285 180 V225"/>
+        <circle class="fig-box" cx="270" cy="240" r="15"/><circle class="fig-box" cx="300" cy="240" r="15"/>
+        <text x="285" y="278" text-anchor="middle" font-size="11">11/0.4 kV TX</text>
+      </g>
+      <g>
+        <rect class="fig-box" x="400" y="110" width="110" height="70" rx="8"/>
+        <text x="455" y="140" text-anchor="middle" font-size="14" font-weight="700">RMU 2</text>
+        <text x="455" y="160" text-anchor="middle" font-size="11">2 ring + 1 tee</text>
+        <path class="fig-line" d="M455 180 V225"/>
+        <circle class="fig-box" cx="440" cy="240" r="15"/><circle class="fig-box" cx="470" cy="240" r="15"/>
+        <text x="455" y="278" text-anchor="middle" font-size="11">11/0.4 kV TX</text>
+      </g>
+      <g>
+        <rect class="fig-box" x="570" y="110" width="110" height="70" rx="8"/>
+        <text x="625" y="140" text-anchor="middle" font-size="14" font-weight="700">RMU 3</text>
+        <text x="625" y="160" text-anchor="middle" font-size="11">2 ring + 1 tee</text>
+        <path class="fig-line" d="M625 180 V225"/>
+        <circle class="fig-box" cx="610" cy="240" r="15"/><circle class="fig-box" cx="640" cy="240" r="15"/>
+        <text x="625" y="278" text-anchor="middle" font-size="11">11/0.4 kV TX</text>
+      </g>
+      <path class="fig-line" d="M340 145 H400 M510 145 H570"/>
+      <path class="fig-open" d="M360 52 L380 68 M380 52 L360 68"/>
+      <text x="370" y="42" text-anchor="middle" font-size="11">normal open point</text>
+      <text x="370" y="100" text-anchor="middle" font-size="11">ring cable (loop in / loop out)</text>
+    </svg>
+    <p class="fig-caption">A ring main: each RMU loops the 11 kV cable through and tees off to its transformer. The open point is closed only to re-feed healthy sections after a fault is isolated.</p>
+
+    <h2><span class="h2-dot"></span>Typical configuration: 2 ring switches + 1 tee-off</h2>
+    <p>The classic RMU has three functions in one tank or lineup, often written as <b>2L + 1T</b> or similar notation (manufacturers vary):</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Function</th><th>Device</th><th>Job</th></tr>
+        <tr><td>Ring switch &times;2</td><td>Load-break switch (LBS) with integral earthing switch</td><td>Loop the ring cable in and out; isolate a cable section; earth it for work.</td></tr>
+        <tr><td>Tee-off &times;1 (or more)</td><td>Switch-fuse combination <i>or</i> vacuum circuit breaker (VCB)</td><td>Feed and protect the local transformer or outgoing feeder; clear faults on that feeder.</td></tr>
+      </table>
+    </div>
+    <p><b>Non-extensible</b> RMUs are a fixed block &mdash; the three functions above in one sealed tank, nothing to add later. <b>Extensible</b> RMUs expose busbar connections so extra tee-off, metering, bus-section or bus-riser units can be bolted on as the network grows. Extensible costs a little more and takes a little more space; it pays off the first time a second transformer or a new feeder is needed. Larger lineups simply repeat the same building blocks: 3, 4 or more ways mixing ring switches and breaker feeders.</p>
+
+    <h2><span class="h2-dot"></span>Main components</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Insulation system.</b> Classic RMUs seal the switches in a stainless tank of SF&#8326; gas &mdash; compact and maintenance-free, the same principle as a <a href="gas-insulated-substation-gis-explained">GIS</a> at distribution scale. Because SF&#8326; is a potent greenhouse gas, F-gas regulation (notably in the EU) is progressively restricting new SF&#8326; medium-voltage switchgear, and <b>air-insulated, solid-insulated and alternative-gas</b> RMUs &mdash; often with vacuum interrupters &mdash; are now mainstream offerings. Existing SF&#8326; units stay in service but need gas-density monitoring and careful end-of-life handling.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Load-break switch.</b> A three-position switch (ON &ndash; OFF &ndash; EARTH) in most designs, rated to make and break full load current and to close onto a fault, but <b>not</b> to interrupt fault current. That distinction is the single most important thing to understand about an RMU.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Earthing switch and interlocks.</b> Mechanical interlocking enforces a safe sequence: you cannot earth a live cable, cannot close the switch onto an earthed cable, and cannot open the cable compartment until the cable is earthed. The interlocks, not operator memory, are the safety system.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Tee-off protection.</b> Either a <b>switch-fuse</b> (load-break switch plus HV current-limiting fuses, with a striker pin that trips the switch if any one fuse blows, preventing single-phasing) or a <b>VCB</b> with a protection relay. See the comparison below.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Cable terminations.</b> Ring cables land on bushings inside a segregated cable compartment, usually with screened separable connectors (elbows) or heat/cold-shrink terminations. The compartment is interlocked so it can only be opened with the cable earthed.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Voltage presence indicators (VPIS/VDS)</b> show whether each cable is live before switching or earthing &mdash; an indication aid, never a substitute for proving dead with a proper tester.</span></li>
+      <li><span class="ck-mark">7</span><span><b>Fault passage indicators (FPI)</b> flag which cable sections carried fault current, so operators can find the faulted section quickly instead of trial-switching the whole ring.</span></li>
+      <li><span class="ck-mark">8</span><span><b>Motorised operation and SCADA.</b> Motor operators plus a remote terminal unit let the control room switch the ring remotely &mdash; the foundation of distribution automation and FLISR (fault location, isolation and service restoration) schemes that restore supply in minutes.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Typical ratings</h2>
+    <p>Values below are <b>typical catalogue examples</b> for orientation &mdash; always verify against the specific manufacturer's datasheet and the network fault level before specifying.</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Parameter</th><th>Typical values</th><th>Notes</th></tr>
+        <tr><td>Rated voltage</td><td>12 kV, 24 kV, 36 kV classes</td><td>For 11 kV, 22/20 kV and 33 kV systems respectively.</td></tr>
+        <tr><td>Ring switch current</td><td>630 A</td><td>The de-facto standard; 400 A on some compact units.</td></tr>
+        <tr><td>Tee-off, switch-fuse</td><td>200 A switch, fuses up to ~125&ndash;200 A</td><td>Fuse size limits transformer size (see worked example).</td></tr>
+        <tr><td>Tee-off, VCB</td><td>630 A</td><td>Relay protection, auto-reclose and remote control possible.</td></tr>
+        <tr><td>Short-time withstand</td><td>20 kA / 3 s or 25 kA / 1 s (typical)</td><td>Must exceed the prospective fault level at the point of installation.</td></tr>
+        <tr><td>Making capacity</td><td>Typically 50&ndash;62.5 kA peak</td><td>Closing onto a fault without damage &mdash; not fault breaking.</td></tr>
+      </table>
+    </div>
+
+    <h2><span class="h2-dot"></span>Worked example: sizing the tee-off for a 1000 kVA transformer</h2>
+    <p>An 11 kV RMU tees off to a 1000 kVA, 11/0.4 kV distribution transformer. The full-load current on the HV side is:</p>
+    <div class="formula-box">
+      <div class="formula-row">I = kVA &divide; (&radic;3 &times; kV) = 1000 &divide; (1.732 &times; 11) &asymp; <b>52.5 A</b></div>
+    </div>
+    <div class="formula-note">Only about 52.5 A &mdash; which is why a 200 A switch-fuse tee-off comfortably covers most distribution transformers, and why the 630 A ring switches, carrying the accumulated load of several substations, are the parts that need the higher rating.</div>
+    <p>Fuse selection then follows a logic, not just &ldquo;bigger than load current&rdquo;: the fuse must carry full load (plus agreed overload) continuously, withstand transformer magnetising <b>inrush</b> (many times full-load current for a fraction of a second) without deteriorating, protect the transformer against through-faults, and grade with upstream protection so a transformer fault blows the local fuse rather than tripping the whole ring. Manufacturers publish fuse selection tables against transformer kVA for exactly this reason &mdash; use them, and check the fuse's breaking capacity against the fault level. For larger transformers, frequent switching, or where relay-based protection and remote control are wanted, a VCB tee-off replaces the fuse. The same current arithmetic underpins <a href="cable-size-current-capacity-guide">cable sizing</a> for the ring and tee-off cables.</p>
+    <p>Ring loading follows the same idea: with the open point closed after a fault, one side of the ring may temporarily carry the load of the whole ring. Ring cables and the 630 A switches must be checked for that <b>backfeed condition</b>, not just normal split-load operation &mdash; a classic design oversight.</p>
+
+    <h2><span class="h2-dot"></span>Switch-fuse or VCB tee-off?</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Aspect</th><th>Switch-fuse</th><th>Vacuum circuit breaker</th></tr>
+        <tr><td>Fault clearing</td><td>HV fuse, very fast and current-limiting</td><td>Relay + breaker, adjustable settings</td></tr>
+        <tr><td>After a fault</td><td>Replace fuse(s) before re-energising</td><td>Reset and reclose once fault is cleared</td></tr>
+        <tr><td>Practical size limit</td><td>Transformer limited by largest fuse (~200 A)</td><td>630 A &mdash; larger transformers and feeders</td></tr>
+        <tr><td>Protection flexibility</td><td>Fixed fuse curve; good for transformer protection</td><td>Overcurrent, earth fault, grading, auto-reclose</td></tr>
+        <tr><td>Cost / maintenance</td><td>Lower cost, almost no maintenance</td><td>Higher cost, relay battery/CTs to maintain</td></tr>
+        <tr><td>Best for</td><td>Standard distribution transformer</td><td>Large loads, generators, protection-critical feeders</td></tr>
+      </table>
+    </div>
+
+    <h2><span class="h2-dot"></span>Operation and switching safety</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Never ask a load-break switch to clear a fault.</b> It can break load current and make onto a fault; interrupting fault current is the fuse's, breaker's or source protection's job. Switching sequence planning must respect this.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Earth before work.</b> Isolate, prove dead, then apply the integral earthing switch (and portable earths where the safety rules require) before opening cable compartments or working on connected plant. See <a href="earthing-grounding-systems-explained">earthing systems explained</a> for the wider picture.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Trust interlocks, verify anyway.</b> Interlocks prevent the dangerous sequences, but check the mimic diagram and position indicators, and use voltage presence indicators as a cross-check &mdash; then prove dead with a rated tester.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Mind the backfeed.</b> On a ring, a cable can be live from either direction. Isolation means opening <i>both</i> ends of the section and earthing at the point of work.</span></li>
+      <li><span class="ck-mark">5</span><span><b>SF&#8326; units:</b> check gas density/pressure indication before operation; low gas pressure can mean reduced insulation and switching capability. Only trained personnel handle the gas.</span></li>
+    </ul>
+    <p>All switching should follow the network operator's safety rules and a written switching schedule by authorised persons &mdash; this page is reference material, not a switching instruction.</p>
+
+    <h2><span class="h2-dot"></span>RMU vs conventional switchgear vs GIS</h2>
+    <p>A conventional air-insulated switchboard gives you individual panels, visible isolation, withdrawable breakers and full metering/protection flexibility &mdash; at several times the footprint and cost of an RMU. An RMU trades that flexibility for compactness and simplicity, which is the right trade for a standard ring node feeding a transformer. At higher voltages and in primary substations, the same sealed-gas idea scales up into <a href="gas-insulated-substation-gis-explained">GIS</a>, and the RMU's ring switches give way to full circuit breakers &mdash; see <a href="circuit-breaker-types-explained">circuit breaker types</a> and the <a href="33kv-substation-main-components-explained">33 kV substation components</a> overview for that end of the network.</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th></th><th>Advantages</th><th>Limitations</th></tr>
+        <tr><td><b>RMU</b></td><td>Compact, factory-tested, fast to install, low maintenance, ideal for ring automation</td><td>Limited protection/metering options, fuse size caps transformer, sealed tank not field-repairable, SF&#8326; environmental concerns on older designs</td></tr>
+      </table>
+    </div>
+
+    <h2><span class="h2-dot"></span>Selection checklist</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span>Rated voltage class vs system voltage and insulation level (lightning impulse withstand).</span></li>
+      <li><span class="ck-mark">2</span><span>Short-time and peak withstand vs prospective fault level at the installation point &mdash; including future network growth.</span></li>
+      <li><span class="ck-mark">3</span><span>Ring current under backfeed (open point closed), not just normal loading.</span></li>
+      <li><span class="ck-mark">4</span><span>Tee-off type: fuse size vs transformer kVA/inrush, or VCB with relay functions needed.</span></li>
+      <li><span class="ck-mark">5</span><span>Extensible or not &mdash; future feeders, metering, second transformer?</span></li>
+      <li><span class="ck-mark">6</span><span>Insulation medium: SF&#8326; vs air/solid/alternative gas, against local F-gas rules and company policy.</span></li>
+      <li><span class="ck-mark">7</span><span>Internal arc classification and pressure relief path for operator safety.</span></li>
+      <li><span class="ck-mark">8</span><span>Automation readiness: motor operators, FPI, VPIS, auxiliary contacts, RTU/SCADA interface, auxiliary supply.</span></li>
+      <li><span class="ck-mark">9</span><span>Cable termination type and compartment space for the actual cable sizes and bend radii.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span>Treating the ring load-break switch as a circuit breaker and expecting it to clear faults.</span></li>
+      <li><span class="ck-mark">2</span><span>Sizing ring cables/switches for normal split load and forgetting the backfeed condition after a fault.</span></li>
+      <li><span class="ck-mark">3</span><span>Choosing a non-extensible RMU, then needing a second feeder a year later.</span></li>
+      <li><span class="ck-mark">4</span><span>Selecting the tee-off fuse on load current alone, ignoring inrush and grading &mdash; nuisance blows or no protection.</span></li>
+      <li><span class="ck-mark">5</span><span>Isolating only one end of a ring cable section and forgetting it can be live from the other direction.</span></li>
+      <li><span class="ck-mark">6</span><span>Specifying SF&#8326; equipment where F-gas rules or company policy now require SF&#8326;-free designs.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What does RMU stand for?</summary><p>Ring Main Unit &mdash; compact medium-voltage switchgear at a node of a ring distribution network, typically two ring (loop in / loop out) switches plus one or more tee-off feeders to a transformer or load.</p></details>
+    <details class="faq"><summary>Can a load-break switch in an RMU clear a fault?</summary><p>No. It is rated to make and break normal load current and to close onto a fault, but not to interrupt fault current. Faults are cleared by the tee-off fuse or circuit breaker, or by protection at the source substation.</p></details>
+    <details class="faq"><summary>What is the typical current rating of an RMU ring switch?</summary><p>630 A is the most common rating at 11/12 kV and 24 kV. Switch-fuse tee-offs are typically 200 A (fuse-limited); VCB tee-offs go to 630 A. Always verify against the manufacturer datasheet.</p></details>
+    <details class="faq"><summary>Extensible vs non-extensible &mdash; what's the difference?</summary><p>A non-extensible RMU is a fixed factory-sealed block that cannot grow. An extensible RMU has busbar extension provisions so extra feeder, metering or bus-section units can be added later.</p></details>
+    <details class="faq"><summary>Why run the ring with an open point?</summary><p>It keeps fault levels and protection grading simple because each section is fed from one direction. After a fault is isolated, closing the open point re-feeds healthy sections from the other side.</p></details>
+    <details class="faq"><summary>Are SF&#8326; RMUs being phased out?</summary><p>Progressively, for new installations: SF&#8326; is a potent greenhouse gas and rules such as the EU F-gas regulation restrict new SF&#8326; medium-voltage switchgear. Air-insulated, solid-insulated and alternative-gas RMUs are the replacements; existing SF&#8326; units remain in service with gas monitoring and careful handling.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>An RMU is factory-built MV switchgear for a ring network node: typically 2 ring load-break switches + 1 tee-off (switch-fuse or VCB).</span></li>
+      <li><span class="tk-check">✓</span><span>The ring's value is supply continuity: isolate the faulted section, close the open point, and healthy loads are re-fed from the other direction.</span></li>
+      <li><span class="tk-check">✓</span><span>Load-break switches switch load, not faults &mdash; fault clearing belongs to the fuse, breaker or source protection.</span></li>
+      <li><span class="tk-check">✓</span><span>630 A ring switches and 200 A switch-fuse tee-offs are the classic ratings; check backfeed loading and fault withstand, not just normal load.</span></li>
+      <li><span class="tk-check">✓</span><span>Interlocks, earthing switches, VPIS and FPI are the safety and fault-finding system &mdash; and SF&#8326;-free designs are the direction of travel.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Ring%20Main%20Unit%20(RMU)%20Explained%20%E2%80%94%20loop%20in%2C%20loop%20out%2C%20tee%20off%20to%20the%20transformer%3A%20how%20an%2011%20kV%20ring%20survives%20a%20cable%20fault.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fring-main-unit-rmu-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fring-main-unit-rmu-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Ring%20Main%20Unit%20(RMU)%20Explained&text=Loop%20in%2C%20loop%20out%2C%20tee%20off%20to%20the%20transformer%3A%20how%20an%20RMU%20works%2C%20typical%20ratings%2C%20fuse%20vs%20VCB%2C%20and%20safe%20switching.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fring-main-unit-rmu-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Ring%20Main%20Unit%20(RMU)%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ARing%20Main%20Unit%20(RMU)%20Explained%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fring-main-unit-rmu-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="gas-insulated-substation-gis-explained">Gas Insulated Substation (GIS) Explained</a></li><li><a href="33kv-substation-main-components-explained">33 kV Substation Main Components Explained</a></li><li><a href="circuit-breaker-types-explained">Circuit Breaker Types Explained: MCB to OCB</a></li><li><a href="earthing-grounding-systems-explained">Earthing / Grounding Systems Explained</a></li><li><a href="cable-size-current-capacity-guide">Cable Size &amp; Current Capacity Guide</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="gas-insulated-substation-gis-explained">Read: Gas Insulated Substation (GIS) Explained &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
