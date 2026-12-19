@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Metering Explained | Engineerz CorneR</title>
+<meta name="description" content="How net metering works: bidirectional meter, import vs export, net vs gross metering vs net billing, credits, sizing, and a worked monthly bill example.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/net-metering-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Net Metering Explained: Import, Export and Solar Credits">
+<meta property="og:description" content="Your meter runs both ways: how exported solar offsets imported electricity, net vs gross vs net billing, and why the rules depend on your utility.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/net-metering-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Net Metering Explained: Import, Export and Credits">
+<meta name="twitter:description" content="Bidirectional meters, net vs gross metering vs net billing, credit rules, system sizing, and a worked monthly bill example.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Net Metering Explained: Import, Export and Solar Credits", "item": "https://www.engineerzcorner.com/posts/net-metering-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Net Metering Explained: Import, Export and Solar Credits",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "How net metering works with a bidirectional meter, import versus export, net metering versus gross metering versus net billing, credit carry-over rules, system sizing, anti-islanding, and a worked monthly bill example. Rules and tariffs vary by utility and country.",
+  "url": "https://www.engineerzcorner.com/posts/net-metering-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/net-metering-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is net metering?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Net metering is a billing arrangement for grid-tied solar where a bidirectional meter records both electricity imported from the grid and surplus solar exported to it. Over the billing period the exported kilowatt-hours offset imported ones, so you are billed mainly on the net difference. Exact rules, credit values and carry-over periods vary by utility and country." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between net metering and net billing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under classic net metering, exported energy offsets imported energy kilowatt-hour for kilowatt-hour at effectively the retail rate. Under net billing, imports and exports are priced separately and exports are usually credited at a lower rate than the import price, so self-consumption becomes more valuable than exporting." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is gross metering?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With gross metering (also called feed-in metering in some places), all solar generation is measured and sold to the grid at a feed-in rate, while all household consumption is bought separately at the retail rate. Nothing is netted inside the house, so the two flows are metered and priced independently." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do unused solar credits expire?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the scheme. Some utilities carry surplus credits forward month to month, some settle or reset them at the end of a year or billing cycle, and some pay out excess at a low rate. Check your utility's current rules before sizing a system around assumed credits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does net metering work during a power cut?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A standard grid-tied inverter must shut down when the grid fails (anti-islanding), to protect line workers and equipment. Net metering is a billing arrangement, not backup power; for outages you need a hybrid inverter with batteries and a backup output." }
+    },
+    {
+      "@type": "Question",
+      "name": "How big should a net-metered solar system be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually sized so annual generation roughly matches annual consumption, adjusted for how exports are valued. If exports are credited below the import price or credits expire, oversizing wastes money; if exports offset imports one-for-one with long carry-over, matching annual use makes sense." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .net-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .net-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .net-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .net-fig .fig-box{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.post-body .net-fig .fig-panel{fill:#1d4e6b;stroke:var(--ink);stroke-width:2}
+.post-body .net-fig .fig-sun{fill:#F2B84B;stroke:#B5502D;stroke-width:2}
+.post-body .net-fig .fig-exp{stroke:#009999;stroke-width:2.4;fill:none}
+.post-body .net-fig .fig-imp{stroke:#B5502D;stroke-width:2.4;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Net Metering Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">☀ Solar &middot; Grid-Tied</span>
+    <h1>Net Metering Explained: Import, Export and Solar Credits</h1>
+    <p class="hero-sub">At noon your roof may export power; at night you import it back. Net metering is the billing arrangement that lets those two flows offset each other — but the exact rules decide what your solar is really worth.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Solar PV</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">A <b>bidirectional meter</b> records import and export separately; the bill is based on the <b>net</b> difference over the billing period.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Self-consumed</b> solar never reaches the meter — it is always worth the full import price you avoided.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Net metering, gross metering and net billing value exports <b>very differently</b> — same panels, different payback.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Rules, credit values and expiry <b>vary by utility and country</b> and change over time. Check yours before sizing.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>The problem net metering solves</h2>
+    <p>A grid-tied solar system rarely generates exactly what the building consumes at each moment. Midday, the array may produce more than the load, and the surplus flows out to the grid. In the evening, generation falls to zero and the building imports everything. Without an export arrangement, that midday surplus would be given away — or the inverter would have to curtail it.</p>
+    <p><b>Net metering</b> is a billing arrangement that credits you for exported energy against energy you import, using a <b>bidirectional meter</b> (sometimes two registers, import and export, in one meter). The grid effectively acts as a buffer: export at noon, import at night, and pay mainly for the <b>net</b> kilowatt-hours over the billing period. It applies to <a href="solar-system-type-grid-tied-hybrid-off-grid-explained">grid-tied (and hybrid) systems</a> — the components are covered in <a href="solar-pv-system-components-explained">solar PV system components</a>.</p>
+    <p>One caution up front, repeated throughout this post: <b>net metering is policy, not physics.</b> Eligibility, system-size caps, credit rates, carry-over periods and fixed charges are set by your utility, regulator or government, differ widely between places, and are revised from time to time. This post explains the mechanisms so you can read your own scheme's rules intelligently — it does not state any particular tariff.</p>
+
+    <svg class="net-fig" viewBox="0 0 760 340" role="img" aria-label="Bidirectional meter flow: rooftop PV feeds the home through an inverter, surplus is exported through the meter to the grid, and at night power is imported back through the same meter">
+      <defs>
+        <marker id="ahE" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#009999"/></marker>
+        <marker id="ahI" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#B5502D"/></marker>
+      </defs>
+      <circle class="fig-sun" cx="95" cy="52" r="22"/>
+      <text x="95" y="57" text-anchor="middle" font-size="11" font-weight="700">SUN</text>
+      <g transform="rotate(-18 150 120)">
+        <rect class="fig-panel" x="80" y="108" width="140" height="16"/>
+        <path class="fig-line" d="M115 108 V124 M150 108 V124 M185 108 V124"/>
+      </g>
+      <text x="150" y="152" text-anchor="middle" font-size="11">PV array</text>
+      <path class="fig-line" d="M60 235 L150 185 L240 235"/>
+      <rect class="fig-box" x="80" y="235" width="140" height="70"/>
+      <text x="150" y="276" text-anchor="middle" font-size="11">home loads</text>
+      <rect class="fig-box" x="300" y="150" width="110" height="64"/>
+      <text x="355" y="186" text-anchor="middle" font-size="11">inverter</text>
+      <path class="fig-exp" d="M225 130 L295 165" marker-end="url(#ahE)"/>
+      <path class="fig-exp" d="M300 200 L228 245" marker-end="url(#ahE)"/>
+      <text x="262" y="222" text-anchor="middle" font-size="11">self-use</text>
+      <rect class="fig-box" x="480" y="145" width="100" height="74"/>
+      <circle class="fig-box" cx="530" cy="175" r="16"/>
+      <text x="530" y="207" text-anchor="middle" font-size="11">meter</text>
+      <path class="fig-line" d="M675 110 L640 305 M675 110 L710 305 M652 200 H698 M662 155 H688"/>
+      <text x="675" y="328" text-anchor="middle" font-size="11">grid</text>
+      <path class="fig-exp" d="M415 162 H472" marker-end="url(#ahE)"/>
+      <path class="fig-exp" d="M585 162 H660" marker-end="url(#ahE)"/>
+      <text x="525" y="128" text-anchor="middle" font-size="11" font-weight="700">export &#8594;</text>
+      <path class="fig-imp" d="M660 205 H588" marker-end="url(#ahI)"/>
+      <path class="fig-imp" d="M472 205 H418" marker-end="url(#ahI)"/>
+      <text x="525" y="242" text-anchor="middle" font-size="11" font-weight="700">&#8592; import</text>
+    </svg>
+    <p class="fig-caption">One bidirectional meter, two directions: surplus solar is exported to the grid by day; power is imported back at night. Self-consumed solar never passes the meter.</p>
+
+    <h2><span class="h2-dot"></span>Import, export and self-consumption</h2>
+    <p>Three quantities describe every grid-tied solar bill, and confusing them is the source of most disappointment:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Generation</b> — total kWh the array produces in the period.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Self-consumption</b> — generated kWh used instantly in the building. These never cross the meter and save the full import price.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Export and import</b> — surplus sent out, and grid energy drawn in. Only these two cross the meter, and the metering scheme decides how they are priced against each other.</span></li>
+    </ul>
+    <p>Generation = self-consumption + export, and consumption = self-consumption + import. So the same system can look brilliant or mediocre depending on <i>when</i> the building uses power. A daytime load (office, shop, daytime air-conditioning) self-consumes most of its solar; an evening-peaking home exports at noon and imports at night, making it far more dependent on export credit rules.</p>
+
+    <h2><span class="h2-dot"></span>Net vs gross vs net billing</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th></th><th>Net metering</th><th>Net billing</th><th>Gross / feed-in metering</th></tr>
+        <tr><td><b>What is metered</b></td><td>Import and export; billed on the net kWh</td><td>Import and export, priced separately</td><td>All generation and all consumption, separately</td></tr>
+        <tr><td><b>Export value</b></td><td>Offsets import kWh-for-kWh — effectively the retail rate</td><td>Credited at an export rate, usually below the import price</td><td>Sold at a feed-in rate on every generated kWh</td></tr>
+        <tr><td><b>Self-consumption value</b></td><td>Saves import price (same as export credit)</td><td>Saves import price — worth more than exporting</td><td>None directly; you buy all consumption back</td></tr>
+        <tr><td><b>Sizing incentive</b></td><td>Match annual consumption</td><td>Match daytime load; avoid large surplus</td><td>Maximise generation if feed-in rate is attractive</td></tr>
+        <tr><td><b>Watch out for</b></td><td>Credit expiry, size caps, fixed charges still apply</td><td>Low export rate makes oversizing wasteful</td><td>Feed-in rate cuts; buying back at full retail</td></tr>
+      </table>
+    </div>
+    <p>Names are not used consistently everywhere — some schemes called "net metering" actually price exports below imports, which behaves like net billing. Read the mechanism, not the label: <b>what does an exported kWh earn, what does an imported kWh cost, how long do credits live, and what fixed charges remain?</b> Those four answers determine the economics, as explored in <a href="solar-payback-period-roi-explained">solar payback period &amp; ROI</a>.</p>
+
+    <h2><span class="h2-dot"></span>Credits, carry-over and the fine print</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Carry-over:</b> if you export more than you import in a month, the surplus may become credits carried to later bills — for a limited period in many schemes, after which they may be settled at a low rate or reset. Seasonal mismatch (sunny summer, heavy winter load) makes this rule crucial.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Fixed charges:</b> connection/service charges, meter rent, taxes and levies often remain payable even when net energy is zero. A "zero bill" usually means zero <i>energy</i> charge, not zero total.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Size and eligibility caps:</b> many schemes cap system size relative to sanctioned load or annual consumption, require approved inverters and a formal interconnection agreement, and may limit total capacity on a feeder.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Time-of-use:</b> where import prices vary by time of day, exports at noon may offset only off-peak value while evening imports cost peak rates — netting may be by value, not by kWh.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Rule changes:</b> schemes are revised as solar penetration grows. A system justified on today's export terms should still make sense if exports are later valued lower — another reason self-consumption is the robust part of the return.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Worked example: one month, three schemes</h2>
+    <p>Illustrative numbers only — not any real tariff. A home consumes <b>600 kWh</b> in a month. Its solar generates <b>500 kWh</b>, of which <b>300 kWh</b> is self-consumed, so export = 500 &minus; 300 = <b>200 kWh</b> and import = 600 &minus; 300 = <b>300 kWh</b>. Assume an import price of <b>$0.20/kWh</b>, an export credit of <b>$0.08/kWh</b> under net billing, and ignore fixed charges:</p>
+    <div class="formula-box">
+      <div class="formula-row">No solar: 600 &times; $0.20 = <b>$120.00</b></div>
+      <div class="formula-row">Net metering: net = 300 import &minus; 200 export = 100 kWh &times; $0.20 = <b>$20.00</b></div>
+      <div class="formula-row">Net billing: 300 &times; $0.20 &minus; 200 &times; $0.08 = $60.00 &minus; $16.00 = <b>$44.00</b></div>
+      <div class="formula-row">Gross metering: buy 600 &times; $0.20, sell 500 &times; $0.08 = $120.00 &minus; $40.00 = <b>$80.00</b></div>
+      <div class="formula-row">Self-consumption value (all schemes): 300 kWh &times; $0.20 = <b>$60.00 saved</b></div>
+    </div>
+    <div class="formula-note">Same roof, same panels, same month — the bill ranges from $20 to $80 purely on metering rules. Under net billing, shifting load into solar hours (or adding storage) raises self-consumption and moves the bill toward the net-metering result. Try your own numbers with the <a href="../solar/solar-payback-calculator">solar payback calculator</a>.</div>
+    <p>Note also what happens if the system were doubled: generation 1,000 kWh, but self-consumption might rise only slightly (the daytime load is already covered), so most extra energy is exported. Under net metering with generous carry-over that may still pay; under net billing at $0.08 it earns little. <b>Export value, not panel price, usually sets the sensible system size.</b> Start from load, as in <a href="solar-system-sizing-load-to-panel-count">solar system sizing</a> and the <a href="../solar/solar-sizing-calculator">solar sizing calculator</a>.</p>
+
+    <h2><span class="h2-dot"></span>Safety: anti-islanding and interconnection</h2>
+    <p>Exporting to the grid is only permitted through an approved grid-tied inverter with <b>anti-islanding</b> protection: if the grid fails, the inverter must disconnect within a fraction of a second so it cannot energise lines that repair crews believe are dead. This is why a plain net-metered system gives <b>no backup during a power cut</b>, however sunny it is. Backup requires a hybrid inverter with batteries and a separated backup output — a different system type with different economics.</p>
+    <p>Interconnection normally requires utility approval, a bidirectional meter installed or configured by the utility, and compliance with the applicable grid code and wiring rules. Never connect an exporting inverter without that approval: apart from safety and legality, an ordinary one-way meter may record exported energy as if it were consumption, literally charging you for what you generate.</p>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Assuming export = import price</b> without checking whether the scheme is true net metering or net billing in disguise.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Oversizing</b> far beyond consumption, then watching surplus credits expire or sell at a token rate.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Ignoring fixed charges</b> and promising a zero bill when connection charges, taxes and levies remain.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Expecting backup power</b> from a standard grid-tied inverter during outages — anti-islanding shuts it down.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Connecting before approval/meter change,</b> risking export being billed as import on a one-way meter.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Forgetting seasonal balance:</b> sizing on a sunny month while credits cannot carry far enough to cover winter imports.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is net metering?</summary><p>A billing arrangement where a bidirectional meter records import and export, and exported kWh offset imported kWh over the billing period, so you pay mainly for the net. Exact rules vary by utility and country.</p></details>
+    <details class="faq"><summary>Net metering vs net billing — what's the difference?</summary><p>Net metering offsets kWh-for-kWh at effectively the retail rate. Net billing prices import and export separately, usually crediting exports below the import price, which makes self-consumption more valuable than exporting.</p></details>
+    <details class="faq"><summary>What is gross metering?</summary><p>All generation is sold to the grid at a feed-in rate and all consumption is bought at retail, metered separately. Nothing is netted inside the building.</p></details>
+    <details class="faq"><summary>Do unused credits expire?</summary><p>Often, yes — many schemes carry credits forward only for a limited period, then settle or reset them. Check your utility's current carry-over rule before sizing around credits.</p></details>
+    <details class="faq"><summary>Does it work during a power cut?</summary><p>No. Anti-islanding shuts a standard grid-tied inverter down when the grid fails. Backup needs a hybrid inverter, batteries and a backup output.</p></details>
+    <details class="faq"><summary>How big should the system be?</summary><p>Roughly match annual generation to annual consumption under true net metering; under net billing, size closer to daytime load so most energy is self-consumed rather than exported cheaply.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Net metering bills the net of import minus export through a bidirectional meter; self-consumed solar never crosses it.</span></li>
+      <li><span class="tk-check">✓</span><span>Net, gross and net-billing schemes value the same exported kWh very differently — read the mechanism, not the name.</span></li>
+      <li><span class="tk-check">✓</span><span>Credit carry-over, fixed charges, size caps and time-of-use rules decide the real return; all vary by utility and country.</span></li>
+      <li><span class="tk-check">✓</span><span>Size to consumption (or daytime load under net billing) — oversizing exports value away.</span></li>
+      <li><span class="tk-check">✓</span><span>Anti-islanding means no backup in an outage, and export needs utility approval and the right meter first.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Net%20Metering%20Explained%20%E2%80%94%20import%2C%20export%2C%20net%20vs%20gross%20vs%20net%20billing%2C%20and%20a%20worked%20bill%20example.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fnet-metering-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fnet-metering-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Net%20Metering%20Explained%3A%20Import%2C%20Export%20and%20Credits&text=Net%20vs%20gross%20vs%20net%20billing%2C%20credit%20rules%2C%20sizing%2C%20and%20a%20worked%20monthly%20bill%20example.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fnet-metering-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Net%20Metering%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ANet%20Metering%20Explained%3A%20Import%2C%20Export%20and%20Solar%20Credits%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fnet-metering-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="solar-system-type-grid-tied-hybrid-off-grid-explained">Grid-Tied vs Hybrid vs Off-Grid Solar Explained</a></li><li><a href="solar-payback-period-roi-explained">Solar Payback Period &amp; ROI Explained</a></li><li><a href="solar-system-sizing-load-to-panel-count">Solar System Sizing: From Load to Panel Count</a></li><li><a href="solar-pv-system-components-explained">Solar PV System Components Explained</a></li><li><a href="bifacial-solar-panels-explained">Bifacial Solar Panels Explained</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="solar-payback-period-roi-explained">Read: Solar Payback &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
