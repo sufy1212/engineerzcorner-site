@@ -33,6 +33,15 @@ html[data-theme="dark"] .post-related a{color:var(--blue)}
 .ec-crumb-inner a,.disc-bar a{color:#B9BBD9}
 .ec-crumb-sep,.disc-bar .disc-sep{color:#7C7FA3}
 
+/* Site nav base styles. These lived only in assets/style.css, so pages
+   that load common-blocks.css but not style.css (calculators.html,
+   electrical/index.html) rendered huge unstyled blue/purple links.
+   Kept identical to style.css so pages loading both are unchanged. */
+.site-nav{background:var(--plate);padding:0 18px}
+.site-nav-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px;padding:6px 0}
+.site-nav a{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:#d8d2be;text-decoration:none;padding:8px 12px;border-radius:4px}
+.site-nav a:hover,.site-nav a.current{background:#ffffff14;color:#f3eedd}
+
 /* Discipline menu: one swipeable row on mobile instead of wrapping
    to ~4 rows and eating the first screen. */
 @media (max-width:640px){
