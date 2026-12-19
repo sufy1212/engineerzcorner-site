@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23C1662B'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delay Analysis &amp; Extension of Time (EOT) | Engineerz CorneR</title>
+<meta name="description" content="How delay analysis proves an extension of time: critical delay, concurrency, float, TIA and windows methods, notices, and a worked EOT example.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/delay-analysis-extension-of-time-eot-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Delay Analysis and Extension of Time (EOT) Explained">
+<meta property="og:description" content="Late is not enough: an EOT claim must show the event hit the critical path. Methods, concurrency, float ownership and records that win or lose claims.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/delay-analysis-extension-of-time-eot-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delay Analysis and Extension of Time (EOT) Explained">
+<meta name="twitter:description" content="Critical delay, concurrency, float, time impact analysis and windows analysis — with a worked EOT and prolongation-cost example.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Delay Analysis and Extension of Time (EOT) Explained", "item": "https://www.engineerzcorner.com/posts/delay-analysis-extension-of-time-eot-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Delay Analysis and Extension of Time (EOT) Explained",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "How construction delay analysis supports an extension of time claim: critical versus non-critical delay, excusable and compensable delay, concurrency, float, the main analysis methods (impacted as-planned, collapsed as-built, time impact and windows), notices and records, and a worked EOT example.",
+  "url": "https://www.engineerzcorner.com/posts/delay-analysis-extension-of-time-eot-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/delay-analysis-extension-of-time-eot-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an extension of time (EOT)?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An EOT is a formal adjustment of the contract completion date when a delay event the contract allocates to the employer (or a neutral event such as exceptionally adverse weather or force majeure) delays completion. It protects the contractor from liquidated damages for that period. Whether it also brings money (prolongation costs) depends on the contract and on whether the delay was compensable, not merely excusable." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does every delay justify an EOT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Only delay to completion counts — the event must affect the critical path, or consume all available float and then push the finish date. A two-week delay to an activity with three weeks of total float delays that activity, not the project, and normally earns no EOT." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is concurrent delay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Concurrent delay is when an employer-risk delay and a contractor-risk delay overlap in time and both affect the critical path. A common approach is that the contractor may still get time (EOT) but not prolongation money for the concurrent period, though the exact treatment depends on the contract wording and jurisdiction — which is why concurrency is the most argued topic in delay claims." }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the float?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Float is the spare time before an activity delays completion. Many contracts and guidance treat float as a project resource belonging to whichever party needs it first; others are silent or allocate it expressly. Check the contract — the answer decides whether an employer delay that only eats float, without moving the finish date, earns anything." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which delay analysis method is best?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The method that fits the records. Time impact analysis and windows analysis, built on updated CPM programmes, are generally the most persuasive because they test each event against the schedule as it stood at the time. Simpler as-planned versus as-built comparisons are cheaper but weaker. Recognised guidance includes the SCL Delay and Disruption Protocol and AACE Recommended Practice 29R-03." }
+    },
+    {
+      "@type": "Question",
+      "name": "What records matter most for an EOT claim?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The accepted baseline programme and its updates, daily site records, labour and plant returns, progress photos, instructions and variation orders, RFI and submittal logs with dates, weather records, and timely contractual notices. Delay analysis reconstructs cause and effect from records; without contemporaneous records, even a genuine delay becomes hard to prove." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .eot-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .eot-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .eot-fig .fig-line{stroke:var(--ink);stroke-width:1.6;fill:none}
+.post-body .eot-fig .fig-base{fill:#009999}
+.post-body .eot-fig .fig-emp{fill:#B5502D}
+.post-body .eot-fig .fig-con{fill:#C1662B}
+.post-body .eot-fig .fig-neu{fill:#7A7A72}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Delay Analysis and EOT Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">📊 Project Management &middot; Delay &amp; Claims</span>
+    <h1>Delay Analysis and Extension of Time (EOT) Explained</h1>
+    <p class="hero-sub">Every project slips. The question that decides money is narrower: <em>whose</em> event delayed <em>completion</em>, by how many days, and can you prove it from the programme and the records?</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Project Management</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">Only <b>critical delay</b> earns an EOT — delay to an activity with float left delays that activity, not the project.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Excusable ≠ compensable.</b> Neutral events may give time but no money; employer events may give both.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text"><b>Concurrency</b> — employer and contractor delays overlapping — is where most EOT arguments are won and lost.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Claims are built from <b>contemporaneous records</b> and an updated CPM programme, not reconstructed memory.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What an EOT actually does</h2>
+    <p>An <b>extension of time (EOT)</b> moves the contractual completion date. That single move has two consequences: the contractor is relieved from <b>liquidated damages (LDs)</b> for the extension period, and — only if the delay is also <b>compensable</b> under the contract — the contractor may recover <b>prolongation costs</b>: the time-related site overheads of staying longer (supervision, site facilities, standing plant, insurances and bonds). EOT is therefore not a favour or an admission of fault; it is the contract's mechanism for keeping the completion date honest when events outside the contractor's risk allocation intervene. Standard forms such as FIDIC contain EOT and notice machinery, but the details — qualifying events, notice periods, whether notice is a condition precedent (a "time bar") — are contract-specific and must be read in the actual contract, including its amendments.</p>
+    <p>Delay analysis is the engineering evidence behind the claim. It answers three questions in order: <b>what happened</b> (the delay event), <b>what did it do to the programme</b> (critical-path impact), and <b>whose risk was it</b> (contract allocation). Miss any one of the three and the claim fails, however real the delay felt on site.</p>
+
+    <svg class="eot-fig" viewBox="0 0 760 360" role="img" aria-label="Gantt-style delay diagram: baseline programme finishing day 200, employer variation and late access delays, a concurrent contractor delay overlapping late access, neutral weather delay, and revised finish day 226 with a 26-day extension of time">
+      <text x="60" y="30" font-size="12" font-weight="700">BASELINE</text>
+      <rect class="fig-base" x="60" y="42" width="560" height="26" rx="4"/>
+      <text x="340" y="59" text-anchor="middle" font-size="11" fill="#fff">planned critical path — 200 days</text>
+      <path class="fig-line" d="M620 36 V300" stroke-dasharray="5 4"/>
+      <text x="620" y="322" text-anchor="middle" font-size="11">contract finish</text>
+      <text x="620" y="338" text-anchor="middle" font-size="11" font-weight="700">Day 200</text>
+      <text x="60" y="102" font-size="12" font-weight="700">DELAY EVENTS (critical path)</text>
+      <rect class="fig-emp" x="620" y="114" width="34" height="22" rx="4"/>
+      <text x="60" y="129" font-size="11">Employer variation +12 d</text>
+      <rect class="fig-emp" x="654" y="146" width="25" height="22" rx="4"/>
+      <text x="60" y="161" font-size="11">Late access +9 d</text>
+      <rect class="fig-con" x="654" y="178" width="20" height="22" rx="4"/>
+      <text x="60" y="193" font-size="11">Contractor breakdown +7 d (concurrent)</text>
+      <rect class="fig-neu" x="679" y="210" width="14" height="22" rx="4"/>
+      <text x="60" y="225" font-size="11">Exceptional weather +5 d (neutral)</text>
+      <text x="60" y="262" font-size="12" font-weight="700">REVISED</text>
+      <rect class="fig-base" x="60" y="274" width="560" height="26" rx="4" opacity="0.45"/>
+      <rect class="fig-emp" x="620" y="274" width="59" height="26" rx="4"/>
+      <rect class="fig-neu" x="679" y="274" width="14" height="26" rx="4"/>
+      <path class="fig-line" d="M693 268 V300"/>
+      <text x="693" y="322" text-anchor="middle" font-size="11">revised finish</text>
+      <text x="693" y="338" text-anchor="middle" font-size="11" font-weight="700">Day 226</text>
+      <text x="656" y="262" text-anchor="middle" font-size="11" font-weight="700">EOT 26 d</text>
+    </svg>
+    <p class="fig-caption">Worked-example timeline (not to scale): employer events add 21 critical days, neutral weather 5; the contractor's 7-day breakdown overlaps late access, so it adds no further time — but it affects money. See the arithmetic below.</p>
+
+    <h2><span class="h2-dot"></span>Critical delay, float, and why "we were delayed" is not enough</h2>
+    <p>The <b>critical path</b> is the longest chain of dependent activities that sets the finish date; the mechanics are covered in <a href="critical-path-method-cpm-explained">Critical Path Method (CPM) explained</a>. An activity off that path has <b>total float</b> — spare time it can slip before it starts delaying completion. Delay analysis therefore distinguishes:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Critical delay:</b> pushes the completion date day-for-day (or consumes the last of the float and then pushes it). This is EOT territory.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Non-critical delay:</b> absorbed by float. Real pain on site, possibly disruption cost, but no EOT.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Pacing delay:</b> the contractor deliberately slows non-critical work because an employer delay has already pushed completion — legitimate if documented, easily mistaken for contractor delay if not.</span></li>
+    </ul>
+    <p><b>Who owns the float?</b> If an employer event eats 10 days of float without moving the finish, has the contractor lost anything? Guidance such as the <b>SCL Delay and Disruption Protocol</b> generally treats float as a project resource available to whichever party needs it first, unless the contract says otherwise — but contracts do sometimes allocate it expressly, and approaches differ by jurisdiction. The practical lesson: the baseline programme's float is a shared shock absorber, and both sides should track its erosion in every update, because once it is gone every further delay is critical.</p>
+
+    <h2><span class="h2-dot"></span>Excusable, compensable, culpable</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Category</th><th>Typical events</th><th>Time (EOT)</th><th>Money</th></tr>
+        <tr><td><b>Excusable &amp; compensable</b> (employer risk)</td><td>Late drawings/instructions, variations, late access or possession, employer-supplied materials late, suspension not due to contractor default</td><td>Yes, if critical</td><td>Prolongation costs, if contract allows and loss is proven</td></tr>
+        <tr><td><b>Excusable, non-compensable</b> (neutral)</td><td>Exceptionally adverse weather, force majeure, unforeseeable shortages or epidemics where the contract so provides</td><td>Yes, if critical and qualifying</td><td>Generally no — each party bears its own costs</td></tr>
+        <tr><td><b>Non-excusable / culpable</b> (contractor risk)</td><td>Under-resourcing, plant breakdown, subcontractor failure, defective work and rework, late procurement within contractor control</td><td>No</td><td>No — LDs exposure instead</td></tr>
+      </table>
+    </div>
+    <p>Two cautions. First, the same event can change category with the contract wording — weather is the classic example: ordinary seasonal rain is usually contractor's risk, <em>exceptionally</em> adverse weather (often tested against long-term records) may qualify. Second, variations sit at the boundary of time and money; how a change order's cost and schedule impact should be assessed at the time is covered in <a href="change-order-cost-and-schedule-impact-explained">change order cost and schedule impact</a>, and the earned-value view of slippage in <a href="earned-value-management-basics">earned value management basics</a>. A quick estimate of a change's schedule effect can be sense-checked with our <a href="../pm/change-order-impact-calculator">change order impact calculator</a>.</p>
+
+    <h2><span class="h2-dot"></span>Concurrency: the argument everyone has</h2>
+    <p><b>Concurrent delay</b> arises when two delay events — typically one employer-risk, one contractor-risk — overlap and both affect the critical path over the same period. True concurrency is narrower than it first appears: the events must both be critical (each would have delayed completion on its own), not merely happening at the same time. A contractor delay to a non-critical activity during an employer critical delay is not concurrency at all.</p>
+    <p>Treatment varies. A widely used approach — reflected in the SCL Protocol's core principles — is that the contractor remains entitled to an EOT for the employer delay (so LDs do not bite), but does not recover prolongation costs for the period of concurrency, because it would have been delayed anyway. Other contracts and jurisdictions apportion, or apply a dominant-cause test. There is no universal answer: the contract wording and governing law decide, which is exactly why contemporaneous programmes matter — concurrency can only be identified if the critical path is known window by window, not guessed at the end.</p>
+
+    <h2><span class="h2-dot"></span>Delay analysis methods compared</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Method</th><th>How it works</th><th>Strengths / weaknesses</th></tr>
+        <tr><td><b>As-planned vs as-built</b></td><td>Compare baseline dates with actual dates activity by activity</td><td>Simple, cheap; shows <i>that</i> work slipped, weakly proves <i>why</i> completion moved</td></tr>
+        <tr><td><b>Impacted as-planned</b></td><td>Insert delay events ("fragnets") into the baseline and re-run CPM</td><td>Prospective and clear; ignores how the job actually progressed, so it can overstate impact</td></tr>
+        <tr><td><b>Collapsed as-built</b></td><td>Build the as-built network, remove employer delays, see when it <i>would</i> have finished</td><td>Retrospective and intuitive; depends heavily on as-built logic quality and hindsight</td></tr>
+        <tr><td><b>Time impact analysis (TIA)</b></td><td>Insert each event into the contemporaneous updated programme just before it occurred; measure the finish-date movement</td><td>Tests cause against the schedule as it then stood; needs disciplined monthly updates</td></tr>
+        <tr><td><b>Windows analysis</b></td><td>Split the project into periods (windows) between updates; identify the critical path and driving delays in each</td><td>Handles shifting critical paths and concurrency well; data-hungry, most work</td></tr>
+      </table>
+    </div>
+    <p>Recognised guidance — the <b>SCL Delay and Disruption Protocol</b> (Society of Construction Law) and <b>AACE Recommended Practice 29R-03</b> on forensic schedule analysis — converges on the same principles: use the accepted baseline, update it contemporaneously, analyse delay as it happens rather than at the end, and keep records. A programme built from a sound <a href="work-breakdown-structure-wbs-explained">work breakdown structure</a> and honest logic is a prerequisite for all of them; a baseline with manipulated durations or missing logic poisons every method. Progress measurement against that baseline is visualised in <a href="s-curve-project-progress-explained">S-curve project progress</a>.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: 26 days' EOT, 14 days' money</h2>
+    <p>Baseline duration <b>200 days</b>. Four events hit the critical path (see diagram). Time-related site preliminaries are <b>$4,000/day</b>. Assume the contract grants EOT for employer and exceptional-weather delay, prolongation costs for employer delay only, and follows the "time but no money during concurrency" approach.</p>
+    <div class="formula-box">
+      <div class="formula-row">Employer variation (critical): <b>+12 days</b></div>
+      <div class="formula-row">Late access (critical): <b>+9 days</b> &nbsp;→&nbsp; employer critical delay = 12 + 9 = <b>21 days</b></div>
+      <div class="formula-row">Contractor plant breakdown: +7 days, fully overlapping the late-access period → additional time impact = <b>0 days</b> (concurrent)</div>
+      <div class="formula-row">Exceptionally adverse weather (neutral, qualifying): <b>+5 days</b></div>
+      <div class="formula-row">EOT = 21 + 5 = <b>26 days</b> &nbsp;→&nbsp; revised completion = Day 200 + 26 = <b>Day 226</b></div>
+      <div class="formula-row">Compensable days = employer delay − concurrent period = 21 − 7 = <b>14 days</b></div>
+      <div class="formula-row">Prolongation costs = 14 × $4,000 = <b>$56,000</b> (weather and concurrent days excluded)</div>
+    </div>
+    <div class="formula-note">Illustrative arithmetic on stated assumptions. Note the three different numbers doing three different jobs: 33 gross event-days, 26 days of EOT, 14 compensable days. Real claims also need mitigation evidence (what the contractor did to reduce delay), notice compliance, and proof of actual time-related cost — a rate per day must be built from real preliminaries, not asserted. Related risks belong in the <a href="risk-register-probability-impact-scoring">risk register</a> long before they become claims.</div>
+
+    <h2><span class="h2-dot"></span>Notices and records: where claims are actually decided</h2>
+    <p>Most EOT regimes require prompt <b>notice</b> of the delay event and then particulars within a set period; some make timely notice a condition precedent to entitlement. Missing a time bar can kill a meritorious claim before its engineering is ever examined — diarise notice deadlines like safety permits. Equally, the duty to <b>mitigate</b> applies: the contractor must show reasonable steps to reduce the delay (resequencing, additional resources where sensible), though generally not at its own cost to overcome employer delay unless instructed as acceleration.</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">✓</span><span><b>Accepted baseline + monthly updates</b> in native CPM format, with logic and float intact — the backbone of TIA/windows analysis.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Daily site records:</b> labour, plant, work done, stoppages and causes, weather — signed contemporaneously.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Instruction trail:</b> variations, RFIs and submittals with submission/approval dates (an <a href="rfi-log-raising-tracking-closing-rfis-explained">RFI log</a> kept properly is claim evidence).</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Progress evidence:</b> dated photos, measured quantities, S-curves — proving what was actually achieved, window by window.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Cost records</b> separating time-related preliminaries from direct work cost, so prolongation can be proven, not estimated.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Claiming activity delay as project delay</b> without a critical-path test — float absorbs it and the claim collapses.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Global claims:</b> lumping all delay into one number ("we finished 60 days late, all your fault") instead of event-by-event cause and effect.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Ignoring concurrency</b> in your own submission — the other side will find the overlapping contractor delay, and credibility suffers.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Late or missing notices</b> under a time-bar clause; engineering merit does not cure a procedural failure.</span></li>
+      <li><span class="ck-mark">5</span><span><b>No updated programme:</b> analysing a two-year job from the baseline alone, when the critical path moved many times.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Claiming prolongation money for neutral or concurrent periods,</b> or at an unproven daily rate.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is an extension of time (EOT)?</summary><p>A formal move of the completion date for qualifying delay outside the contractor's risk. It removes LD exposure for that period; money follows only if the delay is compensable under the contract.</p></details>
+    <details class="faq"><summary>Does every delay justify an EOT?</summary><p>No — only delay to completion. If float absorbs the event, the activity slipped but the project did not, and normally no EOT is due.</p></details>
+    <details class="faq"><summary>What is concurrent delay?</summary><p>Employer-risk and contractor-risk delays overlapping, both critical. A common approach: time yes, prolongation money no for the concurrent period — but contract and jurisdiction decide.</p></details>
+    <details class="faq"><summary>Who owns the float?</summary><p>Often treated as a project resource used by whoever needs it first (SCL Protocol approach), unless the contract allocates it. Read the contract before arguing.</p></details>
+    <details class="faq"><summary>Which analysis method is best?</summary><p>The one the records support. TIA and windows analysis on updated CPM programmes are generally most persuasive; as-planned vs as-built is simplest and weakest. See the SCL Protocol and AACE 29R-03.</p></details>
+    <details class="faq"><summary>What records matter most?</summary><p>Baseline and updates, daily records, instruction/RFI/submittal dates, weather data, progress photos and timely notices. No records, no proof — however genuine the delay.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>EOT moves the completion date and switches off LDs for that period; prolongation money is a separate, harder test.</span></li>
+      <li><span class="tk-check">✓</span><span>Only critical delay counts — always run the event through the CPM programme and check float first.</span></li>
+      <li><span class="tk-check">✓</span><span>Classify each event: employer (time + possibly money), neutral (time only), contractor (neither).</span></li>
+      <li><span class="tk-check">✓</span><span>Concurrency typically preserves time but kills money for the overlap; identify it honestly, window by window.</span></li>
+      <li><span class="tk-check">✓</span><span>Notices, mitigation and contemporaneous records decide claims as often as the analysis method does.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Delay%20Analysis%20and%20Extension%20of%20Time%20(EOT)%20Explained%20%E2%80%94%20critical%20delay%2C%20concurrency%20and%20float.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdelay-analysis-extension-of-time-eot-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdelay-analysis-extension-of-time-eot-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Delay%20Analysis%20and%20Extension%20of%20Time%20(EOT)%20Explained&text=Critical%20delay%2C%20concurrency%2C%20float%2C%20TIA%20and%20windows%20methods%2C%20with%20a%20worked%20EOT%20example.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdelay-analysis-extension-of-time-eot-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Delay%20Analysis%20and%20Extension%20of%20Time%20(EOT)%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ADelay%20Analysis%20and%20Extension%20of%20Time%20(EOT)%20Explained%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdelay-analysis-extension-of-time-eot-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="critical-path-method-cpm-explained">Critical Path Method (CPM) Explained</a></li><li><a href="change-order-cost-and-schedule-impact-explained">Change Order Cost and Schedule Impact Explained</a></li><li><a href="earned-value-management-basics">Earned Value Management Basics</a></li><li><a href="s-curve-project-progress-explained">S-Curve Project Progress Explained</a></li><li><a href="work-breakdown-structure-wbs-explained">Work Breakdown Structure (WBS) Explained</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="critical-path-method-cpm-explained">Read: Critical Path Method &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
