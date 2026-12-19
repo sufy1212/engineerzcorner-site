@@ -21,3 +21,18 @@
   .posts-search{margin-bottom:8px}
   .posts-search input{padding:11px 13px}
 }
+
+/* Sticky controls fix (2026-12-19): overflow-x:hidden on html/body (set in this
+   sheet and again in later-loaded common-blocks.css) makes an ancestor a scroll
+   container, which breaks position:sticky for descendants. overflow-x:clip
+   prevents horizontal scrolling without creating a scroll container, so sticky
+   works. :root raises specificity above common-blocks' html,body rule. */
+html:root,html:root body{overflow-x:hidden;overflow-x:clip}
+@media(max-width:640px){
+  .posts-controls{position:sticky;top:50px;z-index:40;background:var(--bg-2);box-shadow:0 -8px 0 0 var(--bg-2),0 10px 18px rgba(0,20,30,.14)}
+  html[data-theme="dark"] .posts-controls{background:var(--bg-2);box-shadow:0 -8px 0 0 var(--bg-2),0 10px 18px rgba(0,0,0,.4)}
+  /* One consistent swipeable pill row in light and night mode */
+  .posts-controls .filter-bar,html[data-theme="dark"] .posts-controls .filter-bar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .posts-controls .filter-bar::-webkit-scrollbar{display:none}
+  .posts-controls .filter-pill{flex:none}
+}
