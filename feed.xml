@@ -4,6 +4,13 @@
   <link>https://www.engineerzcorner.com/posts/</link>
   <description>Deep-dive technical write-ups across Electrical, Mechanical, HVAC, Automation, Civil and Solar.</description>
   <item>
+    <title>Ring Main Unit (RMU) Explained</title>
+    <link>https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained</link>
+    <guid>https://www.engineerzcorner.com/posts/ring-main-unit-rmu-explained</guid>
+    <description>What a ring main unit (RMU) is, why the ring keeps supply alive during a fault, typical 2+1 configuration, ratings, fuse vs VCB tee-off, and safe switching.</description>
+    <pubDate>Sat, 19 Dec 2026 06:44:43 GMT</pubDate>
+  </item>
+  <item>
     <title>Battery Energy Storage (BESS) Explained: MW vs MWh, Round-Trip Efficiency and Safety</title>
     <link>https://www.engineerzcorner.com/posts/bess-battery-energy-storage-mw-mwh-efficiency-safety-explained</link>
     <guid>https://www.engineerzcorner.com/posts/bess-battery-energy-storage-mw-mwh-efficiency-safety-explained</guid>
@@ -204,13 +211,6 @@
     <link>https://www.engineerzcorner.com/posts/motor-efficiency-classes-ie1-ie4-explained</link>
     <guid>https://www.engineerzcorner.com/posts/motor-efficiency-classes-ie1-ie4-explained</guid>
     <description>What IE1 to IE4 motor efficiency classes mean, the EU Ecodesign dates, a worked running cost comparison and why sizing and speed control matter.</description>
-    <pubDate>Wed, 25 Nov 2026 19:18:37 GMT</pubDate>
-  </item>
-  <item>
-    <title>Motor Overload Protection: How Overload Relays and Trip Classes Work</title>
-    <link>https://www.engineerzcorner.com/posts/motor-overload-protection-trip-classes-explained</link>
-    <guid>https://www.engineerzcorner.com/posts/motor-overload-protection-trip-classes-explained</guid>
-    <description>How thermal overload relays protect motors, the IEC 60947-4-1 trip classes 10A to 30 with trip times at 7.2x setting, and matching class to start.</description>
     <pubDate>Wed, 25 Nov 2026 19:18:37 GMT</pubDate>
   </item>
 </channel></rss>
