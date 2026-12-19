@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pile Foundation Types Explained | Engineerz CorneR</title>
+<meta name="description" content="What pile foundations are, end bearing vs skin friction, bored vs driven vs CFA piles, a worked capacity example, pile testing, and selection mistakes to avoid.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/pile-foundation-types-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Pile Foundation Types Explained">
+<meta property="og:description" content="When the surface soil can't carry the building, piles take the load down to ground that can — by end bearing, skin friction, or both. Types, capacity, testing and selection.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/pile-foundation-types-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pile Foundation Types Explained">
+<meta name="twitter:description" content="End bearing vs skin friction, bored vs driven vs CFA piles, a worked capacity example, and how piles are tested.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Pile Foundation Types Explained", "item": "https://www.engineerzcorner.com/posts/pile-foundation-types-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pile Foundation Types Explained",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "What pile foundations are and when they are needed, load transfer by end bearing and skin friction, types by installation, material and function, a worked ultimate-capacity example, construction sequences, pile testing, and selection guidance.",
+  "url": "https://www.engineerzcorner.com/posts/pile-foundation-types-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/pile-foundation-types-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When is a pile foundation needed instead of a normal footing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "When the soil near the surface is too weak or compressible to carry the loads within settlement limits, when loads are very heavy, when the water table or scour rules out shallow foundations, or when uplift and lateral loads must be resisted. Piles transfer the load to deeper, stronger ground." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between end bearing and skin friction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "End bearing is resistance at the pile toe where it rests on a strong stratum. Skin friction (shaft resistance) is friction and adhesion along the pile shaft surface. Most piles use a combination of both; friction piles rely mainly on the shaft, end-bearing piles mainly on the toe." }
+    },
+    {
+      "@type": "Question",
+      "name": "Bored piles or driven piles — which is better?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Neither is universally better. Driven precast piles are fast and give instant feedback from driving resistance but cause noise and vibration. Bored cast-in-situ piles suit large diameters and urban sites with low vibration, but quality depends on bore stability and concreting control. Soil, access, neighbours and load decide." }
+    },
+    {
+      "@type": "Question",
+      "name": "What spacing is used between piles in a group?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A typical centre-to-centre spacing is about 2.5 to 3 times the pile diameter, balancing group efficiency, cap size and installation effects. The geotechnical designer confirms spacing for the actual soil and pile type." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are piles tested?",
+      "acceptedAnswer": { "@type": "Answer", "text": "By static load tests (the reference method), dynamic testing with pile driving analysers and CAPWAP signal matching, and integrity tests such as low-strain pile integrity testing (PIT) and cross-hole sonic logging (CSL) to check for defects." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is negative skin friction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "When surrounding soil settles more than the pile — for example under new fill or in consolidating clay — friction acts downward on the shaft, adding load to the pile instead of supporting it. This downdrag must be included in design where it can occur." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .pile-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .pile-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .pile-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .pile-fig .fig-box{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.post-body .pile-fig .fig-soil{fill:none;stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:5 5}
+.post-body .pile-fig .fig-arrow{stroke:#B5502D;stroke-width:2.4;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Pile Foundation Types Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">🏗 Civil &middot; Geotechnical</span>
+    <h1>Pile Foundation Types Explained</h1>
+    <p class="hero-sub">When the ground near the surface can't carry the building, piles take the load down to ground that can &mdash; resting on a strong layer, gripping the soil along their shaft, or both.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Foundations</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">A pile is a slender column driven or cast into the ground to <b>bypass weak surface soil</b> and deliver structural loads to deeper, stronger strata.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">Capacity comes from <b>end bearing</b> at the toe plus <b>skin friction</b> along the shaft: Q<sub>u</sub> = Q<sub>b</sub> + Q<sub>s</sub>.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Main installation families: <b>bored</b> cast-in-situ, <b>driven</b> precast, <b>CFA</b> (continuous flight auger), micro-piles and screw piles.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Piles work in <b>groups under a pile cap</b>, typically spaced about 2.5&ndash;3 diameters apart &mdash; and group settlement, not single-pile capacity, often governs.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What is a pile foundation?</h2>
+    <p>A <b>pile foundation</b> is a deep foundation made of long, slender elements &mdash; piles &mdash; installed into the ground so that building loads are transferred past weak or compressible surface soil to deeper layers that can carry them with acceptable settlement. A reinforced concrete <b>pile cap</b> ties the heads of a pile group together and receives the column or wall load, spreading it among the piles. Design is governed by geotechnical codes and practice such as <b>Eurocode 7</b>, structural codes such as <b>ACI 318</b> for the cap and pile reinforcement, and installation standards such as <b>IS 2911</b> in India &mdash; always applied through the project geotechnical report, never from a rule of thumb alone.</p>
+    <p>Piles become necessary when a shallow footing &mdash; sized by <a href="soil-bearing-capacity-footing-sizing">soil bearing capacity</a> &mdash; would be too large, settle too much, or simply cannot work:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Weak or compressible surface soil</b> &mdash; soft clay, loose fill, organic soil &mdash; over a stronger stratum at depth.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Very heavy or concentrated loads</b> &mdash; high-rise columns, bridge piers, industrial plant &mdash; that shallow footings cannot spread enough.</span></li>
+      <li><span class="ck-mark">3</span><span><b>High water table</b> making deep excavation for footings impractical or unstable.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Scour or erosion</b> at bridges and waterfront structures, where surface soil may be washed away.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Uplift and lateral loads</b> &mdash; wind overturning, hydrostatic uplift, seismic and berthing forces &mdash; that piles resist in tension and bending.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Expansive or collapsible soils</b> where the active surface zone moves seasonally and the structure must be anchored below it.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>How piles carry load: end bearing + skin friction</h2>
+    <p>A pile resists load in two ways. <b>End bearing</b> (toe resistance) acts at the pile tip where it bears on a firm stratum such as dense sand, gravel or rock. <b>Skin friction</b> (shaft resistance) is the friction and adhesion mobilised along the shaft surface as the pile tries to move down relative to the soil. Real piles use both in proportions set by the soil profile: an <b>end-bearing pile</b> is founded on a hard layer with most capacity at the toe; a <b>friction pile</b> floats in deep clay or sand with capacity mainly from the shaft; most working piles are a combination.</p>
+
+    <svg class="pile-fig" viewBox="0 0 760 380" role="img" aria-label="Section through a pile group: column load on a pile cap, three piles passing through weak soil to a bearing stratum, with skin friction arrows along the shafts and end bearing arrows at the toes">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#B5502D"/></marker>
+      </defs>
+      <rect class="fig-box" x="350" y="18" width="60" height="52"/>
+      <text x="380" y="42" text-anchor="middle" font-size="12" font-weight="700">COLUMN</text>
+      <text x="380" y="58" text-anchor="middle" font-size="11">load P</text>
+      <path class="fig-arrow" d="M380 70 V96" marker-end="url(#ah)"/>
+      <rect class="fig-box" x="215" y="98" width="330" height="34"/>
+      <text x="380" y="120" text-anchor="middle" font-size="12" font-weight="700">PILE CAP</text>
+      <path class="fig-line" d="M40 150 H720"/>
+      <text x="48" y="142" font-size="11">ground level</text>
+      <path class="fig-soil" d="M40 285 H720"/>
+      <text x="560" y="215" font-size="12">weak / soft soil</text>
+      <text x="560" y="330" font-size="12">bearing stratum</text>
+      <text x="560" y="348" font-size="11">(dense sand / rock)</text>
+      <g>
+        <rect class="fig-box" x="245" y="132" width="34" height="205"/>
+        <rect class="fig-box" x="363" y="132" width="34" height="205"/>
+        <rect class="fig-box" x="481" y="132" width="34" height="205"/>
+      </g>
+      <g>
+        <path class="fig-arrow" d="M232 260 V215" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M292 260 V215" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M350 260 V215" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M410 260 V215" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M468 260 V215" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M528 260 V215" marker-end="url(#ah)"/>
+      </g>
+      <text x="120" y="240" font-size="12">skin friction</text>
+      <text x="120" y="257" font-size="11">(shaft resistance)</text>
+      <g>
+        <path class="fig-arrow" d="M262 362 V342" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M380 362 V342" marker-end="url(#ah)"/>
+        <path class="fig-arrow" d="M498 362 V342" marker-end="url(#ah)"/>
+      </g>
+      <text x="120" y="356" font-size="12">end bearing (toe)</text>
+    </svg>
+    <p class="fig-caption">A pile group under a cap: load travels down the piles and is shed into the ground by skin friction along the shafts and end bearing at the toes.</p>
+
+    <p>Piles rarely work alone. Under a column they form a <b>group</b> tied by the cap, at a typical centre-to-centre spacing of about <b>2.5&ndash;3 pile diameters</b> (typical practice &mdash; the designer confirms it). Closer spacing makes the stressed zones in the soil overlap, so a group can settle more, and sometimes carry less per pile, than the same piles tested singly. That is why <b>group settlement</b> &mdash; the whole block of piles and soil between them compressing the layers below the toes &mdash; is checked separately and frequently governs the design.</p>
+
+    <h2><span class="h2-dot"></span>Types by installation method</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Type</th><th>How it's installed</th><th>Best for / watch out</th></tr>
+        <tr><td><b>Bored cast-in-situ</b></td><td>Hole bored (with casing or bentonite/polymer slurry if needed), reinforcement cage lowered, concrete placed by tremie.</td><td>Large diameters, heavy loads, low vibration in cities. Quality hinges on bore stability, base cleaning and concreting &mdash; defects are hidden.</td></tr>
+        <tr><td><b>Driven precast</b></td><td>Factory-cast concrete (or steel/timber) pile hammered or vibrated into the ground.</td><td>Fast, quality controlled in the factory, driving resistance gives instant capacity feedback. Noise, vibration and heave can rule it out near existing buildings.</td></tr>
+        <tr><td><b>CFA (continuous flight auger)</b></td><td>Hollow-stem auger drilled to depth; concrete pumped through the stem as the auger is withdrawn; cage pushed in after.</td><td>Fast, low vibration, no casing/slurry. Needs careful control of concrete pressure and auger withdrawal rate; cage depth can be limited.</td></tr>
+        <tr><td><b>Micro / mini piles</b></td><td>Small-diameter (typically &lt;300 mm) drilled and grouted, often with a steel bar or tube core.</td><td>Underpinning, restricted access/headroom, seismic retrofit. High capacity per diameter via grout bond; unit cost is high.</td></tr>
+        <tr><td><b>Screw / helical piles</b></td><td>Steel shaft with helical plates screwed into the ground by torque.</td><td>Instant loading, no concrete curing, removable, good in tension. Capacity correlates with installation torque; corrosion protection matters.</td></tr>
+        <tr><td><b>Sheet piles</b> (note)</td><td>Interlocking steel sheets driven to form a wall.</td><td>These are <b>retaining</b> structures for excavations and waterfronts, not load-bearing foundation piles &mdash; see <a href="retaining-wall-components-explained">retaining wall components</a>.</td></tr>
+      </table>
+    </div>
+
+    <h2><span class="h2-dot"></span>Types by material and by function</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Material</th><th>Typical use</th><th>Notes</th></tr>
+        <tr><td>Reinforced concrete</td><td>Bored, CFA and driven precast piles &mdash; the default</td><td>Durable and economical; concrete grade and cover set by exposure (see <a href="concrete-grades-strength-class-water-cement-ratio-explained">concrete grades explained</a>).</td></tr>
+        <tr><td>Steel (H-pile, pipe)</td><td>Driven piles, micro-piles, screw piles, marine work</td><td>High strength, easy splicing and driving through obstructions; corrosion allowance/coating needed.</td></tr>
+        <tr><td>Timber</td><td>Light structures, temporary works, soft ground</td><td>Cheap and easy to handle; limited capacity, decay risk above the water table.</td></tr>
+        <tr><td>Composite</td><td>Steel core in grout/concrete (micro-piles), concrete-filled pipe</td><td>Combines steel tensile strength with grout bond and corrosion protection.</td></tr>
+      </table>
+    </div>
+    <p>By <b>function</b>, piles are also described as: <b>bearing piles</b> (toe on a hard stratum), <b>friction piles</b> (shaft resistance in deep soil), <b>tension/uplift piles</b> (anchoring against uplift &mdash; capacity from shaft friction and self-weight, with full-length reinforcement), <b>lateral/batter piles</b> (raked piles resisting horizontal loads at jetties and bridge abutments), and <b>compaction piles</b> (driven to densify loose granular soil rather than to carry load directly). The <a href="column-axial-capacity-reinforcement-ratio-explained">column</a> above the cap and the piles below it are one load path &mdash; eccentricity at the cap becomes uneven pile loads, so cap design and pile layout are done together.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: ultimate capacity of a single pile</h2>
+    <p>A 600 mm diameter bored pile, 15 m long, is founded with its toe in dense sand. The geotechnical report gives, for illustration, an ultimate end-bearing pressure q<sub>b</sub> = 3000 kPa and an average ultimate shaft friction f<sub>s</sub> = 40 kPa over the shaft.</p>
+    <div class="formula-box">
+      <div class="formula-row">Toe area A<sub>b</sub> = &pi;/4 &times; 0.6&sup2; = 0.283 m&sup2; &nbsp;&rarr;&nbsp; Q<sub>b</sub> = q<sub>b</sub> &times; A<sub>b</sub> = 3000 &times; 0.283 &asymp; <b>848 kN</b></div>
+      <div class="formula-row">Shaft area A<sub>s</sub> = &pi; &times; 0.6 &times; 15 = 28.3 m&sup2; &nbsp;&rarr;&nbsp; Q<sub>s</sub> = f<sub>s</sub> &times; A<sub>s</sub> = 40 &times; 28.3 &asymp; <b>1131 kN</b></div>
+      <div class="formula-row">Q<sub>u</sub> = Q<sub>b</sub> + Q<sub>s</sub> &asymp; 848 + 1131 = <b>1979 kN</b> ultimate</div>
+      <div class="formula-row">Allowable &asymp; Q<sub>u</sub> / 2.5 &asymp; <b>790 kN</b> per pile (factor of safety 2.5, typical)</div>
+    </div>
+    <div class="formula-note">Illustrative arithmetic only. Real q<sub>b</sub> and f<sub>s</sub> come from the site investigation (boreholes, SPT/CPT, lab tests), are layered by soil stratum, and are factored per the governing code &mdash; Eurocode 7, for example, uses partial factors rather than a single global factor of safety. Settlement and group effects are checked separately.</div>
+    <p>Note the split: even with a strong toe stratum, the shaft contributes more than half the capacity here because the shaft area is so large. That is why pile <b>length</b> is usually the designer's main lever, and why losing shaft friction &mdash; a smeared bore wall, slurry cake, or soil settling away from the pile &mdash; matters so much.</p>
+
+    <h2><span class="h2-dot"></span>Construction sequence: bored vs driven</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">B</span><span><b>Bored pile:</b> set out and install temporary casing through unstable top layers &rarr; bore to founding level (with slurry support if the bore won't stand open) &rarr; clean the base of loose material &rarr; lower the reinforcement cage &rarr; concrete by tremie pipe from the bottom up, displacing slurry/water without segregation &rarr; withdraw casing while keeping concrete head above it &rarr; break down pile head to cut-off level and expose starter bars into the cap.</span></li>
+      <li><span class="ck-mark">D</span><span><b>Driven pile:</b> pitch the pile in the rig leads and check verticality/rake &rarr; drive with hammer or vibrator, recording blow counts and penetration per blow (the &ldquo;set&rdquo;) &rarr; splice extra lengths if needed &rarr; stop at the specified set/refusal criteria &rarr; cut off the head at cap level. Driving records are a built-in quality check for every pile.</span></li>
+    </ul>
+    <p>Either way, the <b>pile cut-off level</b> &mdash; where the pile head is trimmed to meet the cap &mdash; must be planned so sound concrete and full reinforcement anchorage land inside the cap, and the cap itself is cast on blinding with the piles' starter bars tied into its reinforcement.</p>
+
+    <h2><span class="h2-dot"></span>Testing piles</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Static load test</b> &mdash; the reference method: load the pile in increments against kentledge or reaction piles/anchors and measure settlement. Used on preliminary (trial) piles to prove design capacity and on selected working piles.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Dynamic testing (PDA)</b> &mdash; strain and acceleration sensors near the pile head during a hammer blow estimate capacity and integrity; <b>CAPWAP</b> signal-matching refines the estimate. Fast enough to test many piles.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Integrity testing</b> &mdash; low-strain <b>PIT</b> (pile integrity test) checks for major defects/necking from wave reflections; <b>CSL</b> (cross-hole sonic logging) through cast-in tubes gives a detailed picture on large bored piles.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Installation records</b> &mdash; boring logs, concrete volumes vs theoretical (overbreak/necking clues), driving sets, CFA pressure/rotation logs. Cheap, and often where problems show first.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Selection factors, advantages and limitations</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Ground profile first:</b> depth and strength of the bearing stratum, groundwater, obstructions, contamination, and whether the bore will stand open.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Loads:</b> vertical, uplift, lateral, cyclic/seismic &mdash; and the settlement the structure can tolerate.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Neighbours and access:</b> noise/vibration limits, headroom, working platform, spoil disposal vs imported precast units.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Programme and cost:</b> driven/CFA are fast; bored piles need curing and testing time; micro/screw piles suit small or retrofit jobs.</span></li>
+    </ul>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th></th><th>Advantages</th><th>Limitations</th></tr>
+        <tr><td><b>Pile foundations</b></td><td>Carry heavy loads through weak soil; control settlement; resist uplift/lateral/scour; work below water table</td><td>Costly mobilisation; hidden quality (bored) or noise/vibration (driven); group settlement and downdrag must be designed for; hard to modify after installation</td></tr>
+      </table>
+    </div>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Ignoring negative skin friction (downdrag):</b> new fill or consolidating clay settles past the pile and drags it down, adding load instead of support.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Designing on single-pile capacity only</b> and forgetting group settlement of the whole pile block.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Wrong cut-off level</b> &mdash; pile head trimmed too low/high so anchorage into the cap is compromised.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Ignoring the water table</b> in bore stability, concrete placement and long-term durability/corrosion.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Skipping base cleaning</b> on bored piles, leaving a soft toe that settles before end bearing mobilises.</span></li>
+      <li><span class="ck-mark">6</span><span><b>No testing regime</b> &mdash; assuming capacity instead of proving it with load/integrity tests and records.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>When is a pile foundation needed instead of a normal footing?</summary><p>When surface soil is too weak or compressible, loads are very heavy, the water table or scour rules out shallow foundations, or uplift/lateral loads must be resisted. Piles transfer load to deeper, stronger ground.</p></details>
+    <details class="faq"><summary>End bearing vs skin friction &mdash; what's the difference?</summary><p>End bearing is resistance at the pile toe on a strong stratum; skin friction is friction/adhesion along the shaft. Most piles combine both &mdash; friction piles rely mainly on the shaft, end-bearing piles mainly on the toe.</p></details>
+    <details class="faq"><summary>Bored or driven piles &mdash; which is better?</summary><p>Neither universally. Driven precast is fast with instant driving feedback but noisy with vibration. Bored suits large diameters and urban sites but quality depends on bore stability and concreting. Soil, access, neighbours and load decide.</p></details>
+    <details class="faq"><summary>What spacing is used between piles in a group?</summary><p>Typically about 2.5&ndash;3 pile diameters centre-to-centre, balancing group efficiency, cap size and installation effects. The geotechnical designer confirms it for the actual soil and pile type.</p></details>
+    <details class="faq"><summary>How are piles tested?</summary><p>Static load tests (the reference), dynamic PDA testing with CAPWAP analysis, and integrity tests &mdash; low-strain PIT and cross-hole sonic logging (CSL) &mdash; plus installation records for every pile.</p></details>
+    <details class="faq"><summary>What is negative skin friction?</summary><p>When surrounding soil settles more than the pile &mdash; under new fill or in consolidating clay &mdash; shaft friction acts downward, adding downdrag load instead of support. It must be included in design where it can occur.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Piles bypass weak surface soil and deliver loads to deeper strata, working in groups under a reinforced concrete cap.</span></li>
+      <li><span class="tk-check">✓</span><span>Ultimate capacity Q<sub>u</sub> = end bearing Q<sub>b</sub> + skin friction Q<sub>s</sub>; shaft friction often contributes the larger share.</span></li>
+      <li><span class="tk-check">✓</span><span>Bored, driven, CFA, micro and screw piles each suit different ground, access and neighbour constraints &mdash; there is no universal best.</span></li>
+      <li><span class="tk-check">✓</span><span>Group settlement, downdrag, water table and cut-off level cause more pile problems than raw capacity does.</span></li>
+      <li><span class="tk-check">✓</span><span>Prove it: load tests, dynamic/integrity testing and complete installation records, all tied back to the geotechnical report.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Pile%20Foundation%20Types%20Explained%20%E2%80%94%20end%20bearing%20vs%20skin%20friction%2C%20bored%20vs%20driven%20vs%20CFA%2C%20and%20a%20worked%20capacity%20example.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fpile-foundation-types-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fpile-foundation-types-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Pile%20Foundation%20Types%20Explained&text=End%20bearing%20vs%20skin%20friction%2C%20bored%20vs%20driven%20vs%20CFA%20piles%2C%20a%20worked%20capacity%20example%2C%20and%20how%20piles%20are%20tested.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fpile-foundation-types-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Pile%20Foundation%20Types%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0APile%20Foundation%20Types%20Explained%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fpile-foundation-types-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="soil-bearing-capacity-footing-sizing">Soil Bearing Capacity: Why It Decides Your Footing Size</a></li><li><a href="retaining-wall-design-basics-overturning-sliding-bearing">Retaining Wall Design Basics: Overturning, Sliding, Bearing</a></li><li><a href="concrete-grades-strength-class-water-cement-ratio-explained">Concrete Grades Explained: Strength Class &amp; Water-Cement Ratio</a></li><li><a href="column-axial-capacity-reinforcement-ratio-explained">Column Axial Capacity &amp; Reinforcement Ratio Explained</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="soil-bearing-capacity-footing-sizing">Read: Soil Bearing Capacity &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
