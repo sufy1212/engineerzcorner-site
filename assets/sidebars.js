@@ -124,7 +124,7 @@
     activeIndex = -1;
     if (!query) {
       currentResults = [];
-      resultsEl.innerHTML = '<div class="ec-search-empty">Start typing to search 330+ calculators, notes and posts.</div>';
+      resultsEl.innerHTML = '<div class="ec-search-empty">Start typing to search 460+ pages — calculators, notes and posts.</div>';
       return;
     }
     if (!searchData) { currentResults = []; resultsEl.innerHTML = '<div class="ec-search-empty">Loading\u2026</div>'; return; }
@@ -161,7 +161,7 @@
     document.body.style.overflow = 'hidden';
     loadIndex().then(function(){ if (input.value) runSearch(input.value); });
     setTimeout(function(){ input.focus(); }, 30);
-    if (!input.value) resultsEl.innerHTML = '<div class="ec-search-empty">Start typing to search 330+ calculators, notes and posts.</div>';
+    if (!input.value) resultsEl.innerHTML = '<div class="ec-search-empty">Start typing to search 460+ pages — calculators, notes and posts.</div>';
   }
 
   function closeModal(){
