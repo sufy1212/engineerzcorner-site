@@ -97,15 +97,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.html "**/*.html" assets/recent.json assets/site-stats.json \
-                  assets/changelog.json assets/search-index.json sitemap.xml feed.xml
+          git add -A
           if git diff --cached --quiet; then
             echo "Nothing changed — skipping commit."
           else
             git commit -m "chore: auto-heal sitemap/nav + rebuild recent/changelog/search-index [skip ci]"
+            pushed=0
             for i in 1 2 3 4 5; do
-              git pull --rebase origin main && git push && break
-              echo "Push attempt $i failed (someone else pushed at the same time) — retrying..."
+              if git pull --rebase origin main && git push; then pushed=1; break; fi
+              echo "Push attempt $i failed — retrying..."
               sleep $((RANDOM % 5 + 3))
             done
+            if [ "$pushed" != "1" ]; then echo "ERROR: auto-heal push failed after 5 attempts"; exit 1; fi
           fi
