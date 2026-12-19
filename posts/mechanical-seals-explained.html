@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23C1662B'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanical Seals Explained | Engineerz CorneR</title>
+<meta name="description" content="How mechanical seals work: sealing faces, single vs dual, API 682 flush plans, face materials, PV limit, failure modes and a worked example.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/mechanical-seals-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Mechanical Seals Explained: Faces, Flush Plans and Failure Modes">
+<meta property="og:description" content="Two lapped faces, a spring and a flush plan stand between your process fluid and the atmosphere. How seals work, and why they fail.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/mechanical-seals-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mechanical Seals Explained: Faces, Flush Plans and Failure Modes">
+<meta name="twitter:description" content="Single vs dual seals, API 682 flush plans, face materials, PV limit and failure modes — with a worked example.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Mechanical Seals Explained", "item": "https://www.engineerzcorner.com/posts/mechanical-seals-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Mechanical Seals Explained: Faces, Flush Plans and Failure Modes",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "How mechanical seals seal a rotating shaft: primary faces and secondary seals, balanced versus unbalanced designs, single and dual arrangements, API 682 piping plans, face and elastomer materials, the PV limit, common failure modes, and a worked face-speed and PV example.",
+  "url": "https://www.engineerzcorner.com/posts/mechanical-seals-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/mechanical-seals-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does a mechanical seal work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A mechanical seal replaces the sliding contact between shaft and casing with two very flat, lapped faces pressed together by springs and process pressure — one rotating with the shaft, one stationary in the gland. A microscopic fluid film between the faces lubricates them, so leakage is reduced to a near-invisible vapour rate rather than a visible drip. Secondary seals (usually O-rings) close the remaining static leakage paths." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a single and a dual mechanical seal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A single seal has one pair of faces and is the default for clean, non-hazardous fluids. A dual seal has two pairs of faces with a buffer or barrier fluid between them. In a pressurised dual seal the barrier fluid is kept above process pressure so any leakage across the inner faces is clean barrier fluid into the process, not process fluid out — used for toxic, flammable or crystallising services." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an API 682 flush plan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "API 682 standardises seal arrangements and the piping plans that support them. Common plans include Plan 11 (flush from pump discharge to the seal chamber), Plan 21 (discharge flush through a cooler), Plan 23 (recirculation through a cooler by a pumping ring), Plan 32 (clean external flush injected into the chamber), and Plans 52 and 53 for dual-seal buffer and barrier systems. The plan controls face temperature and cleanliness, which decide seal life." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do mechanical seals fail?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mostly from conditions, not wear: dry running, vaporisation of the face film (flashing), solids or crystals hanging up the faces, excessive temperature or pressure beyond the PV limit, misalignment and shaft deflection, and wrong elastomer for the fluid. A seal that fails in weeks is usually reporting a system problem — suction conditions, flush, or operation away from the pump's best efficiency point." }
+    },
+    {
+      "@type": "Question",
+      "name": "Mechanical seal or gland packing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Packing is cheap, tolerant of abuse and easy to repack, but it must leak a controlled drip to lubricate and cool, wastes power in friction, and wears the shaft sleeve. Mechanical seals leak almost nothing, use less power and protect the shaft, but cost more and demand cleaner conditions and correct installation. Environmental rules and fluid value have pushed most process pumps to seals." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a cartridge seal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A cartridge seal is a pre-assembled unit — faces, springs, sleeve and gland — set to the correct working length at the factory and slid onto the shaft as one piece. It removes the field measurement errors that kill component seals and is the standard choice for process pumps under API 682." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .seal-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .seal-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .seal-fig .fig-line{stroke:var(--ink);stroke-width:1.6;fill:none}
+.post-body .seal-fig .fig-shaft{fill:#7A7A72}
+.post-body .seal-fig .fig-rot{fill:#B5502D}
+.post-body .seal-fig .fig-sta{fill:#009999}
+.post-body .seal-fig .fig-gland{fill:#C1662B;opacity:.55}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Mechanical Seals Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">⚙ Mechanical &middot; Rotating Equipment</span>
+    <h1>Mechanical Seals Explained: Faces, Flush Plans and Failure Modes</h1>
+    <p class="hero-sub">Every pump shaft must cross from pressurised process fluid to atmosphere. A mechanical seal makes that crossing with two lapped faces and a film of fluid thinner than a wavelength of light.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Mechanical</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">The seal is <b>two flat faces</b> — one rotating, one stationary — held together by springs and pressure, lubricated by a microscopic film.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Single</b> for clean services; <b>dual pressurised</b> when process fluid must never reach atmosphere.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">The <b>flush plan</b> (API 682) controls face temperature and cleanliness — it decides seal life as much as the seal does.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Early failures are usually <b>system reports</b>: dry running, flashing, solids, misalignment — not worn-out faces.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>The problem a seal solves</h2>
+    <p>In a <a href="centrifugal-pump-components-explained">centrifugal pump</a>, the shaft passes through the casing from the impeller (process pressure) to the bearing housing (atmosphere). Something must close that annular gap while the shaft spins at, typically, 1,450–3,600 rpm. The old answer is <b>gland packing</b>: rings of braided material compressed around the shaft. Packing works, but it must leak a controlled drip to lubricate and cool itself, it consumes noticeable friction power, and it grooves the shaft sleeve over time.</p>
+    <p>A <b>mechanical seal</b> moves the sealing interface off the shaft entirely. Two annular <b>faces</b> — flat to within a few light bands (fractions of a micrometre) — are pressed together axially. One face rotates with the shaft; the other is held stationary in the gland plate. The only dynamic leakage path is between those faces, and a thin film of the sealed fluid itself lubricates them. Done right, leakage drops from drips per minute to a vapour rate you cannot see, friction power falls, and the shaft is untouched.</p>
+
+    <svg class="seal-fig" viewBox="0 0 760 340" role="img" aria-label="Mechanical seal cross-section: process fluid on the left, atmosphere on the right, shaft through the centre, spring pushing the rotating face against the stationary face in the gland, with flush entering at the top">
+      <text x="140" y="48" text-anchor="middle" font-size="12" font-weight="700">PROCESS</text>
+      <text x="630" y="48" text-anchor="middle" font-size="12" font-weight="700">ATMOSPHERE</text>
+      <rect class="fig-shaft" x="60" y="152" width="640" height="36" rx="3"/>
+      <text x="150" y="175" text-anchor="middle" font-size="11" fill="#fff">shaft</text>
+      <rect class="fig-rot" x="372" y="104" width="30" height="48"/>
+      <rect class="fig-rot" x="372" y="188" width="30" height="48"/>
+      <rect class="fig-sta" x="404" y="104" width="30" height="48"/>
+      <rect class="fig-sta" x="404" y="188" width="30" height="48"/>
+      <path class="fig-line" d="M300 118 l14 -10 l14 20 l14 -20 l14 20 l14 -10"/>
+      <text x="335" y="88" text-anchor="middle" font-size="11">spring</text>
+      <rect class="fig-gland" x="452" y="76" width="34" height="188"/>
+      <text x="469" y="292" text-anchor="middle" font-size="11">gland</text>
+      <path class="fig-line" d="M419 30 V96" stroke-dasharray="5 4"/>
+      <path class="fig-line" d="M411 84 l8 12 l8 -12"/>
+      <text x="419" y="22" text-anchor="middle" font-size="11">flush in</text>
+      <path class="fig-line" d="M387 236 V272"/>
+      <text x="387" y="292" text-anchor="middle" font-size="11">rotating</text>
+      <path class="fig-line" d="M419 236 V272"/>
+      <text x="419" y="292" text-anchor="middle" font-size="11">stationary</text>
+      <text x="403" y="322" text-anchor="middle" font-size="11" font-weight="700">sealing faces</text>
+    </svg>
+    <p class="fig-caption">Single mechanical seal, schematic section. Springs and process pressure hold the rotating face against the stationary face; flush keeps the chamber cool and clean. Secondary O-rings (not shown) close the static paths.</p>
+
+    <h2><span class="h2-dot"></span>The four sealing points</h2>
+    <p>A seal is only as good as its weakest path. There are four:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Primary faces</b> (rotating vs stationary) — the dynamic seal, and the only intended leakage path, controlled by the fluid film.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Secondary seal</b> — an O-ring (or wedge/bellows) between the rotating assembly and the shaft or sleeve; it must slide slightly as faces wear, so it is also where <b>hang-up</b> happens when solids or crystals foul it.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Stationary face to gland</b> — another O-ring or gasket, purely static.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Gland to casing</b> — the gland gasket. Trivial, until someone reuses a crushed one.</span></li>
+    </ul>
+    <p>Face materials are chosen as a pair. The classic combination is <b>carbon graphite</b> against <b>silicon carbide (SiC)</b> or <b>tungsten carbide (WC)</b>: carbon is self-lubricating and forgiving of brief dry running; the hard face resists wear and distortion. Hard-against-hard (SiC/SiC) suits abrasive or crystallising services but tolerates dry running poorly. <b>Elastomers</b> (FKM/Viton, EPDM, FFKM and others) must match the fluid and temperature — a swollen or hardened O-ring defeats perfect faces. Where elastomers cannot survive, metal <b>bellows</b> seals replace both spring and secondary seal.</p>
+
+    <h2><span class="h2-dot"></span>Balanced, unbalanced, pusher, cartridge</h2>
+    <p>Process pressure acts on the back of the rotating face and tries to close it; pressure in the face film tries to open it. In an <b>unbalanced</b> seal the full pressure closes the faces — simple and adequate at low pressure, but face loading, heat and wear rise steeply with pressure. A <b>balanced</b> seal steps the shaft sleeve so only a fraction (the <b>balance ratio</b>, typically around 0.65–0.85) of the pressure acts to close the faces, extending the pressure capability. Most process seals are balanced.</p>
+    <p><b>Pusher</b> seals use a sliding O-ring to advance the face as it wears; <b>non-pusher</b> (bellows) designs flex instead, eliminating hang-up on the shaft. And the packaging choice matters as much as the hydraulics: a <b>cartridge seal</b> arrives pre-assembled and pre-set, sliding onto the shaft as one unit, which removes the working-length measurement errors that destroy component seals. <b>API 682</b> — the petroleum-industry seal standard — is built around cartridge seals, defined arrangements and piping plans, with qualification testing behind them; <b>API 610</b> pumps are designed to accept them.</p>
+
+    <h2><span class="h2-dot"></span>Single vs dual arrangements</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Arrangement</th><th>How it works</th><th>Typical use</th></tr>
+        <tr><td><b>Single</b></td><td>One face pair; process fluid at the faces, atmosphere outside</td><td>Clean, non-hazardous fluids — the default</td></tr>
+        <tr><td><b>Dual unpressurised</b> (tandem)</td><td>Two face pairs; buffer fluid between them near atmospheric pressure; inner seal does the work, outer is backup/containment</td><td>Hazardous fluids where leakage must be contained and detected</td></tr>
+        <tr><td><b>Dual pressurised</b></td><td>Barrier fluid held above process pressure; leakage across inner faces is clean barrier into process</td><td>Toxic, flammable, crystallising or abrasive services; faces run in clean fluid</td></tr>
+      </table>
+    </div>
+    <p>Dual seals buy safety and reliability at the price of a support system — reservoir, accumulator or pressurising unit — that must itself be maintained. A dual seal with an empty barrier reservoir is worse than a single seal, because nobody is watching it. Choose the arrangement from the fluid hazard and environmental rules first, then engineer the support system properly.</p>
+
+    <h2><span class="h2-dot"></span>Flush plans: the seal's life support</h2>
+    <p>Faces generate heat and need clean, cool fluid at the interface. The <b>piping (flush) plan</b> delivers it. API 682 plan numbers are the industry shorthand; the ones you will meet most:</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Plan</th><th>Route</th><th>When</th></tr>
+        <tr><td><b>11</b></td><td>Pump discharge → orifice → seal chamber</td><td>Clean fluids; the workhorse. Flush pressure above chamber pressure sweeps heat and solids away</td></tr>
+        <tr><td><b>13</b></td><td>Seal chamber → orifice → pump suction</td><td>Vertical pumps / where chamber pressure must be reduced</td></tr>
+        <tr><td><b>21</b></td><td>Discharge → cooler → chamber</td><td>Hot services needing cooled flush</td></tr>
+        <tr><td><b>23</b></td><td>Chamber recirculated through cooler by pumping ring</td><td>Hot water / boiler feed — cools efficiently without wasting discharge flow</td></tr>
+        <tr><td><b>32</b></td><td>Clean external fluid injected into chamber</td><td>Dirty, abrasive or crystallising process fluids</td></tr>
+        <tr><td><b>52 / 53</b></td><td>Buffer (52, unpressurised) or barrier (53, pressurised) system for dual seals</td><td>Dual arrangements; 53A/B/C differ in how pressure is maintained</td></tr>
+        <tr><td><b>61 / 62</b></td><td>Drain/vent connections; external quench on atmospheric side</td><td>Leakage collection; quench washes away crystallising leakage</td></tr>
+      </table>
+    </div>
+    <p>Two field rules follow. First, a blocked flush line or closed valve converts a good seal into a failed one in hours — flush flow indication is cheap insurance. Second, chamber temperature decides whether the face film stays liquid: if the fluid <b>flashes</b> (vaporises) between the faces, the film collapses, faces touch, and damage is rapid. Hot, volatile services need cooling (Plans 21/23) or a pressurised dual seal, not optimism.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: face speed and PV</h2>
+    <p>Face loading is summarised by the <b>PV value</b> — face contact pressure × sliding velocity — a proxy for frictional heat. Manufacturers publish PV limits for each face combination; the check below is illustrative. Seal on a 60&nbsp;mm shaft at 2,900&nbsp;rpm, mean face diameter 75&nbsp;mm, estimated net face pressure 0.60&nbsp;MPa:</p>
+    <div class="formula-box">
+      <div class="formula-row">Face sliding velocity: v = π · D · N / 60 = π × 0.075 × 2900 / 60 = <b>11.4 m/s</b></div>
+      <div class="formula-row">PV = p × v = 0.60 MPa × 11.4 m/s = <b>6.8 MPa·m/s</b></div>
+      <div class="formula-row">Compare with the manufacturer's PV limit for the face pair and fluid — carbon/SiC in water typically allows considerably more than this; in a poor-lubricity hydrocarbon, much less.</div>
+    </div>
+    <div class="formula-note">Illustrative only: net face pressure depends on balance ratio, spring load and the film pressure distribution, and PV limits are manufacturer- and fluid-specific. The point of the arithmetic is the scaling — PV rises linearly with both pressure and speed, so a seal that is comfortable at 1,450 rpm may be marginal at 3,600 rpm on the same duty.</div>
+
+    <h2><span class="h2-dot"></span>Why seals actually fail</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Dry running</b> — pump run without liquid, or faces installed dry and started. Carbon blisters, hard faces heat-check (fine radial cracks). Prevention is operational: level trips, start-up discipline, and never rotating a dry seal by hand more than necessary.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Flashing / vaporisation</b> — film boils at the faces in hot or volatile service; faces pop open and slam, chipping edges. Fix with cooling flush, higher chamber pressure, or dual pressurised seal.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Hang-up</b> — solids, coke or crystals foul the secondary seal so the face cannot advance as it wears; leakage grows. Clean flush (Plan 32), bellows designs and quench (Plan 62) are the counters.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Excessive movement</b> — misalignment, pipe strain, shaft deflection when running far from the best efficiency point, or <a href="pump-cavitation-causes-prevention">cavitation</a> hammering the rotor. Faces cannot track a wobbling shaft; check <a href="vibration-analysis-iso-20816-severity-spectrum-explained">vibration</a> and suction conditions (<a href="npsh-margin-why-passing-on-paper-can-still-cavitate">NPSH margin</a>) before blaming the seal.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Wrong materials</b> — elastomer attacked by the fluid, carbon oxidised in hot air service, faces corroded. Chemical compatibility is a datasheet exercise, not a guess.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Installation damage</b> — fingerprints and grit on lapped faces, wrong working length, gland cocked on its bolts. Cartridge seals and cleanliness discipline exist precisely for this.</span></li>
+    </ul>
+    <p>The pattern to remember: seals rarely wear out quietly in a few months. A short seal life is the pump system reporting a problem — and replacing the seal without finding it just buys the same failure again. Bearings tell a similar story; compare <a href="bearing-failure-modes-causes-prevention">bearing failure modes</a>.</p>
+
+    <h2><span class="h2-dot"></span>Selection checklist</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">✓</span><span><b>Fluid:</b> hazard, solids, crystallisation, lubricity, chemical attack on faces and elastomers.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Duty:</b> chamber pressure and temperature (not just suction/discharge), shaft speed and size, PV check against manufacturer limits.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Arrangement:</b> single vs dual from hazard and emission rules; if dual, who maintains the barrier system?</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Flush plan:</b> source, cooling, filtration, flow indication, and what happens when it blocks.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Machine condition:</b> shaft runout, alignment, pipe strain, operating point vs BEP — fix the pump before upgrading the seal.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Standards:</b> API 682 arrangement/plan designation on the datasheet so the seal is specified, tested and spares are interchangeable.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>How does a mechanical seal work?</summary><p>Two lapped faces, one rotating and one stationary, are pressed together by springs and pressure and lubricated by a microscopic fluid film. Leakage becomes an invisible vapour rate; O-rings close the static paths.</p></details>
+    <details class="faq"><summary>Single or dual seal?</summary><p>Single for clean, non-hazardous fluids. Dual pressurised when process fluid must not reach atmosphere — clean barrier fluid leaks inward instead. Dual unpressurised gives containment and leak detection.</p></details>
+    <details class="faq"><summary>What is an API 682 flush plan?</summary><p>A standardised piping arrangement supporting the seal: Plan 11 discharge flush, 21 cooled flush, 23 recirculation through a cooler, 32 external clean flush, 52/53 dual-seal buffer/barrier systems, 62 quench.</p></details>
+    <details class="faq"><summary>Why do seals fail early?</summary><p>Dry running, flashing, solids hang-up, misalignment/deflection, wrong elastomer, or installation damage. Short life usually indicates a system problem, not face wear.</p></details>
+    <details class="faq"><summary>Seal or gland packing?</summary><p>Packing is cheap and abuse-tolerant but must drip, wastes power and wears the sleeve. Seals leak almost nothing and protect the shaft, but cost more and need clean conditions and correct fitting.</p></details>
+    <details class="faq"><summary>What is a cartridge seal?</summary><p>A factory pre-assembled, pre-set unit (faces, springs, sleeve, gland) slid onto the shaft in one piece — it removes field setting errors and is the API 682 norm.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Two lapped faces and a fluid film replace shaft contact — near-zero leakage, no sleeve wear.</span></li>
+      <li><span class="tk-check">✓</span><span>Balanced designs and cartridge packaging are the process-industry default (API 682).</span></li>
+      <li><span class="tk-check">✓</span><span>Arrangement follows hazard: single, dual unpressurised, or dual pressurised with a maintained barrier system.</span></li>
+      <li><span class="tk-check">✓</span><span>The flush plan controls face temperature and cleanliness; a blocked flush kills good seals quickly.</span></li>
+      <li><span class="tk-check">✓</span><span>Check PV against manufacturer limits — it scales with pressure and speed together.</span></li>
+      <li><span class="tk-check">✓</span><span>Early failure is a system report: find the cause before fitting the next seal.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Mechanical%20Seals%20Explained%20%E2%80%94%20faces%2C%20flush%20plans%20and%20failure%20modes.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fmechanical-seals-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fmechanical-seals-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Mechanical%20Seals%20Explained&text=Single%20vs%20dual%20seals%2C%20API%20682%20flush%20plans%2C%20PV%20limit%20and%20failure%20modes%2C%20with%20a%20worked%20example.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fmechanical-seals-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Mechanical%20Seals%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0AMechanical%20Seals%20Explained%3A%20Faces%2C%20Flush%20Plans%20and%20Failure%20Modes%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fmechanical-seals-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="centrifugal-pump-components-explained">Centrifugal Pump Components Explained</a></li><li><a href="pump-cavitation-causes-prevention">Cavitation in Pumps: Causes, Warning Signs, and Prevention</a></li><li><a href="npsh-margin-why-passing-on-paper-can-still-cavitate">NPSH Margin Explained</a></li><li><a href="bearing-failure-modes-causes-prevention">Bearing Failures: Root Causes &amp; Prevention</a></li><li><a href="vibration-analysis-iso-20816-severity-spectrum-explained">Vibration Analysis Basics (ISO 20816-3)</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="centrifugal-pump-components-explained">Read: Centrifugal Pump Components &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
