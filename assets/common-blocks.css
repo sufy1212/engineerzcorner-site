@@ -114,3 +114,38 @@ body .ec-about-creator{flex-wrap:wrap;box-sizing:border-box;max-width:100%;backg
 @media print{
   .c-contact,.c-totop{display:none!important}
 }
+
+/* ===== Post share extras + table swipe hint (2026-12-19) =====
+   Injected by assets/sidebars.js into the existing .post-share-links
+   block and around .tbl-scroll wrappers. body prefix raises specificity
+   above single-class rules in later-loaded sheets. Theme variables keep
+   night mode readable. */
+body .post-share-links .ec-share-wa,
+body .post-share-links .ec-share-tg,
+body .post-share-links .ec-share-copy{
+  font-family:var(--font-mono);font-size:12px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:20px;
+  padding:7px 14px;cursor:pointer;line-height:1.4;
+  transition:border-color .15s,color .15s;
+}
+body .post-share-links .ec-share-wa:hover{border-color:#25d366;color:#128c4a}
+body .post-share-links .ec-share-tg:hover{border-color:#229ed9;color:#1b7fb0}
+body .post-share-links .ec-share-copy:hover{border-color:var(--gold-dim);color:var(--gold-dim)}
+[data-theme="dark"] body .post-share-links .ec-share-wa:hover{color:#25d366}
+[data-theme="dark"] body .post-share-links .ec-share-tg:hover{color:#5db9e8}
+body .ec-tbl-wrap{position:relative;margin:0 0 26px}
+body .ec-tbl-wrap .tbl-scroll{margin:0}
+body .ec-swipe-hint{
+  position:absolute;right:8px;bottom:8px;z-index:2;pointer-events:none;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.04em;color:var(--ink);background:var(--bg-2);
+  border:1px solid var(--line);border-radius:20px;padding:4px 10px;
+  opacity:0;transition:opacity .2s;
+}
+body .ec-tbl-wrap.ec-can-swipe .ec-swipe-hint{opacity:.95}
+@media (min-width:761px){
+  body .ec-swipe-hint{display:none}
+}
+@media print{
+  body .ec-swipe-hint{display:none}
+}

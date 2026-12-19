@@ -196,3 +196,113 @@
     }
   });
 })();
+
+/* ===== Post share (WhatsApp/Telegram/copy) + table swipe hint =====
+   Existing posts already carry a .post-share block (X/LinkedIn/Reddit/
+   Email) and .tbl-scroll table wrappers, so enhance those in place via
+   this shared script instead of editing every post file. */
+(function(){
+  function shareUrl(){
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var url = (canonical && canonical.href) || window.location.href;
+    return url.split('#')[0];
+  }
+  function shareTitle(){
+    var og = document.querySelector('meta[property="og:title"]');
+    var title = (og && og.getAttribute('content')) || document.title || '';
+    return title.replace(/\s*\|\s*Engineerz CorneR\s*$/i, '').trim();
+  }
+  function makeLink(href, label, className){
+    var a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = className;
+    a.textContent = label;
+    a.setAttribute('aria-label', 'Share this post on ' + label);
+    return a;
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand('copy')) resolve();
+        else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  function enhanceShare(){
+    var links = document.querySelector('.post-share-links');
+    if (!links || links.getAttribute('data-ec-enhanced')) return;
+    links.setAttribute('data-ec-enhanced', '1');
+    var url = shareUrl();
+    var title = shareTitle();
+    var wa = makeLink('https://wa.me/?text=' + encodeURIComponent(title + '\n' + url),
+      'WhatsApp', 'ec-share-wa');
+    var tg = makeLink('https://t.me/share/url?url=' + encodeURIComponent(url) +
+      '&text=' + encodeURIComponent(title), 'Telegram', 'ec-share-tg');
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'ec-share-copy';
+    copy.textContent = 'Copy link';
+    copy.setAttribute('aria-label', 'Copy link to this post');
+    copy.addEventListener('click', function(){
+      copyText(url).then(function(){
+        copy.textContent = 'Copied ✓';
+        copy.setAttribute('aria-label', 'Link copied');
+        setTimeout(function(){
+          copy.textContent = 'Copy link';
+          copy.setAttribute('aria-label', 'Copy link to this post');
+        }, 2000);
+      }).catch(function(){
+        copy.textContent = 'Copy failed';
+        setTimeout(function(){ copy.textContent = 'Copy link'; }, 2000);
+      });
+    });
+    /* WhatsApp/Telegram first: engineers share in groups. Existing
+       X/LinkedIn/Reddit/Email links stay untouched after them. */
+    links.insertBefore(copy, links.firstChild);
+    links.insertBefore(tg, links.firstChild);
+    links.insertBefore(wa, links.firstChild);
+  }
+  function enhanceTables(){
+    var scrollers = document.querySelectorAll('.tbl-scroll');
+    Array.prototype.forEach.call(scrollers, function(scroller){
+      if (scroller.getAttribute('data-ec-hint')) return;
+      scroller.setAttribute('data-ec-hint', '1');
+      var wrap = document.createElement('div');
+      wrap.className = 'ec-tbl-wrap';
+      scroller.parentNode.insertBefore(wrap, scroller);
+      wrap.appendChild(scroller);
+      var hint = document.createElement('span');
+      hint.className = 'ec-swipe-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = 'Swipe →';
+      wrap.appendChild(hint);
+      function update(){
+        var canScroll = scroller.scrollWidth > scroller.clientWidth + 4;
+        var atEnd = scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 4;
+        wrap.classList.toggle('ec-can-swipe', canScroll && !atEnd);
+      }
+      scroller.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+  function init(){ enhanceShare(); enhanceTables(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
