@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bifacial Solar Panels Explained | Engineerz CorneR</title>
+<meta name="description" content="How bifacial solar panels harvest rear-side reflected light: bifaciality, typical gain, albedo values, design factors, a worked example, and when it's worth it.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/bifacial-solar-panels-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Bifacial Solar Panels Explained">
+<meta property="og:description" content="A bifacial panel makes power from both faces — direct sun on the front, ground-reflected light on the rear. Bifaciality, gain, albedo, design rules and a worked example.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/bifacial-solar-panels-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bifacial Solar Panels Explained">
+<meta name="twitter:description" content="How bifacial panels use rear-side reflected light: bifaciality factor, typical gain, albedo table, design factors and when they pay off.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Bifacial Solar Panels Explained", "item": "https://www.engineerzcorner.com/posts/bifacial-solar-panels-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bifacial Solar Panels Explained",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "How bifacial solar panels generate from front and rear faces, the bifaciality factor, typical bifacial gain, ground albedo values, design factors such as elevation and ground cover ratio, a worked gain example, and where bifacial modules are worth it.",
+  "url": "https://www.engineerzcorner.com/posts/bifacial-solar-panels-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/bifacial-solar-panels-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a bifacial solar panel?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A bifacial panel generates electricity from both faces. The front receives direct and diffuse sunlight as usual; the rear, built with a transparent backsheet or rear glass instead of an opaque backsheet, converts light reflected from the ground and surroundings. The extra rear contribution is called bifacial gain." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra energy do bifacial panels produce?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Typical bifacial gain is roughly 5 to 15 percent depending on ground albedo, mounting height, row spacing and tilt. Bright ground such as white membrane or snow, higher elevation and wider row spacing push gain up; dark soil, low mounting and tight rows push it down. Treat any single figure as site-specific." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the bifaciality factor?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The bifaciality factor is the ratio of rear-side power to front-side power measured under the same irradiance. Typical values are around 0.65 to 0.75 for PERC, about 0.80 or higher for TOPCon, and up to about 0.90 for heterojunction cells. It is printed on the module datasheet." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are bifacial panels worth it on a rooftop?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually only marginally. Flush-mounted rooftop arrays sit close to a dark roof with little reflected light reaching the rear, so gain is small. Bifacial pays off mainly in ground-mounted plants with elevation, bright ground and generous row spacing, or on elevated structures such as carports and agrivoltaics." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is albedo and why does it matter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Albedo is the fraction of sunlight a surface reflects, from 0 for a perfect absorber to 1 for a perfect reflector. Typical values: grass about 0.15-0.25, concrete 0.25-0.40, sand 0.30-0.45, white membrane 0.50-0.80 and fresh snow 0.70-0.90. Higher albedo means more light reaches the rear face and more bifacial gain." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do bifacial panels need special inverters or cleaning?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No special inverter, but string current rises with rear gain, so string sizing, fuse ratings and inverter clipping must be checked with the gain included. Both faces soil, so cleaning plans should cover the rear where access allows; rear soiling directly eats the gain." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .bif-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .bif-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .bif-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .bif-fig .fig-panel{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.post-body .bif-fig .fig-sun{fill:#F2B84B;stroke:#B5502D;stroke-width:2}
+.post-body .bif-fig .fig-front{stroke:#B5502D;stroke-width:2.4;fill:none}
+.post-body .bif-fig .fig-rear{stroke:#009999;stroke-width:2.4;fill:none;stroke-dasharray:6 4}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Bifacial Solar Panels Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">☀ Solar &middot; PV Modules</span>
+    <h1>Bifacial Solar Panels Explained</h1>
+    <p class="hero-sub">A normal panel works one face. A bifacial panel works both &mdash; direct sun on the front, ground-reflected light on the rear &mdash; for a typical 5&ndash;15% more energy from the same footprint.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Solar PV</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">Bifacial modules replace the opaque backsheet with <b>transparent backsheet or rear glass</b>, so cells convert light arriving from <b>both faces</b>.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">The <b>bifaciality factor</b> (rear power &divide; front power) is typically <b>0.65&ndash;0.90</b> depending on cell technology &mdash; check the datasheet.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text"><b>Bifacial gain</b> is typically <b>5&ndash;15%</b>, set by ground <b>albedo</b>, mounting height, row spacing and tilt &mdash; not by the panel alone.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Gain is earned in <b>ground-mount</b> plants; flush rooftops see little rear light, so bifacial there is usually marginal.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What is a bifacial solar panel?</h2>
+    <p>A <b>bifacial solar panel</b> generates electricity from both its front and rear faces. The front behaves like any conventional (<b>monofacial</b>) module, converting direct and diffuse sunlight. The difference is at the back: instead of an opaque white backsheet, a bifacial module uses a <b>transparent backsheet or a second sheet of glass</b> (glass&ndash;glass), and the cells themselves are made to absorb light from the rear. Sunlight that strikes the ground, roof or surroundings and reflects upward &mdash; plus diffuse sky light reaching the back &mdash; is converted into additional current. That extra energy, expressed as a percentage over the same module working front-only, is the <b>bifacial gain</b>.</p>
+    <p>The module construction is otherwise familiar &mdash; see <a href="solar-panel-cross-section-layers-explained">solar panel cross-section layers explained</a> for the standard stack. Bifacial variants are offered across the main cell technologies (PERC, TOPCon, heterojunction/HJT), and measurement and monitoring practice is covered generally by the <b>IEC 60904</b> series (photovoltaic device measurement, including bifacial characterisation) and <b>IEC 61724</b> (PV system performance monitoring) &mdash; cited here as references, with project design done to the module datasheet and simulation tools, not rules of thumb.</p>
+
+    <svg class="bif-fig" viewBox="0 0 760 380" role="img" aria-label="Bifacial panel section: sun rays hitting the front face, ground-reflected rays hitting the rear face, with albedo labelled">
+      <defs>
+        <marker id="ahF" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#B5502D"/></marker>
+        <marker id="ahR" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#009999"/></marker>
+      </defs>
+      <circle class="fig-sun" cx="120" cy="62" r="30"/>
+      <text x="120" y="67" text-anchor="middle" font-size="12" font-weight="700">SUN</text>
+      <path class="fig-front" d="M165 85 L330 165" marker-end="url(#ahF)"/>
+      <path class="fig-front" d="M150 105 L300 205" marker-end="url(#ahF)"/>
+      <path class="fig-front" d="M185 70 L380 140" marker-end="url(#ahF)"/>
+      <text x="215" y="105" font-size="12">front irradiance</text>
+      <text x="215" y="122" font-size="11">(direct + diffuse)</text>
+      <g transform="rotate(-24 420 210)">
+        <rect class="fig-panel" x="300" y="196" width="240" height="16"/>
+        <path class="fig-line" d="M340 196 V212 M380 196 V212 M420 196 V212 M460 196 V212 M500 196 V212"/>
+      </g>
+      <text x="468" y="128" font-size="12" font-weight="700">bifacial module</text>
+      <path class="fig-line" d="M395 235 V320 M470 205 V320"/>
+      <path class="fig-line" d="M40 320 H720"/>
+      <text x="560" y="312" font-size="12">ground (albedo &rho;)</text>
+      <path class="fig-rear" d="M250 318 L375 238" marker-end="url(#ahR)"/>
+      <path class="fig-rear" d="M330 318 L425 228" marker-end="url(#ahR)"/>
+      <path class="fig-rear" d="M560 318 L475 222" marker-end="url(#ahR)"/>
+      <text x="150" y="300" font-size="12">rear irradiance</text>
+      <text x="150" y="317" font-size="11">(ground-reflected)</text>
+      <text x="600" y="200" font-size="11">elevation +</text>
+      <text x="600" y="217" font-size="11">row spacing</text>
+      <text x="600" y="234" font-size="11">let light under</text>
+    </svg>
+    <p class="fig-caption">Front face harvests direct sun; rear face harvests light reflected off the ground. How much arrives at the rear depends on albedo, height and spacing.</p>
+
+    <h2><span class="h2-dot"></span>Bifaciality factor and bifacial gain</h2>
+    <p>Two numbers describe bifacial performance, and confusing them is the most common mistake:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Bifaciality factor (&phi;)</b> &mdash; a <b>module property</b>: rear-side power divided by front-side power under the same irradiance. Typical values: PERC about 0.65&ndash;0.75, TOPCon about 0.80 and above, heterojunction up to about 0.90. It is printed on the datasheet.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Bifacial gain</b> &mdash; a <b>site result</b>: the extra energy versus front-only operation. A useful first estimate is gain &asymp; &phi; &times; (rear irradiance &divide; front irradiance). The rear irradiance is what the site &mdash; albedo, geometry, shading &mdash; actually delivers.</span></li>
+    </ul>
+    <p>Because the rear typically sees only a fraction of front irradiance, gain is far smaller than the bifaciality factor might suggest. Field and simulation results commonly land in a <b>typical 5&ndash;15% gain range</b>: low single digits over dark soil with tight, low rows; low-to-mid teens over bright surfaces with elevated, well-spaced rows. Any vendor figure above that should be asked: at what albedo, height and ground cover ratio?</p>
+
+    <h2><span class="h2-dot"></span>Albedo: the ground is the second sun</h2>
+    <p><b>Albedo</b> (&rho;) is the fraction of sunlight a surface reflects, from 0 (perfect absorber) to 1 (perfect reflector). It is the single biggest lever on rear irradiance. Typical ranges:</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th>Surface</th><th>Typical albedo</th><th>Notes</th></tr>
+        <tr><td>Grass / vegetation</td><td>0.15&ndash;0.25</td><td>Varies with season and moisture; the default assumption for many ground-mount sites.</td></tr>
+        <tr><td>Dark soil / asphalt</td><td>0.05&ndash;0.20</td><td>Poor reflector &mdash; bifacial gain will be at the low end.</td></tr>
+        <tr><td>Concrete</td><td>0.25&ndash;0.40</td><td>Light, weathered concrete reflects more; dirt and ageing reduce it.</td></tr>
+        <tr><td>Sand / light gravel</td><td>0.30&ndash;0.45</td><td>Desert sites are naturally favourable; dust on the ground and modules still applies.</td></tr>
+        <tr><td>White membrane / white gravel</td><td>0.50&ndash;0.80</td><td>Deliberate albedo enhancement under arrays; cost and durability decide if it pays.</td></tr>
+        <tr><td>Fresh snow</td><td>0.70&ndash;0.90</td><td>Highest natural albedo, but seasonal &mdash; and snow on the front face still blocks production until it sheds.</td></tr>
+      </table>
+    </div>
+    <p>Albedo is not a constant: it changes with sun angle, wet vs dry surface, vegetation growth and soiling of the ground itself. Serious yield assessments measure it on site or model it seasonally, rather than adopting one brochure number. Rear-side soiling compounds this &mdash; see <a href="solar-shading-soiling-losses-explained">solar shading and soiling losses</a>.</p>
+
+    <h2><span class="h2-dot"></span>Design factors that make or break the gain</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Elevation:</b> the higher the module above ground, the more reflected light the rear can see and the more uniform it is. Flush mounting strangles rear irradiance; typical ground-mount clearances of roughly 0.5&ndash;1 m and above help materially (typical practice &mdash; structure and wind loading decide).</span></li>
+      <li><span class="ck-mark">2</span><span><b>Ground cover ratio (GCR):</b> module area divided by land area. Lower GCR (wider row spacing) lets more sun reach the ground between rows and reflect back; tight rows shade the ground and each other's rears. The <a href="../solar/row-spacing-calculator">row spacing calculator</a> helps explore the trade-off with land cost.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Tilt:</b> tilt sets both front yield and the rear's view of the ground. Optimising tilt for bifacial can shift slightly from the monofacial optimum &mdash; see <a href="solar-panel-tilt-orientation-annual-yield">panel tilt, orientation and annual yield</a> and the <a href="../solar/panel-tilt-orientation-calculator">tilt calculator</a>.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Rear shading:</b> torque tubes (trackers), purlins, rails, junction boxes and cables all shade the rear. Racking should be bifacial-aware: narrow members, cables routed out of the rear view.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Trackers:</b> single-axis tracking plus bifacial is a common utility pairing &mdash; the rear sees ground and sky through the day. Model the combination, don't just add two brochure gains.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Electrical design:</b> rear gain raises string current. Check <a href="pv-string-sizing-voltage">string sizing</a>, fuse ratings, cable ampacity and inverter clipping with gain included &mdash; nameplate watts are front-side only.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Monofacial vs bifacial</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th></th><th>Monofacial</th><th>Bifacial</th></tr>
+        <tr><td><b>Rear construction</b></td><td>Opaque backsheet</td><td>Transparent backsheet or rear glass (glass&ndash;glass common)</td></tr>
+        <tr><td><b>Energy yield</b></td><td>Front irradiance only</td><td>Front + rear; typical gain 5&ndash;15% where geometry and albedo allow</td></tr>
+        <tr><td><b>Best setting</b></td><td>Flush rooftops, tight layouts, dark ground</td><td>Ground-mount, trackers, carports, agrivoltaics, bright ground</td></tr>
+        <tr><td><b>Weight / handling</b></td><td>Lighter (glass&ndash;backsheet)</td><td>Glass&ndash;glass is heavier; handling and structure loads increase</td></tr>
+        <tr><td><b>Design effort</b></td><td>Standard yield model</td><td>Needs albedo, rear shading and 3D/view-factor modelling for credible gain</td></tr>
+        <tr><td><b>Cleaning</b></td><td>Front face</td><td>Both faces; rear soiling directly reduces gain</td></tr>
+      </table>
+    </div>
+    <p>Derating still applies to both &mdash; temperature, mismatch, wiring and inverter losses are covered in <a href="solar-panel-derating-factors-explained">solar panel derating factors</a>. Bifacial gain is added on top of a properly derated front-side estimate, not instead of one.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: from bifaciality to extra kilowatt-hours</h2>
+    <p>A ground-mounted plant uses 550 W bifacial modules with a datasheet bifaciality factor &phi; = 0.80. Simulation for the site (grass/concrete mix, elevated rows) estimates rear irradiance at 12.5% of front irradiance over the year.</p>
+    <div class="formula-box">
+      <div class="formula-row">Bifacial gain &asymp; &phi; &times; (G<sub>rear</sub> / G<sub>front</sub>) = 0.80 &times; 0.125 = <b>0.10 = 10%</b></div>
+      <div class="formula-row">Effective module output &asymp; 550 W &times; 1.10 = <b>605 W equivalent</b> (front nameplate stays 550 W)</div>
+      <div class="formula-row">100 kWp plant, front-only yield 1500 kWh/kWp/yr &rarr; 100 &times; 1500 = <b>150,000 kWh/yr</b></div>
+      <div class="formula-row">With 10% bifacial gain &rarr; 150,000 &times; 1.10 = <b>165,000 kWh/yr</b> (+15,000 kWh/yr)</div>
+    </div>
+    <div class="formula-note">Illustrative arithmetic. Real rear irradiance varies hour by hour with sun position, albedo and row shading, and inverter clipping can cap part of the midday gain. Use a bifacial-capable yield model (view-factor or ray-tracing) and site albedo for investment decisions. For overall sizing workflow see <a href="solar-system-sizing-load-to-panel-count">solar system sizing: load to panel count</a> and the <a href="../solar/solar-sizing-calculator">solar sizing calculator</a>.</div>
+
+    <h2><span class="h2-dot"></span>Where bifacial is worth it &mdash; and where it isn't</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">✓</span><span><b>Worth it:</b> utility and commercial ground-mount, single-axis trackers, bright/sandy/snowy sites, elevated carports and agrivoltaics where the rear has a clear view of reflective ground.</span></li>
+      <li><span class="ck-mark">✓</span><span><b>Often worth it:</b> flat commercial roofs with tilted, elevated racking over a light membrane &mdash; model it; the membrane albedo can make the numbers work.</span></li>
+      <li><span class="ck-mark">✗</span><span><b>Usually not:</b> flush pitched-roof residential arrays (rear faces the roof at close range), very tight rows, dark ground with low mounting &mdash; gain shrinks toward low single digits while glass&ndash;glass weight remains.</span></li>
+    </ul>
+    <p>Also weigh the non-energy factors: glass&ndash;glass construction generally improves durability and fire behaviour but adds weight; warranty terms and degradation rates should be compared on the actual datasheets. Payback framing is covered in <a href="solar-payback-period-roi-explained">solar payback period and ROI</a>.</p>
+
+    <h2><span class="h2-dot"></span>Soiling and cleaning the rear face</h2>
+    <p>The rear face soils too &mdash; dust, pollen, bird fouling and, on low arrays, splash-back from rain on soil. Because rear irradiance is already a fraction of the front, a given dirt layer costs proportionally more of the gain. Design for access: row spacing and clearance that let cleaning equipment or crews reach rear faces, and include rear soiling in the loss assumptions (the <a href="../solar/shading-soiling-loss-calculator">shading and soiling loss calculator</a> is a starting point). Vegetation management matters twice &mdash; tall growth shades the rear and lowers effective albedo.</p>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Reading bifaciality as gain:</b> &phi; = 0.80 does not mean 80% more energy &mdash; gain is &phi; times the rear/front irradiance ratio, typically 5&ndash;15%.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Assuming a brochure albedo</b> instead of the site's real, seasonal ground reflectance.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Mounting too low or rows too tight,</b> then wondering where the gain went.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Ignoring rear shading</b> from torque tubes, rails, junction boxes and dangling cables.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Forgetting electrical headroom:</b> string current, fuses and inverter clipping checked on front nameplate only.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Never cleaning or inspecting the rear,</b> and letting vegetation grow into the rear view.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is a bifacial solar panel?</summary><p>A panel that generates from both faces: front from direct/diffuse sun, rear from ground-reflected light through a transparent backsheet or rear glass. The extra rear contribution is the bifacial gain.</p></details>
+    <details class="faq"><summary>How much extra energy do bifacial panels produce?</summary><p>Typically about 5&ndash;15%, depending on albedo, elevation, row spacing and tilt. Bright ground and elevated, well-spaced rows push gain up; dark soil and tight, low rows push it down.</p></details>
+    <details class="faq"><summary>What is the bifaciality factor?</summary><p>Rear power divided by front power at the same irradiance. Typical: PERC 0.65&ndash;0.75, TOPCon about 0.80+, heterojunction up to about 0.90. It's on the datasheet &mdash; and it is not the gain.</p></details>
+    <details class="faq"><summary>Are bifacial panels worth it on a rooftop?</summary><p>Usually only marginally when flush-mounted over a dark roof. Elevated tilted racking over a light membrane can work &mdash; model the actual albedo and geometry before paying the premium.</p></details>
+    <details class="faq"><summary>What is albedo?</summary><p>The fraction of sunlight a surface reflects (0&ndash;1). Typical: grass 0.15&ndash;0.25, concrete 0.25&ndash;0.40, sand 0.30&ndash;0.45, white membrane 0.50&ndash;0.80, fresh snow 0.70&ndash;0.90. Higher albedo = more rear light = more gain.</p></details>
+    <details class="faq"><summary>Do bifacial panels need special inverters or cleaning?</summary><p>No special inverter, but string current, fuses and clipping must include the gain. Both faces soil, so cleaning access and rear-soiling losses belong in the design.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Bifacial modules convert front sun plus ground-reflected rear light through a transparent rear &mdash; typical gain 5&ndash;15%.</span></li>
+      <li><span class="tk-check">✓</span><span>Bifaciality factor &phi; (typically 0.65&ndash;0.90) is a module property; gain &asymp; &phi; &times; rear/front irradiance is a site result.</span></li>
+      <li><span class="tk-check">✓</span><span>Albedo, elevation and ground cover ratio decide the gain &mdash; bright ground and open geometry win.</span></li>
+      <li><span class="tk-check">✓</span><span>Ground-mount and trackers benefit most; flush rooftops usually don't.</span></li>
+      <li><span class="tk-check">✓</span><span>Design electrically for the extra current, keep the rear unshaded, and clean both faces.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Bifacial%20Solar%20Panels%20Explained%20%E2%80%94%20front%20sun%2C%20rear%20reflected%20light%2C%20and%20where%20the%20extra%205-15%25%20really%20comes%20from.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fbifacial-solar-panels-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fbifacial-solar-panels-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Bifacial%20Solar%20Panels%20Explained&text=Bifaciality%20factor%20vs%20bifacial%20gain%2C%20albedo%20values%2C%20design%20factors%2C%20and%20a%20worked%20example.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fbifacial-solar-panels-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Bifacial%20Solar%20Panels%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ABifacial%20Solar%20Panels%20Explained%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fbifacial-solar-panels-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="solar-panel-tilt-orientation-annual-yield">Solar Panel Tilt &amp; Orientation: Annual Yield Explained</a></li><li><a href="solar-shading-soiling-losses-explained">Solar Shading &amp; Soiling Losses Explained</a></li><li><a href="solar-panel-derating-factors-explained">Solar Panel Derating Factors Explained</a></li><li><a href="solar-panel-cross-section-layers-explained">Solar Panel Cross-Section: Layers Explained</a></li><li><a href="solar-system-sizing-load-to-panel-count">Solar System Sizing: From Load to Panel Count</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="solar-panel-tilt-orientation-annual-yield">Read: Panel Tilt &amp; Yield &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
