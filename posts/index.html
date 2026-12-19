@@ -100,8 +100,14 @@
 
   <div class="section-label">All posts</div>
 
-  <div class="filter-bar" id="filterBar"></div>
-  <div class="filter-status" id="filterStatus"></div>
+  <div class="posts-controls" id="postsControls">
+    <label class="posts-search">
+      <span class="posts-search-label">Search posts</span>
+      <input id="postSearch" type="search" placeholder="Search posts by title or topic…" autocomplete="off" aria-label="Search posts by title or topic">
+    </label>
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter posts by discipline"></div>
+    <div class="filter-status" id="filterStatus" role="status" aria-live="polite"></div>
+  </div>
 
   <div class="nt-grid" id="postsGrid">
     <a class="nt-card" href="green-hydrogen-electrolysis-energy-cost-explained" data-disc="process">
@@ -113,7 +119,7 @@
         <div class="nt-card-name">Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs</div>
         <div class="nt-card-desc">The energy arithmetic of hydrogen, the three electrolyser types, and a live calculator showing how electricity price and plant cost build the cost per kilogram.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ev-charging-levels-connectors-power-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -124,7 +130,7 @@
         <div class="nt-card-name">EV Charging Explained: Levels, Connectors, Power and What a Station Needs</div>
         <div class="nt-card-desc">Level 1, Level 2, DC fast and megawatt charging as pictures, with connectors, protocols, why 800 V helps, and a charging time and cost calculator.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="bess-battery-energy-storage-mw-mwh-efficiency-safety-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -135,7 +141,7 @@
         <div class="nt-card-name">Battery Energy Storage (BESS) Explained: MW vs MWh, Round-Trip Efficiency and Safety</div>
         <div class="nt-card-desc">MW vs MWh, round-trip efficiency, LFP vs NMC, what is inside the container, how safety is tested, and a calculator for arbitrage margin.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ai-data-center-power-cooling-rack-density-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -146,7 +152,7 @@
         <div class="nt-card-name">AI Data Centers Explained: Why Racks Jumped to 120 kW and Went Liquid-Cooled</div>
         <div class="nt-card-desc">Why AI racks went from 10 kW to 120 kW, the heat-balance maths behind liquid cooling, why voltage is rising, PUE, and a live calculator.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Trending</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="weld-defects-ndt-methods-asme-b31-3-examination-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -157,7 +163,7 @@
         <div class="nt-card-name">Weld Defects and NDT Methods Explained: What Each Test Finds and How Much ASME B31.3 Requires</div>
         <div class="nt-card-desc">Six weld defects drawn on a cross-section, what VT, PT, MT, UT and RT can each see, and how much examination ASME B31.3 asks for by fluid service.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Welding &amp; NDT</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Welding &amp; NDT</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ip-ik-ratings-enclosure-protection-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -168,7 +174,7 @@
         <div class="nt-card-name">IP and IK Ratings Explained: Reading the Codes on Enclosures</div>
         <div class="nt-card-desc">What each IP and IK digit means, with an interactive decoder, the water test ladder, the IK impact scale and the mistakes to avoid when specifying enclosures.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Enclosures</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Enclosures</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="steam-traps-types-failure-modes-cost-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -179,7 +185,7 @@
         <div class="nt-card-name">Steam Traps Explained: Types, Failure Modes and What a Leaking Trap Costs</div>
         <div class="nt-card-desc">The three steam trap families as diagrams, how each fails, what a stuck-open trap costs by orifice size and pressure, and how often to test.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Steam</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Steam</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="corrosion-cathodic-protection-basics-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -190,7 +196,7 @@
         <div class="nt-card-name">Corrosion and Cathodic Protection Basics: Why Steel Rusts and How Coatings and Anodes Stop It</div>
         <div class="nt-card-desc">A visual guide to the corrosion cell, a worked corrosion rate calculation, galvanic potentials, sacrificial anodes versus impressed current and the -850 mV criterion.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Corrosion</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Corrosion</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="protective-coating-systems-aramco-apcs-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -201,7 +207,7 @@
         <div class="nt-card-name">Protective Coating Systems Explained: Reading the Aramco APCS Table in Pictures</div>
         <div class="nt-card-desc">A visual guide to 24 coating systems: layer anatomy, the 1A to 1F decoder, a temperature ladder, thickness chart, blast grades and selection by environment.</div>
       </div>
-      <div class="nt-card-meta"><span>Visual guide &middot; Coatings</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Visual guide &middot; Coatings</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="earth-fault-loop-impedance-disconnection-times-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -212,7 +218,7 @@
         <div class="nt-card-name">Earth Fault Loop Impedance Explained: Why the Breaker Must Trip Fast Enough</div>
         <div class="nt-card-desc">What Zs is, the 0.4 s and 5 s disconnection times, maximum Zs for MCB types, the 0.8 rule, how cable length matters and how TT systems differ.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fault Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fault Protection</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="motor-efficiency-classes-ie1-ie4-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -223,7 +229,7 @@
         <div class="nt-card-name">Motor Efficiency Classes Explained: IE1 to IE4, the EU Rules and What the Savings Look Like</div>
         <div class="nt-card-desc">What IE1 to IE4 mean under IEC 60034-30-1, the EU Ecodesign dates, a worked running cost comparison and why sizing and speed control matter too.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Motors</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Motors</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="vibration-analysis-iso-20816-severity-spectrum-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -234,7 +240,7 @@
         <div class="nt-card-name">Vibration Analysis Basics: ISO 20816-3 Severity Zones and What the Spectrum Tells You</div>
         <div class="nt-card-desc">How machine vibration is measured, ISO 20816-3 severity zones by machine group, alarm and change criteria, and how faults show in a spectrum.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Condition Monitoring</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Condition Monitoring</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="compressed-air-system-leaks-pressure-energy-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -245,7 +251,7 @@
         <div class="nt-card-name">Compressed Air Systems: Where the Energy Goes and How to Cut It</div>
         <div class="nt-card-desc">Why compressed air is expensive, how leaks and excess pressure waste energy, worked cost examples, receiver sizing and habits that cut the bill.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Plant Utilities</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Plant Utilities</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="infrared-thermography-electrical-inspection-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -256,7 +262,7 @@
         <div class="nt-card-name">Infrared Thermography for Electrical Inspection: Finding Hot Spots Before They Fail</div>
         <div class="nt-card-desc">How infrared surveys find loose and overloaded connections, valid scan conditions, the NETA temperature-difference criteria and a worked three-phase example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Maintenance</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Maintenance</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="hydrostatic-pneumatic-leak-test-asme-b31-3-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -267,7 +273,7 @@
         <div class="nt-card-name">Piping Pressure Tests Explained: Hydrostatic and Pneumatic Leak Testing to ASME B31.3</div>
         <div class="nt-card-desc">How B31.3 sets hydrostatic and pneumatic test pressures, the stress ratio, a worked example, hold time and the practical hazards of testing.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Piping</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Piping</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="heat-recovery-ventilation-hrv-erv-effectiveness-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -278,7 +284,7 @@
         <div class="nt-card-name">Heat Recovery Ventilation: HRV, ERV and What Effectiveness Really Means</div>
         <div class="nt-card-desc">How HRV and ERV units recover energy from exhaust air, the effectiveness formula, winter and summer worked examples and the limits of recovery.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Ventilation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Ventilation</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="rcd-rccb-rcbo-residual-current-protection-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -289,7 +295,7 @@
         <div class="nt-card-name">RCD, RCCB and RCBO Explained: How Residual Current Protection Works and Which Type to Use</div>
         <div class="nt-card-desc">How RCDs detect earth leakage, RCCB vs RCBO, the 30 mA rating and trip time limits, types AC, A, F and B, and how to select and test them.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Shock Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Shock Protection</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pump-power-hydraulic-shaft-motor-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -300,7 +306,7 @@
         <div class="nt-card-name">Pump Power Explained: From Hydraulic Power to Shaft Power to Motor Size</div>
         <div class="nt-card-desc">How to get from flow and head to hydraulic power, shaft power and motor size, with a worked example and what density, speed and efficiency change.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Pumps</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Pumps</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="motor-overload-protection-trip-classes-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -311,7 +317,7 @@
         <div class="nt-card-name">Motor Overload Protection: How Overload Relays and Trip Classes Work</div>
         <div class="nt-card-desc">How overload relays protect motors, the IEC 60947-4-1 trip classes 10A, 10, 20 and 30, and how to match a class to the motor start time.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Motor Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Motor Protection</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="concrete-grades-strength-class-water-cement-ratio-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -322,7 +328,7 @@
         <div class="nt-card-name">Concrete Grades Explained: What C25/30 Means and Why the Water-Cement Ratio Matters</div>
         <div class="nt-card-desc">How to read strength classes such as C25/30, how cylinder and cube values differ and why adding site water weakens concrete.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Concrete</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Concrete</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-co2-offset-avoided-emissions-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -333,7 +339,7 @@
         <div class="nt-card-name">Solar CO2 Offset: How Avoided Emissions Are Estimated, and Why the Factor Matters</div>
         <div class="nt-card-desc">Average vs marginal grid emission factors, lifecycle emissions, degradation, and how reliable tree and car equivalents are for solar CO2 savings.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Environment</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Environment</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cable-schedule-fields-ordering-handover-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -344,7 +350,7 @@
         <div class="nt-card-name">Cable Schedules Explained: What Goes in One and How It Drives Ordering and Handover</div>
         <div class="nt-card-desc">The fields in a cable schedule, how to choose cable type, a worked example turning a schedule into an order quantity and what it does not check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Documentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Documentation</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="instrument-index-to-io-list-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -355,7 +361,7 @@
         <div class="nt-card-name">From Instrument Index to I/O List: Counting Points and Sizing Cards</div>
         <div class="nt-card-desc">How an instrument index maps to an I/O list, ISA 5.1 tag basics, common I/O patterns, why cards round up by type and what a count leaves out.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Instrumentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Instrumentation</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="rfi-log-raising-tracking-closing-rfis-explained" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -366,7 +372,7 @@
         <div class="nt-card-name">RFIs and the RFI Log: Raising, Tracking and Closing Requests for Information</div>
         <div class="nt-card-desc">When to raise an RFI, what a good one contains, the Open, Answered and Closed lifecycle, common failures and how a log keeps answers from being lost.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Documentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Documentation</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="punch-list-snagging-project-closeout-explained" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -377,7 +383,7 @@
         <div class="nt-card-name">Punch Lists and Snagging: Closing Out a Project Without Loose Ends</div>
         <div class="nt-card-desc">What a punch list contains, how to write and prioritise entries, a worked burn-down estimate and how to close items properly before handover.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Close-out</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Close-out</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="meeting-cost-minutes-action-items-explained" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -388,7 +394,7 @@
         <div class="nt-card-name">The Real Cost of Meetings, and How to Make Minutes and Actions Pay Off</div>
         <div class="nt-card-desc">A simple meeting cost formula with a worked weekly example, three ways to cut the cost and how owned actions in minutes make a meeting worthwhile.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Meetings</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Meetings</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="shaft-diameter-sizing-asme-bending-torsion-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -399,7 +405,7 @@
         <div class="nt-card-name">Shaft Diameter Sizing: Combining Bending and Torsion with the ASME Equation</div>
         <div class="nt-card-desc">How the ASME equation combines bending and torque with shock and fatigue factors, the allowable stress values, a worked 15 kW example and its limits.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Machine Design</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Machine Design</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="maximum-demand-demand-factor-diversity-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -410,7 +416,7 @@
         <div class="nt-card-name">Maximum Demand, Demand Factor and Diversity: Sizing a Supply Below the Connected Load</div>
         <div class="nt-card-desc">Demand factor vs diversity vs coincidence, a worked connected-load to maximum-demand example with current, and why these factors apply only upstream.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Load Estimation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Load Estimation</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pipe-insulation-thickness-heat-loss-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -421,7 +427,7 @@
         <div class="nt-card-name">Pipe Insulation Thickness and Heat Loss: Why Each Layer Helps Less</div>
         <div class="nt-card-desc">The cylindrical heat-loss formula, a worked 25 vs 50 vs 75 mm example showing diminishing returns, and what the simple formula leaves out.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Pipework</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Pipework</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="fan-static-vs-total-pressure-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -432,7 +438,7 @@
         <div class="nt-card-name">Fan Static vs Total Pressure: What the Fan Is Really Working Against</div>
         <div class="nt-card-desc">How static, velocity and total pressure relate, and how to work out fan total and static pressure from field readings, with plenum and ducted-inlet examples.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Air Distribution</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Air Distribution</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="incoterms-2020-explained" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -443,7 +449,7 @@
         <div class="nt-card-name">Incoterms 2020 Explained: Who Pays, and Where the Risk Passes</div>
         <div class="nt-card-desc">The eleven Incoterms 2020 rules, where risk passes from seller to buyer, the C-terms trap, CIF vs CIP insurance and what changed from 2010.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Procurement</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Procurement</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="awg-vs-mm2-wire-size-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -454,7 +460,7 @@
         <div class="nt-card-name">AWG vs mm²: Converting Wire Gauge to Metric Cross-Section</div>
         <div class="nt-card-desc">How AWG is defined, the doubling rules of thumb, a conversion table to mm², and why matching area does not replace an ampacity check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cable Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cable Sizing</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="seer-eer-cop-efficiency-ratings-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -465,7 +471,7 @@
         <div class="nt-card-name">SEER, EER and COP: Reading Cooling Efficiency Ratings Correctly</div>
         <div class="nt-card-desc">COP and EER convert exactly, SEER only approximately, and SEER2 uses a tougher 2023 test. How the ratings connect and which one to compare.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Efficiency</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Efficiency</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-shading-soiling-losses-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -476,7 +482,7 @@
         <div class="nt-card-name">Solar Shading and Soiling Losses: Why Small Obstructions Cost More Than Their Size</div>
         <div class="nt-card-desc">Why a small shadow cuts output more than its area, how bypass diodes limit the damage, typical soiling losses, and when panel cleaning pays.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Yield Losses</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Yield Losses</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="fire-alarm-systems-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -487,7 +493,7 @@
         <div class="nt-card-name">Fire Alarm Systems Explained: Detection, Circuits and Standby Power</div>
         <div class="nt-card-desc">From detector to evacuation signal: conventional vs addressable panels, NFPA 72 detector spacing, circuit classes and a worked standby battery sizing example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Life Safety</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Life Safety</span><time class="nt-card-date" datetime="2026-11-25">25 Nov 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="relief-valve-sizing-api520-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -498,7 +504,7 @@
         <div class="nt-card-name">Relief Valve Orifice Sizing Explained (API 520)</div>
         <div class="nt-card-desc">Set pressure, overpressure, back pressure and required relieving rate — the inputs behind every PSV orifice area calculation.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; API 520</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; API 520</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pipe-wall-thickness-asme-b31-3-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -509,7 +515,7 @@
         <div class="nt-card-name">Pipe Wall Thickness (ASME B31.3)</div>
         <div class="nt-card-desc">ASME B31.3 pressure design thickness, corrosion allowance and the 12.5% mill tolerance, with a worked NPS 6 example and schedule selection.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; ASME B31.3</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; ASME B31.3</span><time class="nt-card-date" datetime="2026-10-14">14 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="horizontal-tank-volume-vs-level-heads-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -520,7 +526,7 @@
         <div class="nt-card-name">Tank Volume vs Level Explained</div>
         <div class="nt-card-desc">Why horizontal tank level and volume are not proportional, the circular segment formula, and how 2:1, hemispherical and torispherical heads change the answer.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Vessels</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Vessels</span><time class="nt-card-date" datetime="2026-10-15">15 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="vessel-purging-dilution-turnovers-loc-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -531,7 +537,7 @@
         <div class="nt-card-name">Vessel Purging and Inerting Explained</div>
         <div class="nt-card-desc">Dilution purge turnovers, pressure-swing cycles and NFPA 69 oxygen targets, with worked examples for taking a vessel from air to a safe oxygen level.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Process Safety</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Process Safety</span><time class="nt-card-date" datetime="2026-10-16">16 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="tank-breathing-losses-api2000-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -542,7 +548,7 @@
         <div class="nt-card-name">Tank Breathing Losses Explained (API 2000)</div>
         <div class="nt-card-desc">Thermal breathing from ambient swings, working losses from filling and emptying, and why fire-case venting is a completely separate check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; API 2000</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; API 2000</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="lmtd-heat-exchanger-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -553,7 +559,7 @@
         <div class="nt-card-name">LMTD Heat Exchanger Sizing Explained</div>
         <div class="nt-card-desc">Why the driving temperature difference is a log-mean, not an average, and why counter-current flow needs less area than co-current for the same duty.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Heat Transfer</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Heat Transfer</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="npsh-available-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -564,7 +570,7 @@
         <div class="nt-card-name">NPSH Available Explained: What Actually Feeds the Calculation</div>
         <div class="nt-card-desc">Source pressure head, static elevation, suction-line friction losses, and vapor pressure — the four terms behind every NPSHa number, and why temperature moves it most.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Pump Suction</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Pump Suction</span><time class="nt-card-date" datetime="2026-09-25">25 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="how-to-read-a-full-pid-worked-walkthrough" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -575,7 +581,7 @@
         <div class="nt-card-name">How to Read a Full P&amp;ID: A Complete Worked Walkthrough</div>
         <div class="nt-card-desc">Not another symbol glossary — a full pass through an actual drawing. Equipment, line types, valve symbols, tag anatomy, then one real control loop traced end to end, plus common misreads and revision/document-control basics.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Worked Example</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Worked Example</span><time class="nt-card-date" datetime="2026-08-29">29 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ct-sizing-burden-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -586,7 +592,7 @@
         <div class="nt-card-name">CT Sizing &amp; Burden Explained: Why Undersizing a Current Transformer Breaks Protection</div>
         <div class="nt-card-desc">Ratio, burden, accuracy class and ALF, and short-circuit withstand — why a CT that reads perfectly at normal load can still saturate during a fault.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Instrument Transformers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Instrument Transformers</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="transformer-turn-ratio-ttr-test-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -597,7 +603,7 @@
         <div class="nt-card-name">Transformer Turn Ratio (TTR) Test Explained</div>
         <div class="nt-card-desc">How a TTR meter verifies winding ratio, polarity and connections and catches shorted turns — terminals, wiring, test procedure, an example reading, and acceptance/rejection criteria.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Transformer Commissioning</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Transformer Commissioning</span><time class="nt-card-date" datetime="2026-08-25">25 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="33kv-substation-main-components-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -608,7 +614,7 @@
         <div class="nt-card-name">Main Components of a 33 kV Substation Explained</div>
         <div class="nt-card-desc">Seven stages from 33 kV incoming supply to 0.433 kV outgoing distribution, the 15 components that make them up, plus the earthing and auxiliary systems running alongside the power path.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Distribution Substations</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Distribution Substations</span><time class="nt-card-date" datetime="2026-08-25">25 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="mep-sleeves-installation-guide-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -619,7 +625,7 @@
         <div class="nt-card-name">MEP Sleeves: Why, Where &amp; How They're Used in Commercial Buildings</div>
         <div class="nt-card-desc">What an MEP sleeve actually is, the seven structural locations they're cast into, why they exist, installation precautions, and the full site sequence from coordinated drawing to final inspection.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Civil / MEP Coordination</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Civil / MEP Coordination</span><time class="nt-card-date" datetime="2026-08-25">25 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="fire-pump-room-installation-commissioning-mistakes" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -630,7 +636,7 @@
         <div class="nt-card-name">Fire Pump Room: 10 Common Installation &amp; Commissioning Mistakes</div>
         <div class="nt-card-desc">Incorrect valve position, poor suction arrangement, air in the suction line, wrong pressure settings, missing check valves, sensing-line faults, diesel readiness, poor test setup, controller problems and housekeeping — ten mistakes to check before handover.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Fire Pump Room Commissioning</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Fire Pump Room Commissioning</span><time class="nt-card-date" datetime="2026-08-23">23 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cable-tray-vs-ladder-vs-trunking-vs-conduit-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -641,7 +647,7 @@
         <div class="nt-card-name">Cable Tray vs Cable Ladder vs Cable Trunking vs Conduit Explained</div>
         <div class="nt-card-desc">Construction, protection level, typical load, where each is used, and how to choose between cable tray, cable ladder, cable trunking, and conduit.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cable Routing / Electrical</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cable Routing / Electrical</span><time class="nt-card-date" datetime="2026-08-23">23 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cav-vs-vav-air-volume-control-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -652,7 +658,7 @@
         <div class="nt-card-name">CAV vs VAV: Constant vs Variable Air Volume Explained</div>
         <div class="nt-card-desc">Two airflow control strategies, one goal — how CAV and VAV each work, key features, pros and cons, and which building types each one actually suits.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; HVAC / Air Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; HVAC / Air Systems</span><time class="nt-card-date" datetime="2026-08-23">23 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="what-is-an-inverter-dc-ac-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -663,7 +669,7 @@
         <div class="nt-card-name">What Is an Inverter? DC-to-AC Conversion Explained</div>
         <div class="nt-card-desc">How an inverter turns DC into AC — the switching stage, filtering, waveform types (pure sine, modified sine, square wave), key components, and where it's used.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Electronics</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Electronics</span><time class="nt-card-date" datetime="2026-08-23">23 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="scada-supervisory-control-data-acquisition-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -674,7 +680,7 @@
         <div class="nt-card-name">SCADA (Supervisory Control &amp; Data Acquisition) Explained</div>
         <div class="nt-card-desc">The three-level architecture, the 5-step monitor-to-action loop, components, communication protocols, SCADA system types, and SCADA vs DCS compared.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; SCADA Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; SCADA Systems</span><time class="nt-card-date" datetime="2026-08-14">14 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="facility-management-monthly-invoice-processing" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -685,7 +691,7 @@
         <div class="nt-card-name">Facility Management: Monthly Invoice Processing</div>
         <div class="nt-card-desc">The 3 expense categories &mdash; utility, service, consumables &mdash; the 10-step verification-to-filing workflow, and a worked invoice tracker example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Facility Management</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Facility Management</span><time class="nt-card-date" datetime="2026-08-13">13 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="facility-management-codes-standards-reference" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -696,7 +702,7 @@
         <div class="nt-card-name">Facility &amp; Property Management: Key Codes &amp; Standards Reference</div>
         <div class="nt-card-desc">The codes and standards that govern facility and property management &mdash; maintenance, HVAC, fire &amp; life safety, occupational health, electrical/mechanical, building codes and sustainability.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Facility Management</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Facility Management</span><time class="nt-card-date" datetime="2026-08-12">12 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pid-instrument-bubble-symbols-tag-anatomy-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -707,7 +713,7 @@
         <div class="nt-card-name">P&amp;ID Instrument Bubbles: Line Types &amp; Tag Anatomy Explained</div>
         <div class="nt-card-desc">What the line under an instrument bubble means &mdash; field-mounted, control-room-mounted, or not directly accessible &mdash; plus how to break down a tag like TT01 into loop number, measured variable and device function using ISA S5.1.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; ISA S5.1</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; ISA S5.1</span><time class="nt-card-date" datetime="2026-08-10">10 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pid-piping-instrumentation-diagram-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -718,7 +724,7 @@
         <div class="nt-card-name">P&amp;ID (Piping &amp; Instrumentation Diagram) Explained</div>
         <div class="nt-card-desc">How to actually read a P&amp;ID &mdash; equipment, piping, valves, instrumentation tags, and signal lines &mdash; plus the ISA tag-naming logic and how a P&amp;ID differs from a PFD.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Process</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Process</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pid-legend-sheet-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -729,7 +735,7 @@
         <div class="nt-card-name">Legend Sheet in a P&amp;ID Explained</div>
         <div class="nt-card-desc">The reference table that defines every symbol, line type, abbreviation and tag format on a P&amp;ID &mdash; why it exists, what it typically covers, and a worked example matching a drawing excerpt to its legend.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; P&amp;ID Documentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; P&amp;ID Documentation</span><time class="nt-card-date" datetime="2026-08-10">10 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cavitation-vs-flashing-control-valve-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -740,7 +746,7 @@
         <div class="nt-card-name">Cavitation vs. Flashing in Control Valves: What's the Difference?</div>
         <div class="nt-card-desc">Both start with the same vapor-pressure event inside the valve — whether downstream pressure recovers above it or not decides which one you get, and which damage pattern shows up on the trim.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Control Valves</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Control Valves</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="psv-types-conventional-bellows-pilot-operated-compared" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -751,7 +757,7 @@
         <div class="nt-card-name">Conventional vs. Balanced Bellows vs. Pilot-Operated PSV: Choosing a Relief Valve Type</div>
         <div class="nt-card-desc">Same job — stop overpressure — three different ways of holding the disc shut until then. How back pressure, operating margin and fouling tolerance decide which PSV type fits the service.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Relief Valves</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Relief Valves</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="erosional-vs-economic-velocity-line-sizing-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -762,7 +768,7 @@
         <div class="nt-card-name">Erosional vs. Economic Velocity: Which One Actually Sizes Your Pipe?</div>
         <div class="nt-card-desc">Two velocity limits compete for every process line — economic velocity minimizes lifecycle cost, the API RP 14E erosional velocity protects the pipe wall. The lower of the two always governs.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Line Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Line Sizing</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="control-valve-components-explained" data-disc="process">
       <div class="nt-card-spine"></div>
@@ -773,7 +779,7 @@
         <div class="nt-card-name">Control Valve Components Explained: From Signal to Throttled Flow</div>
         <div class="nt-card-desc">Body, trim, stem, packing, bonnet, actuator, and positioner — every major control valve component, in the order a control signal actually becomes a throttled flow.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Control Valves</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Control Valves</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pipe-routing-guide-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -784,7 +790,7 @@
         <div class="nt-card-name">Pipe Routing Guide: 13 Rules Every Layout Should Follow</div>
         <div class="nt-card-desc">Pipe routing principles, pump suction line routing, equipment clearance, pipe racks, supports, dead legs, expansion loops, hot/cold line routing, utility routing, underground vs above ground, nozzle orientation, flange accessibility, and maintenance clearances.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Piping</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Piping</span><time class="nt-card-date" datetime="2026-08-08">8 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="wti-vs-oti-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -795,7 +801,7 @@
         <div class="nt-card-name">WTI vs OTI Explained: Winding vs Oil Temperature Indicators</div>
         <div class="nt-card-desc">What WTI and OTI each measure on a power transformer, how WTI simulates winding hot-spot temperature using a CT-fed heating element, a worked example, and why both alarms matter.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><time class="nt-card-date" datetime="2026-08-14">14 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="power-transformer-ct-pt-construction-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -806,7 +812,7 @@
         <div class="nt-card-name">Power Transformer, CT &amp; PT: Internal Construction Explained</div>
         <div class="nt-card-desc">The internal construction of a power transformer, a current transformer (CT), and a potential transformer (PT/VT) — parts, typical ratings, accuracy classes, and a side-by-side comparison.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><time class="nt-card-date" datetime="2026-08-08">8 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="hvac-mep-thumb-rules-formulas-quick-reference" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -817,7 +823,7 @@
         <div class="nt-card-name">HVAC MEP Thumb Rules &amp; Formulas: Quick Reference for Engineers</div>
         <div class="nt-card-desc">Nine fast preliminary-design rules for cooling load, airflow, fan and pump power, chilled water flow, chiller capacity, cooling tower sizing, and pipe selection, with the formula behind each one.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; HVAC MEP</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; HVAC MEP</span><time class="nt-card-date" datetime="2026-08-08">8 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="elapsed-time-duration-calculations-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -828,7 +834,7 @@
         <div class="nt-card-name">Elapsed Time Calculations Explained: Why Time Isn't Base 10</div>
         <div class="nt-card-desc">Minutes and seconds run on base 60 — subtracting clock times like ordinary decimals is exactly where the errors creep in.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Numbers &amp; Units</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Numbers &amp; Units</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="order-of-magnitude-sanity-check-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -839,7 +845,7 @@
         <div class="nt-card-name">Order-of-Magnitude Checks: How to Catch a Wrong Answer Before It Ships</div>
         <div class="nt-card-desc">A rough estimate rounded to one significant figure catches decimal-point and unit-scale slips a detailed calculation alone won't flag.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Engineering Judgment</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Engineering Judgment</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="dimensional-analysis-unit-conversion-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -850,7 +856,7 @@
         <div class="nt-card-name">Dimensional Analysis Explained: Why Tracking Units Beats Memorizing Conversion Factors</div>
         <div class="nt-card-desc">Conversion factors are fractions equal to 1 — set them up so the unwanted units cancel and the arithmetic checks itself.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Numbers &amp; Units</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Numbers &amp; Units</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="binary-hex-octal-number-base-conversion-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -861,7 +867,7 @@
         <div class="nt-card-name">Binary, Hex &amp; Octal Explained: How Number Base Conversion Actually Works</div>
         <div class="nt-card-desc">What a base actually means, why hex maps 4 bits to 1 digit exactly, and how to convert between decimal, binary, octal and hex by hand.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Number Bases</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Number Bases</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="markup-vs-margin-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -872,7 +878,7 @@
         <div class="nt-card-name">Markup vs Margin: Why the Same Percentage Means Two Different Prices</div>
         <div class="nt-card-desc">Markup divides profit by cost, margin divides it by price — the same 30% target produces two different quotes, and the gap widens as the percentage climbs.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Pricing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Pricing</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="tape-measure-fractions-to-decimals-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -883,7 +889,7 @@
         <div class="nt-card-name">Fractions to Decimals Explained</div>
         <div class="nt-card-desc">Convert tape-measure fractions to decimal inches and millimetres, round decimals to the nearest 1/16, 1/32 or 1/64, and know which results repeat.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Measurement</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Measurement</span><time class="nt-card-date" datetime="2026-10-16">16 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="calendar-days-vs-business-days-contract-deadlines-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -894,7 +900,7 @@
         <div class="nt-card-name">Calendar Days vs Business Days Explained</div>
         <div class="nt-card-desc">How to count calendar and business days for contract deadlines: inclusive vs exclusive counts, weekends, holidays, month ends and leap years, with examples.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Dates</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Dates</span><time class="nt-card-date" datetime="2026-10-19">19 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="percentage-points-vs-percent-change-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -905,7 +911,7 @@
         <div class="nt-card-name">Percentage Points vs Percent Change: Why They&#39;re Not the Same Number</div>
         <div class="nt-card-desc">Why "up 5 percentage points" and "up 5 percent" describe two different jumps, how the gap grows with the base value, and where the mix-up causes real reporting errors.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Percentages &amp; Ratios</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Percentages &amp; Ratios</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="password-entropy-explained" data-disc="general">
       <div class="nt-card-spine"></div>
@@ -916,7 +922,7 @@
         <div class="nt-card-name">Password Entropy Explained: What Actually Makes a Password Hard to Crack</div>
         <div class="nt-card-desc">Why length beats symbol variety, the H = L &times; log&#8322;(N) math behind brute-force guessing, and why a long passphrase can beat a short complex password.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Password Strength</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Password Strength</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="acb-protection-settings-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -927,7 +933,7 @@
         <div class="nt-card-name">Essential Protection Settings of Air Circuit Breakers (ACB) Explained</div>
         <div class="nt-card-desc">LTPU, LTD, STPU, STD, instantaneous and ground fault settings on an ACB — what each parameter does, typical setting ranges, and why they exist as a coordinated set.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; LV/MV Switchgear Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; LV/MV Switchgear Protection</span><time class="nt-card-date" datetime="2026-08-06">6 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="nfpa-fire-protection-design-standards-reference" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -938,7 +944,7 @@
         <div class="nt-card-name">Fire Fighting: NFPA Fire Protection System Design Standards Reference</div>
         <div class="nt-card-desc">A quick-reference table of the NFPA standards that govern fire protection system design — NFPA 10, 13, 14, 16, 17A, 20, 22, 2001 and local civil defense compliance — what each covers and where it applies.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Codes &amp; Standards</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Codes &amp; Standards</span><time class="nt-card-date" datetime="2026-08-14">14 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="basics-of-fire-protection-in-buildings-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -949,7 +955,7 @@
         <div class="nt-card-name">Basics of Fire Protection in Buildings Explained</div>
         <div class="nt-card-desc">Passive protection, active systems, detection, suppression and safe evacuation — how sprinklers, hydrants, fire pumps and alarm systems work together, from first detection to fire brigade response.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Building Fire Protection Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Building Fire Protection Systems</span><time class="nt-card-date" datetime="2026-08-13">13 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="fm-200-clean-agent-system-components-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -960,7 +966,7 @@
         <div class="nt-card-name">FM-200 System Diagram: Components &amp; How It Works Explained</div>
         <div class="nt-card-desc">Cylinder, solenoid valve, nozzles, control panel, detection system, manual release station and pressure switch — the full FM-200 loop from detection to discharge.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Special Hazard Suppression</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Special Hazard Suppression</span><time class="nt-card-date" datetime="2026-08-16">16 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="fire-suppression-systems-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -971,7 +977,7 @@
         <div class="nt-card-name">FM-200, Novec 1230, CO2 &amp; Foam: Fire Suppression Systems Explained</div>
         <div class="nt-card-desc">Clean agent, CO2 and foam fire suppression systems compared — components, applications, discharge time, ozone depletion/GWP, and which NFPA standard governs each.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Special Hazard Suppression</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fire &amp; Life Safety / Special Hazard Suppression</span><time class="nt-card-date" datetime="2026-08-06">6 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ats-mts-ecb-switch-disconnector-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -982,7 +988,7 @@
         <div class="nt-card-name">ATS, MTS, ECB &amp; Switch Disconnectors: Transfer &amp; Isolation Switching Devices Explained</div>
         <div class="nt-card-desc">Nine devices that move or isolate load current — automatic and manual transfer switches, change-over switches, switch disconnectors, load break switches, enclosed circuit breakers, bypass switches and key interlocks — what each does and where it belongs.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; LV Switching &amp; Transfer Gear</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; LV Switching &amp; Transfer Gear</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="system-voltages-low-medium-high-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -993,7 +999,7 @@
         <div class="nt-card-name">System Voltages Explained: Low, Medium &amp; High Voltage Levels and Phases</div>
         <div class="nt-card-desc">Voltage classification from ELV to UHV — IEC vs IEEE ranges, standard system voltages used worldwide, and single-phase vs three-phase configurations.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Systems / Voltage Classification</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Systems / Voltage Classification</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="iecex-zones-vs-class-division-hazardous-areas" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1004,7 +1010,7 @@
         <div class="nt-card-name">IECEx / ATEX Zones vs NEC Class &amp; Division: Hazardous Area Classification</div>
         <div class="nt-card-desc">How the IEC 60079 / ATEX Zone system (Zone 0/1/2, 20/21/22) compares to the North American NEC Class &amp; Division system — equivalency table, gas/dust groups, temperature classes and Ex protection types, with diagrams.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Hazardous Area Classification</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Hazardous Area Classification</span><time class="nt-card-date" datetime="2026-08-04">4 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ingress-protection-ip-rating-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1015,7 +1021,7 @@
         <div class="nt-card-name">Ingress Protection (IP) Ratings Explained</div>
         <div class="nt-card-desc">How an IP rating is actually built — the solid-protection digit, the liquid-protection digit, and the optional letters — decoded digit by digit against IEC 60529, with a full ratings reference and an IP-to-NEMA cross-check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Enclosure Protection Ratings</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Enclosure Protection Ratings</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="motor-starting-methods-dol-star-delta-vfd-compared" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1026,7 +1032,7 @@
         <div class="nt-card-name">Motor Starting Methods: DOL vs Star-Delta vs Soft Starter vs VFD Compared</div>
         <div class="nt-card-desc">Why starting current matters, how DOL, star-delta, soft starters and VFDs each tame it differently, and a side-by-side comparison of starting current, torque, cost and complexity.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Motor Starting</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Motor Starting</span><time class="nt-card-date" datetime="2026-08-03">3 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="vfd-internal-architecture-rectifier-dc-bus-inverter-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1037,7 +1043,7 @@
         <div class="nt-card-name">VFD Internal Architecture: Rectifier, DC Bus &amp; Inverter Explained</div>
         <div class="nt-card-desc">Inside a variable frequency drive's three power stages — how fixed AC becomes a variable-frequency PWM output, and why that switching creates harmonics and reflected-wave issues.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Electronics</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Electronics</span><time class="nt-card-date" datetime="2026-09-12">12 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="star-delta-connection-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1048,7 +1054,7 @@
         <div class="nt-card-name">Star (Y) and Delta (&Delta;) Connections Explained</div>
         <div class="nt-card-desc">The neutral point, the line/phase voltage and current relationships, terminal wiring, and why a Star-Delta starter switches between the two.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Three-Phase Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Three-Phase Systems</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="hvac-plumbing-default-design-values" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -1059,7 +1065,7 @@
         <div class="nt-card-name">HVAC &amp; Plumbing Default Design Values: The Quick Reference</div>
         <div class="nt-card-desc">Duct and pipe velocities, pressure drops, ACH, noise criteria, fresh air rates, temperatures, and plumbing velocities, pressures and drainage slopes — for a fast first-pass sizing check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Design Defaults</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Design Defaults</span><time class="nt-card-date" datetime="2026-08-02">2 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="electrical-switchgear-protection-devices-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1070,7 +1076,7 @@
         <div class="nt-card-name">MCB, MCCB, ACB, RCCB &amp; More: Switchgear &amp; Protection Devices Explained</div>
         <div class="nt-card-desc">Sixteen devices found in almost every panel — breakers, earth-leakage protection, switching gear and protection accessories — what each one does, how it differs, and where it's used, with an icon for every device.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; LV/MV Switchgear</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; LV/MV Switchgear</span><time class="nt-card-date" datetime="2026-08-04">4 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="33-11kv-substation-diagram-equipment-overview" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1081,7 +1087,7 @@
         <div class="nt-card-name">33/11 kV Substation: Single Line Diagram &amp; Equipment Overview</div>
         <div class="nt-card-desc">The single line diagram walked stage by stage from the 33 kV incoming line to the outgoing feeders, every major equipment item's function, and the protection schemes behind it.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Distribution Substations</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Distribution Substations</span><time class="nt-card-date" datetime="2026-08-02">2 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="gas-insulated-substation-gis-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1092,7 +1098,7 @@
         <div class="nt-card-name">Gas Insulated Substation (GIS) Explained</div>
         <div class="nt-card-desc">Busbars, breakers, disconnects, earthing switches and transformers, all sealed inside a metal enclosure filled with SF&#8326; gas &mdash; 10&ndash;20% the footprint of an air-insulated substation. Key components and why it's used.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Distribution</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Distribution</span><time class="nt-card-date" datetime="2026-08-11">11 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="lv-panel-types-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1103,7 +1109,7 @@
         <div class="nt-card-name">LV Panel Types Explained: Switchgear, MCC, PFC, VFD, Feeder Pillar &amp; More</div>
         <div class="nt-card-desc">Every panel you'll find in a low-voltage system &mdash; MDB, PCC, SDB/DB, MCC, VFD panel, APFC/PFC panel, feeder pillar, busbar trunking, ATS/AMF and PLC panels &mdash; what each does and which IEC 61439 part governs it.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; LV Switchgear &amp; Distribution</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; LV Switchgear &amp; Distribution</span><time class="nt-card-date" datetime="2026-08-12">12 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="access-control-system-acs-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1114,7 +1120,7 @@
         <div class="nt-card-name">Access Control System (ACS) Explained: Components, Architecture &amp; Site Work</div>
         <div class="nt-card-desc">Main components, the six-step credential-to-unlock sequence, system architecture and wiring types, integration with FAS/BMS/CCTV, and what an electrical site engineer does on an ACS install.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Access Control &amp; Building Security</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Access Control &amp; Building Security</span><time class="nt-card-date" datetime="2026-08-02">2 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="gas-detector-types-working-principles-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1125,7 +1131,7 @@
         <div class="nt-card-name">Gas Detector Types &amp; Working Principles Explained</div>
         <div class="nt-card-desc">Catalytic bead, electrochemical, infrared, semiconductor and photoionization (PID) gas detectors compared &mdash; how each sensing element works and where each is applied.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Safety Instrumentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Safety Instrumentation</span><time class="nt-card-date" datetime="2026-08-16">16 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="electrical-panel-fat-checklist" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1136,7 +1142,7 @@
         <div class="nt-card-name">Electrical Panel Factory Acceptance Test (FAT): The Complete Checklist</div>
         <div class="nt-card-desc">The 8 stages of an LV panel FAT — visual and mechanical inspection, insulation resistance, hi-pot, functional, protection and interlock tests, and documentation — plus the acceptance criteria that close it out.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Panel FAT &amp; Commissioning</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Panel FAT &amp; Commissioning</span><time class="nt-card-date" datetime="2026-08-02">2 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pre-commissioning-vs-commissioning-electrical-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1147,7 +1153,7 @@
         <div class="nt-card-name">Pre-Commissioning vs Commissioning: What's the Difference</div>
         <div class="nt-card-desc">Pre-commissioning happens before energization; commissioning happens after. The checks each phase actually covers, why the order matters, and where FAT and SAT fit in.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Commissioning &amp; Testing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Commissioning &amp; Testing</span><time class="nt-card-date" datetime="2026-08-09">9 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="flame-retardant-vs-flame-resistant-cables" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1158,7 +1164,7 @@
         <div class="nt-card-name">Flame Retardant vs Flame Resistant Cables: Know the Difference</div>
         <div class="nt-card-desc">IEC 60332 vs IEC 60331 &mdash; why flame retardant cable stops fire from spreading while flame (fire) resistant cable keeps circuits alive during a fire, plus where each belongs.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cable Selection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cable Selection</span><time class="nt-card-date" datetime="2026-07-30">30 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ahu-fahu-fcu-fmahu-csahu-difference-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -1169,7 +1175,7 @@
         <div class="nt-card-name">AHU, FAHU, FCU, FMAHU, CSAHU: What Is the Difference?</div>
         <div class="nt-card-desc">Function, air source, installation style and typical application for five air-handling terms that get mixed up constantly — plus which ones are really just installation variants of the same unit.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Air Handling</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Air Handling</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="air-changes-per-hour-ventilation-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -1180,7 +1186,7 @@
         <div class="nt-card-name">Air Changes per Hour: What ACH Actually Tells You (and Doesn't)</div>
         <div class="nt-card-desc">What ACH measures, the airflow ÷ volume formula behind it, typical targets by space type, and why short-circuiting can hit the number on paper while ventilating almost nothing.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Ventilation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Ventilation</span><time class="nt-card-date" datetime="2026-07-30">30 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="psychrometric-chart-basics" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -1191,7 +1197,7 @@
         <div class="nt-card-name">Reading a Psychrometric Chart: The Five Lines That Matter</div>
         <div class="nt-card-desc">How dry-bulb temperature, humidity ratio, relative humidity, wet-bulb temperature and enthalpy combine on one chart, and how to trace a cooling process across it.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Psychrometrics</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Psychrometrics</span><time class="nt-card-date" datetime="2026-07-30">30 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="k-rated-transformer-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1202,7 +1208,7 @@
         <div class="nt-card-name">K-Rated Transformers: What K-Factor Means and When You Need One</div>
         <div class="nt-card-desc">What a K-rated transformer actually is, the IEEE C57.110 K-factor scale from K-1 to K-20, how construction differs from a standard transformer, and why K-13 is the common default.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><time class="nt-card-date" datetime="2026-07-27">27 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="power-transformer-construction-working-principle" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1213,7 +1219,7 @@
         <div class="nt-card-name">Power Transformers Explained: Construction &amp; Working Principle</div>
         <div class="nt-card-desc">How a transformer moves power through a shared magnetic field with zero direct electrical contact &mdash; core, windings, oil, cooling, tap changer, bushings and protection, component by component.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><time class="nt-card-date" datetime="2026-08-03">3 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="tap-changer-distribution-transformer-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1224,7 +1230,7 @@
         <div class="nt-card-name">Tap Changer of a Distribution Transformer Explained</div>
         <div class="nt-card-desc">How an off-load tap changer adjusts turns ratio to keep output voltage in range &mdash; where it sits, how tap positions map to voltage, and a worked &plusmn;5% example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Transformers</span><time class="nt-card-date" datetime="2026-08-13">13 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="transformer-vector-groups-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1235,7 +1241,7 @@
         <div class="nt-card-name">Transformer Vector Groups Explained</div>
         <div class="nt-card-desc">How to decode a Dyn11 nameplate, read clock notation in 30&deg; steps, and use vector group to decide whether two transformers can safely parallel &mdash; plus a quick-reference table of common groups.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; IEC 60076</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; IEC 60076</span><time class="nt-card-date" datetime="2026-08-10">10 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="dissolved-gas-analysis-dga-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1246,7 +1252,7 @@
         <div class="nt-card-name">Dissolved Gas Analysis (DGA) Explained</div>
         <div class="nt-card-desc">The key gas fingerprint &mdash; H&#8322;, CH&#8324;, C&#8322;H&#8326;, C&#8322;H&#8324;, C&#8322;H&#8322;, CO, CO&#8322; &mdash; the five-step test workflow, why one number never proves a fault, and a field sampling checklist with reference standards.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; IEC 60599</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; IEC 60599</span><time class="nt-card-date" datetime="2026-08-12">12 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="bms-point-types-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1257,7 +1263,7 @@
         <div class="nt-card-name">BMS Point Types Explained: AI, AO, BI, BO, MI, MO, BV, AV, MV</div>
         <div class="nt-card-desc">What each BMS point abbreviation means, the signal ranges behind AI/AO/BI/BO/MI/MO, and why the virtual points BV/AV/MV don't correspond to any physical wiring at all.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Automation / BMS</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Automation / BMS</span><time class="nt-card-date" datetime="2026-07-27">27 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="harmonics-sources-effects-mitigation" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1268,7 +1274,7 @@
         <div class="nt-card-name">Harmonics in Power Systems: Sources, Effects and How to Mitigate Them</div>
         <div class="nt-card-desc">Where harmonics come from, IEEE 519's voltage THD limits at the PCC, what unmanaged harmonics do to cables and capacitors, and the filter/reactor options to control them.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Quality</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Quality</span><time class="nt-card-date" datetime="2026-07-27">27 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="lv-panel-forms-of-construction-iec-61439" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1279,7 +1285,7 @@
         <div class="nt-card-name">IEC 61439 Forms of Construction: Form 1 to Form 4 Explained</div>
         <div class="nt-card-desc">What Form 1 through Form 4 switchboard construction actually separates inside an LV panel, the 2a/2b, 3a/3b and 4a/4b sub-variants, and why the Form number is a deliberate specification choice.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; LV Switchgear</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; LV Switchgear</span><time class="nt-card-date" datetime="2026-07-27">27 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="retaining-wall-design-basics-overturning-sliding-bearing" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1290,7 +1296,7 @@
         <div class="nt-card-name">Retaining Wall Design Basics: Why Overturning, Sliding &amp; Bearing All Have to Pass</div>
         <div class="nt-card-desc">The three independent stability checks behind every gravity or cantilever retaining wall, and the safety-factor thresholds engineers actually design to.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Retaining Wall Stability</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Retaining Wall Stability</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="beam-bending-basics-section-modulus-deflection" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1301,7 +1307,7 @@
         <div class="nt-card-name">Beam Bending Basics: Why Section Modulus Decides Capacity, Not Just Load</div>
         <div class="nt-card-desc">Why bending moment alone doesn't tell you if a beam is safe — the section modulus and deflection checks that decide the rest.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Beam Bending &amp; Deflection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Beam Bending &amp; Deflection</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="rebar-development-length-lap-splice-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1312,7 +1318,7 @@
         <div class="nt-card-name">Rebar Development Length: Why Bar Diameter Decides the Embedment, Not Rules of Thumb</div>
         <div class="nt-card-desc">Why development length scales with bar diameter and steel/concrete strength, how lap splices build off it, and what hooks buy you.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Reinforced Concrete</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Reinforced Concrete</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="column-axial-capacity-reinforcement-ratio-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1323,7 +1329,7 @@
         <div class="nt-card-name">Column Axial Capacity: Why Reinforcement Ratio and Slenderness Both Matter</div>
         <div class="nt-card-desc">How gross area and steel ratio combine into a short column's capacity, and when slenderness cuts that capacity down.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Reinforced Concrete</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Reinforced Concrete</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="staircase-geometry-riser-tread-rule-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1334,7 +1340,7 @@
         <div class="nt-card-name">Staircase Geometry: The Riser-Tread Rule That Keeps Stairs Walkable</div>
         <div class="nt-card-desc">Why riser and tread aren't chosen independently, the 2R+T rule behind comfortable stairs, and where headroom comes in.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Building Layout</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Building Layout</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="grade-slope-percent-ratio-degrees-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1345,7 +1351,7 @@
         <div class="nt-card-name">Grade &amp; Slope: Why Percent, Ratio and Degrees Aren't the Same Number</div>
         <div class="nt-card-desc">How rise over run converts between percent grade, a ratio like 1:20, and degrees — and why mixing them up is a common site mistake.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Site &amp; Earthworks</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Site &amp; Earthworks</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="trench-safe-slope-osha-soil-type-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1356,7 +1362,7 @@
         <div class="nt-card-name">Trench Safe Slope: Why OSHA Soil Type Decides the Angle, Not the Depth</div>
         <div class="nt-card-desc">Why the same trench depth needs a different sloping angle by soil classification, and when sloping stops being enough.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Excavation Safety</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Excavation Safety</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cut-fill-volume-average-end-area-method-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1367,7 +1373,7 @@
         <div class="nt-card-name">Cut &amp; Fill Volume: How the Average End Area Method Actually Works</div>
         <div class="nt-card-desc">How earthwork volume between cross-sections is estimated, why section spacing controls accuracy, and where the method breaks down.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Site &amp; Earthworks</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Site &amp; Earthworks</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="slab-on-grade-thickness-subgrade-support-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1378,7 +1384,7 @@
         <div class="nt-card-name">Slab-on-Grade Thickness: What Actually Drives the Number</div>
         <div class="nt-card-desc">Why slab thickness comes from load, subgrade modulus and concrete strength together, not a flat default.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Concrete Slabs</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Concrete Slabs</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="rational-method-peak-runoff-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1389,7 +1395,7 @@
         <div class="nt-card-name">Rational Method Explained: How Peak Stormwater Runoff Is Estimated (Q = CiA)</div>
         <div class="nt-card-desc">Peak runoff from Q = C × i × A — runoff coefficient, time of concentration and design storm, and where the method breaks down.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Civil / Drainage</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Civil / Drainage</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pipe-flow-capacity-mannings-equation-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1400,7 +1406,7 @@
         <div class="nt-card-name">Manning's Equation: How Pipe Slope, Roughness and Diameter Set Flow Capacity</div>
         <div class="nt-card-desc">Why full-bore isn't peak flow capacity, what the roughness coefficient represents, and why capacity scales with the square root of slope.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Gravity Drainage</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Gravity Drainage</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="concrete-volume-material-takeoff-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1411,7 +1417,7 @@
         <div class="nt-card-name">Concrete Volume Takeoff: From Cubic Meters to Bags of Cement</div>
         <div class="nt-card-desc">How a concrete volume converts into cement, sand and aggregate quantities using mix ratio, dry-volume factor and wastage.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Concrete Takeoff</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Concrete Takeoff</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-panel-tilt-orientation-annual-yield" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1422,7 +1428,7 @@
         <div class="nt-card-name">Solar Panel Tilt &amp; Orientation: Why Latitude Isn't the Whole Answer</div>
         <div class="nt-card-desc">How tilt angle and azimuth are chosen for fixed solar arrays, and how seasonal weighting shifts the optimum away from the simple latitude rule.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fixed-Tilt PV Arrays</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fixed-Tilt PV Arrays</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="row-spacing-inter-row-shading-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1433,7 +1439,7 @@
         <div class="nt-card-name">Row Spacing &amp; Inter-Row Shading: Sizing the Gap Between Solar Rows</div>
         <div class="nt-card-desc">Why ground-mount and rooftop solar rows need a minimum gap, how the winter-solstice sun angle sets that gap, and the ground coverage ratio trade-off behind it.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Ground-Mount &amp; Rooftop Layout</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Ground-Mount &amp; Rooftop Layout</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-payback-period-roi-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1444,7 +1450,7 @@
         <div class="nt-card-name">Solar Payback Period &amp; ROI: What the Simple Formula Leaves Out</div>
         <div class="nt-card-desc">Why simple payback (cost divided by annual savings) overstates solar economics, and what degradation, escalating electricity prices, and O&amp;M costs actually do to the real payback.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Solar Economics</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Solar Economics</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-system-sizing-load-to-panel-count" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1455,7 +1461,7 @@
         <div class="nt-card-name">Solar System Sizing: From Daily Load to Panel Count</div>
         <div class="nt-card-desc">How to go from a daily energy load in kWh to an array size in kW, why peak sun hours (not daylight hours) is the number that matters, and where the derating factors go.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; PV Array Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; PV Array Sizing</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="battery-soc-vs-dod-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1466,7 +1472,7 @@
         <div class="nt-card-name">Battery SoC vs DoD: Why They're Not the Same Number</div>
         <div class="nt-card-desc">Why SoC and DoD are two views of the same battery, how SoC is actually estimated in the field, and why chemistry sets the DoD limit that protects cycle life.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Off-Grid &amp; Battery Storage</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Off-Grid &amp; Battery Storage</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="dc-ac-ratio-inverter-clipping-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1477,7 +1483,7 @@
         <div class="nt-card-name">DC/AC Ratio &amp; Inverter Clipping Explained: Why a Smaller Inverter Can Be the Right Call</div>
         <div class="nt-card-desc">Why array DC nameplate rarely reaches the inverter's AC limit, what clipping costs, and which limits cap how far you can oversize.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Solar / Grid-Tie</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Solar / Grid-Tie</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-system-type-grid-tied-hybrid-off-grid-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1488,7 +1494,7 @@
         <div class="nt-card-name">Grid-Tied, Hybrid or Off-Grid Solar</div>
         <div class="nt-card-desc">How grid-tied, hybrid and off-grid solar systems differ, why grid-tied panels shut down in an outage, and how to size backup battery capacity.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; System Type</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; System Type</span><time class="nt-card-date" datetime="2026-10-18">18 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-inverter-topologies-string-vs-micro-vs-optimizer" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1499,7 +1505,7 @@
         <div class="nt-card-name">String vs Microinverter vs Power Optimizer: Choosing a Solar Inverter Topology</div>
         <div class="nt-card-desc">How string inverters, microinverters and power optimizers actually differ in where MPPT happens, what a shaded panel costs you under each, and how to pick between them.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; PV System Design</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; PV System Design</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="mppt-vs-pwm-solar-charge-controllers" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1510,7 +1516,7 @@
         <div class="nt-card-name">MPPT vs PWM Solar Charge Controllers: What Actually Changes</div>
         <div class="nt-card-desc">Why an MPPT controller can pull 20-30% more power than PWM from the same panel, when PWM is still the right call, and how to size either against your battery voltage.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Off-Grid &amp; Battery Charging</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Off-Grid &amp; Battery Charging</span><time class="nt-card-date" datetime="2026-07-31">31 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-panel-derating-factors-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1521,7 +1527,7 @@
         <div class="nt-card-name">Solar Panel Derating: Why Nameplate Wattage Isn't What You Get</div>
         <div class="nt-card-desc">The STC nameplate rating assumes lab conditions no rooftop sees. A walk through every real-world derate factor — temperature, soiling, mismatch, wiring, inverter.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; PV System Loss Budgeting</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; PV System Loss Budgeting</span><time class="nt-card-date" datetime="2026-07-31">31 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-pv-system-components-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1532,7 +1538,7 @@
         <div class="nt-card-name">Solar PV System Components Explained: From Panel to Load</div>
         <div class="nt-card-desc">Panels, charge controller, battery bank, inverter and balance of system &mdash; what each one does, and how energy actually flows from sunlight to load.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; PV Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; PV Systems</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="solar-panel-cross-section-layers-explained" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1543,7 +1549,7 @@
         <div class="nt-card-name">Solar Panel Cross-Section: The Layers Explained</div>
         <div class="nt-card-desc">What's actually inside a solar panel — tempered glass, EVA encapsulant, the cells, backsheet, frame and junction box — layer by layer, plus what bypass diodes do.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; PV Construction</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; PV Construction</span><time class="nt-card-date" datetime="2026-09-13">13 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="signal-scaling-4-20ma-engineering-units" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1554,7 +1560,7 @@
         <div class="nt-card-name">Signal Scaling: Turning a 4&ndash;20mA Loop Into an Engineering Value</div>
         <div class="nt-card-desc">The linear scaling formula behind every analog I/O point, live-zero vs. dead loop, and where scaling errors quietly creep in.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Analog Signal Scaling</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Analog Signal Scaling</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="elv-extra-low-voltage-systems-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1565,7 +1571,7 @@
         <div class="nt-card-name">What Is an ELV System? Types, Components &amp; the BIM Engineer's Role</div>
         <div class="nt-card-desc">The six ELV categories &mdash; ICT, security, fire alarm, PA/voice evacuation, BMS and more &mdash; how ELV differs from electrical power systems, and where MEP BIM fits in.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; ELV / Building Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; ELV / Building Systems</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="plc-vs-dcs-vs-scada-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1576,7 +1582,7 @@
         <div class="nt-card-name">PLC vs DCS vs SCADA Explained: Real Industrial Comparison</div>
         <div class="nt-card-desc">Control type, speed, architecture, redundancy, and where control execution actually happens — PLC, DCS and SCADA compared feature-by-feature, with typical applications for each.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Industrial Control Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Industrial Control Systems</span><time class="nt-card-date" datetime="2026-08-14">14 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="plc-vs-ddc-key-differences" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1587,7 +1593,7 @@
         <div class="nt-card-name">PLC vs DDC: What Actually Separates Them</div>
         <div class="nt-card-desc">Why PLCs and DDCs aren't interchangeable &mdash; purpose, communication protocols, programming, I/O handling, and how to pick the right controller for the job.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Automation / BMS</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Automation / BMS</span><time class="nt-card-date" datetime="2026-07-27">27 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="plc-components-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1598,7 +1604,7 @@
         <div class="nt-card-name">PLC Components Explained: What's Actually Inside the Controller</div>
         <div class="nt-card-desc">Power supply, CPU, input modules, output modules and communication module &mdash; what each one does, and how the scan cycle ties them together.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Process Control</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Process Control</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="is-iec-ieee-electrical-standards-reference" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1609,7 +1615,7 @@
         <div class="nt-card-name">IS, IEC &amp; IEEE Codes: The Standards Behind Electrical Engineering</div>
         <div class="nt-card-desc">What each standards body actually governs, a working reference across wiring, earthing, transformers, switchgear and solar PV, and the codes a solar EPC project reaches for most.</div>
       </div>
-      <div class="nt-card-meta"><span>Standards &amp; Codes</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Standards &amp; Codes</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="busbar-sizing-thermal-electrodynamic-withstand" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1620,7 +1626,7 @@
         <div class="nt-card-name">Busbar Sizing: Why the Short-Circuit Check Often Governs, Not the Continuous Rating</div>
         <div class="nt-card-desc">Busbar cross-section from continuous current rating, then checked against short-circuit thermal withstand and electrodynamic force between conductors &mdash; plus enclosure heat dissipation.</div>
       </div>
-      <div class="nt-card-meta"><span>Busbar &amp; Enclosure Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Busbar &amp; Enclosure Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="sag-in-transmission-lines-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1631,7 +1637,7 @@
         <div class="nt-card-name">Sag in Transmission Lines Explained</div>
         <div class="nt-card-desc">What sag is, why it's designed into overhead lines rather than eliminated, the level-support sag formula, the factors that raise or lower it, and typical sag-to-span ratios by voltage level.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Electrical / Transmission</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Electrical / Transmission</span><time class="nt-card-date" datetime="2026-08-16">16 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="transformer-generator-sizing-motor-starting" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1642,7 +1648,7 @@
         <div class="nt-card-name">Transformer and Generator Sizing: Why Motor Starting Decides the Genset, Not the Running Load</div>
         <div class="nt-card-desc">Transformer kVA from connected load and demand factor, and why standby generator sizing is governed by motor-starting voltage dip rather than the running load alone.</div>
       </div>
-      <div class="nt-card-meta"><span>Transformer &amp; Genset Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Transformer &amp; Genset Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ups-architecture-types-operating-modes-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1653,7 +1659,7 @@
         <div class="nt-card-name">UPS Architecture, Types &amp; Operating Modes Explained</div>
         <div class="nt-card-desc">How an online double-conversion UPS is built &mdash; rectifier/charger, battery bank, inverter, static switch, bypass &mdash; the three operating modes, and offline vs line-interactive vs online UPS types compared.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Electrical / Power Quality</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Electrical / Power Quality</span><time class="nt-card-date" datetime="2026-08-16">16 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ups-battery-autonomy-sizing-derating-factors" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1664,7 +1670,7 @@
         <div class="nt-card-name">UPS Battery Sizing: Why the Nameplate Ah Never Matches What You Actually Get</div>
         <div class="nt-card-desc">Required battery Ah for a UPS from load and backup time, and why depth of discharge, aging, temperature and efficiency all derate the usable capacity well below nameplate.</div>
       </div>
-      <div class="nt-card-meta"><span>UPS Battery Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>UPS Battery Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="lighting-lumen-method-luminaire-count" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1675,7 +1681,7 @@
         <div class="nt-card-name">Lighting Design by the Lumen Method: Why Luminaire Count Isn't Just Lumens &divide; Lux</div>
         <div class="nt-card-desc">Luminaire count for a target lux level using the lumen method, and why utilization factor and maintenance factor both derate raw lumen output before you get a real number.</div>
       </div>
-      <div class="nt-card-meta"><span>Lighting Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Lighting Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="lv-panel-estimate-boq-from-incomer" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1686,7 +1692,7 @@
         <div class="nt-card-name">LV Panel Estimating: Why a Budgetary BOQ Starts With the Incomer, Not the Steel</div>
         <div class="nt-card-desc">How an LV panel's busbar size, enclosure dimensions and budgetary BOQ cost all cascade from just two inputs: the incomer rating and the number of outgoing ways.</div>
       </div>
-      <div class="nt-card-meta"><span>LV Panel Estimating</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>LV Panel Estimating</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="harmonics-thd-k-factor-transformer-derating" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1697,7 +1703,7 @@
         <div class="nt-card-name">Current THD and K-Factor: Why Harmonic Distortion Derates Your Transformer</div>
         <div class="nt-card-desc">How current THD and K-factor are calculated from a harmonic spectrum, why K-factor weights higher harmonics more heavily, and why IEEE 519 limits aren't a single flat number.</div>
       </div>
-      <div class="nt-card-meta"><span>Harmonics &amp; THD</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Harmonics &amp; THD</span><time class="nt-card-date" datetime="2026-07-27">27 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="conduit-fill-why-the-percentage-limit-exists" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1708,7 +1714,7 @@
         <div class="nt-card-name">Conduit Fill: Why 40% Isn't an Arbitrary Number</div>
         <div class="nt-card-desc">What the conduit fill percentage check is actually protecting against &mdash; pulling tension and jamming risk during installation, and heat dissipation once cables are in service.</div>
       </div>
-      <div class="nt-card-meta"><span>Conduit Fill</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Conduit Fill</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="centrifugal-pump-components-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1719,7 +1725,7 @@
         <div class="nt-card-name">Centrifugal Pump Components Explained</div>
         <div class="nt-card-desc">What every part of a centrifugal pump actually does &mdash; impeller, volute casing, shaft, seal, bearings, and coupling &mdash; component by component.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Pump Components</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Pump Components</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="retaining-wall-components-explained" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -1730,7 +1736,7 @@
         <div class="nt-card-name">Retaining Wall Components Explained</div>
         <div class="nt-card-desc">What every part of a cantilever retaining wall actually does &mdash; stem, footing, toe, heel, shear key, drainage, and reinforcement &mdash; component by component.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Retaining Wall Components</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Retaining Wall Components</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="control-valve-cv-sizing-oversizing-mistake" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1741,7 +1747,7 @@
         <div class="nt-card-name">Control Valve Cv Sizing: Why Oversizing Is the Most Common Mistake</div>
         <div class="nt-card-desc">Basic incompressible-flow control valve Cv sizing, and why an oversized valve hurts controllability even when it comfortably passes the required flow.</div>
       </div>
-      <div class="nt-card-meta"><span>Control Valve Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Control Valve Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="dc-cable-size-selection-pv-systems" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -1752,7 +1758,7 @@
         <div class="nt-card-name">How to Select the Right DC Cable Size in PV Systems</div>
         <div class="nt-card-desc">String cable vs array cable &mdash; the voltage-drop sizing formula with worked examples, plus the temperature, grouping and installation-method derating factors that adjust the final size.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Solar / Cable Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Solar / Cable Sizing</span><time class="nt-card-date" datetime="2026-08-06">6 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="vfd-speed-scaling-affinity-laws-energy-savings" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1763,7 +1769,7 @@
         <div class="nt-card-name">VFD Speed Scaling: Why Affinity Laws Make Small Speed Cuts Deliver Outsized Savings</div>
         <div class="nt-card-desc">Motor speed scaling with VFD output frequency, and why the pump/fan affinity laws mean modest speed reductions cut power consumption by a much larger percentage.</div>
       </div>
-      <div class="nt-card-meta"><span>VFD Speed Scaling</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>VFD Speed Scaling</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="duct-sizing-velocity-limits-vs-airflow" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1774,7 +1780,7 @@
         <div class="nt-card-name">Duct Sizing: Why Velocity Limits Matter as Much as Airflow</div>
         <div class="nt-card-desc">Sizing ductwork for airflow, velocity and circular-equivalent diameter, and why designing for velocity limits matters as much as hitting the required airflow figure.</div>
       </div>
-      <div class="nt-card-meta"><span>Duct Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Duct Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="chiller-capacity-cop-condenser-heat-rejection" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -1785,7 +1791,7 @@
         <div class="nt-card-name">Chiller Capacity and COP: Where the Compressor's Work Actually Goes</div>
         <div class="nt-card-desc">Refrigeration cycle capacity, COP and compressor power, and why condenser heat rejection has to account for the compressor's work input, not just the cooling load alone.</div>
       </div>
-      <div class="nt-card-meta"><span>Chiller Capacity</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Chiller Capacity</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="npsh-margin-why-passing-on-paper-can-still-cavitate" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1796,7 +1802,7 @@
         <div class="nt-card-name">NPSH Margin: Why 'NPSHa &gt; NPSHr' Isn't Enough on Its Own</div>
         <div class="nt-card-desc">Pump hydraulic and shaft power sizing, and why an NPSH margin needs a safety factor beyond simply having available head exceed required head.</div>
       </div>
-      <div class="nt-card-meta"><span>Pump Power &amp; NPSH</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Pump Power &amp; NPSH</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="belt-drive-sizing-speed-ratio-vs-tension" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1807,7 +1813,7 @@
         <div class="nt-card-name">Belt Drive Sizing: Why the Speed Ratio Alone Doesn't Tell You the Tension</div>
         <div class="nt-card-desc">Belt drive speed ratio, belt velocity and shaft torque from pulley diameters and power, and why tension depends on wrap angle and friction, not just geometry.</div>
       </div>
-      <div class="nt-card-meta"><span>Belt Drive Sizing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Belt Drive Sizing</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="bolt-torque-vs-preload-nut-factor" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1818,7 +1824,7 @@
         <div class="nt-card-name">Bolt Torque vs Preload: Why K-Factor Is the Number That Actually Matters</div>
         <div class="nt-card-desc">Bolt tightening torque from target preload using the short-form torque-tension relationship, and why the nut factor dominates the result far more than bolt grade.</div>
       </div>
-      <div class="nt-card-meta"><span>Bolt Torque</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Bolt Torque</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pipe-flow-head-loss-reynolds-number-regime" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1829,7 +1835,7 @@
         <div class="nt-card-name">Pipe Head Loss: Why Reynolds Number Decides Which Formula Applies</div>
         <div class="nt-card-desc">Pipe flow velocity, Reynolds number, friction factor and head loss, and why laminar and turbulent flow need genuinely different formulas rather than one general approximation.</div>
       </div>
-      <div class="nt-card-meta"><span>Pipe Flow &amp; Head Loss</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Pipe Flow &amp; Head Loss</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pipe-thermal-expansion-why-long-runs-move-more" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -1840,7 +1846,7 @@
         <div class="nt-card-name">Pipe Thermal Expansion: Why a 100m Run Moves More Than You'd Guess</div>
         <div class="nt-card-desc">Linear thermal expansion of a pipe run from material, length and temperature change, and why long runs in high-delta-T service need expansion loops, joints, or guided anchoring.</div>
       </div>
-      <div class="nt-card-meta"><span>Thermal Expansion</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Thermal Expansion</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="short-circuit-current-iec-60909-basics" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1851,7 +1857,7 @@
         <div class="nt-card-name">Prospective Short-Circuit Current: Why It Falls the Further You Are From Source</div>
         <div class="nt-card-desc">How fault current is calculated per IEC 60909, why it's highest at the transformer and drops downstream, and what that means for breaker interrupting ratings.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Fault Current</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Fault Current</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="voltage-drop-lv-feeders-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1862,7 +1868,7 @@
         <div class="nt-card-name">Voltage Drop in LV Feeders: Why It's a Chain, Not a Single Number</div>
         <div class="nt-card-desc">Why voltage drop accumulates through every segment of a feeder chain, the formula behind it, and why a cable sized fine for ampacity can still fail on voltage drop.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Voltage Drop</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Voltage Drop</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="breaker-selectivity-discrimination-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1873,7 +1879,7 @@
         <div class="nt-card-name">Breaker Selectivity: Why Two Correctly Rated Breakers Can Still Trip Together</div>
         <div class="nt-card-desc">What selectivity between breakers actually means, the Ir &lt; Isd &lt; Ii hierarchy behind it, and why overlapping trip curves cause both breakers to open for one fault.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Protection Coordination</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Protection Coordination</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="icw-icu-ics-icm-short-circuit-ratings-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1884,7 +1890,7 @@
         <div class="nt-card-name">Icw, Icu, Ics &amp; Icm Explained: Four kA Ratings, Four Different Jobs</div>
         <div class="nt-card-desc">What each breaker short-circuit rating actually certifies &mdash; busbar withstand, ultimate/service breaking capacity, and peak making capacity &mdash; with a worked example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Switchgear &amp; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Switchgear &amp; Protection</span><time class="nt-card-date" datetime="2026-08-13">13 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="kw-kva-kvar-difference-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1895,7 +1901,7 @@
         <div class="nt-card-name">kW, kVA, and kVAR: What Actually Separates Them</div>
         <div class="nt-card-desc">Real, apparent, and reactive power explained through the power triangle, why transformers are rated in kVA, and a worked 3-phase example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Fundamentals</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Fundamentals</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="heat-pump-sizing-basics" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -1906,7 +1912,7 @@
         <div class="nt-card-name">Heat Pump Sizing Basics: Why Electrification Made This a Core Skill</div>
         <div class="nt-card-desc">Why heat pump capacity moves with outdoor temperature, what balance point means for backup heat, and a practical sizing sequence.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Heat Pumps</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Heat Pumps</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pid-controller-tuning-basics" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1917,7 +1923,7 @@
         <div class="nt-card-name">PID Controller Tuning Basics: What P, I, and D Actually Do</div>
         <div class="nt-card-desc">What each term in a PID loop actually corrects for, how to read overshoot and oscillation back to their cause, and a practical manual tuning sequence.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Process Control</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Process Control</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="deadband-hysteresis-why-controls-dont-chatter" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1928,7 +1934,7 @@
         <div class="nt-card-name">Deadband &amp; Hysteresis: Why a Single Setpoint Isn't Enough</div>
         <div class="nt-card-desc">Why a switch needs two trip points instead of one — how deadband and hysteresis stop a control loop from chattering right at the setpoint.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Instrumentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Instrumentation</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="alarm-setpoint-bands-high-highhigh-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -1939,7 +1945,7 @@
         <div class="nt-card-name">Alarm Setpoint Bands: Why High and High-High Are Different Alarms</div>
         <div class="nt-card-desc">Why alarms come in High/High-High and Low/Low-Low pairs, not single trip points, and how a reset deadband on each keeps the alarm list from flooding operators.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Alarms</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Alarms</span><time class="nt-card-date" datetime="2026-08-01">1 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="earthing-grounding-systems-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1950,7 +1956,7 @@
         <div class="nt-card-name">Earthing &amp; Grounding Systems Explained: Why Resistance Is the Whole Game</div>
         <div class="nt-card-desc">What an earthing system is protecting against, why grid resistance decides whether it works, and what drives that number on a real site.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Earthing &amp; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Earthing &amp; Protection</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="types-of-earthing-systems-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1961,7 +1967,7 @@
         <div class="nt-card-name">Types of Earthing Systems: 9 Electrode Types Explained</div>
         <div class="nt-card-desc">Plate, pipe, rod, strip, wire, chemical, ring, mesh and equipment earthing — what each one is, how it's built, and where it's actually the right choice.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Earthing &amp; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Earthing &amp; Protection</span><time class="nt-card-date" datetime="2026-08-13">13 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="load-estimation-first-step-electrical-design" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1972,7 +1978,7 @@
         <div class="nt-card-name">Load Estimation: The First Step in Electrical Design</div>
         <div class="nt-card-desc">Why load estimation comes before anything else, how to calculate it by floor area, NEC VA/m² guide tables, and a full worked transformer-sizing example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Electrical Design</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Electrical Design</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cable-size-current-capacity-guide" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1983,7 +1989,7 @@
         <div class="nt-card-name">Cable Size &amp; Current Capacity: A Practical Selection Guide</div>
         <div class="nt-card-desc">Approximate current capacity for copper and aluminium cables side by side, common house-wiring sizes by load, core-colour ID, and a selection checklist.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cables</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cables</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cable-gland-overview-selection-guide" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -1994,7 +2000,7 @@
         <div class="nt-card-name">Cable Glands: What They Do and How to Get the Selection Right</div>
         <div class="nt-card-desc">The four jobs a gland does at once, gland types and their parts, a selection and quality-inspection checklist, an installation walkthrough, and an IP rating reference.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cable Accessories</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cable Accessories</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="junction-box-types-parts-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2005,7 +2011,7 @@
         <div class="nt-card-name">Junction Boxes Explained: Types, Parts &amp; Ratings</div>
         <div class="nt-card-desc">Nine box and enclosure types with graphics, the parts inside one, a material and NEMA/IP rating reference, box-fill sizing basics, and a selection checklist.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Enclosures</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Enclosures</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="relay-basics-construction-working-principle-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2016,7 +2022,7 @@
         <div class="nt-card-name">Relay Basics: Construction, Working Principle &amp; Contact Types</div>
         <div class="nt-card-desc">What a relay actually is, how the coil and armature switch a separate power circuit, NO/NC/CO contact types, a control-vs-power circuit diagram, common applications and key specs.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Electrical / Control</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Electrical / Control</span><time class="nt-card-date" datetime="2026-08-16">16 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="ansi-relay-numbers-protection-functions" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2027,7 +2033,7 @@
         <div class="nt-card-name">ANSI Relay Numbers: Common Protection Relay Functions</div>
         <div class="nt-card-desc">A working reference for the ANSI device numbers you'll actually run into &mdash; 50/51, 27/59, 87, 21, 67, 25 and more &mdash; what each does, where it's applied, and how relay technology evolved to get here.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Protection</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="load-flow-power-flow-study-basics" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2038,7 +2044,7 @@
         <div class="nt-card-name">Load Flow (Power Flow) Study Basics</div>
         <div class="nt-card-desc">What a load flow study actually calculates, the three bus types (slack, PV, PQ), and why it's the foundation that short-circuit, protection coordination and arc flash studies are built on.</div>
       </div>
-      <div class="nt-card-meta"><span>Intermediate &middot; Power System Studies</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Intermediate &middot; Power System Studies</span><time class="nt-card-date" datetime="2026-09-17">17 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="single-line-diagram-sld-symbols-how-to-read-one" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2049,7 +2055,7 @@
         <div class="nt-card-name">Single Line Diagram (SLD) Symbols &amp; How to Read One</div>
         <div class="nt-card-desc">The standard symbols used on a power single line diagram — generator, transformer, breaker, disconnect, CT/VT, busbar, relay — and the order engineers actually read one in.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Electrical Drawings</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Electrical Drawings</span><time class="nt-card-date" datetime="2026-09-12">12 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="how-to-read-a-wiring-diagram-beginners-guide" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2060,7 +2066,7 @@
         <div class="nt-card-name">How to Read a Wiring Diagram (Beginner's Guide)</div>
         <div class="nt-card-desc">What a wiring diagram actually shows, how it differs from a schematic and a single line diagram, the common symbols, and how wires get numbered.</div>
       </div>
-      <div class="nt-card-meta"><span>Beginner &middot; Electrical Drawings</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Beginner &middot; Electrical Drawings</span><time class="nt-card-date" datetime="2026-09-17">17 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="how-to-select-digital-protection-relay" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2071,7 +2077,7 @@
         <div class="nt-card-name">How to Select a Digital Protection Relay</div>
         <div class="nt-card-desc">An 8-step working method &mdash; identify the equipment, gather system data, match CT/VT inputs, choose functions, size I/O, pick comms, verify environment, and coordinate &mdash; with a worked 11 kV feeder example.</div>
       </div>
-      <div class="nt-card-meta"><span>Guide &middot; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Guide &middot; Protection</span><time class="nt-card-date" datetime="2026-07-30">30 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="power-system-protection-relays-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2082,7 +2088,7 @@
         <div class="nt-card-name">Power System Protection Relays: The Complete Reference Guide</div>
         <div class="nt-card-desc">The relay operation workflow, five competing design goals, every relay category by measured quantity and by equipment, IEC 61850 architecture, inverse-time curves, coordination principles and a selection table.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Protection</span><time class="nt-card-date" datetime="2026-08-12">12 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="chiller-machine-parts-functions-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2093,7 +2099,7 @@
         <div class="nt-card-name">Chiller Machine: Main Parts &amp; Functions</div>
         <div class="nt-card-desc">18 chiller components explained &mdash; compressor to safety devices &mdash; plus the refrigeration cycle, the chilled water circuit, and air-cooled vs water-cooled chillers compared.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Central Plant</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Central Plant</span><time class="nt-card-date" datetime="2026-08-10">10 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="chilled-water-hvac-system-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2104,7 +2110,7 @@
         <div class="nt-card-name">Chilled Water HVAC Systems: How the Loop Actually Works</div>
         <div class="nt-card-desc">Why a chilled water system is really two separate loops &mdash; chilled water and condenser water &mdash; meeting only inside the chiller, plus what each component and zone-level control point actually does.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Central Plant</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Central Plant</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="types-of-hvac-fans-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2115,7 +2121,7 @@
         <div class="nt-card-name">Types of HVAC Fans Explained</div>
         <div class="nt-card-desc">Axial, centrifugal, inline, mixed-flow and exhaust fans compared &mdash; how each one works, typical applications and key advantages.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Air Movement</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Air Movement</span><time class="nt-card-date" datetime="2026-08-16">16 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="hvac-system-components-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2126,7 +2132,7 @@
         <div class="nt-card-name">HVAC System Components Explained</div>
         <div class="nt-card-desc">Why an HVAC system is really two loops working together &mdash; refrigerant and air &mdash; and what the compressor, condenser, expansion device, evaporator, air handler, ductwork and controls each actually do.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Systems</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Systems</span><time class="nt-card-date" datetime="2026-08-05">5 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="wind-turbine-components-working-principle" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -2137,7 +2143,7 @@
         <div class="nt-card-name">Wind Turbines Explained: How Wind Becomes Electricity, Component by Component</div>
         <div class="nt-card-desc">Why a turbine is really two conversions in sequence &mdash; mechanical, then electrical &mdash; and what the rotor, gearbox, generator, yaw system and power path each actually do.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Rotating Equipment</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Rotating Equipment</span><time class="nt-card-date" datetime="2026-08-03">3 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="bearing-failure-modes-causes-prevention" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -2148,7 +2154,7 @@
         <div class="nt-card-name">Bearing Failures: Root Causes &amp; Prevention</div>
         <div class="nt-card-desc">The five ways rolling-element bearings actually fail &mdash; spalling, lubrication breakdown, contamination, electrical erosion and false brinelling &mdash; with the cause, fix and best monitoring method for each.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Rotating Equipment</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Rotating Equipment</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pump-cavitation-causes-prevention" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -2159,7 +2165,7 @@
         <div class="nt-card-name">Cavitation in Pumps: Causes, Warning Signs, and Prevention</div>
         <div class="nt-card-desc">Why local pressure dropping below vapour pressure at the impeller eye erodes pumps, how NPSH available vs. required decides it, and a field checklist to prevent it.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Rotating Equipment</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Rotating Equipment</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pump-fan-affinity-laws-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -2192,7 +2198,7 @@
         <div class="nt-card-name">Industrial Valves Explained: Types &amp; Parts</div>
         <div class="nt-card-desc">Nine valve types with graphics — gate, globe, ball, butterfly, check, plug, needle, diaphragm, pressure relief — their parts, materials, actuation methods, and a selection checklist.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Valves</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Valves</span><time class="nt-card-date" datetime="2026-08-07">7 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="superheat-subcooling-refrigerant-charge-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2203,7 +2209,7 @@
         <div class="nt-card-name">Superheat &amp; Subcooling Explained: What They Tell You About Refrigerant Charge</div>
         <div class="nt-card-desc">How superheat and subcooling are measured, which one to charge to, and how the pair separates low charge, overcharge, restrictions and airflow faults.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; HVAC / Refrigeration</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; HVAC / Refrigeration</span><time class="nt-card-date" datetime="2026-09-26">26 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="sensible-vs-latent-heat-cooling-load" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2214,7 +2220,7 @@
         <div class="nt-card-name">Sensible vs. Latent Heat: Why Cooling Load Isn't Just Temperature</div>
         <div class="nt-card-desc">Why a cooling load has two separate halves, what drives each one, typical sensible/latent splits by space type, and why "cool but clammy" happens.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Psychrometrics</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Psychrometrics</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="soil-bearing-capacity-footing-sizing" data-disc="civil">
       <div class="nt-card-spine"></div>
@@ -2225,7 +2231,7 @@
         <div class="nt-card-name">Soil Bearing Capacity: Why It Decides Your Footing Size</div>
         <div class="nt-card-desc">Why footing area is set by the weaker of two numbers, typical allowable bearing capacities by soil type, and what shifts them on real sites.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Geotechnical</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Geotechnical</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="4-20ma-current-loop-basics" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2236,7 +2242,7 @@
         <div class="nt-card-name">4-20mA Current Loops: Why Industry Still Trusts an Analog Signal</div>
         <div class="nt-card-desc">Why current beats voltage over long runs, what live-zero actually protects against, and how to convert a reading back to engineering units.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Instrumentation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Instrumentation</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="rtd-vs-thermocouple-pt100-type-k-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2247,7 +2253,7 @@
         <div class="nt-card-name">RTD vs Thermocouple Explained</div>
         <div class="nt-card-desc">How Pt100 RTDs and thermocouples measure temperature, IEC 60751 and 60584 tolerance classes, lead and cold-junction errors, with worked examples.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; IEC 60751 / 60584</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; IEC 60751 / 60584</span><time class="nt-card-date" datetime="2026-10-15">15 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="intrinsic-safety-entity-parameters-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2258,7 +2264,7 @@
         <div class="nt-card-name">Intrinsic Safety Entity Parameters</div>
         <div class="nt-card-desc">How the entity concept matches a barrier to a field device: Uo, Io, Po, Co and Lo against Ui, Ii, Pi, Ci and Li plus cable, with a worked loop check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; IEC 60079-11</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; IEC 60079-11</span><time class="nt-card-date" datetime="2026-10-17">17 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="relay-coil-current-duty-cycle-flyback-protection-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2269,7 +2275,7 @@
         <div class="nt-card-name">Relay Coil Current and Flyback Protection</div>
         <div class="nt-card-desc">Relay coil current and power from V/R, duty cycle, hot-coil resistance, and flyback diode options with their effect on dropout time and switch voltage.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Control Circuits</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Control Circuits</span><time class="nt-card-date" datetime="2026-10-18">18 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="orifice-plate-flow-sizing-beta-differential-pressure-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2280,7 +2286,7 @@
         <div class="nt-card-name">Orifice Plate Flow Sizing Explained</div>
         <div class="nt-card-desc">How an orifice plate turns differential pressure into flow: the square-root law, beta ratio, discharge coefficient and turndown, with a worked sizing example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; ISO 5167</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; ISO 5167</span><time class="nt-card-date" datetime="2026-10-18">18 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="level-control-integrating-process-pi-tuning-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2291,7 +2297,7 @@
         <div class="nt-card-name">Level Control of an Integrating Process</div>
         <div class="nt-card-desc">Why tank level is an integrating process, why P-only control leaves an offset, and how PI damping depends on Kp and Ki, with numbers you can reproduce.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Process Control</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Process Control</span><time class="nt-card-date" datetime="2026-10-18">18 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pv-string-sizing-voltage" data-disc="solar">
       <div class="nt-card-spine"></div>
@@ -2302,7 +2308,7 @@
         <div class="nt-card-name">PV String Sizing: Why Voltage, Not Wattage, Decides Panels Per String</div>
         <div class="nt-card-desc">Why panel voltage rises as it gets colder, how that can push a cold morning past the inverter's voltage limit, and how to find the safe panel-count range.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; PV System Design</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; PV System Design</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="earned-value-management-basics" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -2313,7 +2319,7 @@
         <div class="nt-card-name">Earned Value Management: Reading Project Health From Three Numbers</div>
         <div class="nt-card-desc">What Planned Value, Earned Value and Actual Cost each measure, and how CPI and SPI catch cost and schedule trouble early.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; EVM</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; EVM</span><time class="nt-card-date" datetime="2026-07-26">26 Jul 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="raci-matrix-explained" data-disc="pm">
       <div class="nt-card-spine"></div>
@@ -2445,7 +2451,7 @@
         <div class="nt-card-name">HIRA vs. JSA vs. SOP: Which Safety Document Do You Actually Need?</div>
         <div class="nt-card-desc">HIRA maps hazards across the whole workplace at the planning stage, JSA plans one specific job right before it starts, and SOP is the standing method used every time &mdash; how the three chain together on one job.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Safety</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Safety</span><time class="nt-card-date" datetime="2026-08-12">12 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="iec-104-communication-protocol-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2456,7 +2462,7 @@
         <div class="nt-card-name">IEC 104 Communication Protocol Explained</div>
         <div class="nt-card-desc">How IEC 60870-5-104 extends IEC 101 over TCP/IP, the master-slave request/response and spontaneous-reporting model, a security reference, and where it's used in SCADA systems.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Communication</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Communication</span><time class="nt-card-date" datetime="2026-08-14">14 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="iec-61850-digital-substation-protocol-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2467,7 +2473,7 @@
         <div class="nt-card-name">IEC 61850 Digital Substation Protocol Explained</div>
         <div class="nt-card-desc">How IEC 61850 replaces hardwired substation panels with GOOSE, Sampled Values and MMS over Ethernet — the process/bay/station architecture, what each service carries, and the security tradeoffs.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Substation Automation</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Substation Automation</span><time class="nt-card-date" datetime="2026-09-12">12 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="bod-bop-bend-allowance-pipe-fabrication-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -2478,7 +2484,7 @@
         <div class="nt-card-name">BOD &amp; BOP in Pipe Bending: The Key to Piping Take-Off &amp; Fabrication</div>
         <div class="nt-card-desc">Bend Outside Diameter and Bend Center Line drive material take-off, fabrication drawings and field installation &mdash; formulas, a bend allowance table, and a worked 2&Prime; NB example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Piping</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Piping</span><time class="nt-card-date" datetime="2026-08-17">17 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="supply-return-air-terminal-sizing-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2489,7 +2495,7 @@
         <div class="nt-card-name">How to Calculate &amp; Select Supply Air Terminal &amp; Return Air Terminal</div>
         <div class="nt-card-desc">Right air, right place, right quantity — the full method for sizing diffusers and return grilles from room CFM, with a worked example and typical layout.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Air Distribution</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Air Distribution</span><time class="nt-card-date" datetime="2026-08-17">17 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="earthing-vs-grounding-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2500,7 +2506,7 @@
         <div class="nt-card-name">Earthing vs. Grounding: Same Earth Connection, Different Job</div>
         <div class="nt-card-desc">Both connect to earth, but earthing protects people from shock while grounding protects the electrical system's stability — purpose, connection point, current flow and typical use, compared.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Earthing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Earthing</span><time class="nt-card-date" datetime="2026-08-17">17 Aug 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="circuit-breaker-types-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2511,7 +2517,7 @@
         <div class="nt-card-name">Circuit Breaker Types Explained: MCB to OCB</div>
         <div class="nt-card-desc">Eight breaker types with graphics — MCB, MCCB, ACB, VCB, OCB, SF6, air-blast, GIS — the parts inside one, an interrupting-medium reference, a voltage-class selection guide, and common failure points.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Protection</span><time class="nt-card-date" datetime="2026-09-01">1 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="pump-types-explained" data-disc="mechanical">
       <div class="nt-card-spine"></div>
@@ -2522,7 +2528,7 @@
         <div class="nt-card-name">Pump Types Explained: Centrifugal to PD</div>
         <div class="nt-card-desc">Eight pump types with graphics — centrifugal, gear, screw, vane, diaphragm, piston/plunger, peristaltic, progressive cavity — the parts inside one, a centrifugal-vs-PD comparison, and a selection checklist.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Pumps</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Pumps</span><time class="nt-card-date" datetime="2026-09-01">1 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cooling-tower-types-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2533,7 +2539,7 @@
         <div class="nt-card-name">Cooling Tower Types Explained</div>
         <div class="nt-card-desc">Seven tower types with graphics — counterflow, crossflow, natural/forced/induced draft, open &amp; closed circuit — the parts inside one, a draft/airflow reference, and range vs approach explained.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cooling Towers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cooling Towers</span><time class="nt-card-date" datetime="2026-09-01">1 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="industrial-sensor-types-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2544,7 +2550,7 @@
         <div class="nt-card-name">Industrial Sensor Types Explained</div>
         <div class="nt-card-desc">Eight sensor types with graphics — inductive, capacitive, photoelectric, ultrasonic, RTD/thermocouple, pressure transmitter, level sensor, encoder — discrete vs analog, output signal reference, and a selection guide.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Sensors</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Sensors</span><time class="nt-card-date" datetime="2026-09-01">1 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="data-center-cooling-types-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2555,7 +2561,7 @@
         <div class="nt-card-name">Data Center Cooling: Air to Immersion</div>
         <div class="nt-card-desc">Eight cooling types with graphics — CRAC, CRAH, in-row, rear-door heat exchanger, direct-to-chip liquid cooling, single/two-phase immersion, free cooling — a liquid loop's parts, rack-density selection, and PUE explained.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Data Centers</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Data Centers</span><time class="nt-card-date" datetime="2026-09-02">2 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="bess-types-components-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2566,7 +2572,7 @@
         <div class="nt-card-name">BESS Types &amp; Components Explained</div>
         <div class="nt-card-desc">Battery chemistries compared — LFP, NMC, lead-acid, sodium-ion, vanadium redox flow — the main components inside a BESS (BMS, PCS, EMS, thermal management, fire suppression), a duration-based selection guide, and C-rate explained.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Energy Storage</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Energy Storage</span><time class="nt-card-date" datetime="2026-09-09">9 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="power-semiconductor-types-si-sic-gan-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2577,7 +2583,7 @@
         <div class="nt-card-name">Power Semiconductor Types: Si, SiC &amp; GaN</div>
         <div class="nt-card-desc">Silicon IGBT/MOSFET, silicon carbide, and gallium nitride compared — bandgap, switching frequency, voltage range, and losses — where each one fits, a selection guide by application, and key terms explained.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Electronics</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Electronics</span><time class="nt-card-date" datetime="2026-09-10">10 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="arc-flash-hazard-basics-incident-energy-ppe-categories" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2588,7 +2594,7 @@
         <div class="nt-card-name">Arc Flash Hazard Basics</div>
         <div class="nt-card-desc">What drives arc flash incident energy, the main variables in an arc flash study, NFPA 70E PPE categories 1–4 with cal/cm&sup2; thresholds, the arc flash boundary explained, and practical ways to reduce incident energy.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Safety</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Safety</span><time class="nt-card-date" datetime="2026-09-10">10 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="refrigerant-types-r410a-to-a2l-explained" data-disc="hvac">
       <div class="nt-card-spine"></div>
@@ -2599,7 +2605,7 @@
         <div class="nt-card-name">Refrigerant Types: R-410A to A2L</div>
         <div class="nt-card-desc">Why HVAC is transitioning away from R-410A, the ASHRAE 34 safety classification, R-32 vs R-454B vs R-1234yf vs natural refrigerants compared by GWP and flammability, and what changes for A2L handling.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Refrigerants</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Refrigerants</span><time class="nt-card-date" datetime="2026-09-10">10 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="power-factor-correction-capacitor-banks-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2610,7 +2616,7 @@
         <div class="nt-card-name">Power Factor Correction &amp; Capacitor Banks Explained</div>
         <div class="nt-card-desc">Why low power factor costs money, how to size a capacitor bank with a worked example, where to install it, and the harmonic resonance trap that detuned reactors solve.</div>
       </div>
-      <div class="nt-card-meta"><span>Intermediate &middot; Power Quality</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Intermediate &middot; Power Quality</span><time class="nt-card-date" datetime="2026-09-21">21 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="modbus-vs-profibus-vs-fieldbus-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2621,7 +2627,7 @@
         <div class="nt-card-name">Modbus vs PROFIBUS vs Foundation Fieldbus Explained</div>
         <div class="nt-card-desc">Modbus RTU/TCP, PROFIBUS DP/PA, and Foundation Fieldbus H1 compared with verified specs — physical layer, baud rate, max devices, distance, topology and where each is actually used.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Communication</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Communication</span><time class="nt-card-date" datetime="2026-09-25">25 Sep 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="functional-safety-sil-explained" data-disc="automation">
       <div class="nt-card-spine"></div>
@@ -2632,7 +2638,7 @@
         <div class="nt-card-name">Functional Safety &amp; SIL Explained</div>
         <div class="nt-card-desc">What a Safety Integrity Level really measures: PFDavg and PFH bands, SFF/HFT architectural constraints, voting, and a worked SIF example (IEC 61508/61511).</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Functional Safety</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Functional Safety</span><time class="nt-card-date" datetime="2026-10-03">3 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="surge-protection-spd-lightning-protection-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2643,7 +2649,7 @@
         <div class="nt-card-name">SPD &amp; Lightning Protection Explained</div>
         <div class="nt-card-desc">Lightning protection levels, SPD Types 1/2/3, Uc, Up and lead length (IEC 62305, IEC 61643-11), with a worked check against impulse withstand.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Protection</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Protection</span><time class="nt-card-date" datetime="2026-10-12">12 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="lighting-design-beyond-lux-en-12464-1-en-1838" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2654,7 +2660,7 @@
         <div class="nt-card-name">Lighting Design Beyond Lux</div>
         <div class="nt-card-desc">EN 12464-1 lux, uniformity and glare targets, room index, layout spacing and EN 1838 emergency lighting, with a worked 6 x 5 m office example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Lighting</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Lighting</span><time class="nt-card-date" datetime="2026-10-12">12 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="insulation-resistance-testing-megger-pi-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2665,7 +2671,7 @@
         <div class="nt-card-name">Insulation Resistance Testing Explained</div>
         <div class="nt-card-desc">IEC 60364-6 / BS 7671 test voltages and minimums, motor spot IR and polarization index per IEEE 43, temperature correction and worked examples.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Testing</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Testing</span><time class="nt-card-date" datetime="2026-10-12">12 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="genset-ratings-esp-prp-cop-ltp-iso-8528-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2676,7 +2682,7 @@
         <div class="nt-card-name">Genset Ratings: ESP, PRP, COP, LTP</div>
         <div class="nt-card-desc">ISO 8528-1 ratings ESP, PRP, COP and LTP, average load factor, derating and fuel autonomy, with a worked comparison for the same 320 kW load.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Power Supply</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Power Supply</span><time class="nt-card-date" datetime="2026-10-12">12 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="cable-derating-factors-worked-through-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2687,7 +2693,7 @@
         <div class="nt-card-name">Cable Derating Factors Worked Through</div>
         <div class="nt-card-desc">How ambient and grouping factors multiply into one derating factor, the square-root rule for temperature, and a worked cable selection with the In and Iz check.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Cables</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Cables</span><time class="nt-card-date" datetime="2026-10-16">16 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
     <a class="nt-card" href="running-cost-of-a-load-kwh-demand-tariff-explained" data-disc="electrical">
       <div class="nt-card-spine"></div>
@@ -2698,8 +2704,13 @@
         <div class="nt-card-name">What a Load Really Costs to Run</div>
         <div class="nt-card-desc">From nameplate kW to the electricity bill: load factor, efficiency, tiered tariffs, demand charges and marginal rate, with a worked motor example.</div>
       </div>
-      <div class="nt-card-meta"><span>Reference &middot; Energy</span><span class="nt-card-arrow">&rarr;</span></div>
+      <div class="nt-card-meta"><span>Reference &middot; Energy</span><time class="nt-card-date" datetime="2026-10-17">17 Oct 2026</time><span class="nt-card-arrow">&rarr;</span></div>
     </a>
+  </div>
+
+  <div class="posts-more-wrap">
+    <p class="posts-empty" id="postsEmpty" hidden>No posts match your search. Try a different word, or choose “All”.</p>
+    <button class="posts-more" id="showMorePosts" type="button" hidden>Show more posts</button>
   </div>
 
   <div class="cta-strip" id="ctaStrip">
