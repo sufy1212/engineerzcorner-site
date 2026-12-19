@@ -1,0 +1,40 @@
+/* Formula Finder index. Theme variables come from common-blocks.css so
+   night mode remaps automatically. */
+html:root,html:root body{overflow-x:hidden;overflow-x:clip}
+.formula-wrap{max-width:1080px;margin:0 auto;padding:24px 18px 70px}
+.formula-hero{margin:10px 0 22px}
+.formula-eyebrow{font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-dim,var(--ink-dim));font-weight:600}
+.formula-hero h1{font-family:var(--font-display,sans-serif);font-size:clamp(28px,6vw,44px);line-height:1.08;margin:8px 0 10px;color:var(--ink)}
+.formula-hero p{color:var(--ink-dim);font-size:16px;line-height:1.6;max-width:62ch;margin:0}
+.formula-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.formula-stats span{border:1px solid var(--line);background:var(--sheet,var(--bg-2));color:var(--ink-dim);border-radius:999px;padding:7px 14px;font-size:13px}
+.formula-stats b{color:var(--ink)}
+.formula-controls{position:sticky;top:50px;z-index:40;background:var(--bg-2,var(--paper));padding:12px 0 10px;margin-bottom:18px;box-shadow:0 -12px 0 var(--bg-2,var(--paper)),0 10px 18px rgba(0,0,0,.08)}
+.formula-search-label{position:absolute;left:-9999px}
+.formula-search{width:100%;box-sizing:border-box;font-size:16px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--sheet,var(--bg));color:var(--ink)}
+.formula-search:focus-visible,.formula-pill:focus-visible,.formula-card:focus-visible{outline:2px solid var(--cyan,var(--amber));outline-offset:2px}
+.formula-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:12px 2px 4px;scrollbar-width:none}
+.formula-pills::-webkit-scrollbar{display:none}
+.formula-pill{flex:none;cursor:pointer;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink-dim);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.formula-pill.is-active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.formula-pill-count{opacity:.75;font-family:var(--font-mono,monospace);font-size:11px}
+.formula-status{color:var(--ink-dim);font-size:13px;margin:8px 2px 0;min-height:1em}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.formula-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);background:var(--sheet,var(--bg-2));border-radius:14px;padding:16px;transition:border-color .15s ease,transform .15s ease}
+.formula-card:hover{border-color:var(--cyan,var(--amber));transform:translateY(-2px)}
+.formula-card[hidden]{display:none}
+.formula-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.formula-num{font-family:var(--font-mono,monospace);font-size:11px;font-weight:700;color:var(--cyan-dim,var(--ink-dim))}
+.formula-tag,.formula-badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--ink-dim)}
+.formula-title{font-family:var(--font-display,sans-serif);font-weight:800;font-size:17px;line-height:1.25;color:var(--ink)}
+.formula-desc{color:var(--ink-dim);font-size:13.5px;line-height:1.55}
+.formula-empty{color:var(--ink-dim);text-align:center;padding:40px 0}
+@media(max-width:560px){.formula-grid{grid-template-columns:1fr}.formula-controls{top:47px}}
+@media(prefers-reduced-motion:reduce){.formula-card{transition:none}.formula-card:hover{transform:none}}
+.formula-card:hover{transform:none}
+.formula-title{margin:0}
+.formula-eq{font-family:var(--font-mono,monospace);font-size:15px;font-weight:600;line-height:1.55;color:var(--ink);background:var(--bg-2,var(--paper));border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;overflow-wrap:anywhere}
+.formula-sym,.formula-use{color:var(--ink-dim);font-size:13.5px;line-height:1.55;margin:0}
+.formula-link{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--cyan-dim,var(--ink));text-decoration:none}
+.formula-link:hover{text-decoration:underline}
+.formula-link:focus-visible{outline:2px solid var(--cyan,var(--amber));outline-offset:2px}
