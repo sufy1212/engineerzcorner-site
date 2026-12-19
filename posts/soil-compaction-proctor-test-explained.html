@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soil Compaction &amp; Proctor Test Explained | Engineerz CorneR</title>
+<meta name="description" content="Soil compaction explained: dry density, optimum moisture content, Standard vs Modified Proctor, relative compaction worked example, and field density testing.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/soil-compaction-proctor-test-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Soil Compaction &amp; Proctor Test Explained">
+<meta property="og:description" content="Why compacted fill is specified as a percentage: maximum dry density, optimum moisture, relative compaction with a worked example, and field testing.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/soil-compaction-proctor-test-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soil Compaction &amp; Proctor Test Explained">
+<meta name="twitter:description" content="Dry density vs moisture curve, Standard vs Modified Proctor, relative compaction example, lift thickness, rollers, and common compaction mistakes.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Soil Compaction & Proctor Test Explained", "item": "https://www.engineerzcorner.com/posts/soil-compaction-proctor-test-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Soil Compaction & Proctor Test Explained",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "description": "How soil compaction works: dry density and moisture content, the Proctor compaction curve, maximum dry density and optimum moisture content, Standard versus Modified Proctor energy, relative compaction with a worked example, field density tests, lift thickness and roller selection, and common mistakes.",
+  "url": "https://www.engineerzcorner.com/posts/soil-compaction-proctor-test-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/soil-compaction-proctor-test-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Proctor test?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Proctor test is a laboratory compaction test: soil is compacted in a standard mould at several moisture contents with a standard hammer energy, and dry density is plotted against moisture content. The peak of the curve gives the maximum dry density (MDD) and the moisture content at that peak is the optimum moisture content (OMC) for that compactive effort." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is relative compaction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Relative compaction is the field dry density divided by the laboratory maximum dry density, expressed as a percentage. Example: field dry density 1.83 Mg/m3 against an MDD of 1.90 Mg/m3 gives 96.3 percent relative compaction, which passes a typical 95 percent specification." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Standard and Modified Proctor?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compactive energy. Standard Proctor (ASTM D698) uses a 2.5 kg hammer dropping 305 mm, 3 layers, about 600 kJ/m3. Modified Proctor (ASTM D1557) uses a 4.5 kg hammer dropping 457 mm, 5 layers, about 2,700 kJ/m3. Modified gives a higher maximum dry density at a lower optimum moisture, so 95 percent of Modified is a tougher requirement than 95 percent of Standard." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does moisture content matter for compaction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Water lubricates soil particles so they pack tighter as moisture increases toward the optimum. Past the optimum, extra water occupies volume that soil solids could fill, so dry density falls and the fill can pump under rollers. That is why specifications usually require compaction within a moisture window around optimum, typically plus or minus 2 percent." }
+    },
+    {
+      "@type": "Question",
+      "name": "What compaction percentage is normally specified?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Typical values are 90 to 95 percent relative compaction for structural fill, subgrade and backfill under slabs or pavements, with lower values sometimes allowed for landscaping fill. The project specification and geotechnical report govern; the percentage is meaningless unless it states Standard or Modified Proctor." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is field compaction tested?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Common field density methods are the sand cone (sand replacement) test, the nuclear density gauge, and the drive-cylinder method. Each measures in-place wet density and moisture content, from which dry density and relative compaction against the laboratory Proctor maximum are calculated." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .proc-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .proc-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .proc-fig .fig-axis{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .proc-fig .fig-curve{stroke:#B5502D;stroke-width:3;fill:none}
+.post-body .proc-fig .fig-zav{stroke:#009999;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.post-body .proc-fig .fig-guide{stroke:var(--ink-faint);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.post-body .proc-fig .fig-dot{fill:#B5502D}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Soil Compaction &amp; Proctor Test Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">🏗 Civil &middot; Geotechnical</span>
+    <h1>Soil Compaction &amp; Proctor Test Explained</h1>
+    <p class="hero-sub">“Compact to 95%” is the most repeated sentence in earthworks — and meaningless until you know 95% of what, at what moisture, tested how. The Proctor curve answers all three.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Geotechnical</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">Compaction squeezes <b>air</b> out of soil. The goal is higher <b>dry density</b>: more soil solids per cubic metre, less future settlement.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">Every soil has an <b>optimum moisture content (OMC)</b> where a given compactive effort reaches its <b>maximum dry density (MDD)</b>.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text"><b>Relative compaction</b> = field dry density ÷ MDD × 100%. Typical structural-fill specs: <b>90–95%</b> — always state Standard or Modified.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Too dry = won't pack. Too wet = <b>pumps under the roller</b>. Moisture control matters as much as roller passes.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What is soil compaction?</h2>
+    <p><b>Compaction</b> is the mechanical densification of soil by rolling, tamping or vibration, expelling air from the voids between particles. It increases shear strength and bearing capacity, reduces settlement and permeability, and makes fill behave like engineered material instead of loose spoil. It is not <b>consolidation</b>, which is the slow squeezing-out of water from saturated clay under sustained load — different mechanism, different timescale.</p>
+    <p>Almost everything built on fill depends on it: road subgrades, slab-on-grade support (see <a href="slab-on-grade-thickness-subgrade-support-explained">slab-on-grade thickness and subgrade support</a>), trench backfill, embankments and foundation pads. Poorly compacted fill is a classic cause of cracked slabs, settled pavements and broken buried services — damage that appears months after the roller has left. Earthwork quantities are covered in <a href="cut-fill-volume-average-end-area-method-explained">cut and fill volume by the average end area method</a>; compaction is what makes the placed fill stay at its design level.</p>
+
+    <svg class="proc-fig" viewBox="0 0 760 420" role="img" aria-label="Proctor compaction curve: dry density rises with moisture content to a peak at maximum dry density and optimum moisture content, then falls, staying below the zero air voids line">
+      <path class="fig-axis" d="M90 40 V350 H700"/>
+      <path class="fig-curve" d="M150 320 C260 300 320 170 400 130 C480 95 560 180 640 300"/>
+      <path class="fig-zav" d="M300 90 C450 130 580 210 680 320"/>
+      <path class="fig-guide" d="M400 130 V350 M90 130 H400"/>
+      <circle class="fig-dot" cx="400" cy="130" r="7"/>
+      <text x="415" y="118" font-size="16">MDD (peak)</text>
+      <text x="360" y="380" font-size="16">OMC</text>
+      <text x="520" y="150" font-size="14">zero air voids line</text>
+      <text x="180" y="300" font-size="14">dry of optimum</text>
+      <text x="520" y="300" font-size="14">wet of optimum</text>
+      <text x="300" y="408" font-size="15">Moisture content, w (%) →</text>
+      <text x="18" y="210" font-size="15" transform="rotate(-90 18 210)">Dry density, ρd →</text>
+    </svg>
+    <p class="fig-caption">The Proctor curve: dry density peaks at the optimum moisture content. The zero-air-voids line is a theoretical ceiling no compaction can cross.</p>
+
+    <h2><span class="h2-dot"></span>Dry density and moisture content</h2>
+    <p>Field soil contains solids, water and air. <b>Wet (bulk) density</b> weighs all three; <b>dry density</b> counts only the solids per unit volume, which is what compaction actually improves. They are linked by the <b>moisture content</b> w — mass of water divided by mass of dry solids:</p>
+    <div class="formula-box">
+      <div class="formula-row">Dry density: &nbsp;ρ<sub>d</sub> = ρ<sub>wet</sub> / (1 + w)</div>
+      <div class="formula-row">Moisture content: &nbsp;w = (mass of water) / (mass of dry solids)</div>
+      <div class="formula-row">Relative compaction: &nbsp;RC = ρ<sub>d, field</sub> / ρ<sub>d, max (lab)</sub> × 100%</div>
+    </div>
+    <p class="formula-note">Units: Mg/m³ is numerically equal to g/cm³ and t/m³, so a dry density of 1.90 Mg/m³ is also 1,900 kg/m³. Always compare dry with dry — comparing a field wet density against a lab dry maximum is a classic way to pass fill that should fail.</p>
+
+    <h2><span class="h2-dot"></span>The Proctor test and the compaction curve</h2>
+    <p>In the laboratory <b>Proctor test</b> (named after Ralph Proctor, 1933), a soil sample is compacted in a standard mould in layers, each layer receiving a set number of hammer blows. The test is repeated at several moisture contents — typically four or five points, dry to wet — and <b>dry density is plotted against moisture content</b>. The curve rises, peaks, then falls:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Dry of optimum:</b> particles are stiff and frictional; added water lubricates them so the same effort packs them tighter — dry density climbs.</span></li>
+      <li><span class="ck-mark">2</span><span><b>At optimum:</b> the peak gives the <b>maximum dry density (MDD)</b> and <b>optimum moisture content (OMC)</b> for that compactive effort.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Wet of optimum:</b> extra water now occupies volume that solids could fill, and pore water resists further densification — dry density falls and field fill starts to pump.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Zero air voids line:</b> the theoretical density if all air were expelled at each moisture content. The curve approaches it but can never cross it — a useful sanity check on lab results.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Standard vs Modified Proctor</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Item</th><th>Standard Proctor</th><th>Modified Proctor</th></tr></thead>
+        <tbody>
+          <tr><td>Standard</td><td>ASTM D698 / AASHTO T99</td><td>ASTM D1557 / AASHTO T180</td></tr>
+          <tr><td>Hammer mass / drop</td><td>2.5 kg / 305 mm</td><td>4.5 kg / 457 mm</td></tr>
+          <tr><td>Layers (typical mould)</td><td>3</td><td>5</td></tr>
+          <tr><td>Compactive energy (approx.)</td><td>~600 kJ/m³</td><td>~2,700 kJ/m³</td></tr>
+          <tr><td>Result for same soil</td><td>Lower MDD, higher OMC</td><td>Higher MDD, lower OMC</td></tr>
+          <tr><td>Typical use</td><td>General fill, embankments, backfill</td><td>Pavements, airfields, heavily loaded subgrades</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>More energy packs the soil denser and shifts the optimum drier. The practical consequence: <b>95% of Modified is significantly harder to achieve than 95% of Standard</b>. A specification that says only “95% compaction” without naming the test is ambiguous — check the geotechnical report. Other national variants exist (e.g. BS 1377 in the UK); values are typical, and the specified standard governs.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: does this fill pass?</h2>
+    <div class="formula-box">
+      <div class="formula-row">Lab Proctor (Standard): MDD = 1.90 Mg/m³ at OMC = 12%</div>
+      <div class="formula-row">Specification: RC ≥ 95%, moisture within OMC ± 2% (10–14%)</div>
+      <div class="formula-row">Field test: wet density ρ<sub>wet</sub> = 2.05 Mg/m³, moisture w = 12%</div>
+      <div class="formula-row">Field dry density: ρ<sub>d</sub> = 2.05 / (1 + 0.12) = 2.05 / 1.12 = <b>1.83 Mg/m³</b></div>
+      <div class="formula-row">Relative compaction: RC = 1.83 / 1.90 × 100% = <b>96.3%</b> → <b>PASS</b> (≥ 95%, moisture at optimum)</div>
+    </div>
+    <p class="formula-note">Water adjustment check: if the same fill arrived at 9% moisture and must reach 12%, each 1,000 kg of dry solids needs (0.12 − 0.09) × 1,000 = 30 kg ≈ 30 litres of added water, mixed through — not just sprayed on the surface. Conversely, fill wet of optimum must be aerated (discing, turning, drying time) before rolling; more passes on pumping fill make it worse.</p>
+
+    <h2><span class="h2-dot"></span>Field compaction: lifts, rollers and testing</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Soil / situation</th><th>Typical plant</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Clay / cohesive fill</td><td>Sheepsfoot / padfoot roller</td><td>Kneading action; feet should “walk out” as density builds</td></tr>
+          <tr><td>Sand / gravel (granular)</td><td>Smooth-drum vibratory roller</td><td>Vibration rearranges particles; moisture less critical but still helps</td></tr>
+          <tr><td>Mixed soils, road base</td><td>Pneumatic-tyred roller</td><td>Kneading + sealing surface; good for finishing</td></tr>
+          <tr><td>Trenches, around pipes, tight areas</td><td>Plate compactor / rammer (jumping jack)</td><td>Thin lifts; protect buried services from heavy plant</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Lift thickness:</b> compact in layers — typically about <b>150–200 mm compacted</b> per lift for fill (typical range; specification and plant govern). A roller cannot densify the bottom of a 600 mm lift; the surface looks hard while the lower half stays loose.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Moisture first:</b> condition moisture to near OMC before rolling. Counting passes on dry or saturated fill wastes plant hours.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Field density tests:</b> sand cone (sand replacement), nuclear density gauge, or drive cylinder — each gives in-place wet density and moisture, converted to dry density and RC as in the example.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Test frequency and location:</b> per the specification (e.g. per lift, per area/volume, random locations) — and failed areas are reworked and retested, not averaged away.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Oversize particles:</b> gravel larger than the mould allows is scalped in the lab, so a correction is applied when comparing field density — the lab report should state it.</span></li>
+    </ul>
+    <p>Compaction quality feeds directly into foundation performance: bearing checks such as <a href="soil-bearing-capacity-footing-sizing">soil bearing capacity and footing sizing</a> assume the founding stratum or engineered fill actually has the density the design relied on. Where fill cannot be made reliable, deep foundations bypass it — see <a href="pile-foundation-types-explained">pile foundation types explained</a>. Trench backfill compaction also interacts with excavation safety in <a href="trench-safe-slope-osha-soil-type-explained">trench safe slope and soil type explained</a>.</p>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>“95%” with no test named</b> — Standard vs Modified changes the target density materially.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Comparing wet density to dry MDD</b> — inflates the result and passes loose fill.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Rolling dry fill harder</b> instead of adding and mixing water to reach the moisture window.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Thick lifts</b> — dense crust over loose fill; settlement arrives later under the slab.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Wrong Proctor for the material</b> — using an old curve after the borrow source or soil type changed.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Compacting frozen, organic or debris-laden fill</b> — no roller fixes unsuitable material.</span></li>
+      <li><span class="ck-mark">7</span><span><b>Testing only where it looks good</b> — edges, trench sides and around structures are where density fails first.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is the Proctor test?</summary><p>Soil is compacted in a standard mould at several moisture contents with standard hammer energy; dry density vs moisture peaks at the maximum dry density (MDD) and optimum moisture content (OMC).</p></details>
+    <details class="faq"><summary>What is relative compaction?</summary><p>Field dry density ÷ lab MDD × 100%. Example above: 1.83 ÷ 1.90 = 96.3%, passing a typical 95% specification.</p></details>
+    <details class="faq"><summary>Standard or Modified Proctor?</summary><p>Modified uses about 4.5× the energy (~2,700 vs ~600 kJ/m³), giving higher MDD at lower OMC. 95% Modified is the tougher target — the spec must say which.</p></details>
+    <details class="faq"><summary>Why does moisture matter so much?</summary><p>Water lubricates particles up to the optimum; beyond it, water displaces solids and fill pumps. Specs typically allow OMC ± 2%.</p></details>
+    <details class="faq"><summary>What percentage is normally specified?</summary><p>Typically 90–95% for structural fill, subgrade and backfill under slabs/pavements; lower for landscaping. The geotechnical report and specification govern.</p></details>
+    <details class="faq"><summary>How is field compaction tested?</summary><p>Sand cone, nuclear gauge or drive cylinder measure in-place wet density and moisture; dry density and relative compaction follow from the formulas above.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Compaction expels air to raise dry density — strength up, settlement down.</span></li>
+      <li><span class="tk-check">✓</span><span>The Proctor curve peaks at MDD and OMC; field work targets that moisture window.</span></li>
+      <li><span class="tk-check">✓</span><span>Relative compaction = field dry density ÷ MDD; always name Standard or Modified.</span></li>
+      <li><span class="tk-check">✓</span><span>Thin lifts, right roller for the soil, moisture conditioned before rolling.</span></li>
+      <li><span class="tk-check">✓</span><span>Verify with field density tests — including edges and trenches, not just easy spots.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Soil%20Compaction%20%26%20Proctor%20Test%20Explained%20%E2%80%94%20MDD%2C%20OMC%2C%20and%20relative%20compaction.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsoil-compaction-proctor-test-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsoil-compaction-proctor-test-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Soil%20Compaction%20%26%20Proctor%20Test%20Explained&text=Dry%20density%20vs%20moisture%2C%20Standard%20vs%20Modified%20Proctor%2C%20and%20a%20relative-compaction%20worked%20example.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsoil-compaction-proctor-test-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Soil%20Compaction%20%26%20Proctor%20Test%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ASoil%20Compaction%20%26%20Proctor%20Test%20Explained%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsoil-compaction-proctor-test-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="soil-bearing-capacity-footing-sizing">Soil Bearing Capacity &amp; Footing Sizing</a></li><li><a href="slab-on-grade-thickness-subgrade-support-explained">Slab-on-Grade Thickness &amp; Subgrade Support Explained</a></li><li><a href="cut-fill-volume-average-end-area-method-explained">Cut &amp; Fill Volume: Average End Area Method Explained</a></li><li><a href="pile-foundation-types-explained">Pile Foundation Types Explained</a></li><li><a href="../civil/cut-fill-volume">Cut &amp; Fill Volume Calculator</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="soil-bearing-capacity-footing-sizing">Read: Soil Bearing Capacity &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
