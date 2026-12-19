@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distillation Column Explained | Engineerz CorneR</title>
+<meta name="description" content="How a distillation column separates by boiling point: trays vs packing, reflux, reboiler, relative volatility, Fenske stages, and a worked balance.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/distillation-column-explained">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Distillation Column Explained: Trays, Reflux, Reboiler and Stages">
+<meta property="og:description" content="Boil, condense, repeat: how a column turns one mixed feed into a light distillate and a heavy bottoms — and why reflux ratio is the operator's main handle.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/distillation-column-explained">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Distillation Column Explained: Trays, Reflux and Stages">
+<meta name="twitter:description" content="Trays vs packing, reflux ratio, relative volatility, Fenske minimum stages, flooding and weeping — with a worked material balance.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Distillation Column Explained: Trays, Reflux, Reboiler and Stages", "item": "https://www.engineerzcorner.com/posts/distillation-column-explained" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Distillation Column Explained: Trays, Reflux, Reboiler and Stages",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+  "description": "How a distillation column separates components by volatility: rectifying and stripping sections, trays vs packing, reflux ratio, reboiler and condenser duties, relative volatility, Fenske minimum stages, flooding and weeping, and a worked material balance.",
+  "url": "https://www.engineerzcorner.com/posts/distillation-column-explained",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/distillation-column-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does a distillation column work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It separates components by volatility. The reboiler boils liquid at the bottom so vapour rises; the condenser liquefies vapour at the top and part is returned as reflux so liquid flows down. On every tray or packing stage the rising vapour and falling liquid contact, the vapour leaves richer in the light (low-boiling) component and the liquid richer in the heavy one, so light product leaves the top and heavy product the bottom." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is reflux ratio and why does it matter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Reflux ratio R is the liquid returned to the column divided by the distillate drawn off, R = L/D. Higher reflux gives purer distillate with fewer stages but costs more reboiler and condenser duty and needs a larger column diameter for the extra vapour traffic. It is the main operating handle for trading energy against separation." }
+    },
+    {
+      "@type": "Question",
+      "name": "Trays or packing — which is better?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Neither universally. Trays (sieve, valve, bubble-cap) are robust, handle fouling and wide turndown, and are easy to inspect. Packing (random or structured) gives lower pressure drop per stage — important under vacuum — and often higher capacity in the same diameter, but is more sensitive to fouling, maldistribution and foaming. The service decides." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is relative volatility?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Relative volatility alpha is the ratio of the two components' tendencies to be in the vapour, alpha = (y1/x1)/(y2/x2), approximately the ratio of vapour pressures for ideal mixtures. The larger alpha, the easier the separation and the fewer stages needed. As alpha approaches 1 the separation becomes very hard, and at an azeotrope alpha equals 1 and ordinary distillation cannot cross that composition." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are flooding and weeping?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Flooding is too much vapour/liquid traffic: liquid cannot flow down, hold-up builds, pressure drop spikes and separation collapses. Weeping (or dumping) is the opposite — vapour rate too low to hold liquid on the tray, so liquid leaks through the holes and stages are bypassed. A column must operate between these hydraulic limits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is distillation so energy-hungry?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because separation is bought by repeatedly vaporising and condensing material: with a reflux ratio of 3, roughly four moles are boiled in the reboiler for every mole of distillate. Heat integration, feed preheat, vapour recompression and choosing the right pressure reduce the bill, but the latent-heat traffic is inherent to the method." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .dst-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .dst-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .dst-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .dst-fig .fig-vessel{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.post-body .dst-fig .fig-vap{stroke:#B5502D;stroke-width:2.4;fill:none}
+.post-body .dst-fig .fig-liq{stroke:#009999;stroke-width:2.4;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Distillation Column Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">⚗ Process &middot; Separation</span>
+    <h1>Distillation Column Explained: Trays, Reflux, Reboiler and Stages</h1>
+    <p class="hero-sub">Boil at the bottom, condense at the top, and let vapour and liquid argue their way past each other on every stage. That simple loop separates crude oil, air, alcohol and most of the chemical industry.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Process</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">Separation comes from <b>volatility difference</b>: vapour leaving any stage is richer in the light component than the liquid it left.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Reflux ratio R = L/D</b> is the main handle — more reflux, purer product, bigger energy bill.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Stages are <b>trays or packing</b>; the column must run between <b>weeping</b> (too little vapour) and <b>flooding</b> (too much).</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Relative volatility near 1 — or an <b>azeotrope</b> — makes ordinary distillation hard or impossible.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>The idea: one boil is not enough</h2>
+    <p>Heat a mixture of a light (low-boiling) and a heavy (high-boiling) component and the vapour above it is richer in the light one than the liquid — but only somewhat. Condense that vapour and boil it again, and it gets richer still. A <b>distillation column</b> stacks dozens of these boil&ndash;condense steps (called <b>stages</b> or <b>theoretical plates</b>) in one vertical vessel, so a single feed can leave as a light <b>distillate</b> at the top and a heavy <b>bottoms</b> at the base, each far purer than one boiling could ever give.</p>
+    <p>Two heat exchangers drive the whole machine. The <b>reboiler</b> at the bottom boils liquid to make vapour that rises through the column. The <b>condenser</b> at the top liquefies the overhead vapour; part is drawn off as distillate and the rest is returned as <b>reflux</b>, flowing down. On every stage the rising vapour and falling liquid meet: light component preferentially evaporates into the vapour, heavy component preferentially condenses into the liquid. Temperature falls steadily from bottom to top, mirroring the composition change — which is why a column's temperature profile is such a useful diagnostic. If you can read the vessel on a drawing, as in <a href="how-to-read-a-full-pid-worked-walkthrough">how to read a full P&amp;ID</a>, you can usually spot the column, its reboiler, condenser and reflux drum at a glance.</p>
+
+    <svg class="dst-fig" viewBox="0 0 760 440" role="img" aria-label="Distillation column schematic: feed enters the middle, vapour rises through trays to a condenser and reflux drum at the top, distillate leaves, reflux returns, liquid flows down to a reboiler at the bottom and bottoms leave">
+      <defs>
+        <marker id="ahV" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#B5502D"/></marker>
+        <marker id="ahL" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#009999"/></marker>
+      </defs>
+      <rect class="fig-vessel" x="300" y="60" width="120" height="320" rx="55"/>
+      <path class="fig-line" d="M312 120 H408 M312 160 H408 M312 200 H408 M312 240 H408 M312 280 H408 M312 320 H408"/>
+      <path class="fig-vap" d="M345 360 V85" marker-end="url(#ahV)"/>
+      <path class="fig-liq" d="M380 85 V360" marker-end="url(#ahL)"/>
+      <text x="360" y="45" text-anchor="middle" font-size="12" font-weight="700">COLUMN</text>
+      <text x="330" y="225" text-anchor="middle" font-size="10">vapour</text>
+      <text x="398" y="225" text-anchor="middle" font-size="10">liquid</text>
+      <path class="fig-line" d="M150 220 H300" marker-end="url(#ahL)"/>
+      <text x="120" y="215" text-anchor="middle" font-size="12" font-weight="700">FEED</text>
+      <text x="120" y="233" text-anchor="middle" font-size="10">mixed</text>
+      <path class="fig-vap" d="M420 85 H540 V120" marker-end="url(#ahV)"/>
+      <rect class="fig-vessel" x="500" y="120" width="110" height="46" rx="8"/>
+      <text x="555" y="140" text-anchor="middle" font-size="11" font-weight="700">CONDENSER</text>
+      <text x="555" y="156" text-anchor="middle" font-size="10">+ reflux drum</text>
+      <path class="fig-liq" d="M540 166 V205 H430" marker-end="url(#ahL)"/>
+      <text x="500" y="198" text-anchor="middle" font-size="11">reflux L</text>
+      <path class="fig-liq" d="M610 143 H700" marker-end="url(#ahL)"/>
+      <text x="655" y="132" text-anchor="middle" font-size="12" font-weight="700">DISTILLATE D</text>
+      <text x="655" y="160" text-anchor="middle" font-size="10">light product</text>
+      <path class="fig-line" d="M420 355 H500 V320" marker-end="url(#ahV)"/>
+      <rect class="fig-vessel" x="460" y="275" width="110" height="46" rx="8"/>
+      <text x="515" y="295" text-anchor="middle" font-size="11" font-weight="700">REBOILER</text>
+      <text x="515" y="311" text-anchor="middle" font-size="10">boil-up vapour</text>
+      <path class="fig-liq" d="M360 380 V415 H560" marker-end="url(#ahL)"/>
+      <text x="600" y="412" text-anchor="middle" font-size="12" font-weight="700">BOTTOMS B</text>
+      <text x="600" y="428" text-anchor="middle" font-size="10">heavy product</text>
+      <text x="255" y="140" text-anchor="middle" font-size="11">rectifying</text>
+      <text x="255" y="156" text-anchor="middle" font-size="11">section</text>
+      <text x="255" y="300" text-anchor="middle" font-size="11">stripping</text>
+      <text x="255" y="316" text-anchor="middle" font-size="11">section</text>
+    </svg>
+    <p class="fig-caption">Feed enters mid-column. Above the feed, the rectifying section enriches vapour in the light component; below it, the stripping section strips light component out of the descending liquid.</p>
+
+    <h2><span class="h2-dot"></span>Rectifying and stripping sections</h2>
+    <p>The feed tray divides the column in two. Above it, the <b>rectifying section</b> washes heavy component out of the rising vapour with reflux, sharpening the distillate purity. Below it, the <b>stripping section</b> uses rising vapour to strip dissolved light component out of the liquid heading for the bottoms, improving recovery. A column with only a rectifying section is a rectifier; only stripping, a stripper (common for removing light gases or solvents from a liquid). Feed location matters: feed should enter where the column composition roughly matches the feed, otherwise stages are wasted remixing — one of the classic design errors.</p>
+    <p>Pressure is a design choice, not a given. Higher pressure raises boiling temperatures (more expensive heating, sometimes cheaper condensation and smaller vapour volume); <b>vacuum</b> lowers temperatures for heat-sensitive materials — crude-oil vacuum distillation and many fine-chemical separations — at the cost of huge vapour volumes and a premium on low pressure drop. Relief protection for the column follows the same logic as any vessel; see <a href="relief-valve-sizing-api520-explained">relief valve sizing (API 520)</a>.</p>
+
+    <h2><span class="h2-dot"></span>Trays vs packing</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <tr><th></th><th>Trays</th><th>Packing</th></tr>
+        <tr><td><b>How contact happens</b></td><td>Vapour bubbles through liquid held on perforated plates (sieve, valve or bubble-cap trays); liquid flows across and down a downcomer</td><td>Liquid films over a bed of random pieces (rings, saddles) or structured corrugated sheets; vapour rises through the voids</td></tr>
+        <tr><td><b>Pressure drop</b></td><td>Higher per stage</td><td>Lower per stage — favoured for vacuum service</td></tr>
+        <tr><td><b>Capacity</b></td><td>Good; well understood hydraulics</td><td>Often higher capacity in the same diameter</td></tr>
+        <tr><td><b>Fouling / solids</b></td><td>More tolerant; trays can be inspected and cleaned</td><td>Plugs and fouls more easily; structured packing is delicate</td></tr>
+        <tr><td><b>Turndown</b></td><td>Valve trays handle wide rate ranges</td><td>Needs good liquid distribution at low rates or efficiency falls</td></tr>
+        <tr><td><b>Typical use</b></td><td>Refinery fractionators, fouling or high-liquid-rate services</td><td>Vacuum columns, corrosive services (plastic/ceramic), revamps for capacity</td></tr>
+      </table>
+    </div>
+    <p>Efficiency is never 100%: a real tray achieves only a fraction of a theoretical stage (overall tray efficiency often in the 50&ndash;80% range, service-dependent), and packing is rated by <b>HETP</b> — height equivalent to a theoretical plate. Design therefore needs more real trays, or more packing height, than the theoretical stage count from equilibrium calculations.</p>
+
+    <h2><span class="h2-dot"></span>Relative volatility: how hard is the split?</h2>
+    <p>One number summarises the difficulty: <b>relative volatility</b> &alpha; = (y<sub>1</sub>/x<sub>1</sub>) / (y<sub>2</sub>/x<sub>2</sub>), roughly the ratio of vapour pressures for ideal mixtures. If &alpha; is large (say above 2), each stage enriches a lot and the column is short. As &alpha; approaches 1 — close-boiling components like propylene/propane — stages and reflux explode, and columns become very tall and energy-hungry. At an <b>azeotrope</b> (ethanol&ndash;water at about 95.6% ethanol is the famous case) &alpha; = 1 exactly and ordinary distillation cannot cross that composition at all; you need pressure-swing, extractive or azeotropic distillation, membranes or adsorption instead.</p>
+    <p>The minimum stage count, at total reflux, comes from the <b>Fenske equation</b>: N<sub>min</sub> = log[(x<sub>D</sub>/(1&minus;x<sub>D</sub>)) &middot; ((1&minus;x<sub>B</sub>)/x<sub>B</sub>)] / log &alpha;. Real columns at finite reflux need appreciably more — a common rule of thumb is roughly 1.5&ndash;2&times; N<sub>min</sub> at an economic reflux around 1.1&ndash;1.5&times; the minimum reflux. These are screening tools; final design uses rigorous simulation with real thermodynamics.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: benzene&ndash;toluene balance</h2>
+    <p>Feed F = 100 kmol/h at 40 mol% benzene (z = 0.40). Target distillate x<sub>D</sub> = 0.95 benzene, bottoms x<sub>B</sub> = 0.05. Relative volatility &alpha; &asymp; 2.4 (typical for benzene&ndash;toluene near atmospheric pressure).</p>
+    <div class="formula-box">
+      <div class="formula-row">Distillate: D = F(z &minus; x<sub>B</sub>)/(x<sub>D</sub> &minus; x<sub>B</sub>) = 100(0.40 &minus; 0.05)/(0.95 &minus; 0.05) = <b>38.9 kmol/h</b></div>
+      <div class="formula-row">Bottoms: B = F &minus; D = 100 &minus; 38.9 = <b>61.1 kmol/h</b></div>
+      <div class="formula-row">Fenske: N<sub>min</sub> = log[(0.95/0.05)(0.95/0.05)] / log(2.4) = log(361)/log(2.4) &asymp; <b>6.7 stages</b> at total reflux</div>
+      <div class="formula-row">At reflux ratio R = L/D = 3: reflux L = 3 &times; 38.9 = <b>116.7 kmol/h</b></div>
+      <div class="formula-row">Vapour traffic (rectifying): V = L + D = <b>155.6 kmol/h</b> — 4&times; the distillate rate</div>
+      <div class="formula-row">Condenser duty &asymp; V &times; &lambda; &asymp; 155.6 kmol/h &times; 30 MJ/kmol &asymp; 4,670 MJ/h &asymp; <b>1.3 MW</b> (latent heat &lambda; illustrative)</div>
+    </div>
+    <div class="formula-note">Illustrative screening arithmetic. Note the lesson in the last lines: at R = 3 you boil and condense about four moles for every mole of product — that is why distillation dominates plant energy bills, and why reflux is never raised casually. Condenser/reboiler sizing then follows heat-exchanger logic such as <a href="lmtd-heat-exchanger-explained">LMTD heat exchanger sizing</a> or our <a href="../process/heat-exchanger-lmtd-sizing">LMTD calculator</a>.</div>
+
+    <h2><span class="h2-dot"></span>Hydraulics: flooding, weeping, entrainment</h2>
+    <p>A column is also a hydraulic machine with hard limits. Push vapour and liquid rates too high and liquid can no longer flow down against the vapour: hold-up rises, pressure drop climbs steeply, liquid is carried upward (<b>entrainment</b>) and the column <b>floods</b> — separation collapses and product goes off-spec. Run too low and vapour cannot support the liquid on the trays: it leaks through the holes (<b>weeping</b>, or dumping at the extreme) and stages are bypassed. Foaming, fouling and damaged internals narrow the window further. Column diameter is set mainly by vapour traffic at flooding margin; height by stage count and tray spacing (or packing height). Differential pressure across the column is the operator's early-warning gauge for approaching flood.</p>
+    <p>Control is usually built around pressure (condenser/reflux drum), reflux flow, distillate and bottoms levels, and a sensitive tray temperature that proxies composition. The valves doing that work are covered in <a href="control-valve-components-explained">control valve components</a>; pumps returning reflux and bottoms must still respect <a href="npsh-available-explained">NPSH available</a>, especially with hot, near-boiling liquids.</p>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Feeding at the wrong tray,</b> so feed composition mismatches the column profile and stages are wasted.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Cranking reflux to fix purity</b> without checking flooding margin and reboiler/condenser duty — energy and hydraulics both bite.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Ignoring the azeotrope</b> or assuming constant &alpha; for non-ideal mixtures; equilibrium data governs.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Counting theoretical stages as real trays,</b> forgetting tray efficiency / HETP and disengaging space.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Poor liquid distribution</b> over packing, or damaged/fouled internals — the column underperforms its simulation.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Forgetting start-up and total-reflux operation:</b> a column must line out composition and temperature profile before products meet spec.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>How does a distillation column work?</summary><p>Reboiler vapour rises, reflux liquid falls, and on every stage light component moves into the vapour and heavy into the liquid — so distillate leaves the top and bottoms the base, each far purer than the feed.</p></details>
+    <details class="faq"><summary>What is reflux ratio?</summary><p>R = L/D, liquid returned divided by distillate drawn. Higher R means purer product with fewer stages, but more duty and more vapour traffic. It is the main energy-versus-separation handle.</p></details>
+    <details class="faq"><summary>Trays or packing?</summary><p>Trays are robust and fouling-tolerant; packing gives lower pressure drop (vital under vacuum) and often more capacity per diameter, but hates fouling and poor distribution. Service decides.</p></details>
+    <details class="faq"><summary>What is relative volatility?</summary><p>&alpha; measures how much more readily the light component enters the vapour. Large &alpha;, easy split; &alpha; near 1, many stages and high reflux; &alpha; = 1 at an azeotrope, ordinary distillation stops.</p></details>
+    <details class="faq"><summary>What are flooding and weeping?</summary><p>Flooding: traffic too high, liquid can't descend, separation collapses. Weeping: vapour too low, liquid leaks through tray holes and stages are bypassed. Operate between the limits.</p></details>
+    <details class="faq"><summary>Why so energy-hungry?</summary><p>At R = 3 roughly four moles are boiled per mole of distillate. Latent-heat traffic is inherent; heat integration and pressure choice only soften it.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>A column stacks boil&ndash;condense stages: vapour up, reflux down, light product overhead, heavy product at the base.</span></li>
+      <li><span class="tk-check">✓</span><span>Rectifying section purifies the distillate; stripping section recovers light component from the bottoms; feed enters where compositions match.</span></li>
+      <li><span class="tk-check">✓</span><span>Relative volatility sets difficulty; Fenske gives minimum stages, real columns need more at finite reflux.</span></li>
+      <li><span class="tk-check">✓</span><span>Reflux ratio trades purity and stages against reboiler/condenser duty — at R = 3, vapour traffic is ~4&times; distillate.</span></li>
+      <li><span class="tk-check">✓</span><span>Stay between weeping and flooding; watch column differential pressure as the early warning.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Distillation%20Column%20Explained%20%E2%80%94%20trays%20vs%20packing%2C%20reflux%20ratio%2C%20relative%20volatility%20and%20Fenske%20stages.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdistillation-column-explained" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdistillation-column-explained" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Distillation%20Column%20Explained%3A%20Trays%2C%20Reflux%20and%20Stages&text=Trays%20vs%20packing%2C%20reflux%20ratio%2C%20flooding%20and%20weeping%2C%20with%20a%20worked%20balance.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdistillation-column-explained" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Distillation%20Column%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ADistillation%20Column%20Explained%3A%20Trays%2C%20Reflux%2C%20Reboiler%20and%20Stages%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fdistillation-column-explained">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="lmtd-heat-exchanger-explained">LMTD Heat Exchanger Sizing Explained</a></li><li><a href="how-to-read-a-full-pid-worked-walkthrough">How to Read a Full P&amp;ID: Worked Walkthrough</a></li><li><a href="relief-valve-sizing-api520-explained">Relief Valve Sizing (API 520) Explained</a></li><li><a href="control-valve-components-explained">Control Valve Components Explained</a></li><li><a href="npsh-available-explained">NPSH Available Explained</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="lmtd-heat-exchanger-explained">Read: LMTD Heat Exchanger &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
