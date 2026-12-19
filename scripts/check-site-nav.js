@@ -37,6 +37,7 @@ const CANONICAL_LINKS = [
   ["study-abroad/", "Study Abroad"],
   ["interview/", "Interview Prep"],
   ["calculators", "Calculators"],
+  ["formulas", "Formulas"],
 ];
 
 const SKIP_DIRS = new Set(["assets", "scripts", ".git", ".github", "node_modules"]);
@@ -69,6 +70,7 @@ function prefixFor(depth) {
 function currentSlugFor(relPath) {
   if (relPath === "index.html") return "";
   if (relPath === "calculators.html") return "calculators";
+  if (relPath === "formulas.html") return "formulas";
   const top = relPath.split("/")[0];
   const match = CANONICAL_LINKS.find(([slug]) => slug === top + "/");
   return match ? match[0] : null; // null = none should be marked current
