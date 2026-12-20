@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flare System Explained: Knock-Out Drum, Seal, Pilot and Radiation | Engineerz CorneR</title>
+<meta name="description" content="Flare system explained: relief header, knock-out drum, liquid and molecular seals, pilots, purge gas, smokeless assist, radiation and a worked sizing example.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/flare-system-explained-knockout-drum-seal-pilot">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Flare System Explained: Knock-Out Drum, Seal, Pilot and Radiation">
+<meta property="og:description" content="How a flare system works: PSVs and flare header, knock-out drum, liquid/molecular/velocity seals, stack and tip, pilots, purge gas, steam/air assist, elevated vs ground flares, radiation and common mistakes.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/flare-system-explained-knockout-drum-seal-pilot">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flare System Explained: Knock-Out Drum, Seal, Pilot and Radiation">
+<meta name="twitter:description" content="Relief header, knock-out drum, seals, pilots, purge gas, smokeless assist, radiation, noise and common flare mistakes, with a worked example.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Flare System Explained", "item": "https://www.engineerzcorner.com/posts/flare-system-explained-knockout-drum-seal-pilot" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Flare System Explained: Knock-Out Drum, Seal, Pilot and Radiation",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "description": "How a flare system works: relief sources and PSVs, flare header and sub-headers, knock-out drum liquid separation, liquid, molecular and velocity seals against air ingress, stack, flare tip, pilots, ignition and purge gas, steam and air assist for smokeless burning, elevated versus ground flares, thermal radiation and noise, common mistakes, and a Souders-Brown worked example.",
+  "url": "https://www.engineerzcorner.com/posts/flare-system-explained-knockout-drum-seal-pilot",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/flare-system-explained-knockout-drum-seal-pilot" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a flare system?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A flare system collects gas that must be disposed of safely — from pressure safety valves, blowdown, start-up, shutdown and process upsets — through a flare header, removes liquid in a knock-out drum, passes the gas through a seal that keeps air out, and burns it at the flare tip, where continuously lit pilots ignite it. Burning converts flammable and toxic gas mainly to carbon dioxide and water vapour instead of releasing it raw to atmosphere." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the knock-out drum do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The flare knock-out (KO) drum is a separator vessel that drops liquid out of the relief gas before the stack. Gas slows down in the drum so droplets settle by gravity, often helped by an inlet device or demister. Liquid collected in the bottom is pumped or drained back to process or slops. It matters because liquid carried to the tip can fall as burning rain, damage the tip, cause smoking and create a fire hazard at grade." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a flare need a seal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Between relief events the flare header contains little or no outward flow, so air can diffuse or be drawn down the stack into the header. Air mixed with hydrocarbon gas can form an explosive mixture inside the system and allow flame flashback. A liquid seal, molecular seal or velocity seal blocks or restricts that air ingress while still letting relief gas pass out. A small continuous purge gas flow supports the seal by keeping a positive outward movement." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is flare purge gas?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Purge gas is a small continuous flow of fuel gas or inert gas, usually nitrogen, fed into the flare header or stack base. It keeps air out of the system, maintains a positive pressure so the seal stays effective, and sweeps any leaking hydrocarbon toward the tip. Too little purge risks air ingress and internal explosion; too much wastes gas and adds to continuous flaring emissions." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an elevated flare and a ground flare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An elevated flare burns gas at the top of a tall stack, so radiation and dispersion are handled by height and distance; it suits very large emergency relief rates. A ground flare burns gas in burners at or near grade inside a refractory-lined enclosure or behind a fence, hiding the flame and reducing light and noise, but it needs a large plot area and is limited in capacity. Many plants use both: ground flare for routine gas, elevated flare for emergencies." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there a sterile area around a flare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A burning flare radiates intense heat. During a large relief the thermal radiation at ground level can injure people and damage equipment, so the area around the stack base is kept clear of buildings, regular work areas and vulnerable equipment — the sterile or exclusion area. Its size comes from radiation calculations for the design relief case, allowing for flame tilt in wind, following guidance such as API 521." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .fl-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .fl-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .fl-fig .fig-vessel{fill:#9aa3ab;opacity:.35;stroke:var(--ink);stroke-width:2}
+.post-body .fl-fig .fig-liquid{fill:#009999;opacity:.55}
+.post-body .fl-fig .fig-flame{fill:#C1662B;opacity:.9}
+.post-body .fl-fig .fig-pipe{stroke:#009999;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.post-body .fl-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .fl-fig .fig-ground{stroke:var(--ink);stroke-width:3;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Flare System Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">⚗ Process &middot; Relief &amp; Flaring</span>
+    <h1>Flare System Explained: Knock-Out Drum, Seal, Pilot and Radiation</h1>
+    <p class="hero-sub">The flare is the plant's safety exhaust: it takes gas that cannot stay, cannot be stored and cannot be vented raw — and burns it safely, even on the worst day the plant can have.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Relief &amp; Flaring</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">A flare <b>safely burns</b> relief, blowdown and upset gas instead of venting flammable or toxic gas raw to atmosphere.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text">The <b>knock-out drum</b> drops liquid out before the stack — liquid at the tip means burning rain and a damaged flare.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text"><b>Seals + purge gas</b> keep air out of the header between events, preventing an explosive mixture and flashback.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Stack height and the <b>sterile area</b> are set by thermal radiation at the design relief rate, not by appearance.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>Why a plant needs a flare</h2>
+    <p>A <b>flare system</b> is the safe disposal route for gas that has nowhere else to go. In normal operation a refinery, gas plant or chemical unit keeps its hydrocarbons inside pipes and vessels. But several situations force gas out: a <b>pressure safety valve (PSV)</b> lifting on overpressure, an emergency <b>blowdown</b> depressuring equipment to the flare, <b>start-up and shutdown</b> when units are lined up, purged and brought on-spec, and <b>process upsets</b> — a compressor trip, a cooling failure, a blocked outlet — where gas generation continues while its normal destination is unavailable.</p>
+    <p>Releasing that gas unburned is not an option. Hydrocarbon gas can form a flammable cloud at grade; gases such as hydrogen sulfide are toxic at low concentrations. So the flare collects the gas, strips out liquid, and <b>burns it at height</b>, converting it mainly to carbon dioxide and water vapour with the heat and remaining products dispersed above the plant. Flaring is therefore a safety and environmental system at once: it must work instantly, at full rate, on the worst credible day — and quietly, with minimum gas burned, on every ordinary day. That tension between emergency capacity and everyday efficiency drives most of its design.</p>
+
+    <svg class="fl-fig" viewBox="0 0 760 400" role="img" aria-label="Flare system flow: pressure safety valve on a vessel relieves into the flare header, gas passes through the knock-out drum where liquid collects, then through a liquid seal drum, up the flare stack to the flare tip with flame and pilot">
+      <rect class="fig-vessel" x="35" y="255" width="72" height="80" rx="10"/>
+      <path class="fig-pipe" d="M71 255 V185 H252"/>
+      <path class="fig-line" d="M56 228 L71 212 L86 228 L71 244 Z"/>
+      <rect class="fig-vessel" x="252" y="150" width="88" height="185" rx="14"/>
+      <rect class="fig-liquid" x="254" y="292" width="84" height="41"/>
+      <path class="fig-line" d="M258 178 H334"/>
+      <path class="fig-pipe" d="M296 150 V112 H448 V300"/>
+      <rect class="fig-vessel" x="418" y="242" width="92" height="93" rx="12"/>
+      <rect class="fig-liquid" x="420" y="292" width="88" height="41"/>
+      <path class="fig-pipe" d="M482 242 V210 H557 V92"/>
+      <path class="fig-line" d="M538 92 H576 L570 70 H544 Z"/>
+      <path class="fig-flame" d="M557 12 C578 34 580 52 557 70 C534 52 536 34 557 12 Z"/>
+      <path class="fig-line" d="M530 335 L557 120 L584 335"/>
+      <path class="fig-ground" d="M20 335 H730"/>
+      <text x="71" y="165" text-anchor="middle" font-size="12">PSV</text>
+      <text x="71" y="362" text-anchor="middle" font-size="12">vessel</text>
+      <text x="165" y="168" text-anchor="middle" font-size="12">flare header</text>
+      <text x="296" y="215" text-anchor="middle" font-size="12">knock-out</text>
+      <text x="296" y="232" text-anchor="middle" font-size="12">drum</text>
+      <text x="296" y="316" text-anchor="middle" font-size="11">liquid</text>
+      <text x="464" y="362" text-anchor="middle" font-size="12">liquid seal</text>
+      <text x="620" y="215" text-anchor="middle" font-size="12">stack</text>
+      <text x="632" y="82" text-anchor="middle" font-size="12">flare tip</text>
+      <text x="632" y="112" text-anchor="middle" font-size="12">pilot</text>
+      <text x="632" y="42" text-anchor="middle" font-size="12">flame</text>
+    </svg>
+    <p class="fig-caption">Flare system walk: PSV → flare header → knock-out drum (liquid out) → seal (air kept out) → stack → tip, pilots and flame.</p>
+
+    <h2><span class="h2-dot"></span>Walking the system: source to flame</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Relief sources</b> — PSVs on vessels, columns and exchangers; blowdown valves; vents from start-up, shutdown and maintenance. Each source is sized for its own scenarios first — see <a href="relief-valve-sizing-api520-explained">relief valve sizing (API 520)</a> and <a href="psv-types-conventional-bellows-pilot-operated-compared">PSV types compared</a>.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Sub-headers and flare header</b> — the collecting pipework. Sub-headers gather nearby sources; the main header carries the combined flow to the KO drum. It is large, sloped, and designed for the governing simultaneous-relief case.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Knock-out (KO) drum</b> — a separator vessel that removes liquid droplets and slugs before the stack, with level control and pumps or drainage to return liquid to process or slops.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Seal</b> — liquid, molecular or velocity seal between header and stack, stopping air travelling back into the system when flow stops.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Stack and flare tip</b> — the riser that gives the flame height, topped by the tip: the burner where gas mixes with air and burns, often with steam or air assist.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Pilots and ignition</b> — small continuously burning flames at the tip, lit by a flame-front generator or electronic igniter, ready to ignite relief gas the instant it arrives.</span></li>
+      <li><span class="ck-mark">7</span><span><b>Purge gas</b> — a small continuous fuel-gas or nitrogen flow keeping the header positive and air-free between events.</span></li>
+    </ul>
+    <p>Notice what is missing: no control valve throttles the emergency path, and the basic safety function needs no power or instrument air. A PSV lifts mechanically, gas flows through open pipework, and an already-burning pilot lights it — a passive last line of defence.</p>
+
+    <h2><span class="h2-dot"></span>The flare header: backpressure is the hidden coupling</h2>
+    <p>Every PSV discharging into a common header feels the pressure created by all the others: the <b>backpressure</b>. If header pressure during a big simultaneous relief rises too high, a conventional PSV may open late, chatter, or pass less than its rated capacity — exactly when the plant needs it most. Header sizing is therefore a network calculation: identify the governing scenario (often a fire case or a total power failure relieving many units at once), compute pressure drop from each PSV outlet to the tip, and check that each valve type tolerates the backpressure it will see. Balanced-bellows and pilot-operated valves exist largely to cope with this, as covered in <a href="psv-types-conventional-bellows-pilot-operated-compared">PSV types compared</a>.</p>
+    <p>Physically, headers are laid out to <b>drain toward the KO drum</b> with a continuous slope and no low pockets, because condensed liquid sitting in a pocket reduces flow area, adds backpressure, and can be picked up as a slug during a relief. Supports must take the reaction forces and possible two-phase flow loads, and the piping must allow thermal expansion over a long run to the stack — the same layout discipline as <a href="pipe-routing-guide-explained">pipe routing</a>, applied to the one line that must never be blocked. Low-point drains, where unavoidable, are a known weak point: a drain left open leaks gas, and a pocket that fills silently changes the hydraulics the design assumed.</p>
+
+    <h2><span class="h2-dot"></span>Knock-out drum: keeping liquid off the flame</h2>
+    <p>Relief gas is rarely dry. A PSV lifting on a vessel can carry liquid over with the vapour; condensing components drop out in the cool header; a blowdown can send a two-phase mixture. The <b>KO drum</b> is where that liquid is separated before the stack. Gas enters, slows down in the large vessel cross-section, and droplets <b>settle by gravity</b> against the upward gas velocity; an inlet diverter spreads the flow and a mesh demister, where fitted, catches finer droplets. Separated liquid collects in the bottom and is pumped or drained away under level control.</p>
+    <p>Why it matters: liquid reaching the tip does not burn cleanly. Large droplets can fall from the flame as <b>burning rain</b>, starting fires at grade; liquid impinging on the hot tip causes thermal shock, smoking and rapid tip damage; and a liquid slug arriving at speed can damage the seal and tip mechanically. The drum must therefore handle both duties: <b>separation</b> at the peak gas rate (droplets of the design size must fall out rather than carry over) and <b>holdup</b> — enough liquid volume to absorb the expected slug or accumulation between pump-outs without the level reaching the gas outlet. An undersized drum fails in both directions at once: high gas velocity re-entrains liquid, and a rising level shrinks the separation space further.</p>
+
+    <h2><span class="h2-dot"></span>Seals: stopping air getting in</h2>
+    <p>Between relief events, almost nothing flows outward — but the stack is an open pipe to the sky. Wind over the tip and thermal effects can draw air down into the header, where it mixes with residual hydrocarbon. That mixture can sit inside the flammable range inside the pipework itself, so a flame at the tip could <b>flash back</b> into the header, or an internal explosion could damage the system. The seal's job is to block that reverse path while offering minimal resistance to gas flowing out.</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Seal type</th><th>How it works</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Liquid seal</td><td>Gas bubbles through a maintained liquid level in a seal drum at the stack base</td><td>Very effective barrier; adds backpressure; level must be maintained and protected from freezing/evaporation</td></tr>
+          <tr><td>Molecular seal</td><td>Internal baffles in the stack create a gas lock; heavier purge gas is trapped and blocks air diffusion</td><td>No liquid to maintain; depends on purge gas density and continuous purge flow</td></tr>
+          <tr><td>Velocity seal</td><td>A restriction/cone at the tip area keeps purge velocity high enough that air cannot travel upstream</td><td>Simple, low pressure drop; effectiveness depends on maintaining purge rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All three work together with <b>purge gas</b>: a small, continuous flow of fuel gas or nitrogen fed at the header ends or stack base. The purge keeps a positive outward movement, sweeps leaking hydrocarbons toward the tip, and gives the molecular or velocity seal the flow it needs. Purge is a quiet operating cost — gas burned continuously, day and night — so there is constant pressure to reduce it. Reduce it too far, or lose it entirely, and air ingress becomes a matter of time. The same oxygen-exclusion thinking applies inside vessels during maintenance, covered in <a href="vessel-purging-dilution-turnovers-loc-explained">vessel purging and inerting explained</a>: keep oxygen below the level that can support combustion, everywhere, all the time.</p>
+
+    <h2><span class="h2-dot"></span>Stack, tip, pilots and ignition</h2>
+    <p>The <b>stack</b> is structure and safety device in one: its height lifts the flame so that radiation at grade and dispersion of combustion products are acceptable at the design relief rate. It may be self-supported, guyed, or a derrick structure, and it carries ladders, platforms and the pilot and assist-gas lines to the tip. The <b>flare tip</b> at the top is the actual burner — a specially shaped outlet, often with a wind shield and flame-retention features, in heat-resistant alloy, because it lives in the flame it creates. Tip life is a real maintenance item: a burned, cracked or distorted tip mixes poorly, smokes, and can destabilise the flame.</p>
+    <p>Ignition cannot wait for an operator. <b>Pilots</b> — typically several small burners around the tip — burn continuously on fuel gas, monitored by thermocouples or flame detectors, so relief gas ignites the moment it arrives. They are lit from grade by a <b>flame-front generator</b> (a flame propagated up a small line) or electronic ignition, and re-lit the same way if wind or a large relief blows them out. A flare with all pilots out is not a flare; it is an unlit vent stack releasing raw gas, which is why pilot status is alarmed in the control room and pilot fuel supply is treated as a utility that must not fail. Wind is the other enemy: a strong crosswind bends the flame, can strip it from the tip (<b>flame lift-off</b> or blow-out at high gas velocity), and pushes radiation toward one side of the stack — all allowed for in design, all reasons the tip and pilot arrangement is engineered rather than improvised.</p>
+
+    <h2><span class="h2-dot"></span>Smokeless burning: steam and air assist</h2>
+    <p>Heavy hydrocarbons burning in a lazy flame produce <b>smoke</b> — unburned carbon particles — because the flame core is starved of oxygen. <b>Steam assist</b> injects steam into the flame zone, entraining air and improving mixing so the gas burns smokelessly up to a design rate; <b>air assist</b> does the same job with a blower, useful where steam is scarce or the gas is low-pressure. Assist is controlled to the flaring rate: too little and the flare smokes, too much wastes steam, makes noise, and can over-cool or destabilise the flame. Smoke is not just cosmetic — it signals incomplete combustion, wasted product and an environmental permit problem, and a smoking flare is usually the first visible sign that something upstream has upset.</p>
+
+    <h2><span class="h2-dot"></span>Elevated vs ground flare</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Feature</th><th>Elevated flare</th><th>Ground flare</th></tr></thead>
+        <tbody>
+          <tr><td>Flame location</td><td>Top of a tall stack, visible</td><td>Burners at grade inside a refractory enclosure or fenced area, flame hidden</td></tr>
+          <tr><td>Capacity</td><td>Very large emergency rates</td><td>Limited; needs many burners and large plot for big rates</td></tr>
+          <tr><td>Radiation control</td><td>Height and distance; sterile area around base</td><td>Enclosure walls absorb/shield radiation; fence line close in</td></tr>
+          <tr><td>Light and noise</td><td>Visible flame, noise carries</td><td>Low light and noise — better near communities</td></tr>
+          <tr><td>Typical role</td><td>Emergency relief, large upsets</td><td>Routine/continuous gas, smaller units</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Many modern plants install both: a ground flare quietly handling routine gas, and an elevated flare that only lights up on a genuine emergency. Either way, the upstream system — header, KO drum, seal, pilots, purge — is the same; only the burner and its radiation geometry change. The separation and relief thinking also connects back to the process itself: a <a href="distillation-column-explained">distillation column</a>, for example, is one of the commonest large relief sources, with its PSV protecting against blocked outlets, cooling failure and fire cases.</p>
+
+    <h2><span class="h2-dot"></span>Radiation, noise and the sterile area</h2>
+    <p>A large flare flame is a powerful radiant heater. <b>Thermal radiation</b> at ground level during the design relief case decides how tall the stack is and how far people and equipment must stay away: the cleared zone around the base is the <b>sterile area</b> (or exclusion zone), kept free of buildings, regular work areas, and equipment that heat could damage. Radiation falls off roughly with the inverse square of distance from the flame, but the flame is not a point: it has size, shape, and it <b>tilts in wind</b>, bringing the hot zone closer to the ground on the downwind side. Design calculations therefore model the flame and check radiation at grade, on nearby structures and platforms, and at the fence line, against criteria for people who may be exposed briefly while escaping versus equipment exposed for the whole event.</p>
+    <p><b>Noise</b> is the second footprint. A large relief through a flare tip — especially with steam assist — roars, and the noise can be a community and occupational issue even when radiation is fine. Both effects explain why flares sit at the edge of the plot, downwind of the main plant where possible, with the sterile area respected in every later modification. Building a new structure, road or laydown area inside that zone because “the flare never runs” defeats the calculation that put the stack there; the design case is rare by intention, not by impossibility.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: KO drum diameter from Souders–Brown</h2>
+    <p>Droplet settling in the KO drum is commonly checked with the <b>Souders–Brown</b> relation, which limits the upward gas velocity so droplets can fall out:</p>
+    <div class="formula-box">
+      <div class="formula-row">Allowable gas velocity: &nbsp;v = K × √[(ρ<sub>L</sub> − ρ<sub>V</sub>) ÷ ρ<sub>V</sub>]</div>
+      <div class="formula-row"><b>Illustrative inputs:</b> liquid density ρ<sub>L</sub> = 700 kg/m³, gas density ρ<sub>V</sub> = 5 kg/m³, K = 0.07 m/s (typical conservative value for a vertical drum without relying on a demister)</div>
+      <div class="formula-row">v = 0.07 × √[(700 − 5) ÷ 5] = 0.07 × √139 = 0.07 × 11.8 ≈ <b>0.83 m/s</b></div>
+      <div class="formula-row">Design gas rate (actual, at drum conditions): Q = 5.0 m³/s</div>
+      <div class="formula-row">Required drum cross-section: A = Q ÷ v = 5.0 ÷ 0.83 ≈ <b>6.0 m²</b></div>
+      <div class="formula-row">Diameter: D = √(4A ÷ π) = √(4 × 6.0 ÷ 3.14) ≈ <b>2.8 m</b></div>
+    </div>
+    <p class="formula-note">Illustrative arithmetic only. A real KO drum design also checks droplet size to be removed, inlet device and demister performance, liquid holdup volume and pump-out, level control range, slug volume, and the full range of relief cases — the peak-rate case may not be the one that governs liquid handling. K values vary with drum internals, pressure and service; use the project design basis and guidance such as API 521, not a textbook number.</p>
+    <p>The lesson: allowable velocity is <b>under 1 m/s</b>, so even a moderate relief rate needs a drum metres across. Halve the diameter and the area quarters, velocity quadruples, and droplets that should settle carry straight to the tip.</p>
+
+    <h2><span class="h2-dot"></span>Common mistakes and failures</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Liquid pockets in the header</b> — low points from poor slope or later modifications collect condensate, raise backpressure and feed slugs to the drum.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Seal loss</b> — liquid seal level allowed to fall, evaporate or freeze; purge gas cut back or interrupted. Air enters silently until an internal ignition finds the mixture.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Pilot outage</b> — pilots blown out or starved of fuel gas and not re-lit, turning the flare into an unlit vent during the next relief.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Backpressure ignored</b> — new PSVs tied into an existing header without rechecking simultaneous-relief hydraulics, so valves chatter or under-deliver.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Undersized or flooded KO drum</b> — level control failure or a slug beyond holdup sends liquid to the tip: burning rain, smoking, tip damage.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Assist mis-set</b> — steam/air assist too low (smoke, incomplete combustion) or too high (noise, flame instability, wasted steam).</span></li>
+      <li><span class="ck-mark">7</span><span><b>Sterile area encroachment</b> — buildings, roads or storage creeping into the radiation zone over years of small modifications.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Standards in general terms</h2>
+    <p>Three API documents frame most flare design. <b>API 521</b> covers pressure-relieving and depressuring systems: relief scenarios, flare header and KO drum sizing principles, radiation and dispersion considerations. <b>API 520</b> covers sizing, selection and installation of pressure-relieving devices — the PSVs that feed the header. <b>API 537</b> covers flare details for general refinery and petrochemical service: tips, pilots, seals and associated equipment. This article explains the concepts only; actual design must follow the current editions, the project design basis, and a qualified relief-systems engineer — flare hydraulics and radiation are not areas for rules of thumb.</p>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is a flare system?</summary><p>The safe disposal route for relief, blowdown, start-up/shutdown and upset gas: header collects it, KO drum removes liquid, seal keeps air out, pilots ignite it at the tip, and it burns at height instead of venting raw.</p></details>
+    <details class="faq"><summary>What does the knock-out drum do?</summary><p>It separates liquid droplets and slugs from the relief gas by gravity settling (often with a demister) so liquid does not reach the tip as burning rain or damage the flare. Collected liquid is pumped or drained back to process or slops.</p></details>
+    <details class="faq"><summary>Why does a flare need a seal?</summary><p>To stop air being drawn down the stack into the header between events, where it could mix with hydrocarbon into an explosive mixture and allow flashback. Liquid, molecular and velocity seals block air while letting relief gas out.</p></details>
+    <details class="faq"><summary>What is flare purge gas?</summary><p>A small continuous fuel-gas or nitrogen flow that keeps the header positive, sweeps hydrocarbons to the tip and makes the seal effective. Too little risks air ingress; too much wastes gas continuously.</p></details>
+    <details class="faq"><summary>Elevated flare vs ground flare?</summary><p>Elevated flares burn at stack height and handle very large emergency rates, with a sterile area below. Ground flares burn inside an enclosure at grade — quieter, hidden, but capacity- and plot-limited. Many plants use both.</p></details>
+    <details class="faq"><summary>Why is there a sterile area around a flare?</summary><p>Thermal radiation during a large relief can injure people and damage equipment at grade, especially with wind tilting the flame. The sterile area keeps people and vulnerable equipment outside the calculated radiation zone.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>The flare is a passive safety system: PSV lifts, gas flows, pilot already burning lights it — no power or operator needed.</span></li>
+      <li><span class="tk-check">✓</span><span>Header backpressure couples every PSV together; size for the simultaneous-relief case and keep the header drained, no pockets.</span></li>
+      <li><span class="tk-check">✓</span><span>The KO drum protects the flame from liquid; seals and purge gas protect the header from air.</span></li>
+      <li><span class="tk-check">✓</span><span>Stack height and the sterile area come from radiation at the design rate, including wind tilt.</span></li>
+      <li><span class="tk-check">✓</span><span>Pilots lit, seal intact, purge flowing, drum level controlled — flare availability is checked daily, not assumed.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Flare%20System%20Explained%20%E2%80%94%20knock-out%20drum%2C%20seal%2C%20pilot%20and%20radiation.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fflare-system-explained-knockout-drum-seal-pilot" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fflare-system-explained-knockout-drum-seal-pilot" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Flare%20System%20Explained&text=Flare%20header%2C%20knock-out%20drum%2C%20seals%2C%20pilots%2C%20purge%20gas%20and%20radiation.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fflare-system-explained-knockout-drum-seal-pilot" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Flare%20System%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0AFlare%20System%20Explained%3A%20Knock-Out%20Drum%2C%20Seal%2C%20Pilot%20and%20Radiation%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fflare-system-explained-knockout-drum-seal-pilot">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="psv-types-conventional-bellows-pilot-operated-compared">Conventional vs. Balanced Bellows vs. Pilot-Operated PSV: Choosing a Relief Valve Type</a></li><li><a href="relief-valve-sizing-api520-explained">Relief Valve Orifice Sizing</a></li><li><a href="vessel-purging-dilution-turnovers-loc-explained">Vessel Purging and Inerting Explained</a></li><li><a href="pipe-routing-guide-explained">Pipe Routing Guide: 13 Rules Every Layout Should Follow</a></li><li><a href="distillation-column-explained">Distillation Column Explained: Trays, Reflux, Reboiler and Stages</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="psv-types-conventional-bellows-pilot-operated-compared">Read: PSV Types Compared &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
