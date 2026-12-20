@@ -91,7 +91,7 @@
     // Minimal styles using the site's CSS variables (with fallbacks)
     var st = el("style");
     st.textContent =
-      ".ec-byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px;font-size:.9rem;color:inherit;opacity:.92}" +
+      ".ec-byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px;font-size:.9rem;color:#e8f1f8;background:#123a52;padding:6px 12px;border-radius:999px;width:fit-content;max-width:100%}" +
       ".ec-byline a{color:inherit;text-decoration:underline}.ec-creator-credit a{color:var(--blue,#2b6cb0);text-decoration:none}" +
       ".ec-byline a:hover,.ec-creator-credit a:hover{text-decoration:underline}" +
       ".ec-share{font:inherit;font-size:.82rem;cursor:pointer;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ccc);background:#123a52;color:#fff;border-color:rgba(255,255,255,.35)}" +
