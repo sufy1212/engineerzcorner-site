@@ -91,11 +91,11 @@
     // Minimal styles using the site's CSS variables (with fallbacks)
     var st = el("style");
     st.textContent =
-      ".ec-byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px;font-size:.9rem;color:var(--ink-dim,#666)}" +
-      ".ec-byline a,.ec-creator-credit a{color:var(--blue,#2b6cb0);text-decoration:none}" +
+      ".ec-byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px;font-size:.9rem;color:inherit;opacity:.92}" +
+      ".ec-byline a{color:inherit;text-decoration:underline}.ec-creator-credit a{color:var(--blue,#2b6cb0);text-decoration:none}" +
       ".ec-byline a:hover,.ec-creator-credit a:hover{text-decoration:underline}" +
-      ".ec-share{font:inherit;font-size:.82rem;cursor:pointer;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink,#222)}" +
-      ".ec-share:hover{border-color:var(--blue,#2b6cb0);color:var(--blue,#2b6cb0)}" +
+      ".ec-share{font:inherit;font-size:.82rem;cursor:pointer;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ccc);background:#123a52;color:#fff;border-color:rgba(255,255,255,.35)}" +
+      ".ec-share:hover{background:#1b5273;color:#fff}" +
       ".ec-about-creator{display:flex;gap:18px;align-items:flex-start;margin:20px 0;padding:18px;border:1px solid var(--line,#ccc);border-radius:12px}.ec-about-creator img{border-radius:50%;object-fit:cover;flex:none}.ec-about-creator h2{margin:0 0 6px}.ec-about-creator p{margin:4px 0}" +
       ".ec-creator-credit{margin-top:8px;font-size:.85rem;color:var(--ink-dim,#666);text-align:center}";
     document.head.appendChild(st);
