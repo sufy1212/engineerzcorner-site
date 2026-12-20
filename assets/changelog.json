@@ -2,28 +2,1736 @@
  {
   "t": "Ring Main Unit (RMU) Explained",
   "u": "posts/ring-main-unit-rmu-explained",
-  "d": "2026-12-19",
+  "d": "2026-12-20",
   "c": "Blog",
-  "a": "added"
+  "a": "updated"
  },
  {
   "t": "Pile Foundation Types Explained",
   "u": "posts/pile-foundation-types-explained",
-  "d": "2026-12-19",
+  "d": "2026-12-20",
   "c": "Blog",
-  "a": "added"
+  "a": "updated"
  },
  {
   "t": "Bifacial Solar Panels Explained",
   "u": "posts/bifacial-solar-panels-explained",
-  "d": "2026-12-19",
+  "d": "2026-12-20",
   "c": "Blog",
-  "a": "added"
+  "a": "updated"
  },
  {
   "t": "VRF/VRV System Explained",
   "u": "posts/vrf-vrv-system-explained",
-  "d": "2026-12-19",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Soil Compaction & Proctor Test Explained",
+  "u": "posts/soil-compaction-proctor-test-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Solar Trackers Explained: Single-Axis vs Dual-Axis vs Fixed Tilt",
+  "u": "posts/solar-trackers-single-vs-dual-axis-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Distillation Column Explained: Trays, Reflux, Reboiler and Stages",
+  "u": "posts/distillation-column-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Delay Analysis and Extension of Time (EOT) Explained",
+  "u": "posts/delay-analysis-extension-of-time-eot-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Mechanical Seals Explained: Faces, Flush Plans and Failure Modes",
+  "u": "posts/mechanical-seals-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Formwork Explained: Types, Fresh Concrete Pressure and Striking Times",
+  "u": "posts/formwork-explained-types-pressure-striking-times",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Net Metering Explained: Import, Export and Solar Credits",
+  "u": "posts/net-metering-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Battery Energy Storage (BESS) Explained: MW vs MWh, Round-Trip Efficiency and Safety",
+  "u": "posts/bess-battery-energy-storage-mw-mwh-efficiency-safety-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Maximum Demand, Demand Factor and Diversity: Sizing a Supply Below the Connected Load",
+  "u": "posts/maximum-demand-demand-factor-diversity-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs",
+  "u": "posts/green-hydrogen-electrolysis-energy-cost-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Piping Pressure Tests Explained: Hydrostatic and Pneumatic Leak Testing to ASME B31.3",
+  "u": "posts/hydrostatic-pneumatic-leak-test-asme-b31-3-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Vessel Purging and Inerting Explained",
+  "u": "posts/vessel-purging-dilution-turnovers-loc-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "EV Charging Explained: Levels, Connectors, Power and What a Station Needs",
+  "u": "posts/ev-charging-levels-connectors-power-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "IP and IK Ratings Explained: Reading the Codes on Enclosures",
+  "u": "posts/ip-ik-ratings-enclosure-protection-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "RCD, RCCB and RCBO Explained: How Residual Current Protection Works and Which Type to Use",
+  "u": "posts/rcd-rccb-rcbo-residual-current-protection-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "AI Data Centers Explained: Why Racks Jumped to 120 kW and Went Liquid-Cooled",
+  "u": "posts/ai-data-center-power-cooling-rack-density-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Solar System Sizing: From Daily Load to Panel Count",
+  "u": "posts/solar-system-sizing-load-to-panel-count",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Grid-Tied, Hybrid or Off-Grid Solar",
+  "u": "posts/solar-system-type-grid-tied-hybrid-off-grid-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "What a Load Really Costs to Run",
+  "u": "posts/running-cost-of-a-load-kwh-demand-tariff-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Chiller Capacity and COP: Where the Compressor's Work Actually Goes",
+  "u": "posts/chiller-capacity-cop-condenser-heat-rejection",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Harmonics in Power Systems: Sources, Effects and How to Mitigate Them",
+  "u": "posts/harmonics-sources-effects-mitigation",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Sensible vs. Latent Heat: Why Cooling Load Isn't Just Temperature",
+  "u": "posts/sensible-vs-latent-heat-cooling-load",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Weld Defects and NDT Methods Explained: What Each Test Finds and How Much ASME B31.3 Requires",
+  "u": "posts/weld-defects-ndt-methods-asme-b31-3-examination-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Steam Traps Explained: Types, Failure Modes and What a Leaking Trap Costs",
+  "u": "posts/steam-traps-types-failure-modes-cost-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Corrosion and Cathodic Protection Basics: Why Steel Rusts and How Coatings and Anodes Stop It",
+  "u": "posts/corrosion-cathodic-protection-basics-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Protective Coating Systems Explained: Reading the Aramco APCS Table in Pictures",
+  "u": "posts/protective-coating-systems-aramco-apcs-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Earth Fault Loop Impedance Explained: Why the Breaker Must Trip Fast Enough",
+  "u": "posts/earth-fault-loop-impedance-disconnection-times-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Motor Efficiency Classes Explained: IE1 to IE4, the EU Rules and What the Savings Look Like",
+  "u": "posts/motor-efficiency-classes-ie1-ie4-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Vibration Analysis Basics: ISO 20816-3 Severity Zones and What the Spectrum Tells You",
+  "u": "posts/vibration-analysis-iso-20816-severity-spectrum-explained",
+  "d": "2026-12-20",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Compressed Air Systems: Where the Energy Goes and How to Cut It",
+  "u": "posts/compressed-air-system-leaks-pressure-energy-explained",
+  "d": "2026-12-20",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Infrared Thermography for Electrical Inspection: Finding Hot Spots Before They Fail",
+  "u": "posts/infrared-thermography-electrical-inspection-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Heat Recovery Ventilation: HRV, ERV and What Effectiveness Really Means",
+  "u": "posts/heat-recovery-ventilation-hrv-erv-effectiveness-explained",
+  "d": "2026-12-20",
+  "c": "HVAC",
+  "a": "updated"
+ },
+ {
+  "t": "Pump Power Explained: From Hydraulic Power to Shaft Power to Motor Size",
+  "u": "posts/pump-power-hydraulic-shaft-motor-explained",
+  "d": "2026-12-20",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Motor Overload Protection: How Overload Relays and Trip Classes Work",
+  "u": "posts/motor-overload-protection-trip-classes-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Concrete Grades Explained: What C25/30 Means and Why the Water-Cement Ratio Matters",
+  "u": "posts/concrete-grades-strength-class-water-cement-ratio-explained",
+  "d": "2026-12-20",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Solar CO2 Offset: How Avoided Emissions Are Estimated, and Why the Factor Matters",
+  "u": "posts/solar-co2-offset-avoided-emissions-explained",
+  "d": "2026-12-20",
+  "c": "Solar",
+  "a": "updated"
+ },
+ {
+  "t": "Cable Schedules Explained: What Goes in One and How It Drives Ordering and Handover",
+  "u": "posts/cable-schedule-fields-ordering-handover-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "From Instrument Index to I/O List: Counting Points and Sizing Cards",
+  "u": "posts/instrument-index-to-io-list-explained",
+  "d": "2026-12-20",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "RFIs and the RFI Log: Raising, Tracking and Closing Requests for Information",
+  "u": "posts/rfi-log-raising-tracking-closing-rfis-explained",
+  "d": "2026-12-20",
+  "c": "PM",
+  "a": "updated"
+ },
+ {
+  "t": "Punch Lists and Snagging: Closing Out a Project Without Loose Ends",
+  "u": "posts/punch-list-snagging-project-closeout-explained",
+  "d": "2026-12-20",
+  "c": "PM",
+  "a": "updated"
+ },
+ {
+  "t": "The Real Cost of Meetings, and How to Make Minutes and Actions Pay Off",
+  "u": "posts/meeting-cost-minutes-action-items-explained",
+  "d": "2026-12-20",
+  "c": "PM",
+  "a": "updated"
+ },
+ {
+  "t": "Shaft Diameter Sizing: Combining Bending and Torsion with the ASME Equation",
+  "u": "posts/shaft-diameter-sizing-asme-bending-torsion-explained",
+  "d": "2026-12-20",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Pipe Insulation Thickness and Heat Loss: Why Each Layer Helps Less",
+  "u": "posts/pipe-insulation-thickness-heat-loss-explained",
+  "d": "2026-12-20",
+  "c": "HVAC",
+  "a": "updated"
+ },
+ {
+  "t": "Fan Static vs Total Pressure: What the Fan Is Really Working Against",
+  "u": "posts/fan-static-vs-total-pressure-explained",
+  "d": "2026-12-20",
+  "c": "HVAC",
+  "a": "updated"
+ },
+ {
+  "t": "Incoterms 2020 Explained: Who Pays, and Where the Risk Passes",
+  "u": "posts/incoterms-2020-explained",
+  "d": "2026-12-20",
+  "c": "PM",
+  "a": "updated"
+ },
+ {
+  "t": "AWG vs mm²: Converting Wire Gauge to Metric Cross-Section",
+  "u": "posts/awg-vs-mm2-wire-size-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "SEER, EER and COP Explained: Reading Cooling Efficiency Ratings Correctly",
+  "u": "posts/seer-eer-cop-efficiency-ratings-explained",
+  "d": "2026-12-20",
+  "c": "HVAC",
+  "a": "updated"
+ },
+ {
+  "t": "Solar Shading and Soiling Losses: Why Small Obstructions Cost More Than Their Size",
+  "u": "posts/solar-shading-soiling-losses-explained",
+  "d": "2026-12-20",
+  "c": "Solar",
+  "a": "updated"
+ },
+ {
+  "t": "Fire Alarm Systems Explained: Detection, Circuits and Standby Power",
+  "u": "posts/fire-alarm-systems-explained",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Pipe Wall Thickness (ASME B31.3)",
+  "u": "posts/pipe-wall-thickness-asme-b31-3-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Tank Breathing Losses",
+  "u": "posts/tank-breathing-losses-api2000-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Pipe Head Loss: Why Reynolds Number Decides Which Formula Applies",
+  "u": "posts/pipe-flow-head-loss-reynolds-number-regime",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Circuit Breaker Types Explained: MCB to OCB",
+  "u": "posts/circuit-breaker-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Relief Valve Orifice Sizing",
+  "u": "posts/relief-valve-sizing-api520-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Insulation Resistance Testing Explained",
+  "u": "posts/insulation-resistance-testing-megger-pi-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Electrical Panel Factory Acceptance Test (FAT): The Complete Checklist",
+  "u": "posts/electrical-panel-fat-checklist",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "MCB, MCCB, ACB, RCCB & More: Electrical Switchgear & Protection Devices Explained",
+  "u": "posts/electrical-switchgear-protection-devices-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Bearing Failures: Root Causes & Prevention",
+  "u": "posts/bearing-failure-modes-causes-prevention",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Belt Drive Sizing: Why the Speed Ratio Alone Doesn't Tell You the Tension",
+  "u": "posts/belt-drive-sizing-speed-ratio-vs-tension",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Motor Starting Methods: DOL vs Star-Delta vs Soft Starter vs VFD Compared",
+  "u": "posts/motor-starting-methods-dol-star-delta-vfd-compared",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Cavitation in Pumps: Causes, Warning Signs, and Prevention",
+  "u": "posts/pump-cavitation-causes-prevention",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Types of Earthing Systems: 9 Electrode Types Explained",
+  "u": "posts/types-of-earthing-systems-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Industrial Valves Explained: Types & Parts",
+  "u": "posts/valve-types-parts-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "VFD Speed Scaling: Why Affinity Laws Make Small Speed Cuts Deliver Outsized Savings",
+  "u": "posts/vfd-speed-scaling-affinity-laws-energy-savings",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Voltage Drop in LV Feeders: Why It's a Chain, Not a Single Number",
+  "u": "posts/voltage-drop-lv-feeders-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Relay Basics: Construction, Working Principle & Contact Types",
+  "u": "posts/relay-basics-construction-working-principle-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Breaker Selectivity: Why Two Correctly Rated Breakers Can Still Trip Together",
+  "u": "posts/breaker-selectivity-discrimination-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Column Axial Capacity: Why Reinforcement Ratio and Slenderness Both Matter",
+  "u": "posts/column-axial-capacity-reinforcement-ratio-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Concrete Volume Takeoff: From Cubic Meters to Bags of Cement",
+  "u": "posts/concrete-volume-material-takeoff-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Earthing & Grounding Systems Explained: Why Resistance Is the Whole Game",
+  "u": "posts/earthing-grounding-systems-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Air Changes per Hour: What ACH Actually Tells You (and Doesn't)",
+  "u": "posts/air-changes-per-hour-ventilation-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Reading a Centrifugal Pump Curve: Head, Flow, Efficiency & the BEP",
+  "u": "posts/centrifugal-pump-curve-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "NPSH Margin: Why 'NPSHa > NPSHr' Isn't Enough on Its Own",
+  "u": "posts/npsh-margin-why-passing-on-paper-can-still-cavitate",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Reading a Psychrometric Chart: The Five Lines That Matter",
+  "u": "posts/psychrometric-chart-basics",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Slab-on-Grade Thickness: What Actually Drives the Number",
+  "u": "posts/slab-on-grade-thickness-subgrade-support-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Pipe Thermal Expansion: Why a 100m Run Moves More Than You'd Guess",
+  "u": "posts/pipe-thermal-expansion-why-long-runs-move-more",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Solar Payback Period & ROI: What the Simple Formula Leaves Out",
+  "u": "posts/solar-payback-period-roi-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Change Order Cost and Schedule Impact",
+  "u": "posts/change-order-cost-and-schedule-impact-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Cable Tray vs Cable Ladder vs Cable Trunking vs Conduit",
+  "u": "posts/cable-tray-vs-ladder-vs-trunking-vs-conduit-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Earned Value Management: Reading Project Health From Three Numbers",
+  "u": "posts/earned-value-management-basics",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "4-20mA Current Loops: Why Industry Still Trusts an Analog Signal",
+  "u": "posts/4-20ma-current-loop-basics",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Beam Bending Basics: Why Section Modulus Decides Capacity, Not Just Load",
+  "u": "posts/beam-bending-basics-section-modulus-deflection",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Bolt Torque vs Preload: Why K-Factor Is the Number That Actually Matters",
+  "u": "posts/bolt-torque-vs-preload-nut-factor",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Cable Glands: What They Do and How to Get the Selection Right",
+  "u": "posts/cable-gland-overview-selection-guide",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Cable Size & Current Capacity: A Practical Selection Guide",
+  "u": "posts/cable-size-current-capacity-guide",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Chilled Water HVAC Systems: How the Loop Actually Works",
+  "u": "posts/chilled-water-hvac-system-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Functional Safety & SIL Explained",
+  "u": "posts/functional-safety-sil-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "P&ID Instrument Bubbles: Line Types & Tag Anatomy Explained",
+  "u": "posts/pid-instrument-bubble-symbols-tag-anatomy-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Load Estimation: The First Step in Electrical Design",
+  "u": "posts/load-estimation-first-step-electrical-design",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "The PPP Project Lifecycle: From Identification to Handback",
+  "u": "posts/ppp-project-lifecycle-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Pre-Commissioning vs Commissioning: What's the Difference",
+  "u": "posts/pre-commissioning-vs-commissioning-electrical-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "RACI Matrix Explained: Who's Responsible vs. Who's Accountable",
+  "u": "posts/raci-matrix-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Risk Register Basics: Turning Probability × Impact Into Priority",
+  "u": "posts/risk-register-probability-impact-scoring",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Solar Panel Derating: Why Nameplate Wattage Isn't What You Get",
+  "u": "posts/solar-panel-derating-factors-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Transformer and Generator Sizing: Why Motor Starting Decides the Genset, Not the Running Load",
+  "u": "posts/transformer-generator-sizing-motor-starting",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Calendar Days vs Business Days Explained",
+  "u": "posts/calendar-days-vs-business-days-contract-deadlines-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Cable Derating Factors Worked Through",
+  "u": "posts/cable-derating-factors-worked-through-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "How to Select the Right DC Cable Size in PV Systems",
+  "u": "posts/dc-cable-size-selection-pv-systems",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Duct Sizing: Why Velocity Limits Matter as Much as Airflow",
+  "u": "posts/duct-sizing-velocity-limits-vs-airflow",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Pump & Fan Affinity Laws: Why Speed Changes Cube the Power",
+  "u": "posts/pump-fan-affinity-laws-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Types of HVAC Fans",
+  "u": "posts/types-of-hvac-fans-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "String vs Microinverter vs Power Optimizer: Choosing a Solar Inverter Topology",
+  "u": "posts/solar-inverter-topologies-string-vs-micro-vs-optimizer",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Row Spacing & Inter-Row Shading: Sizing the Gap Between Solar Rows",
+  "u": "posts/row-spacing-inter-row-shading-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Flame Retardant vs Flame Resistant Cables: Know the Difference",
+  "u": "posts/flame-retardant-vs-flame-resistant-cables",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Basics of Fire Protection in Buildings Explained",
+  "u": "posts/basics-of-fire-protection-in-buildings-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "What Is an ELV System? Types, Components & the BIM Engineer's Role",
+  "u": "posts/elv-extra-low-voltage-systems-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Heat Pump Sizing Basics: Why Electrification Made This a Core Skill",
+  "u": "posts/heat-pump-sizing-basics",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "How to Read a Wiring Diagram (Beginner's Guide)",
+  "u": "posts/how-to-read-a-wiring-diagram-beginners-guide",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "Earthing vs. Grounding: Same Earth Connection, Different Job",
+  "u": "posts/earthing-vs-grounding-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "kW, kVA, and kVAR: What Actually Separates Them",
+  "u": "posts/kw-kva-kvar-difference-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "System Voltages Explained: Low, Medium & High Voltage Levels and Phases",
+  "u": "posts/system-voltages-low-medium-high-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Level Control of an Integrating Process",
+  "u": "posts/level-control-integrating-process-pi-tuning-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Battery SoC vs DoD: Why They're Not the Same Number",
+  "u": "posts/battery-soc-vs-dod-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "DC/AC Ratio & Inverter Clipping",
+  "u": "posts/dc-ac-ratio-inverter-clipping-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Elapsed Time Calculations",
+  "u": "posts/elapsed-time-duration-calculations-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "CT Sizing & Burden Explained",
+  "u": "posts/ct-sizing-burden-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Dimensional Analysis Explained",
+  "u": "posts/dimensional-analysis-unit-conversion-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Binary, Hex & Octal Explained",
+  "u": "posts/binary-hex-octal-number-base-conversion-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Arc Flash Hazard Basics",
+  "u": "posts/arc-flash-hazard-basics-incident-energy-ppe-categories",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "BESS Types & Components Explained",
+  "u": "posts/bess-types-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Data Center Cooling: Air to Immersion",
+  "u": "posts/data-center-cooling-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Cooling Tower Types Explained",
+  "u": "posts/cooling-tower-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "NPSH Available Explained",
+  "u": "posts/npsh-available-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "LMTD Heat Exchanger Sizing",
+  "u": "posts/lmtd-heat-exchanger-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Order-of-Magnitude Checks",
+  "u": "posts/order-of-magnitude-sanity-check-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Markup vs Margin Explained",
+  "u": "posts/markup-vs-margin-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Modbus vs PROFIBUS vs Foundation Fieldbus Explained",
+  "u": "posts/modbus-vs-profibus-vs-fieldbus-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Load Flow (Power Flow) Study Basics",
+  "u": "posts/load-flow-power-flow-study-basics",
+  "d": "2026-12-20",
+  "c": "Electrical",
+  "a": "updated"
+ },
+ {
+  "t": "IEC 61850 Digital Substation Protocol Explained",
+  "u": "posts/iec-61850-digital-substation-protocol-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Power Semiconductors: Si, SiC & GaN",
+  "u": "posts/power-semiconductor-types-si-sic-gan-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Industrial Sensor Types Explained",
+  "u": "posts/industrial-sensor-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Rational Method: How Peak Stormwater Runoff Is Estimated",
+  "u": "posts/rational-method-peak-runoff-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Refrigerant Types: R-410A to A2L",
+  "u": "posts/refrigerant-types-r410a-to-a2l-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Superheat & Subcooling Explained",
+  "u": "posts/superheat-subcooling-refrigerant-charge-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Single Line Diagram (SLD) Symbols & How to Read One",
+  "u": "posts/single-line-diagram-sld-symbols-how-to-read-one",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Solar Panel Cross-Section: The Layers Explained",
+  "u": "posts/solar-panel-cross-section-layers-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "VFD Internal Architecture: Rectifier, DC Bus & Inverter Explained",
+  "u": "posts/vfd-internal-architecture-rectifier-dc-bus-inverter-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Pump Types Explained: Centrifugal to PD",
+  "u": "posts/pump-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Orifice Plate Flow Sizing Explained",
+  "u": "posts/orifice-plate-flow-sizing-beta-differential-pressure-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Relay Coil Current and Flyback Protection",
+  "u": "posts/relay-coil-current-duty-cycle-flyback-protection-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Intrinsic Safety Entity Parameters",
+  "u": "posts/intrinsic-safety-entity-parameters-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Resource Loading and Utilization",
+  "u": "posts/resource-loading-utilization-leveling-vs-smoothing-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Fractions to Decimals Explained",
+  "u": "posts/tape-measure-fractions-to-decimals-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Tank Volume vs Level Explained",
+  "u": "posts/horizontal-tank-volume-vs-level-heads-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Contingency vs Management Reserve",
+  "u": "posts/contingency-vs-management-reserve-project-budget-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "RTD vs Thermocouple Explained",
+  "u": "posts/rtd-vs-thermocouple-pt100-type-k-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Genset Ratings: ESP, PRP, COP, LTP",
+  "u": "posts/genset-ratings-esp-prp-cop-ltp-iso-8528-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "Lighting Design Beyond Lux",
+  "u": "posts/lighting-design-beyond-lux-en-12464-1-en-1838",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "SPD & Lightning Protection Explained",
+  "u": "posts/surge-protection-spd-lightning-protection-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "updated"
+ },
+ {
+  "t": "33/11 kV Substation: Single Line Diagram & Equipment Overview",
+  "u": "posts/33-11kv-substation-diagram-equipment-overview",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Main Components of a 33 kV Substation Explained",
+  "u": "posts/33kv-substation-main-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Essential Protection Settings of Air Circuit Breakers (ACB) Explained",
+  "u": "posts/acb-protection-settings-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Access Control System (ACS) Explained: Components, Architecture & Site Work",
+  "u": "posts/access-control-system-acs-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "AHU, FAHU, FCU, FMAHU, CSAHU: What Is the Difference?",
+  "u": "posts/ahu-fahu-fcu-fmahu-csahu-difference-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Alarm Setpoint Bands: Why High and High-High Are Different Alarms",
+  "u": "posts/alarm-setpoint-bands-high-highhigh-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "ANSI Relay Numbers: Common Protection Relay Functions",
+  "u": "posts/ansi-relay-numbers-protection-functions",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "ATS, MTS, ECB & Switch Disconnectors: Transfer & Isolation Switching Devices Explained",
+  "u": "posts/ats-mts-ecb-switch-disconnector-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "BMS Point Types Explained: AI, AO, BI, BO, MI, MO, BV, AV, MV",
+  "u": "posts/bms-point-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "BOD & BOP in Pipe Bending: The Key to Piping Take-Off & Fabrication",
+  "u": "posts/bod-bop-bend-allowance-pipe-fabrication-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Busbar Sizing: Why the Short-Circuit Check Often Governs, Not the Continuous Rating",
+  "u": "posts/busbar-sizing-thermal-electrodynamic-withstand",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "CAV vs VAV: Constant vs Variable Air Volume Explained",
+  "u": "posts/cav-vs-vav-air-volume-control-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Cavitation vs. Flashing in Control Valves: What's the Difference?",
+  "u": "posts/cavitation-vs-flashing-control-valve-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Centrifugal Pump Components Explained",
+  "u": "posts/centrifugal-pump-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Chiller Machine: Main Parts & Functions",
+  "u": "posts/chiller-machine-parts-functions-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Conduit Fill: Why 40% Isn't an Arbitrary Number",
+  "u": "posts/conduit-fill-why-the-percentage-limit-exists",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Control Valve Components Explained",
+  "u": "posts/control-valve-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Control Valve Cv Sizing: Why Oversizing Is the Most Common Mistake",
+  "u": "posts/control-valve-cv-sizing-oversizing-mistake",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Critical Path Method (CPM): The Chain That Sets Your Finish Date",
+  "u": "posts/critical-path-method-cpm-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Cut & Fill Volume: How the Average End Area Method Actually Works",
+  "u": "posts/cut-fill-volume-average-end-area-method-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Deadband & Hysteresis: Why a Single Setpoint Isn't Enough",
+  "u": "posts/deadband-hysteresis-why-controls-dont-chatter",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Dissolved Gas Analysis (DGA) Explained",
+  "u": "posts/dissolved-gas-analysis-dga-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Erosional vs. Economic Velocity: Which One Actually Sizes Your Pipe?",
+  "u": "posts/erosional-vs-economic-velocity-line-sizing-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Facility & Property Management: Key Codes & Standards Reference",
+  "u": "posts/facility-management-codes-standards-reference",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Facility Management: Monthly Invoice Processing",
+  "u": "posts/facility-management-monthly-invoice-processing",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Fire Pump Room: 10 Common Installation & Commissioning Mistakes",
+  "u": "posts/fire-pump-room-installation-commissioning-mistakes",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "FM-200, Novec 1230, CO2 & Foam: Fire Suppression Systems Explained",
+  "u": "posts/fire-suppression-systems-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "FM-200 System Diagram: Components & How It Works Explained",
+  "u": "posts/fm-200-clean-agent-system-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Gas Detector Types & Working Principles Explained",
+  "u": "posts/gas-detector-types-working-principles-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Gas Insulated Substation (GIS) Explained",
+  "u": "posts/gas-insulated-substation-gis-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Grade & Slope: Why Percent, Ratio and Degrees Aren't the Same Number",
+  "u": "posts/grade-slope-percent-ratio-degrees-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Current THD and K-Factor: Why Harmonic Distortion Derates Your Transformer",
+  "u": "posts/harmonics-thd-k-factor-transformer-derating",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "HIRA vs. JSA vs. SOP: Which Safety Document Do You Actually Need?",
+  "u": "posts/hira-vs-jsa-vs-sop-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "How to Read a Full P&ID: A Complete Worked Walkthrough",
+  "u": "posts/how-to-read-a-full-pid-worked-walkthrough",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "How to Select a Digital Protection Relay",
+  "u": "posts/how-to-select-digital-protection-relay",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "HVAC MEP Thumb Rules & Formulas: Quick Reference for Engineers",
+  "u": "posts/hvac-mep-thumb-rules-formulas-quick-reference",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "HVAC & Plumbing Default Design Values: The Quick Reference",
+  "u": "posts/hvac-plumbing-default-design-values",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "HVAC System Components Explained",
+  "u": "posts/hvac-system-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Icw, Icu, Ics & Icm Explained: Four kA Ratings, Four Different Jobs",
+  "u": "posts/icw-icu-ics-icm-short-circuit-ratings-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "IEC 104 Communication Protocol Explained",
+  "u": "posts/iec-104-communication-protocol-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "IECEx / ATEX Zones vs NEC Class & Division: Hazardous Area Classification",
+  "u": "posts/iecex-zones-vs-class-division-hazardous-areas",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Ingress Protection (IP) Ratings Explained",
+  "u": "posts/ingress-protection-ip-rating-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "IS, IEC & IEEE Codes: The Standards Behind Electrical Engineering",
+  "u": "posts/is-iec-ieee-electrical-standards-reference",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Junction Boxes Explained: Types, Parts & Ratings",
+  "u": "posts/junction-box-types-parts-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "K-Rated Transformers: What K-Factor Means and When You Need One",
+  "u": "posts/k-rated-transformer-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Lighting Design by the Lumen Method: Why Luminaire Count Isn't Just Lumens &divide; Lux",
+  "u": "posts/lighting-lumen-method-luminaire-count",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "LV Panel Estimating: Why a Budgetary BOQ Starts With the Incomer, Not the Steel",
+  "u": "posts/lv-panel-estimate-boq-from-incomer",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "IEC 61439 Forms of Construction: Form 1 to Form 4 Explained",
+  "u": "posts/lv-panel-forms-of-construction-iec-61439",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "LV Panel Types Explained: Switchgear, MCC, PFC, VFD, Feeder Pillar & More",
+  "u": "posts/lv-panel-types-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "MEP Sleeves: Why, Where & How They're Used in Commercial Buildings",
+  "u": "posts/mep-sleeves-installation-guide-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "MPPT vs PWM Solar Charge Controllers: What Actually Changes",
+  "u": "posts/mppt-vs-pwm-solar-charge-controllers",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Fire Fighting: NFPA Fire Protection System Design Standards Reference",
+  "u": "posts/nfpa-fire-protection-design-standards-reference",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Password Entropy Explained: What Actually Makes a Password Hard to Crack",
+  "u": "posts/password-entropy-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Percentage Points vs Percent Change: Why They're Not the Same Number",
+  "u": "posts/percentage-points-vs-percent-change-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Permit to Work & LOTO: Why the Lock Belongs to the Person, Not the Job",
+  "u": "posts/permit-to-work-loto-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "PID Controller Tuning Basics: What P, I, and D Actually Do",
+  "u": "posts/pid-controller-tuning-basics",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Legend Sheet in a P&ID Explained",
+  "u": "posts/pid-legend-sheet-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "P&ID (Piping & Instrumentation Diagram) Explained",
+  "u": "posts/pid-piping-instrumentation-diagram-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Manning's Equation: How Pipe Slope, Roughness and Diameter Set Flow Capacity",
+  "u": "posts/pipe-flow-capacity-mannings-equation-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Pipe Routing Guide: 13 Rules Every Layout Should Follow",
+  "u": "posts/pipe-routing-guide-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "PLC Components Explained: What's Actually Inside the Controller",
+  "u": "posts/plc-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "PLC vs DCS vs SCADA Explained: Real Industrial Comparison",
+  "u": "posts/plc-vs-dcs-vs-scada-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "PLC vs DDC: What Actually Separates Them",
+  "u": "posts/plc-vs-ddc-key-differences",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Power Factor Correction & Capacitor Banks Explained",
+  "u": "posts/power-factor-correction-capacitor-banks-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Power System Protection Relays: The Complete Reference Guide",
+  "u": "posts/power-system-protection-relays-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Power Transformers Explained: Construction & Working Principle",
+  "u": "posts/power-transformer-construction-working-principle",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Power Transformer, CT & PT: Internal Construction",
+  "u": "posts/power-transformer-ct-pt-construction-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Conventional vs. Balanced Bellows vs. Pilot-Operated PSV: Choosing a Relief Valve Type",
+  "u": "posts/psv-types-conventional-bellows-pilot-operated-compared",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "PV String Sizing: Why Voltage, Not Wattage, Decides Panels Per String",
+  "u": "posts/pv-string-sizing-voltage",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Rebar Development Length: Why Bar Diameter Decides the Embedment, Not Rules of Thumb",
+  "u": "posts/rebar-development-length-lap-splice-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Retaining Wall Components Explained",
+  "u": "posts/retaining-wall-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Retaining Wall Design Basics: Why Overturning, Sliding & Bearing All Have to Pass",
+  "u": "posts/retaining-wall-design-basics-overturning-sliding-bearing",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "S-Curves Explained: Why Project Progress Isn't a Straight Line",
+  "u": "posts/s-curve-project-progress-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Sag in Transmission Lines Explained",
+  "u": "posts/sag-in-transmission-lines-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "SCADA (Supervisory Control & Data Acquisition) Explained",
+  "u": "posts/scada-supervisory-control-data-acquisition-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Scaffolding Explained: Types, Components, Load Classes and Ties",
+  "u": "posts/scaffolding-explained-types-components-load-classes",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Prospective Short-Circuit Current: Why It Falls the Further You Are From Source",
+  "u": "posts/short-circuit-current-iec-60909-basics",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Signal Scaling: Turning a 4&ndash;20mA Loop Into an Engineering Value",
+  "u": "posts/signal-scaling-4-20ma-engineering-units",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Soil Bearing Capacity: Why It Decides Your Footing Size, Not Just Column Load",
+  "u": "posts/soil-bearing-capacity-footing-sizing",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Solar Panel Tilt & Orientation: Why Latitude Isn't the Whole Answer",
+  "u": "posts/solar-panel-tilt-orientation-annual-yield",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Solar PV System Components Explained: From Panel to Load",
+  "u": "posts/solar-pv-system-components-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Staircase Geometry: The Riser-Tread Rule That Keeps Stairs Walkable",
+  "u": "posts/staircase-geometry-riser-tread-rule-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Stakeholder Power-Interest Grid: Sorting Attention, Not Just People",
+  "u": "posts/stakeholder-power-interest-grid-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Star (Y) and Delta (Δ) Connections Explained",
+  "u": "posts/star-delta-connection-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "How to Calculate & Select Supply Air Terminal & Return Air Terminal",
+  "u": "posts/supply-return-air-terminal-sizing-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Tap Changer of a Distribution Transformer Explained",
+  "u": "posts/tap-changer-distribution-transformer-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Transformer Turn Ratio (TTR) Test Explained",
+  "u": "posts/transformer-turn-ratio-ttr-test-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Transformer Vector Groups Explained",
+  "u": "posts/transformer-vector-groups-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Trench Safe Slope: Why OSHA Soil Type Decides the Angle, Not the Depth",
+  "u": "posts/trench-safe-slope-osha-soil-type-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "UPS Architecture, Types & Operating Modes Explained",
+  "u": "posts/ups-architecture-types-operating-modes-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "UPS Battery Sizing: Why the Nameplate Ah Never Matches What You Actually Get",
+  "u": "posts/ups-battery-autonomy-sizing-derating-factors",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "What Is an Inverter? DC-to-AC Conversion Explained",
+  "u": "posts/what-is-an-inverter-dc-ac-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Wind Turbines Explained: How Wind Becomes Electricity",
+  "u": "posts/wind-turbine-components-working-principle",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "Work Breakdown Structure (WBS): Scope, Decomposed Into Work You Can Assign",
+  "u": "posts/work-breakdown-structure-wbs-explained",
+  "d": "2026-12-20",
+  "c": "Blog",
+  "a": "added"
+ },
+ {
+  "t": "WTI vs OTI Explained: Winding vs Oil Temperature Indicators",
+  "u": "posts/wti-vs-oti-explained",
+  "d": "2026-12-20",
   "c": "Blog",
   "a": "added"
  },
@@ -389,1714 +2097,6 @@
   "u": "civil/retaining-wall",
   "d": "2026-12-19",
   "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Age Calculator",
-  "u": "general/age-calculator",
-  "d": "2026-12-19",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "BMI Calculator",
-  "u": "general/bmi-calculator",
-  "d": "2026-12-19",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Site Term Translator",
-  "u": "general/term-translator",
-  "d": "2026-12-19",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Text Case Converter",
-  "u": "general/text-case-converter",
-  "d": "2026-12-19",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Tip Calculator",
-  "u": "general/tip-calculator",
-  "d": "2026-12-19",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Engineering Glossary",
-  "u": "general/engineering-glossary",
-  "d": "2026-12-19",
-  "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "PM Glossary",
-  "u": "pm/glossary",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Commercial Terms of Project",
-  "u": "pm/commercial-terms",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Permit to Work / LOTO Checklist",
-  "u": "pm/permit-to-work",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "PMP / PMBOK Reference",
-  "u": "pm/pmp-pmbok-reference",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "RACI Matrix Builder",
-  "u": "pm/raci-matrix",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Action / Task Tracker",
-  "u": "pm/task-tracker",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Team Directory",
-  "u": "pm/team-directory",
-  "d": "2026-12-19",
-  "c": "Project Management",
-  "a": "updated"
- },
- {
-  "t": "Heat Exchanger Sizing (LMTD)",
-  "u": "process/heat-exchanger-lmtd-sizing",
-  "d": "2026-12-19",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "NPSH Available Calculator",
-  "u": "process/npsh-available-calculator",
-  "d": "2026-12-19",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Relief Valve (PSV) Sizing",
-  "u": "process/relief-valve-sizing",
-  "d": "2026-12-19",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Valve Type Selector",
-  "u": "process/valve-type-selector",
-  "d": "2026-12-19",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Process Line Sizing",
-  "u": "process/line-sizing-velocity",
-  "d": "2026-12-19",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Education Loan EMI Calculator",
-  "u": "study-abroad/education-loan-emi-calculator",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "Application Timeline Planner",
-  "u": "study-abroad/application-timeline-planner",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "Cost of Living Calculator",
-  "u": "study-abroad/cost-of-living-calculator",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "Currency Converter",
-  "u": "study-abroad/currency-converter",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "GPA / CGPA Converter",
-  "u": "study-abroad/gpa-converter",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "Proof of Funds Calculator",
-  "u": "study-abroad/proof-of-funds-calculator",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "Score Calculator",
-  "u": "study-abroad/score-calculator",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "SOP / Essay Word Checker",
-  "u": "study-abroad/sop-word-checker",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "University Fee Comparison",
-  "u": "study-abroad/university-fee-comparison",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "updated"
- },
- {
-  "t": "Visa Points Calculator",
-  "u": "study-abroad/visa-points-calculator",
-  "d": "2026-12-19",
-  "c": "Study Abroad",
-  "a": "added"
- },
- {
-  "t": "Soil Compaction & Proctor Test Explained",
-  "u": "posts/soil-compaction-proctor-test-explained",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Solar Trackers Explained: Single-Axis vs Dual-Axis vs Fixed Tilt",
-  "u": "posts/solar-trackers-single-vs-dual-axis-explained",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Distillation Column Explained: Trays, Reflux, Reboiler and Stages",
-  "u": "posts/distillation-column-explained",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Delay Analysis and Extension of Time (EOT) Explained",
-  "u": "posts/delay-analysis-extension-of-time-eot-explained",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Mechanical Seals Explained: Faces, Flush Plans and Failure Modes",
-  "u": "posts/mechanical-seals-explained",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Formwork Explained: Types, Fresh Concrete Pressure and Striking Times",
-  "u": "posts/formwork-explained-types-pressure-striking-times",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Net Metering Explained: Import, Export and Solar Credits",
-  "u": "posts/net-metering-explained",
-  "d": "2026-12-19",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Battery Energy Storage (BESS) Explained: MW vs MWh, Round-Trip Efficiency and Safety",
-  "u": "posts/bess-battery-energy-storage-mw-mwh-efficiency-safety-explained",
-  "d": "2026-12-16",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Maximum Demand, Demand Factor and Diversity: Sizing a Supply Below the Connected Load",
-  "u": "posts/maximum-demand-demand-factor-diversity-explained",
-  "d": "2026-12-16",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Green Hydrogen Explained: How Much Electricity Makes a Kilogram, and What It Costs",
-  "u": "posts/green-hydrogen-electrolysis-energy-cost-explained",
-  "d": "2026-12-16",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Piping Pressure Tests Explained: Hydrostatic and Pneumatic Leak Testing to ASME B31.3",
-  "u": "posts/hydrostatic-pneumatic-leak-test-asme-b31-3-explained",
-  "d": "2026-12-16",
-  "c": "Process",
-  "a": "updated"
- },
- {
-  "t": "Vessel Purging and Inerting Explained",
-  "u": "posts/vessel-purging-dilution-turnovers-loc-explained",
-  "d": "2026-12-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "EV Charging Explained: Levels, Connectors, Power and What a Station Needs",
-  "u": "posts/ev-charging-levels-connectors-power-explained",
-  "d": "2026-12-04",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "IP and IK Ratings Explained: Reading the Codes on Enclosures",
-  "u": "posts/ip-ik-ratings-enclosure-protection-explained",
-  "d": "2026-12-04",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "RCD, RCCB and RCBO Explained: How Residual Current Protection Works and Which Type to Use",
-  "u": "posts/rcd-rccb-rcbo-residual-current-protection-explained",
-  "d": "2026-12-04",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "AI Data Centers Explained: Why Racks Jumped to 120 kW and Went Liquid-Cooled",
-  "u": "posts/ai-data-center-power-cooling-rack-density-explained",
-  "d": "2026-12-03",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Solar System Sizing: From Daily Load to Panel Count",
-  "u": "posts/solar-system-sizing-load-to-panel-count",
-  "d": "2026-12-03",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Grid-Tied, Hybrid or Off-Grid Solar",
-  "u": "posts/solar-system-type-grid-tied-hybrid-off-grid-explained",
-  "d": "2026-12-03",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "What a Load Really Costs to Run",
-  "u": "posts/running-cost-of-a-load-kwh-demand-tariff-explained",
-  "d": "2026-12-03",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Chiller Capacity and COP: Where the Compressor's Work Actually Goes",
-  "u": "posts/chiller-capacity-cop-condenser-heat-rejection",
-  "d": "2026-11-28",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Harmonics in Power Systems: Sources, Effects and How to Mitigate Them",
-  "u": "posts/harmonics-sources-effects-mitigation",
-  "d": "2026-11-28",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Sensible vs. Latent Heat: Why Cooling Load Isn't Just Temperature",
-  "u": "posts/sensible-vs-latent-heat-cooling-load",
-  "d": "2026-11-28",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Weld Defects and NDT Methods (B31.3)",
-  "u": "posts/weld-defects-ndt-methods-asme-b31-3-examination-explained",
-  "d": "2026-11-25",
-  "c": "Process",
-  "a": "added"
- },
- {
-  "t": "Steam Traps: Types, Failures and Cost",
-  "u": "posts/steam-traps-types-failure-modes-cost-explained",
-  "d": "2026-11-25",
-  "c": "Process",
-  "a": "added"
- },
- {
-  "t": "Corrosion and Cathodic Protection Basics",
-  "u": "posts/corrosion-cathodic-protection-basics-explained",
-  "d": "2026-11-25",
-  "c": "Process",
-  "a": "added"
- },
- {
-  "t": "Protective Coating Systems (Aramco APCS)",
-  "u": "posts/protective-coating-systems-aramco-apcs-explained",
-  "d": "2026-11-25",
-  "c": "Process",
-  "a": "added"
- },
- {
-  "t": "Earth Fault Loop Impedance (Zs) Explained",
-  "u": "posts/earth-fault-loop-impedance-disconnection-times-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "Motor Efficiency Classes (IE1 to IE4)",
-  "u": "posts/motor-efficiency-classes-ie1-ie4-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "Vibration Analysis: ISO 20816-3 and the Spectrum",
-  "u": "posts/vibration-analysis-iso-20816-severity-spectrum-explained",
-  "d": "2026-11-25",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
-  "t": "Compressed Air: Leaks, Pressure and Energy",
-  "u": "posts/compressed-air-system-leaks-pressure-energy-explained",
-  "d": "2026-11-25",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
-  "t": "Infrared Thermography for Electrical Inspection",
-  "u": "posts/infrared-thermography-electrical-inspection-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "Heat Recovery Ventilation (HRV and ERV)",
-  "u": "posts/heat-recovery-ventilation-hrv-erv-effectiveness-explained",
-  "d": "2026-11-25",
-  "c": "HVAC",
-  "a": "added"
- },
- {
-  "t": "Pump Power: Hydraulic, Shaft and Motor",
-  "u": "posts/pump-power-hydraulic-shaft-motor-explained",
-  "d": "2026-11-25",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
-  "t": "Motor Overload Protection and Trip Classes",
-  "u": "posts/motor-overload-protection-trip-classes-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "Concrete Grades and Water-Cement Ratio",
-  "u": "posts/concrete-grades-strength-class-water-cement-ratio-explained",
-  "d": "2026-11-25",
-  "c": "Civil",
-  "a": "added"
- },
- {
-  "t": "Solar CO2 Offset Explained",
-  "u": "posts/solar-co2-offset-avoided-emissions-explained",
-  "d": "2026-11-25",
-  "c": "Solar",
-  "a": "added"
- },
- {
-  "t": "Cable Schedules Explained",
-  "u": "posts/cable-schedule-fields-ordering-handover-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "Instrument Index to I/O List",
-  "u": "posts/instrument-index-to-io-list-explained",
-  "d": "2026-11-25",
-  "c": "Process",
-  "a": "added"
- },
- {
-  "t": "RFIs and the RFI Log",
-  "u": "posts/rfi-log-raising-tracking-closing-rfis-explained",
-  "d": "2026-11-25",
-  "c": "PM",
-  "a": "added"
- },
- {
-  "t": "Punch Lists and Snagging",
-  "u": "posts/punch-list-snagging-project-closeout-explained",
-  "d": "2026-11-25",
-  "c": "PM",
-  "a": "added"
- },
- {
-  "t": "Meeting Cost, Minutes and Actions",
-  "u": "posts/meeting-cost-minutes-action-items-explained",
-  "d": "2026-11-25",
-  "c": "PM",
-  "a": "added"
- },
- {
-  "t": "Shaft Diameter Sizing (ASME)",
-  "u": "posts/shaft-diameter-sizing-asme-bending-torsion-explained",
-  "d": "2026-11-25",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
-  "t": "Pipe Insulation Heat Loss",
-  "u": "posts/pipe-insulation-thickness-heat-loss-explained",
-  "d": "2026-11-25",
-  "c": "HVAC",
-  "a": "added"
- },
- {
-  "t": "Fan Static vs Total Pressure",
-  "u": "posts/fan-static-vs-total-pressure-explained",
-  "d": "2026-11-25",
-  "c": "HVAC",
-  "a": "added"
- },
- {
-  "t": "Incoterms 2020 Explained",
-  "u": "posts/incoterms-2020-explained",
-  "d": "2026-11-25",
-  "c": "PM",
-  "a": "added"
- },
- {
-  "t": "AWG vs mm² Wire Size",
-  "u": "posts/awg-vs-mm2-wire-size-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "SEER, EER and COP Explained",
-  "u": "posts/seer-eer-cop-efficiency-ratings-explained",
-  "d": "2026-11-25",
-  "c": "HVAC",
-  "a": "added"
- },
- {
-  "t": "Solar Shading and Soiling Losses",
-  "u": "posts/solar-shading-soiling-losses-explained",
-  "d": "2026-11-25",
-  "c": "Solar",
-  "a": "added"
- },
- {
-  "t": "Fire Alarm Systems Explained",
-  "u": "posts/fire-alarm-systems-explained",
-  "d": "2026-11-25",
-  "c": "Electrical",
-  "a": "added"
- },
- {
-  "t": "Pipe Wall Thickness (ASME B31.3)",
-  "u": "posts/pipe-wall-thickness-asme-b31-3-explained",
-  "d": "2026-11-25",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Tank Breathing Losses",
-  "u": "posts/tank-breathing-losses-api2000-explained",
-  "d": "2026-11-18",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Pipe Head Loss: Why Reynolds Number Decides Which Formula Applies",
-  "u": "posts/pipe-flow-head-loss-reynolds-number-regime",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Circuit Breaker Types Explained: MCB to OCB",
-  "u": "posts/circuit-breaker-types-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Relief Valve Orifice Sizing",
-  "u": "posts/relief-valve-sizing-api520-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Insulation Resistance Testing Explained",
-  "u": "posts/insulation-resistance-testing-megger-pi-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Electrical Panel Factory Acceptance Test (FAT): The Complete Checklist",
-  "u": "posts/electrical-panel-fat-checklist",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "MCB, MCCB, ACB, RCCB & More: Electrical Switchgear & Protection Devices Explained",
-  "u": "posts/electrical-switchgear-protection-devices-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Bearing Failures: Root Causes & Prevention",
-  "u": "posts/bearing-failure-modes-causes-prevention",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Belt Drive Sizing: Why the Speed Ratio Alone Doesn't Tell You the Tension",
-  "u": "posts/belt-drive-sizing-speed-ratio-vs-tension",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Motor Starting Methods: DOL vs Star-Delta vs Soft Starter vs VFD Compared",
-  "u": "posts/motor-starting-methods-dol-star-delta-vfd-compared",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cavitation in Pumps: Causes, Warning Signs, and Prevention",
-  "u": "posts/pump-cavitation-causes-prevention",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Types of Earthing Systems: 9 Electrode Types Explained",
-  "u": "posts/types-of-earthing-systems-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Industrial Valves Explained: Types & Parts",
-  "u": "posts/valve-types-parts-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "VFD Speed Scaling: Why Affinity Laws Make Small Speed Cuts Deliver Outsized Savings",
-  "u": "posts/vfd-speed-scaling-affinity-laws-energy-savings",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Voltage Drop in LV Feeders: Why It's a Chain, Not a Single Number",
-  "u": "posts/voltage-drop-lv-feeders-explained",
-  "d": "2026-11-16",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Relay Basics: Construction, Working Principle & Contact Types",
-  "u": "posts/relay-basics-construction-working-principle-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Breaker Selectivity: Why Two Correctly Rated Breakers Can Still Trip Together",
-  "u": "posts/breaker-selectivity-discrimination-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Column Axial Capacity: Why Reinforcement Ratio and Slenderness Both Matter",
-  "u": "posts/column-axial-capacity-reinforcement-ratio-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Concrete Volume Takeoff: From Cubic Meters to Bags of Cement",
-  "u": "posts/concrete-volume-material-takeoff-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Earthing & Grounding Systems Explained: Why Resistance Is the Whole Game",
-  "u": "posts/earthing-grounding-systems-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Air Changes per Hour: What ACH Actually Tells You (and Doesn't)",
-  "u": "posts/air-changes-per-hour-ventilation-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Reading a Centrifugal Pump Curve: Head, Flow, Efficiency & the BEP",
-  "u": "posts/centrifugal-pump-curve-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "NPSH Margin: Why 'NPSHa > NPSHr' Isn't Enough on Its Own",
-  "u": "posts/npsh-margin-why-passing-on-paper-can-still-cavitate",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Reading a Psychrometric Chart: The Five Lines That Matter",
-  "u": "posts/psychrometric-chart-basics",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Slab-on-Grade Thickness: What Actually Drives the Number",
-  "u": "posts/slab-on-grade-thickness-subgrade-support-explained",
-  "d": "2026-11-15",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "CO2 Offset & Environmental Savings Calculator",
-  "u": "solar/co2-offset-calculator",
-  "d": "2026-11-13",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "Pipe Thermal Expansion: Why a 100m Run Moves More Than You'd Guess",
-  "u": "posts/pipe-thermal-expansion-why-long-runs-move-more",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Solar Payback Period & ROI: What the Simple Formula Leaves Out",
-  "u": "posts/solar-payback-period-roi-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Change Order Cost and Schedule Impact",
-  "u": "posts/change-order-cost-and-schedule-impact-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cable Schedule Builder",
-  "u": "electrical/cable-schedule-builder",
-  "d": "2026-11-13",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Load / Demand Calculator",
-  "u": "electrical/load-demand-calculator",
-  "d": "2026-11-13",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Pipe Insulation Heat Loss",
-  "u": "hvac/pipe-insulation-heat-loss-calculator",
-  "d": "2026-11-13",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Shaft Diameter Sizing Calculator",
-  "u": "mechanical/shaft-diameter-calculator",
-  "d": "2026-11-13",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Cable Tray vs Cable Ladder vs Cable Trunking vs Conduit",
-  "u": "posts/cable-tray-vs-ladder-vs-trunking-vs-conduit-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Earned Value Management: Reading Project Health From Three Numbers",
-  "u": "posts/earned-value-management-basics",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "4-20mA Current Loops: Why Industry Still Trusts an Analog Signal",
-  "u": "posts/4-20ma-current-loop-basics",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Beam Bending Basics: Why Section Modulus Decides Capacity, Not Just Load",
-  "u": "posts/beam-bending-basics-section-modulus-deflection",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Bolt Torque vs Preload: Why K-Factor Is the Number That Actually Matters",
-  "u": "posts/bolt-torque-vs-preload-nut-factor",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cable Glands: What They Do and How to Get the Selection Right",
-  "u": "posts/cable-gland-overview-selection-guide",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cable Size & Current Capacity: A Practical Selection Guide",
-  "u": "posts/cable-size-current-capacity-guide",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Chilled Water HVAC Systems: How the Loop Actually Works",
-  "u": "posts/chilled-water-hvac-system-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Functional Safety & SIL Explained",
-  "u": "posts/functional-safety-sil-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "P&ID Instrument Bubbles: Line Types & Tag Anatomy Explained",
-  "u": "posts/pid-instrument-bubble-symbols-tag-anatomy-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Load Estimation: The First Step in Electrical Design",
-  "u": "posts/load-estimation-first-step-electrical-design",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "The PPP Project Lifecycle: From Identification to Handback",
-  "u": "posts/ppp-project-lifecycle-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Pre-Commissioning vs Commissioning: What's the Difference",
-  "u": "posts/pre-commissioning-vs-commissioning-electrical-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "RACI Matrix Explained: Who's Responsible vs. Who's Accountable",
-  "u": "posts/raci-matrix-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Risk Register Basics: Turning Probability × Impact Into Priority",
-  "u": "posts/risk-register-probability-impact-scoring",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Solar Panel Derating: Why Nameplate Wattage Isn't What You Get",
-  "u": "posts/solar-panel-derating-factors-explained",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Transformer and Generator Sizing: Why Motor Starting Decides the Genset, Not the Running Load",
-  "u": "posts/transformer-generator-sizing-motor-starting",
-  "d": "2026-11-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Calendar Days vs Business Days Explained",
-  "u": "posts/calendar-days-vs-business-days-contract-deadlines-explained",
-  "d": "2026-11-07",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cable Derating Factors Worked Through",
-  "u": "posts/cable-derating-factors-worked-through-explained",
-  "d": "2026-11-07",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "AWG &harr; mm&sup2; Wire Size Converter",
-  "u": "electrical/awg-mm2-converter",
-  "d": "2026-11-07",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Fan Static & Total Pressure",
-  "u": "hvac/fan-static-total-pressure-calculator",
-  "d": "2026-11-07",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "How to Select the Right DC Cable Size in PV Systems",
-  "u": "posts/dc-cable-size-selection-pv-systems",
-  "d": "2026-11-07",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Duct Sizing: Why Velocity Limits Matter as Much as Airflow",
-  "u": "posts/duct-sizing-velocity-limits-vs-airflow",
-  "d": "2026-11-07",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Pump & Fan Affinity Laws: Why Speed Changes Cube the Power",
-  "u": "posts/pump-fan-affinity-laws-explained",
-  "d": "2026-11-07",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Types of HVAC Fans",
-  "u": "posts/types-of-hvac-fans-explained",
-  "d": "2026-11-07",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "String vs Microinverter vs Power Optimizer: Choosing a Solar Inverter Topology",
-  "u": "posts/solar-inverter-topologies-string-vs-micro-vs-optimizer",
-  "d": "2026-11-06",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Row Spacing & Inter-Row Shading: Sizing the Gap Between Solar Rows",
-  "u": "posts/row-spacing-inter-row-shading-explained",
-  "d": "2026-11-06",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "SEER / EER / COP Converter",
-  "u": "hvac/seer-eer-cop-converter",
-  "d": "2026-11-06",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Shading & Soiling Loss Estimator",
-  "u": "solar/shading-soiling-loss-calculator",
-  "d": "2026-11-06",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "Flame Retardant vs Flame Resistant Cables: Know the Difference",
-  "u": "posts/flame-retardant-vs-flame-resistant-cables",
-  "d": "2026-11-06",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Basics of Fire Protection in Buildings Explained",
-  "u": "posts/basics-of-fire-protection-in-buildings-explained",
-  "d": "2026-11-06",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "What Is an ELV System? Types, Components & the BIM Engineer's Role",
-  "u": "posts/elv-extra-low-voltage-systems-explained",
-  "d": "2026-11-06",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Heat Pump Sizing Basics: Why Electrification Made This a Core Skill",
-  "u": "posts/heat-pump-sizing-basics",
-  "d": "2026-11-06",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Motor FLC / Starting Current",
-  "u": "electrical/motor-flc-starting-current",
-  "d": "2026-10-28",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Sensible Heat / Supply Airflow",
-  "u": "hvac/sensible-heat-airflow-calculator",
-  "d": "2026-10-28",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Fastener Torque Calculator",
-  "u": "mechanical/bolt-torque-calculator",
-  "d": "2026-10-28",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Thermal Expansion of Piping",
-  "u": "mechanical/thermal-expansion-calculator",
-  "d": "2026-10-28",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Charge Controller Sizing Calculator",
-  "u": "solar/charge-controller-sizing-calculator",
-  "d": "2026-10-25",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "DC Cable Sizing & Voltage Drop Calculator",
-  "u": "solar/dc-cable-voltage-drop-calculator",
-  "d": "2026-10-25",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "Inverter Sizing Calculator",
-  "u": "solar/inverter-sizing-calculator",
-  "d": "2026-10-25",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "Row Spacing & Self-Shading Calculator",
-  "u": "solar/row-spacing-calculator",
-  "d": "2026-10-25",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "How to Read a Wiring Diagram (Beginner's Guide)",
-  "u": "posts/how-to-read-a-wiring-diagram-beginners-guide",
-  "d": "2026-10-25",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Earthing vs. Grounding: Same Earth Connection, Different Job",
-  "u": "posts/earthing-vs-grounding-explained",
-  "d": "2026-10-25",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "kW, kVA, and kVAR: What Actually Separates Them",
-  "u": "posts/kw-kva-kvar-difference-explained",
-  "d": "2026-10-25",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "System Voltages Explained: Low, Medium & High Voltage Levels and Phases",
-  "u": "posts/system-voltages-low-medium-high-explained",
-  "d": "2026-10-25",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Panel GA Maker",
-  "u": "electrical/panel-ga-maker",
-  "d": "2026-10-25",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Air Changes per Hour",
-  "u": "hvac/air-changes-per-hour-calculator",
-  "d": "2026-10-25",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Conduit Fill Calculator",
-  "u": "electrical/conduit-fill-calculator",
-  "d": "2026-10-25",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Earthing Rod Resistance",
-  "u": "electrical/earthing-rod-resistance",
-  "d": "2026-10-25",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Belt / Pulley Drive",
-  "u": "mechanical/belt-drive-calculator",
-  "d": "2026-10-25",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Level Control of an Integrating Process",
-  "u": "posts/level-control-integrating-process-pi-tuning-explained",
-  "d": "2026-10-22",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Tune the Tank",
-  "u": "tune-the-tank",
-  "d": "2026-10-20",
-  "c": "Game",
-  "a": "added"
- },
- {
-  "t": "Purge Run",
-  "u": "purge-run",
-  "d": "2026-10-19",
-  "c": "Game",
-  "a": "added"
- },
- {
-  "t": "Battery SoC vs DoD: Why They're Not the Same Number",
-  "u": "posts/battery-soc-vs-dod-explained",
-  "d": "2026-10-19",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Level Control Loop Simulator",
-  "u": "automation/level-control-simulator",
-  "d": "2026-10-17",
-  "c": "Automation",
-  "a": "updated"
- },
- {
-  "t": "Arc Flash Incident Energy",
-  "u": "electrical/arc-flash-incident-energy",
-  "d": "2026-10-17",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Panel Schedule Builder",
-  "u": "electrical/panel-schedule-builder",
-  "d": "2026-10-17",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "VFD Cable Length / Reflected Wave Calculator",
-  "u": "electrical/vfd-cable-reflected-wave",
-  "d": "2026-10-17",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Grid-Tie vs Off-Grid vs Hybrid Selector",
-  "u": "solar/grid-tie-off-grid-comparator",
-  "d": "2026-10-17",
-  "c": "Solar",
-  "a": "updated"
- },
- {
-  "t": "DC/AC Ratio & Inverter Clipping",
-  "u": "posts/dc-ac-ratio-inverter-clipping-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Elapsed Time Calculations",
-  "u": "posts/elapsed-time-duration-calculations-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "CT Sizing & Burden Explained",
-  "u": "posts/ct-sizing-burden-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Dimensional Analysis Explained",
-  "u": "posts/dimensional-analysis-unit-conversion-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Binary, Hex & Octal Explained",
-  "u": "posts/binary-hex-octal-number-base-conversion-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Arc Flash Hazard Basics",
-  "u": "posts/arc-flash-hazard-basics-incident-energy-ppe-categories",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "BESS Types & Components Explained",
-  "u": "posts/bess-types-components-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Data Center Cooling: Air to Immersion",
-  "u": "posts/data-center-cooling-types-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cooling Tower Types Explained",
-  "u": "posts/cooling-tower-types-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "NPSH Available Explained",
-  "u": "posts/npsh-available-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "LMTD Heat Exchanger Sizing",
-  "u": "posts/lmtd-heat-exchanger-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Order-of-Magnitude Checks",
-  "u": "posts/order-of-magnitude-sanity-check-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Markup vs Margin Explained",
-  "u": "posts/markup-vs-margin-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Modbus vs PROFIBUS vs Foundation Fieldbus Explained",
-  "u": "posts/modbus-vs-profibus-vs-fieldbus-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Load Flow (Power Flow) Study Basics",
-  "u": "posts/load-flow-power-flow-study-basics",
-  "d": "2026-10-17",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "IEC 61850 Digital Substation Protocol Explained",
-  "u": "posts/iec-61850-digital-substation-protocol-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Power Semiconductors: Si, SiC & GaN",
-  "u": "posts/power-semiconductor-types-si-sic-gan-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Industrial Sensor Types Explained",
-  "u": "posts/industrial-sensor-types-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Rational Method: How Peak Stormwater Runoff Is Estimated",
-  "u": "posts/rational-method-peak-runoff-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Refrigerant Types: R-410A to A2L",
-  "u": "posts/refrigerant-types-r410a-to-a2l-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Superheat & Subcooling Explained",
-  "u": "posts/superheat-subcooling-refrigerant-charge-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Single Line Diagram (SLD) Symbols & How to Read One",
-  "u": "posts/single-line-diagram-sld-symbols-how-to-read-one",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Solar Panel Cross-Section: The Layers Explained",
-  "u": "posts/solar-panel-cross-section-layers-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "VFD Internal Architecture: Rectifier, DC Bus & Inverter Explained",
-  "u": "posts/vfd-internal-architecture-rectifier-dc-bus-inverter-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Pump Types Explained: Centrifugal to PD",
-  "u": "posts/pump-types-explained",
-  "d": "2026-10-17",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Orifice Plate Flow Sizing Explained",
-  "u": "posts/orifice-plate-flow-sizing-beta-differential-pressure-explained",
-  "d": "2026-10-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Relay Coil Current and Flyback Protection",
-  "u": "posts/relay-coil-current-duty-cycle-flyback-protection-explained",
-  "d": "2026-10-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Intrinsic Safety Entity Parameters",
-  "u": "posts/intrinsic-safety-entity-parameters-explained",
-  "d": "2026-10-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Resource Loading and Utilization",
-  "u": "posts/resource-loading-utilization-leveling-vs-smoothing-explained",
-  "d": "2026-10-16",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Cable Derating Factors Explained (guide correction)",
-  "u": "electrical/guides",
-  "d": "2026-10-16",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Energy Cost / kWh Bill Estimator",
-  "u": "electrical/energy-cost-calculator",
-  "d": "2026-10-16",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Cable Derating Factor Calculator",
-  "u": "electrical/cable-derating-calculator",
-  "d": "2026-10-16",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Fractions to Decimals Explained",
-  "u": "posts/tape-measure-fractions-to-decimals-explained",
-  "d": "2026-10-15",
-  "c": "Blog",
-  "a": "updated"
- },
- {
-  "t": "Tank Volume vs Level Explained",
-  "u": "posts/horizontal-tank-volume-vs-level-heads-explained",
-  "d": "2026-10-15",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Contingency vs Management Reserve",
-  "u": "posts/contingency-vs-management-reserve-project-budget-explained",
-  "d": "2026-10-15",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "RTD vs Thermocouple Explained",
-  "u": "posts/rtd-vs-thermocouple-pt100-type-k-explained",
-  "d": "2026-10-15",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Lighting / Illumination Sizing",
-  "u": "electrical/lighting-illumination-sizing",
-  "d": "2026-10-13",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Lux Planner",
-  "u": "lux-planner",
-  "d": "2026-10-13",
-  "c": "Game",
-  "a": "added"
- },
- {
-  "t": "Megger Call",
-  "u": "megger-call",
-  "d": "2026-10-13",
-  "c": "Game",
-  "a": "added"
- },
- {
-  "t": "Genset Ratings: ESP, PRP, COP, LTP",
-  "u": "posts/genset-ratings-esp-prp-cop-ltp-iso-8528-explained",
-  "d": "2026-10-13",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Lighting Design Beyond Lux",
-  "u": "posts/lighting-design-beyond-lux-en-12464-1-en-1838",
-  "d": "2026-10-12",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "SPD & Lightning Protection Explained",
-  "u": "posts/surge-protection-spd-lightning-protection-explained",
-  "d": "2026-10-12",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "CT Sizing & Burden Calculator",
-  "u": "electrical/ct-sizing-burden-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "BESS Sizing Calculator",
-  "u": "electrical/bess-sizing-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Single Line Diagram Creator",
-  "u": "electrical/sld-creator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Busbar & Enclosure Sizing",
-  "u": "electrical/busbar-enclosure-sizing",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "LV Panel Estimate",
-  "u": "electrical/lv-panel-estimate",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Power Factor Correction Sizing",
-  "u": "electrical/power-factor-correction",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Three-Phase Power & Current Calculator",
-  "u": "electrical/three-phase-power-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Transformer & Generator Sizing",
-  "u": "electrical/transformer-generator-sizing",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Battery / UPS Autonomy Sizing",
-  "u": "electrical/ups-battery-autonomy-sizing",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Motor Starting Simulator",
-  "u": "electrical/motor-starting-simulator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "3-Phase Fault & Coordination Simulator",
-  "u": "electrical/three-phase-fault-simulator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Voltage Drop & Cable Sizing Simulator",
-  "u": "electrical/voltage-drop-simulator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Breaker / Fuse Sizing Calculator",
-  "u": "electrical/breaker-fuse-sizing-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Cable Sizing",
-  "u": "electrical/cable-sizing-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Capacitor Bank Sizing Calculator",
-  "u": "electrical/capacitor-bank-sizing",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Earthing Grid Resistance",
-  "u": "electrical/earthing-grid-resistance",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Harmonics / THD Estimate",
-  "u": "electrical/harmonics-thd-estimate",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Selectivity / TCC Grading Check",
-  "u": "electrical/selectivity-coordination-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "LV Short Circuit Calculator",
-  "u": "electrical/short-circuit-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "LV Voltage Drop Calculator",
-  "u": "electrical/voltage-drop-calculator",
-  "d": "2026-10-05",
-  "c": "Electrical",
-  "a": "updated"
- },
- {
-  "t": "Refrigerant Charge — Superheat / Subcooling",
-  "u": "hvac/refrigerant-charge-superheat-subcooling-calculator",
-  "d": "2026-10-05",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Heat Pump Balance Point & Backup Heat",
-  "u": "hvac/heat-pump-balance-point-calculator",
-  "d": "2026-10-05",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Refrigeration / Chiller Capacity",
-  "u": "hvac/chiller-capacity-calculator",
-  "d": "2026-10-05",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Sensible + Latent Cooling Load",
-  "u": "hvac/cooling-load-calculator",
-  "d": "2026-10-05",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Duct Sizing & Air Changes",
-  "u": "hvac/duct-sizing-calculator",
-  "d": "2026-10-05",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Psychrometric Chart Simulator",
-  "u": "hvac/psychrometric-chart-simulator",
-  "d": "2026-10-05",
-  "c": "HVAC",
-  "a": "updated"
- },
- {
-  "t": "Belt & Pulley Drive Simulator",
-  "u": "mechanical/belt-drive-simulator",
-  "d": "2026-10-05",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Duct Sizing & Air Changes",
-  "u": "mechanical/duct-sizing-calculator",
-  "d": "2026-10-05",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Sensible Heat Load",
-  "u": "mechanical/heat-load-calculator",
-  "d": "2026-10-05",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Pipe Flow & Head Loss",
-  "u": "mechanical/pipe-flow-head-loss-calculator",
-  "d": "2026-10-05",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Pump Power & NPSH",
-  "u": "mechanical/pump-power-npsh-calculator",
-  "d": "2026-10-05",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
-  "t": "Pump / Fan Affinity Laws",
-  "u": "mechanical/pump-fan-affinity-laws-calculator",
-  "d": "2026-10-05",
-  "c": "Mechanical",
   "a": "updated"
  }
 ]
