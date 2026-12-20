@@ -92,6 +92,12 @@ jobs:
       - name: Rebuild search-index.json
         run: node scripts/build-search-index.js
 
+      - name: Generate per-post og:image share cards
+        run: |
+          pip install --quiet Pillow
+          ls /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf >/dev/null 2>&1 || sudo apt-get install -y -qq fonts-dejavu-core
+          python3 scripts/generate-post-og.py
+
       # ---- 3. One commit for everything the self-healers touched ----
       - name: Commit auto-healed files if changed
         run: |
