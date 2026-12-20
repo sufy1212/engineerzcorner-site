@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaffolding Explained: Types and Load Classes | Engineerz CorneR</title>
+<meta name="description" content="Scaffolding explained: tube-and-fitting, system and frame scaffolds, standards, ledgers, transoms, ties, load classes, inspection and a worked load example.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/scaffolding-explained-types-components-load-classes">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Scaffolding Explained: Types, Components, Load Classes and Ties">
+<meta property="og:description" content="How access scaffolding works: types, standards, ledgers, transoms, bracing, ties, load classes, base plates, inspection tags, and a worked platform-load example.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/scaffolding-explained-types-components-load-classes">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scaffolding Explained: Types, Components and Load Classes">
+<meta name="twitter:description" content="Scaffold types, components, ties, load classes, inspection, common failures, and a worked example for platform and base-plate loads.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-posts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Scaffolding Explained", "item": "https://www.engineerzcorner.com/posts/scaffolding-explained-types-components-load-classes" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Scaffolding Explained: Types, Components, Load Classes and Ties",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "description": "How access scaffolding works: tube-and-fitting, system and frame types; standards, ledgers, transoms, bracing, ties, boards, guardrails and toe boards; EN 12811 load classes; foundations and base plates; inspection and tagging; and common failures and mistakes, with a worked example.",
+  "url": "https://www.engineerzcorner.com/posts/scaffolding-explained-types-components-load-classes",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/scaffolding-explained-types-components-load-classes" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is scaffolding?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Scaffolding is a temporary structure that provides safe access and a working platform at height for construction, maintenance and repair. A typical independent tied scaffold has vertical standards, horizontal ledgers and transoms, diagonal bracing, boards forming platforms, guardrails and toe boards, and ties connecting it to the building. It is temporary works and must be erected, altered and dismantled by competent people to a recognised configuration or design." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main types of scaffolding?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The main access types are tube-and-fitting (steel or aluminium tubes joined with couplers, very adaptable), system scaffolds such as ringlock or cuplock (prefabricated standards with fixed connection points, fast and repeatable), frame scaffolds (welded H-frames, common for straightforward facades and towers), and mobile access towers on castors for short-duration work. Suspended, cantilever and birdcage scaffolds cover special situations and generally need specific design." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do scaffold load classes mean?",
+      "acceptedAnswer": { "@type": "Answer", "text": "EN 12811-1 defines load classes for working scaffolds by the uniformly distributed load the platform must carry, from light inspection work to heavy masonry storage. Typical values are about 0.75 kN/m2 for class 1, 1.5 for class 2, 2.0 for class 3, 3.0 for class 4, 4.5 for class 5 and 6.0 kN/m2 for class 6. The class also limits how many platforms may be loaded at once. The scaffold must be selected and used within its class; storing pallets of blocks on a light-duty scaffold overloads it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does scaffolding need ties to the building?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A tall, narrow scaffold is unstable on its own: wind, eccentric platform loads and accidental impact can overturn or buckle it. Ties connect the scaffold to the structure at a designed pattern and spacing so horizontal loads are carried into the building. Removing ties for facade work without replacing them, or tying to weak elements, is a common cause of scaffold collapse. Tie type, spacing and capacity come from the design or standard configuration guidance such as TG20." }
+    },
+    {
+      "@type": "Question",
+      "name": "How often must scaffolding be inspected?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Good practice and most regulations require inspection before first use, after any alteration, after events that could affect stability such as storms or impact, and at regular intervals while in use, commonly at least every 7 days for working scaffolds in the UK regime. Inspections are by a competent person and recorded, often with a scaffold tag at the access point showing status. A scaffold without a current tag or with a do-not-use tag must not be used." }
+    },
+    {
+      "@type": "Question",
+      "name": "What causes scaffold collapses?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Common causes are missing or removed ties and bracing, overloading platforms beyond the load class, foundations settling or base plates punching into soft ground, damaged or incompatible components, unauthorised alteration, and wind loading on sheeted or netted scaffolds that was not allowed for. Most collapses trace back to erection or alteration by people without the competence or design information for that configuration." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .fw-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .fw-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .fw-fig .fig-wall{fill:#9aa3ab;opacity:.45}
+.post-body .fw-fig .fig-board{fill:#C1662B;opacity:.85}
+.post-body .fw-fig .fig-steel{stroke:#009999;stroke-width:5;fill:none;stroke-linecap:round}
+.post-body .fw-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .fw-fig .fig-ground{stroke:var(--ink);stroke-width:3;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Scaffolding Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">🏗 Civil &middot; Temporary Works</span>
+    <h1>Scaffolding Explained: Types, Components, Load Classes and Ties</h1>
+    <p class="hero-sub">A scaffold looks like a pile of tubes. It is actually a designed temporary structure — and the difference between the two is ties, bracing, load class and inspection.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Temporary Works</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">Scaffolding is <b>temporary works</b>: standards, ledgers, transoms, bracing and ties working as one structure, not stacked tubes.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Ties to the building</b> stop a tall, narrow scaffold overturning or buckling. Removed ties are a classic collapse cause.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Every scaffold has a <b>load class</b> (EN 12811): roughly 0.75–6.0 kN/m² from inspection to heavy masonry.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Inspect <b>before use, after alteration, after storms</b>, and regularly in use — commonly every 7 days, with a tag.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What is scaffolding?</h2>
+    <p><b>Scaffolding</b> is a temporary structure that gives workers safe <b>access</b> and a <b>working platform</b> at height — for building a facade, fixing cladding, painting, inspection or repair. The commonest form is the <b>independent tied scaffold</b>: two rows of vertical tubes standing on the ground, platforms between them, and ties into the building behind. “Independent” means it carries its own vertical load to the ground; “tied” means it borrows horizontal stability from the structure.</p>
+    <p>That distinction is the whole subject in one line. Vertically, a scaffold is a forest of slender columns carrying platform loads down to base plates. Horizontally, it is a tall, narrow, flexible frame that wind and eccentric loading would happily push over — so ties and bracing turn it into a stable structure. Scaffolding is therefore treated as <b>temporary works</b>: erected to a recognised standard configuration or a specific design, by competent scaffolders, inspected and tagged before anyone works from it. The other temporary structure it constantly works beside is <a href="formwork-explained-types-pressure-striking-times">formwork</a>, which carries wet concrete while the scaffold carries the people placing it.</p>
+
+    <svg class="fw-fig" viewBox="0 0 760 400" role="img" aria-label="Independent tied scaffold elevation: building wall on the left, two rows of standards with ledgers, a boarded platform with guardrail and toe board, diagonal bracing, and ties connecting the scaffold to the wall">
+      <rect class="fig-wall" x="90" y="40" width="70" height="310"/>
+      <path class="fig-steel" d="M300 350 V70 M520 350 V70"/>
+      <path class="fig-steel" d="M300 150 H520 M300 250 H520 M300 340 H520"/>
+      <path class="fig-steel" d="M300 340 L520 250"/>
+      <rect class="fig-board" x="285" y="238" width="250" height="12"/>
+      <path class="fig-line" d="M520 238 V150 M300 190 H520"/>
+      <rect class="fig-board" x="512" y="212" width="10" height="26"/>
+      <path class="fig-line" d="M160 120 H300 M160 300 H300"/>
+      <path class="fig-ground" d="M60 350 H700"/>
+      <text x="125" y="30" text-anchor="middle" font-size="12">building</text>
+      <text x="230" y="112" text-anchor="middle" font-size="12">tie</text>
+      <text x="410" y="140" text-anchor="middle" font-size="12">ledger</text>
+      <text x="600" y="160" text-anchor="middle" font-size="12">guardrail</text>
+      <text x="600" y="228" text-anchor="middle" font-size="12">toe board</text>
+      <text x="410" y="228" text-anchor="middle" font-size="12">boards (platform)</text>
+      <text x="585" y="320" text-anchor="middle" font-size="12">standard</text>
+      <text x="330" y="322" text-anchor="middle" font-size="12">bracing</text>
+      <text x="410" y="378" text-anchor="middle" font-size="12">base plates on sole boards</text>
+    </svg>
+    <p class="fig-caption">Independent tied scaffold: standards carry load down, ledgers and transoms tie the frame together, bracing stiffens it, ties anchor it to the building.</p>
+
+    <h2><span class="h2-dot"></span>Anatomy: standards, ledgers, transoms, ties</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Standards</b> — the vertical tubes. They carry axial load from every lift above down to base plates. Their capacity depends on lift height (buckling length), bracing and how concentrically load arrives.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Ledgers</b> — horizontal tubes along the length of the scaffold, connecting standards bay to bay and supporting transoms.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Transoms</b> — horizontal tubes across the width, spanning between the inner and outer standards (or ledger to ledger) and directly supporting the boards. Board span and transom spacing decide platform capacity.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Bracing</b> — diagonal tubes in the face (facade bracing), across the width and in plan. Bracing stops the frame racking into a parallelogram; a scaffold without it is a mechanism, not a structure.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Ties</b> — connections from scaffold to building (through-window, reveal, anchor or other designed types) at a specified pattern. They resist wind suction and pressure, and restrain buckling.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Platform</b> — scaffold boards or system decks, fully boarded with no gaps or traps, supported at correct spans with overhangs within limits. Boards are graded structural timber or manufactured decks, not any plank.</span></li>
+      <li><span class="ck-mark">7</span><span><b>Guardrails and toe boards</b> — edge protection on every open side: main guardrail (typically about 950 mm above platform in UK practice; OSHA uses roughly 0.97–1.15 m), intermediate rail, and a toe board (typically at least 150 mm high) to stop tools and materials falling.</span></li>
+      <li><span class="ck-mark">8</span><span><b>Base plates and sole boards</b> — adjustable base jacks on steel plates, spread onto timber sole boards where the ground needs it, so standard loads do not punch into soil or paving.</span></li>
+      <li><span class="ck-mark">9</span><span><b>Access</b> — ladders within the scaffold or stair towers, with gates or trap hatches. Climbing the outside of the frame is not access.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Scaffold types compared</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Type</th><th>How it goes together</th><th>Best for / limits</th></tr></thead>
+        <tbody>
+          <tr><td>Tube-and-fitting</td><td>Steel/aluminium tubes + couplers, cut to length on site</td><td>Irregular geometry, complex facades; slower, skill-dependent</td></tr>
+          <tr><td>System (ringlock, cuplock etc.)</td><td>Prefabricated standards with fixed nodes, wedge/cup connections</td><td>Fast, repeatable, high capacity; fixed grid sizes</td></tr>
+          <tr><td>Frame scaffold</td><td>Welded H-frames + cross braces + platforms</td><td>Straightforward facades and towers; less adaptable</td></tr>
+          <tr><td>Mobile access tower</td><td>Light frame on castors, stabilisers/outriggers</td><td>Short tasks, move along facade; height and wind limits</td></tr>
+          <tr><td>Birdcage</td><td>Grid of standards supporting one large platform</td><td>Ceilings, soffits, wide internal areas; design usually required</td></tr>
+          <tr><td>Cantilever / suspended</td><td>Projected from, or hung from, the structure</td><td>Where ground access is impossible; always specific design</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The choice is mostly geometry, load and speed. Tube-and-fitting can follow any building shape but relies heavily on scaffolder competence; system scaffolds trade flexibility for speed and predictable capacity. Whatever the type, the physics is the same: axial load down the standards, stability from bracing and ties, and a platform that must not be loaded beyond its class. Where the scaffold stands on made ground, the bearing question is the same one covered in <a href="soil-compaction-proctor-test-explained">soil compaction and the Proctor test</a> — soft, uncompacted fill settles, and a settling standard sheds its load onto its neighbours.</p>
+
+    <h2><span class="h2-dot"></span>Load classes: how much can the platform carry?</h2>
+    <p><b>EN 12811-1</b> (the European performance standard for working scaffolds) defines <b>load classes</b> by the uniformly distributed load (UDL) the working platform must support. Typical class values:</p>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Load class</th><th>Platform UDL (typical)</th><th>Typical work</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>0.75 kN/m²</td><td>Inspection, very light access</td></tr>
+          <tr><td>2</td><td>1.5 kN/m²</td><td>Painting, light maintenance</td></tr>
+          <tr><td>3</td><td>2.0 kN/m²</td><td>General building work, rendering</td></tr>
+          <tr><td>4</td><td>3.0 kN/m²</td><td>Masonry with some material storage</td></tr>
+          <tr><td>5</td><td>4.5 kN/m²</td><td>Heavy masonry, blockwork</td></tr>
+          <tr><td>6</td><td>6.0 kN/m²</td><td>Very heavy storage / special loading</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two details matter as much as the headline number. First, classes also limit <b>how many platforms may be loaded at once</b> and whether load may be stored on the platform or only carried by workers — a scaffold can be within its UDL on one lift and still be overloaded overall. Second, real loads are rarely uniform: a pallet of blocks on four boards is a concentrated load, and boards, transoms and standards must each be checked for it. In the US, <b>OSHA 29 CFR 1926 Subpart L</b> takes a different route — scaffold capacity at least four times the intended load, with light/medium/heavy duty ratings — but the message is identical: know the duty, load within it.</p>
+
+    <h2><span class="h2-dot"></span>Ties, bracing and stability</h2>
+    <p>An untied scaffold is a ladder-shaped frame with a high centre of gravity and a narrow base. Wind pressure on boards, sheeting or debris netting, a worker pulling on a guardrail, or material stacked against one face can overturn it or buckle the standards. <b>Ties</b> fix this by anchoring the scaffold to the building at a designed spacing — both vertically and along the length — so horizontal loads flow into a structure that can take them. In the UK, <b>TG20</b> (the NASC technical guidance) gives standard configurations, tie patterns and duty ratings for common tube-and-fitting scaffolds; anything outside those configurations needs a bespoke design. EN 12811 covers performance and design in Europe, and OSHA Subpart L governs in the US.</p>
+    <p>The practical rules follow from the physics:</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Never remove ties for facade work</b> without installing replacement ties first and having the change checked. “We only took three out” is how scaffolds fall.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Tie to structure, not to weakness</b> — anchors into sound concrete, masonry or steel as designed, never to plastic window frames, loose copings or the guardrail of another scaffold.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Sheeting and netting change the wind load completely.</b> A sheeted scaffold is a sail; the tie pattern for an open scaffold is not adequate for a sheeted one.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Bracing stays in.</b> Facade, transverse and plan bracing installed to the configuration — diagonals removed “for access” remove the stiffness they were providing.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Foundations are part of stability.</b> Base plates on sole boards, on ground that can carry the load, level and not undermined by trenches or washout. Deep foundations for the permanent works are a different world — see <a href="pile-foundation-types-explained">pile foundation types explained</a> — but the principle, load must reach competent ground, is the same.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Worked example: platform load and base-plate pressure</h2>
+    <div class="formula-box">
+      <div class="formula-row"><b>Bay:</b> 2.0 m long × 1.2 m wide platform, load class 3 (UDL 2.0 kN/m², typical)</div>
+      <div class="formula-row">Platform area = 2.0 × 1.2 = 2.4 m²</div>
+      <div class="formula-row">Imposed load on one loaded platform = 2.0 × 2.4 = <b>4.8 kN</b> (≈ 490 kg of people + materials)</div>
+      <div class="formula-row">Two platforms loaded at once (if the class/configuration permits) = 2 × 4.8 = <b>9.6 kN per bay</b></div>
+      <div class="formula-row">Shared by 4 standards in the bay (simplified): 9.6 ÷ 4 = <b>2.4 kN per standard</b> from imposed load</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-row"><b>Standard load at base</b> (illustrative): imposed 2.4 kN + scaffold self-weight allowance 6 kN ≈ <b>8.4 kN</b></div>
+      <div class="formula-row">Base plate 150 × 150 mm = 0.0225 m² → ground pressure = 8.4 ÷ 0.0225 ≈ <b>373 kPa</b> — far too high for soil</div>
+      <div class="formula-row">On a sole board 600 × 225 mm = 0.135 m² → 8.4 ÷ 0.135 ≈ <b>62 kPa</b> — reasonable on firm ground</div>
+      <div class="formula-row">Ground pressure: &nbsp;q = P ÷ A</div>
+    </div>
+    <p class="formula-note">Illustrative arithmetic with typical allowances — a real design checks standard buckling at the actual lift height, coupler slip, transom and board bending, tie capacity, wind (especially sheeted), load combinations and the number of loaded lifts, to EN 12811, TG20 configurations or OSHA Subpart L as applicable. The lesson stands without the full design: the same standard load that crushes soil under a bare base plate is harmless spread on a sole board, and “a few extra blocks” can double a light-duty platform load. Retaining and bearing behaviour of the ground itself is covered in <a href="retaining-wall-design-basics-overturning-sliding-bearing">retaining wall design basics</a>.</p>
+
+    <h2><span class="h2-dot"></span>Erection, inspection and tagging</h2>
+    <p>Scaffolding is erected, altered and dismantled by <b>competent scaffolders</b> — trained and assessed for the type of scaffold — working to the standard configuration or design drawings, with a rescue plan for a fallen worker suspended in a harness. Users do not alter scaffolds: moving a board, removing a guardrail or taking out a tie converts a checked structure into an unknown one.</p>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Handover inspection</b> before first use, confirming the scaffold matches its configuration/design: ties, bracing, boards, guardrails, access, foundations.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Regular inspection in use</b> — commonly at least every 7 days under the UK regime — by a competent person, with a written record.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Re-inspection after any event</b> that could affect stability: alteration, storm, impact from plant, or partial dismantling.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Scaffold tag</b> at the access point showing inspection status. No tag, expired tag or red do-not-use tag means do not climb — whatever the programme says.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Daily user checks</b> before work: boards secure, guardrails in place, no damage, no unauthorised changes, access clear.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Common mistakes and failures</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Removing ties or bracing</b> for facade access and not replacing them — the single most repeated scaffold-collapse story.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Overloading the platform</b> — pallets of blocks, mortar tubs and stacked boards on a scaffold rated for light duty.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Base plates on soft or sloping ground</b> without sole boards, or standards founded over backfilled trenches and service runs that settle.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Sheeting or netting added later</b> without rechecking ties and wind load.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Damaged, corroded or mixed components</b> — bent tubes, cracked couplers, incompatible system parts forced together.</span></li>
+      <li><span class="ck-mark">6</span><span><b>Incomplete platforms and missing edge protection</b> — gaps, traps, single guardrails, no toe boards: falls of people and materials.</span></li>
+      <li><span class="ck-mark">7</span><span><b>Unauthorised alteration by users</b> and work from an untagged or expired-tag scaffold.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is scaffolding?</summary><p>A temporary structure providing access and a working platform at height: standards, ledgers, transoms, bracing, boards, guardrails, toe boards and ties to the building, erected to a standard configuration or design by competent scaffolders.</p></details>
+    <details class="faq"><summary>What are the main scaffold types?</summary><p>Tube-and-fitting for irregular geometry, system scaffolds (ringlock/cuplock) for speed and repeatability, frame scaffolds for straightforward facades, mobile towers for short tasks, plus birdcage, cantilever and suspended scaffolds for special cases.</p></details>
+    <details class="faq"><summary>What do load classes mean?</summary><p>EN 12811 classes rate the platform UDL from about 0.75 kN/m² (class 1, inspection) to 6.0 kN/m² (class 6, heavy storage), and limit how many platforms may be loaded at once. Load within the class, including concentrated loads.</p></details>
+    <details class="faq"><summary>Why are ties so important?</summary><p>A tall narrow scaffold cannot resist wind and eccentric load alone. Ties anchor it to the building at a designed pattern. Removing ties without replacement is a leading cause of collapse.</p></details>
+    <details class="faq"><summary>How often is scaffolding inspected?</summary><p>Before first use, after alteration or damaging events, and regularly in use — commonly every 7 days — by a competent person, recorded and shown on a tag at the access point.</p></details>
+    <details class="faq"><summary>What causes scaffold collapse?</summary><p>Missing ties/bracing, platform overload, foundation settlement, damaged or mixed components, unauthorised alteration, and wind on sheeted scaffolds that was never allowed for.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Scaffolding is a designed temporary structure: axial load down standards, stability from bracing and ties.</span></li>
+      <li><span class="tk-check">✓</span><span>Know the load class (EN 12811: ~0.75–6.0 kN/m²) and never store beyond it.</span></li>
+      <li><span class="tk-check">✓</span><span>Ties and bracing are structure, not accessories — never remove them without a checked replacement.</span></li>
+      <li><span class="tk-check">✓</span><span>Spread base loads with sole boards; ground pressure is P ÷ A and soil is weak.</span></li>
+      <li><span class="tk-check">✓</span><span>Competent erection, inspection and a current tag before anyone works from it.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Scaffolding%20Explained%20%E2%80%94%20types%2C%20components%2C%20load%20classes%20and%20ties.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fscaffolding-explained-types-components-load-classes" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fscaffolding-explained-types-components-load-classes" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Scaffolding%20Explained&text=Scaffold%20types%2C%20standards%2C%20ledgers%2C%20ties%2C%20load%20classes%20and%20inspection.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fscaffolding-explained-types-components-load-classes" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Scaffolding%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0AScaffolding%20Explained%3A%20Types%2C%20Components%2C%20Load%20Classes%20and%20Ties%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fscaffolding-explained-types-components-load-classes">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="formwork-explained-types-pressure-striking-times">Formwork Explained: Types, Fresh Concrete Pressure and Striking Times</a></li><li><a href="soil-compaction-proctor-test-explained">Soil Compaction &amp; Proctor Test Explained</a></li><li><a href="pile-foundation-types-explained">Pile Foundation Types Explained</a></li><li><a href="retaining-wall-design-basics-overturning-sliding-bearing">Retaining Wall Design Basics: Overturning, Sliding, Bearing</a></li><li><a href="concrete-grades-strength-class-water-cement-ratio-explained">Concrete Grades, Strength Class &amp; Water-Cement Ratio Explained</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="formwork-explained-types-pressure-striking-times">Read: Formwork Explained &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
