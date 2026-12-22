@@ -158,3 +158,17 @@ body .ec-tbl-wrap.ec-can-swipe .ec-swipe-hint{opacity:.95}
 @media print{
   body .ec-swipe-hint{display:none}
 }
+
+/* ===== Night-mode result tiles + tool codes (2026-12-22) =====
+   .stat tiles had a hardcoded translucent-white background, so in
+   night mode the near-white --ink text sat on light grey and the
+   secondary results were almost invisible on every calculator.
+   Tool codes used --amber-deep (#4C3FC7), ~2.4:1 on dark cards. */
+html[data-theme="dark"] .stat{
+  background:var(--sheet-2);
+  border-color:var(--line);
+}
+html[data-theme="dark"] .tool-card-num,
+html[data-theme="dark"] .calc-num{
+  color:#A99CFF;
+}
