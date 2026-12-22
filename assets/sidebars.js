@@ -340,11 +340,15 @@
 })();
 
 /* ===== Winter snow effect =====
-   Lightweight canvas snowfall injected sitewide from this shared script.
-   Default ON for the season, except prefers-reduced-motion (off unless
-   the visitor explicitly turns it on). The ❄ button toggles it and the
-   choice is saved in localStorage. Canvas is pointer-events:none (see
-   common-blocks.css), capped at ~70 flakes, pauses when tab is hidden. */
+   Layered canvas snowfall injected sitewide from this shared script.
+   Three depth layers (far/mid/near) with parallax speeds, pre-rendered
+   soft-round and 6-arm crystal sprites (no per-frame shadowBlur), a
+   slowly gusting global wind, sway, rotation, twinkle, and a soft snow
+   drift settled along the bottom edge. Default ON for the season,
+   except prefers-reduced-motion (off unless explicitly turned on).
+   The ❄ button toggles it; the choice is saved in localStorage.
+   Canvas is pointer-events:none (see common-blocks.css), density is
+   capped (~90 desktop / ~55 mobile), pauses when the tab is hidden. */
 (function(){
   var KEY = 'ec-snow';
   function stored(){
@@ -364,26 +368,145 @@
     return !reducedMotion();
   }
 
-  var canvas = null, ctx = null, btn = null, flakes = [];
+  var canvas = null, ctx = null, btn = null, flakes = [], sparkles = [];
   var raf = 0, running = false, lastT = 0, W = 0, H = 0, dark = false;
+  var sprites = null;
 
   function isDark(){
     return document.documentElement.getAttribute('data-theme') === 'dark';
   }
+
+  /* ---- Pre-rendered sprites (built once, drawn cheaply each frame) ---- */
+  function makeCanvas(size){
+    var c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    return c;
+  }
+  /* Soft round flake: bright core fading to a transparent halo, so big
+     near flakes read as out-of-focus. Light variant carries a pale
+     blue rim so flakes stay visible on white backgrounds. */
+  function roundSprite(light){
+    var s = 64, c = makeCanvas(s), g = c.getContext('2d');
+    var grad = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    if (light){
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.35, 'rgba(235,244,255,0.95)');
+      grad.addColorStop(0.62, 'rgba(165,195,232,0.55)');
+      grad.addColorStop(1, 'rgba(140,175,220,0)');
+    } else {
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.4, 'rgba(255,255,255,0.85)');
+      grad.addColorStop(0.75, 'rgba(230,240,255,0.28)');
+      grad.addColorStop(1, 'rgba(230,240,255,0)');
+    }
+    g.fillStyle = grad;
+    g.fillRect(0, 0, s, s);
+    return c;
+  }
+  /* Delicate 6-arm crystal. Three branch patterns for variety. */
+  function crystalSprite(light, variant){
+    var s = 96, c = makeCanvas(s), g = c.getContext('2d');
+    var cx = s / 2, cy = s / 2, R = s * 0.46;
+    g.strokeStyle = light ? 'rgba(150,185,228,0.95)' : 'rgba(255,255,255,0.95)';
+    g.lineCap = 'round';
+    g.shadowColor = light ? 'rgba(120,160,215,0.6)' : 'transparent';
+    g.shadowBlur = light ? 3 : 0;
+    for (var arm = 0; arm < 6; arm++){
+      var a = arm * Math.PI / 3;
+      var dx = Math.cos(a), dy = Math.sin(a);
+      g.lineWidth = 3.2;
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.lineTo(cx + dx * R, cy + dy * R);
+      g.stroke();
+      /* side branches, angled back toward the centre like a fern */
+      var branches = variant === 0 ? [0.45, 0.7] :
+                     variant === 1 ? [0.35, 0.6, 0.82] : [0.55, 0.8];
+      for (var b = 0; b < branches.length; b++){
+        var t = branches[b], bl = R * (0.42 - t * 0.28);
+        var bx = cx + dx * R * t, by = cy + dy * R * t;
+        for (var side = -1; side <= 1; side += 2){
+          var ba = a + side * 0.85;
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.moveTo(bx, by);
+          g.lineTo(bx + Math.cos(ba) * bl, by + Math.sin(ba) * bl);
+          g.stroke();
+        }
+      }
+      /* small diamond tip */
+      g.fillStyle = g.strokeStyle;
+      g.beginPath();
+      g.arc(cx + dx * R, cy + dy * R, 2.6, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.beginPath();
+    g.arc(cx, cy, 3.4, 0, Math.PI * 2);
+    g.fill();
+    return c;
+  }
+  function buildSprites(){
+    sprites = {
+      roundLight: roundSprite(true),
+      roundDark: roundSprite(false),
+      crystalLight: [crystalSprite(true,0), crystalSprite(true,1), crystalSprite(true,2)],
+      crystalDark: [crystalSprite(false,0), crystalSprite(false,1), crystalSprite(false,2)]
+    };
+  }
+
+  /* ---- Flakes: three depth layers ---- */
   function flakeCount(){
-    return Math.max(35, Math.min(70, Math.round(W / 18)));
+    if (W < 760) return Math.min(55, Math.round(34 + W / 18));
+    return Math.min(90, Math.round(50 + W / 24));
   }
   function makeFlake(anywhere){
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -6,
-      r: 0.8 + Math.random() * 2.4,
-      speed: 22 + Math.random() * 48,        /* px per second, gentle */
-      sway: 8 + Math.random() * 22,          /* px of sideways drift */
+    var roll = Math.random();
+    var layer = roll < 0.45 ? 0 : (roll < 0.85 ? 1 : 2); /* far/mid/near */
+    var f = {
+      layer: layer,
+      x: Math.random() * (W + 80) - 40,
+      y: anywhere ? Math.random() * H : -14,
       phase: Math.random() * Math.PI * 2,
-      swaySpeed: 0.4 + Math.random() * 0.9,
-      opacity: 0.35 + Math.random() * 0.6
+      rot: Math.random() * Math.PI * 2,
+      crystal: layer > 0 && Math.random() < 0.2,
+      variant: (Math.random() * 3) | 0
     };
+    if (layer === 0){          /* far: tiny, slow, faint */
+      f.r = 0.7 + Math.random() * 0.8;
+      f.speed = 14 + Math.random() * 16;
+      f.opacity = 0.25 + Math.random() * 0.3;
+      f.sway = 6 + Math.random() * 10;
+      f.windFactor = 0.35;
+    } else if (layer === 1){   /* mid: the main snowfall */
+      f.r = 1.4 + Math.random() * 1.3;
+      f.speed = 32 + Math.random() * 26;
+      f.opacity = 0.55 + Math.random() * 0.35;
+      f.sway = 10 + Math.random() * 16;
+      f.windFactor = 0.7;
+    } else {                   /* near: big, soft, faster, translucent */
+      f.r = 2.9 + Math.random() * 2.2;
+      f.speed = 58 + Math.random() * 40;
+      f.opacity = 0.32 + Math.random() * 0.28;
+      f.sway = 14 + Math.random() * 22;
+      f.windFactor = 1.15;
+    }
+    f.swaySpeed = 0.5 + Math.random() * 0.9;
+    f.rotSpeed = (Math.random() - 0.5) * 0.7;      /* rad/s, crystals */
+    f.twinkleSpeed = 0.8 + Math.random() * 1.8;
+    if (f.crystal) f.r *= 2.4;                     /* crystal diameter */
+    return f;
+  }
+  function seedSparkles(){
+    sparkles = [];
+    var n = Math.round(W / 26);
+    for (var i = 0; i < n; i++){
+      sparkles.push({
+        x: Math.random() * W,
+        lift: Math.random() * 16,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.6 + Math.random() * 1.6
+      });
+    }
   }
   function resize(){
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -394,36 +517,123 @@
     var want = flakeCount();
     while (flakes.length < want) flakes.push(makeFlake(true));
     flakes.length = want;
+    seedSparkles();
   }
-  function frame(t){
+
+  /* Gentle global wind: layered sines plus an occasional gust that
+     swells and fades, so the whole snowfall breathes sideways. */
+  function windAt(t){
+    var base = 16 * Math.sin(t * 0.13) + 10 * Math.sin(t * 0.041 + 1.7);
+    var gustWave = Math.sin(t * 0.07 + 0.6);
+    var gust = gustWave > 0 ? Math.pow(gustWave, 3) * 38 : 0;
+    return base + gust * (Math.sin(t * 0.021) >= 0 ? 1 : -1);
+  }
+
+  /* Settled snow along the bottom edge: two soft overlapping drifts
+     with a frosty gradient, plus faint frost in the top corners.
+     Purely decorative, pointer-events none, buttons sit above it. */
+  function drawDrifts(t){
+    var driftH = Math.min(30, 16 + H * 0.012);
+    var layers = [
+      { amp: 7,  len: 0.0042, phase: 1.3, lift: 0.55,
+        fill: dark ? 'rgba(226,238,255,0.20)' : 'rgba(196,218,246,0.35)' },
+      { amp: 5,  len: 0.0068, phase: 4.1, lift: 0.30,
+        fill: dark ? 'rgba(240,248,255,0.34)' : 'rgba(214,231,252,0.55)' }
+    ];
+    for (var L = 0; L < layers.length; L++){
+      var d = layers[L];
+      var grad = ctx.createLinearGradient(0, H - driftH * 1.6, 0, H);
+      grad.addColorStop(0, 'rgba(255,255,255,0)');
+      grad.addColorStop(1, d.fill);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(-4, H + 4);
+      for (var x = -4; x <= W + 4; x += 14){
+        var y = H - driftH * d.lift
+          - Math.sin(x * d.len + d.phase) * d.amp
+          - Math.sin(x * d.len * 2.7 + d.phase * 2) * d.amp * 0.35;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W + 4, H + 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+    /* sparkle glints resting on the drift */
+    for (var i = 0; i < sparkles.length; i++){
+      var s = sparkles[i];
+      var tw = Math.sin(t * s.speed + s.phase);
+      if (tw < 0.86) continue;
+      var a = (tw - 0.86) / 0.14;
+      var sy = H - 4 - s.lift;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.9).toFixed(2) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(s.x - 3.5, sy); ctx.lineTo(s.x + 3.5, sy);
+      ctx.moveTo(s.x, sy - 3.5); ctx.lineTo(s.x, sy + 3.5);
+      ctx.stroke();
+    }
+    /* whisper of frost in the top corners */
+    var frost = dark ? 'rgba(200,225,255,0.10)' : 'rgba(170,200,240,0.14)';
+    var corners = [[0, 0], [W, 0]];
+    for (var ci = 0; ci < corners.length; ci++){
+      var fg = ctx.createRadialGradient(
+        corners[ci][0], corners[ci][1], 0,
+        corners[ci][0], corners[ci][1], Math.min(W, H) * 0.42);
+      fg.addColorStop(0, frost);
+      fg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, 0, W, Math.min(H, W) * 0.45);
+    }
+  }
+
+  function frame(tms){
     if (!running) return;
-    var dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016);
-    lastT = t;
+    var dt = Math.min(0.05, lastT ? (tms - lastT) / 1000 : 0.016);
+    lastT = tms;
+    var t = tms / 1000;
     dark = isDark();
+    var wind = windAt(t);
     ctx.clearRect(0, 0, W, H);
-    /* Light mode: soft blue-grey shadow keeps white flakes visible on
-       pale backgrounds. Night mode: plain bright flakes, no shadow. */
-    ctx.shadowColor = dark ? 'transparent' : 'rgba(80,120,175,0.55)';
-    ctx.shadowBlur = dark ? 0 : 4;
+    drawDrifts(t);
+    var round = dark ? sprites.roundDark : sprites.roundLight;
+    var crystals = dark ? sprites.crystalDark : sprites.crystalLight;
     for (var i = 0; i < flakes.length; i++){
       var f = flakes[i];
       f.phase += f.swaySpeed * dt;
+      f.rot += f.rotSpeed * dt;
       f.y += f.speed * dt;
-      var x = f.x + Math.sin(f.phase) * f.sway * 0.35;
-      if (f.y > H + 6){ flakes[i] = makeFlake(false); continue; }
-      ctx.beginPath();
-      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + f.opacity.toFixed(2) + ')';
-      ctx.fill();
-      if (f.r > 2.6){ /* a few bigger flakes get a sparkle cross */
+      f.x += wind * f.windFactor * dt;
+      if (f.x > W + 30) f.x = -30;
+      if (f.x < -30) f.x = W + 30;
+      if (f.y > H + 16){ flakes[i] = makeFlake(false); continue; }
+      var x = f.x + Math.sin(f.phase) * f.sway * 0.4;
+      /* opacity breathing + twinkle */
+      var breathe = 0.82 + 0.18 * Math.sin(t * f.twinkleSpeed + f.phase * 2);
+      ctx.globalAlpha = Math.min(1, f.opacity * breathe);
+      if (f.crystal){
+        var size = f.r * 2;
+        ctx.save();
+        ctx.translate(x, f.y);
+        ctx.rotate(f.rot);
+        ctx.drawImage(crystals[f.variant], -size / 2, -size / 2, size, size);
+        ctx.restore();
+      } else {
+        var d = f.r * 4;   /* sprite halo extends beyond the core */
+        ctx.drawImage(round, x - d / 2, f.y - d / 2, d, d);
+      }
+      /* rare bright sparkle on mid/near flakes */
+      if (f.layer > 0 && Math.sin(t * 2.3 + f.phase * 5) > 0.992){
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 1;
+        var sr = f.r * 2.2;
         ctx.beginPath();
-        ctx.moveTo(x - f.r * 1.7, f.y); ctx.lineTo(x + f.r * 1.7, f.y);
-        ctx.moveTo(x, f.y - f.r * 1.7); ctx.lineTo(x, f.y + f.r * 1.7);
-        ctx.strokeStyle = 'rgba(255,255,255,' + (f.opacity * 0.55).toFixed(2) + ')';
-        ctx.lineWidth = 0.8;
+        ctx.moveTo(x - sr, f.y); ctx.lineTo(x + sr, f.y);
+        ctx.moveTo(x, f.y - sr); ctx.lineTo(x, f.y + sr);
         ctx.stroke();
       }
     }
+    ctx.globalAlpha = 1;
     raf = window.requestAnimationFrame(frame);
   }
   function start(){
@@ -455,6 +665,7 @@
     document.body.appendChild(canvas);
     ctx = canvas.getContext('2d');
     if (!ctx) return;
+    buildSprites();
     btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ec-snow-toggle';
