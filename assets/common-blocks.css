@@ -172,3 +172,49 @@ html[data-theme="dark"] .tool-card-num,
 html[data-theme="dark"] .calc-num{
   color:#A99CFF;
 }
+
+/* ===== Scrollable sub-header rows (2026-12-22, user-found) =====
+   Breadcrumb row (481 pages) was flex with no wrap/overflow, so long
+   crumbs clipped with no way to scroll right. Nav/pill/tab rows could
+   scroll but hid their scrollbar with no cue, and the current item
+   could sit off-screen. sidebars.js adds a › hint + scrolls current
+   into view. */
+body .ec-crumb-inner{
+  flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+body .ec-crumb-inner::-webkit-scrollbar{display:none}
+body .ec-crumb-inner>*{flex:none;white-space:nowrap}
+body .site-nav-inner,body .disc-pills,body .topnav,body .topnav-tabs,
+body .filter-bar,body .calc-pills,body .formula-pills{
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+body .disc-pills::-webkit-scrollbar,body .topnav::-webkit-scrollbar,
+body .topnav-tabs::-webkit-scrollbar,body .filter-bar::-webkit-scrollbar,
+body .calc-pills::-webkit-scrollbar,body .formula-pills::-webkit-scrollbar{display:none}
+body .disc-pills>*,body .topnav-tabs>*{flex:none}
+@media (max-width:760px){
+  body .mech-tabs,body .reftable-jump,body .chip-row,body .app-chips,body .chips{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding-bottom:6px;
+  }
+  body .mech-tabs::-webkit-scrollbar,body .reftable-jump::-webkit-scrollbar,
+  body .chip-row::-webkit-scrollbar,body .app-chips::-webkit-scrollbar,
+  body .chips::-webkit-scrollbar{display:none}
+  body .mech-tabs>*,body .reftable-jump>*,body .chip-row>*,
+  body .app-chips>*,body .chips>*{flex:none;white-space:nowrap}
+}
+body .ec-scroll-host{position:relative}
+body .ec-scroll-hint{
+  position:absolute;right:2px;top:50%;transform:translateY(-50%);z-index:5;
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg-2);color:var(--ink);font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;pointer-events:none;
+  transition:opacity .2s;padding:0;
+}
+body .ec-scroll-host.ec-can-scroll .ec-scroll-hint{opacity:.96;pointer-events:auto}
+body .site-nav .ec-scroll-hint,body .ec-crumb-bar .ec-scroll-hint{
+  background:var(--plate-2,#23273D);color:#f3eedd;border-color:rgba(255,255,255,.25);
+}
+@media print{body .ec-scroll-hint{display:none!important}}
