@@ -338,3 +338,143 @@
     init();
   }
 })();
+
+/* ===== Winter snow effect =====
+   Lightweight canvas snowfall injected sitewide from this shared script.
+   Default ON for the season, except prefers-reduced-motion (off unless
+   the visitor explicitly turns it on). The ❄ button toggles it and the
+   choice is saved in localStorage. Canvas is pointer-events:none (see
+   common-blocks.css), capped at ~70 flakes, pauses when tab is hidden. */
+(function(){
+  var KEY = 'ec-snow';
+  function stored(){
+    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function save(v){
+    try { window.localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  function reducedMotion(){
+    return !!(window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function defaultOn(){
+    var s = stored();
+    if (s === 'on') return true;
+    if (s === 'off') return false;
+    return !reducedMotion();
+  }
+
+  var canvas = null, ctx = null, btn = null, flakes = [];
+  var raf = 0, running = false, lastT = 0, W = 0, H = 0, dark = false;
+
+  function isDark(){
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+  function flakeCount(){
+    return Math.max(35, Math.min(70, Math.round(W / 18)));
+  }
+  function makeFlake(anywhere){
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -6,
+      r: 0.8 + Math.random() * 2.4,
+      speed: 22 + Math.random() * 48,        /* px per second, gentle */
+      sway: 8 + Math.random() * 22,          /* px of sideways drift */
+      phase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.4 + Math.random() * 0.9,
+      opacity: 0.35 + Math.random() * 0.6
+    };
+  }
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var want = flakeCount();
+    while (flakes.length < want) flakes.push(makeFlake(true));
+    flakes.length = want;
+  }
+  function frame(t){
+    if (!running) return;
+    var dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016);
+    lastT = t;
+    dark = isDark();
+    ctx.clearRect(0, 0, W, H);
+    /* Light mode: soft blue-grey shadow keeps white flakes visible on
+       pale backgrounds. Night mode: plain bright flakes, no shadow. */
+    ctx.shadowColor = dark ? 'transparent' : 'rgba(80,120,175,0.55)';
+    ctx.shadowBlur = dark ? 0 : 4;
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.phase += f.swaySpeed * dt;
+      f.y += f.speed * dt;
+      var x = f.x + Math.sin(f.phase) * f.sway * 0.35;
+      if (f.y > H + 6){ flakes[i] = makeFlake(false); continue; }
+      ctx.beginPath();
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.opacity.toFixed(2) + ')';
+      ctx.fill();
+      if (f.r > 2.6){ /* a few bigger flakes get a sparkle cross */
+        ctx.beginPath();
+        ctx.moveTo(x - f.r * 1.7, f.y); ctx.lineTo(x + f.r * 1.7, f.y);
+        ctx.moveTo(x, f.y - f.r * 1.7); ctx.lineTo(x, f.y + f.r * 1.7);
+        ctx.strokeStyle = 'rgba(255,255,255,' + (f.opacity * 0.55).toFixed(2) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    }
+    raf = window.requestAnimationFrame(frame);
+  }
+  function start(){
+    if (running || document.hidden) return;
+    running = true; lastT = 0;
+    raf = window.requestAnimationFrame(frame);
+  }
+  function stop(){
+    running = false;
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
+    if (ctx) ctx.clearRect(0, 0, W, H);
+  }
+  var on = false;
+  function apply(next, persist){
+    on = next;
+    if (persist) save(on ? 'on' : 'off');
+    canvas.style.display = on ? '' : 'none';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Turn snow off' : 'Turn snow on');
+    btn.title = on ? 'Snow: on' : 'Snow: off';
+    if (on){ resize(); start(); } else { stop(); }
+  }
+  function init(){
+    if (document.querySelector('.ec-snow-canvas')) return;
+    canvas = document.createElement('canvas');
+    canvas.className = 'ec-snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ec-snow-toggle';
+    btn.textContent = '\u2744';
+    btn.addEventListener('click', function(){ apply(!on, true); });
+    document.body.appendChild(btn);
+    var resizeTimer = 0;
+    window.addEventListener('resize', function(){
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function(){ if (on) resize(); }, 150);
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stop();
+      else if (on) start();
+    });
+    apply(defaultOn(), false);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
