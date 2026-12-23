@@ -38,6 +38,7 @@ const CANONICAL_LINKS = [
   ["interview/", "Interview Prep"],
   ["calculators", "Calculators"],
   ["formulas", "Formulas"],
+  ["my-tools", "My Tools"],
 ];
 
 const SKIP_DIRS = new Set(["assets", "scripts", ".git", ".github", "node_modules"]);
@@ -71,6 +72,7 @@ function currentSlugFor(relPath) {
   if (relPath === "index.html") return "";
   if (relPath === "calculators.html") return "calculators";
   if (relPath === "formulas.html") return "formulas";
+  if (relPath === "my-tools.html") return "my-tools";
   const top = relPath.split("/")[0];
   const match = CANONICAL_LINKS.find(([slug]) => slug === top + "/");
   return match ? match[0] : null; // null = none should be marked current
