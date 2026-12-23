@@ -689,3 +689,80 @@
     init();
   }
 })();
+
+/* My Tools: record recently opened calculator/post pages and offer a
+   Save button under the page title. Data stays in localStorage on the
+   visitor's device; the dashboard is /my-tools. */
+(function () {
+  var SAVED_KEY = 'ec-mytools-saved';
+  var RECENT_KEY = 'ec-mytools-recent';
+  var KINDS = {
+    electrical: 'Electrical', mechanical: 'Mechanical', hvac: 'HVAC',
+    civil: 'Civil', automation: 'Automation', process: 'Process',
+    solar: 'Solar', pm: 'Project Management', general: 'General Tools',
+    'study-abroad': 'Study Abroad', interview: 'Interview Prep',
+    notes: 'Notes', posts: 'Post'
+  };
+  function read(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function write(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+  }
+  function init() {
+    var parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+    if (parts.length !== 2 || !KINDS[parts[0]]) return;
+    var h1 = document.querySelector('h1');
+    if (!h1) return;
+    var item = {
+      url: '/' + parts.join('/'),
+      title: h1.textContent.trim().replace(/\s+/g, ' '),
+      kind: KINDS[parts[0]] + (parts[0] === 'posts' ? '' : ' · Tool')
+    };
+    if (!item.title) return;
+    var recent = read(RECENT_KEY).filter(function (i) { return i.url !== item.url; });
+    recent.unshift(item);
+    write(RECENT_KEY, recent.slice(0, 12));
+    if (document.querySelector('.ec-save-row')) return;
+    var row = document.createElement('div');
+    row.className = 'ec-save-row';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ec-save-btn';
+    function isSaved() {
+      return read(SAVED_KEY).some(function (i) { return i.url === item.url; });
+    }
+    function paint() {
+      var on = isSaved();
+      btn.textContent = on ? '★ Saved' : '☆ Save';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-saved', on);
+    }
+    btn.addEventListener('click', function () {
+      var saved = read(SAVED_KEY);
+      if (isSaved()) {
+        saved = saved.filter(function (i) { return i.url !== item.url; });
+      } else {
+        saved.unshift(item);
+      }
+      write(SAVED_KEY, saved.slice(0, 60));
+      paint();
+    });
+    paint();
+    var link = document.createElement('a');
+    link.className = 'ec-save-link';
+    link.href = '/my-tools';
+    link.textContent = 'My Tools →';
+    row.appendChild(btn);
+    row.appendChild(link);
+    h1.parentNode.insertBefore(row, h1.nextSibling);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

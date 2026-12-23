@@ -262,3 +262,15 @@ body .ec-snow-toggle[aria-pressed="false"]{opacity:.5;filter:grayscale(.7)}
 }
 @media print{body .ec-snow-canvas,body .ec-snow-toggle{display:none!important}}
 @media (prefers-reduced-motion:reduce){body .ec-snow-toggle{transition:none;animation:none}}
+
+/* My Tools save row, injected under the H1 of calculator/post pages by
+   sidebars.js. Solid pill so it stays readable on dark hero bands in
+   light mode and on light bands in night mode. */
+.ec-save-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+.ec-save-btn{cursor:pointer;border:1px solid var(--line,#c9c9d6);background:var(--sheet,#fff);color:var(--ink,#181b2e);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;line-height:1}
+.ec-save-btn:hover{border-color:var(--cyan,var(--amber,#b8860b))}
+.ec-save-btn.is-saved{background:var(--ink,#181b2e);color:var(--bg,#fff);border-color:var(--ink,#181b2e)}
+.ec-save-btn:focus-visible,.ec-save-link:focus-visible{outline:2px solid var(--cyan,var(--amber,#b8860b));outline-offset:2px}
+.ec-save-link{font-size:14px;font-weight:700;color:var(--cyan-dim,var(--ink,#181b2e));text-decoration:none}
+.ec-save-link:hover{text-decoration:underline}
+@media print{.ec-save-row{display:none!important}}
