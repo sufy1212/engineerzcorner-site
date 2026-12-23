@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="assets/common-blocks.js"></script>
+<script src="assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Tools — Saved Calculators &amp; Recent Pages | Engineerz CorneR</title>
+<meta name="description" content="Your saved engineering calculators, posts and recently opened pages on Engineerz CorneR — kept on your device, no account needed. Tap Save on any tool to pin it here.">
+<link rel="canonical" href="https://www.engineerzcorner.com/my-tools">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="My Tools — Saved Calculators &amp; Recent Pages | Engineerz CorneR">
+<meta property="og:description" content="Saved calculators and recently opened pages, kept on your device. No account needed.">
+<meta property="og:url" content="https://www.engineerzcorner.com/my-tools">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Tools — Saved Calculators &amp; Recent Pages | Engineerz CorneR">
+<meta name="twitter:description" content="Saved calculators and recently opened pages, kept on your device. No account needed.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common-blocks.css">
+<link rel="stylesheet" href="my-tools.inline.css">
+<link rel="stylesheet" href="assets/sidebars.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "My Tools", "item": "https://www.engineerzcorner.com/my-tools" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "My Tools — Saved Calculators and Recent Pages",
+  "description": "Saved engineering calculators, posts and recently opened pages on Engineerz CorneR, stored on the visitor's device with no account needed.",
+  "url": "https://www.engineerzcorner.com/my-tools"
+}
+</script>
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="./">Home</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">My Tools</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="./">Home</a>
+  <a href="electrical/">Electrical</a>
+  <a href="mechanical/">Mechanical</a>
+  <a href="hvac/">HVAC</a>
+  <a href="civil/">Civil</a>
+  <a href="automation/">Automation</a>
+  <a href="process/">Process</a>
+  <a href="solar/">Solar</a>
+  <a href="pm/">Project Management</a>
+  <a href="general/">General Tools</a>
+  <a href="study-abroad/">Study Abroad</a>
+  <a href="interview/">Interview Prep</a>
+  <a href="calculators">Calculators</a>
+  <a href="formulas">Formulas</a>
+  <a href="my-tools" class="current">My Tools</a>
+</div>
+</nav>
+<main class="mt-wrap">
+  <header class="mt-hero">
+    <div class="mt-eyebrow">Engineerz CorneR Toolkit</div>
+    <h1>My Tools</h1>
+    <p>Your saved calculators and posts, plus the pages you opened recently — kept on this device only. No account, no sign-up. Tap <strong>☆ Save</strong> at the top of any calculator or post to pin it here.</p>
+    <div class="mt-stats">
+      <span><b id="mtSavedCount">0</b> saved</span>
+      <span><b id="mtRecentCount">0</b> recent</span>
+      <span>Stored on your device</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="mtSavedH">
+    <div class="mt-sec-head">
+      <h2 id="mtSavedH">★ Saved</h2>
+      <button type="button" class="mt-clear" id="mtClearSaved" hidden>Clear saved</button>
+    </div>
+    <div class="mt-grid" id="mtSavedGrid"></div>
+    <p class="mt-empty" id="mtSavedEmpty">Nothing saved yet. Open any calculator or post and tap <strong>☆ Save</strong> near its title — it will appear here for one-tap access.</p>
+  </section>
+
+  <section aria-labelledby="mtRecentH">
+    <div class="mt-sec-head">
+      <h2 id="mtRecentH">Recently opened</h2>
+      <button type="button" class="mt-clear" id="mtClearRecent" hidden>Clear recent</button>
+    </div>
+    <div class="mt-grid" id="mtRecentGrid"></div>
+    <p class="mt-empty" id="mtRecentEmpty">Pages you open will show here, newest first, so you can jump straight back to your last calculation.</p>
+  </section>
+
+  <section aria-labelledby="mtStartH">
+    <div class="mt-sec-head"><h2 id="mtStartH">Start here</h2></div>
+    <div class="mt-grid">
+      <a class="mt-card" href="calculators"><span class="mt-tag">All disciplines</span><span class="mt-title">All Calculators</span><span class="mt-desc">Every free calculator on the site, searchable by name.</span><span class="mt-cta">Browse calculators →</span></a>
+      <a class="mt-card" href="formulas"><span class="mt-tag">Reference</span><span class="mt-title">Formula Finder</span><span class="mt-desc">Search formulas by name or symbol, each linked to its calculator.</span><span class="mt-cta">Find a formula →</span></a>
+      <a class="mt-card" href="quiz"><span class="mt-tag">Daily</span><span class="mt-title">Daily Quiz</span><span class="mt-desc">70 engineering questions across nine disciplines, with a daily streak.</span><span class="mt-cta">Take the quiz →</span></a>
+      <a class="mt-card" href="posts/"><span class="mt-tag">Reading</span><span class="mt-title">Latest Posts</span><span class="mt-desc">Practical guides and explainers across every discipline.</span><span class="mt-cta">Read posts →</span></a>
+    </div>
+  </section>
+
+  <section class="mt-how" aria-labelledby="mtHowH">
+    <h2 id="mtHowH">How it works</h2>
+    <ol>
+      <li>Open any calculator or post on Engineerz CorneR.</li>
+      <li>Tap <strong>☆ Save</strong> under its title to pin it, or just use it — it is added to Recently opened automatically.</li>
+      <li>Come back to this page any time. Your list lives in your browser on this device, so it is private and needs no login. Clearing browser data clears the list.</li>
+    </ol>
+  </section>
+</main>
+<a href="./" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="assets/sidebars.js" defer></script>
+<script src="my-tools.inline.js" defer></script>
+<footer class="site-footer">
+  <div>Engineerz CorneR — saved items stay on your device; verify results against applicable codes.</div>
+  <div><a href="about">About</a> &nbsp;·&nbsp; <a href="contact">Contact</a> &nbsp;·&nbsp; <a href="privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="changelog">Changelog</a> &nbsp;·&nbsp; <a href="feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
