@@ -263,6 +263,28 @@ html[data-theme="dark"] .popular-all{color:var(--amber)}
 .popular-cta{margin-top:12px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-deep)}
 html[data-theme="dark"] .popular-cta{color:var(--amber)}
 @media(prefers-reduced-motion:reduce){.popular-card{transition:none}.popular-card:hover{transform:none}}
+
+/* ===== 3D Lab — interactive models ===== */
+.card-grid-v2.lab3d-grid{margin:18px 0 8px}
+@media(min-width:1000px){.card-grid-v2.lab3d-grid{grid-template-columns:1fr 1fr}}
+.lab3d-grid .card-face{height:100%;min-height:208px}
+.lab3d-grid .card-inner{padding-top:28px}
+.lab3d-grid .status{color:#7ef0c1}
+.lab3d-grid .lab-grid-bg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(#22d3ee14 1px,transparent 1px),linear-gradient(90deg,#22d3ee14 1px,transparent 1px);background-size:22px 22px;opacity:.7}
+.lab3d-grid .c-3d-vcb{--glow:#22d3ee}
+.lab3d-grid .c-3d-vcb .card-face{background:linear-gradient(150deg,#02141f 0%,#07304a 52%,#020a14 100%)}
+.lab3d-grid .c-3d-vcb .orb1{width:200px;height:200px;background:#22d3ee;top:-70px;right:-50px;opacity:.34;animation:labOrb 5s ease-in-out infinite}
+.lab3d-grid .c-3d-rmu{--glow:#f5b400}
+.lab3d-grid .c-3d-rmu .card-face{background:linear-gradient(150deg,#1d1202 0%,#4a3205 52%,#140c02 100%)}
+.lab3d-grid .c-3d-rmu .orb1{width:200px;height:200px;background:#f5b400;top:-70px;right:-50px;opacity:.3;animation:labOrb 5.6s ease-in-out infinite reverse}
+.lab3d-grid .c-3d-ct{--glow:#a78bfa}
+.lab3d-grid .c-3d-ct .card-face{background:linear-gradient(150deg,#120826 0%,#2e1657 52%,#0b0518 100%)}
+.lab3d-grid .c-3d-ct .orb1{width:200px;height:200px;background:#a78bfa;bottom:-80px;right:-50px;opacity:.34;animation:labOrb 6s ease-in-out infinite}
+.lab3d-grid .c-3d-pump{--glow:#2dd4bf}
+.lab3d-grid .c-3d-pump .card-face{background:linear-gradient(150deg,#021a17 0%,#06453d 52%,#02120f 100%)}
+.lab3d-grid .c-3d-pump .orb1{width:200px;height:200px;background:#2dd4bf;bottom:-80px;left:-50px;opacity:.3;animation:labOrb 5.2s ease-in-out infinite reverse}
+@keyframes labOrb{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,10px)}}
+@media(max-width:420px){.lab3d-grid .card-face{padding:22px 20px 20px;min-height:0}.lab3d-grid .card-title{font-size:19px}.lab3d-grid .status{left:20px}}
 </style>
 </head>
 <body>
@@ -756,15 +778,93 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
     </a>
   </div>
 
+
   <div class="c-divider"><i></i><i></i><i></i></div>
-  <div class="sheet-label"><span class="sheet-label-num">03</span> Start here</div>
+  <div class="sheet-label"><span class="sheet-label-num">03</span> 3D Lab</div>
+  <div class="popular-head">
+    <h2>Interactive 3D models</h2>
+    <a class="popular-all" href="3d-lab/">🧊 Open 3D Lab — 4 models →</a>
+  </div>
+  <p class="popular-sub">Turn the equipment around, operate it, and see what the interlocks allow — and what they block. Learning models only, never a guide for real switching.</p>
+  <div class="card-grid-v2 lab3d-grid">
+    <a class="card c-3d-vcb" href="3d-lab/mv-vcb-panel">
+      <div class="card-ring"></div>
+      <div class="card-face">
+        <div class="orb orb1"></div>
+        <div class="lab-grid-bg"></div>
+        <div class="shine"></div>
+        <span class="status">● Live 3D</span>
+        <span class="card-num">3D · 01</span>
+        <div class="card-inner">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M4 9h16M4 15h16M8 6h.01M8 12h.01M8 18h.01"></path><path d="M13 10.5 11 14h3l-2 3.5" stroke="#7ef0c1"></path></svg></div>
+          <div class="card-title">MV VCB Panel</div>
+          <div class="card-desc">Trip, rack out and earth a withdrawable breaker in the safe sequence. Electrical · 13.8 kV.</div>
+          <div class="card-cta">Open 3D model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card c-3d-rmu" href="3d-lab/rmu">
+      <div class="card-ring"></div>
+      <div class="card-face">
+        <div class="orb orb1"></div>
+        <div class="lab-grid-bg"></div>
+        <div class="shine"></div>
+        <span class="status">● Live 3D</span>
+        <span class="card-num">3D · 02</span>
+        <div class="card-inner">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8M12 21V8M20 21V8M2 8h20"></path><circle cx="4" cy="5" r="2"></circle><circle cx="12" cy="5" r="2"></circle><circle cx="20" cy="5" r="2"></circle><path d="M4 14h8M12 17h8" stroke="#ffd93d"></path></svg></div>
+          <div class="card-title">Ring Main Unit (RMU)</div>
+          <div class="card-desc">Ring in, ring out and tee-off switching, with earthing and cable-door logic. Electrical · 11 kV.</div>
+          <div class="card-cta">Open 3D model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card c-3d-ct" href="3d-lab/current-transformer">
+      <div class="card-ring"></div>
+      <div class="card-face">
+        <div class="orb orb1"></div>
+        <div class="lab-grid-bg"></div>
+        <div class="shine"></div>
+        <span class="status">● Live 3D</span>
+        <span class="card-num">3D · 03</span>
+        <div class="card-inner">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M5 12H2M22 12h-3" stroke="#c4b5fd"></path></svg></div>
+          <div class="card-title">Current Transformer</div>
+          <div class="card-desc">See why a CT secondary must be shorted before the meter comes off. Electrical · 400/5 A.</div>
+          <div class="card-cta">Open 3D model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card c-3d-pump" href="3d-lab/centrifugal-pump">
+      <div class="card-ring"></div>
+      <div class="card-face">
+        <div class="orb orb1"></div>
+        <div class="lab-grid-bg"></div>
+        <div class="shine"></div>
+        <span class="status">● Live 3D</span>
+        <span class="card-num">3D · 04</span>
+        <div class="card-inner">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="6"></circle><circle cx="10" cy="14" r="1.6"></circle><path d="M10 8V3h7M16 14h5M10 12.4c1.8-.4 3 .4 3.6 1.6M11.6 15c-.4 1.8-1.6 2.8-3 3M8.4 13c.4-1.8 1.6-2.8 3-3" stroke="#5eead4"></path></svg></div>
+          <div class="card-title">Centrifugal Pump</div>
+          <div class="card-desc">Drop the suction level and watch cavitation hit flow and head. Mechanical · NPSH.</div>
+          <div class="card-cta">Open 3D model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="c-divider"><i></i><i></i><i></i></div>
+  <div class="sheet-label"><span class="sheet-label-num">04</span> Start here</div>
   <div class="popular-head">
     <h2>Popular tools &amp; posts</h2>
     <a class="popular-all" href="calculators">Browse all 138 calculators →</a>
     <a class="popular-all" href="formulas">📐 Formula Finder — 110 formulas →</a>
     <a class="popular-all" href="quiz">🧠 Daily Quiz — 70 questions →</a>
     <a class="popular-all" href="my-tools">★ My Tools — saved &amp; recent →</a>
-    <a class="popular-all" href="3d-lab/">🧊 3D Lab — MV VCB panel →</a>
+    <a class="popular-all" href="3d-lab/">🧊 3D Lab — 4 live models →</a>
   </div>
   <p class="popular-sub">New here? Start with the calculators engineers reach for most, plus our latest deep-dive posts.</p>
   <div class="popular-grid">
