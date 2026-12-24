@@ -26,18 +26,18 @@ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').ma
 
 /* ---------- UI ---------- */
 var css=document.createElement('style');css.textContent=[
-'.lab-modebar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}',
-'.lab-modebar button{flex:1 1 220px;min-height:52px;border-radius:14px;border:1px solid #155e75;background:linear-gradient(145deg,#0b2239,#071527);color:#e0f2fe;font:700 16px system-ui;cursor:pointer;padding:10px 14px}',
+'.lab-modebar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}.lab-modebar *,.lab-enter *{box-sizing:border-box;min-width:0}',
+'.lab-modebar button{flex:1 1 220px;min-height:52px;border-radius:14px;border:1px solid #155e75;background:linear-gradient(145deg,#0b2239,#071527);color:#e0f2fe;font:700 16px system-ui;cursor:pointer;padding:10px 14px;overflow-wrap:anywhere;line-height:1.3}',
 '.lab-modebar button small{display:block;font-weight:500;font-size:12.5px;color:#7dd3fc;margin-top:2px}',
 '.lab-modebar button.sel{border-color:#22d3ee;box-shadow:0 0 0 1px #22d3ee,0 8px 28px rgba(34,211,238,.25);background:linear-gradient(145deg,#0e3a5c,#082f49)}',
 '.lab-enter{display:none;gap:10px;flex-wrap:wrap;align-items:center;background:linear-gradient(145deg,rgba(14,58,92,.96),rgba(4,20,38,.96));border:1px solid #22d3ee;border-radius:16px;padding:14px;margin:0 0 12px;color:#e0f2fe;box-shadow:0 12px 34px rgba(2,12,27,.35)}',
 '.lab-enter.open{display:flex}.lab-enter b{width:100%;font-size:16px}.lab-enter p{width:100%;margin:0;color:#bae6fd;font-size:13.5px;line-height:1.45}',
-'.lab-enter input{flex:1 1 170px;min-height:46px;border-radius:11px;border:1px solid #38bdf8;background:#04101f;color:#fff;padding:0 13px;font-size:16px}',
+'.lab-enter input{flex:1 1 170px;min-width:0;min-height:46px;border-radius:11px;border:1px solid #38bdf8;background:#04101f;color:#fff;padding:0 13px;font-size:16px}',
 '.lab-enter button{min-height:46px;border-radius:11px;border:1px solid #155e75;background:#0b2239;color:#e0f2fe;font:700 15px system-ui;padding:0 16px;cursor:pointer}',
 '.lab-enter button.sel{border-color:#facc15;color:#fde68a;box-shadow:0 0 0 1px #facc15}',
 '.lab-enter .go{background:linear-gradient(145deg,#0891b2,#0369a1);border-color:#67e8f9;color:#fff}',
 '.lab-enter .msg{width:100%;color:#fde68a;font-size:13.5px;min-height:18px}',
-'@media(max-width:560px){.lab-modebar button{flex-basis:100%}.lab-enter button{flex:1}}'
+'@media(max-width:560px){.lab-modebar button{flex-basis:100%;font-size:15px}.lab-enter{padding:12px}.lab-enter input{flex-basis:100%}.lab-enter button{flex:1 1 30%;padding:0 8px;font-size:14px;overflow-wrap:anywhere}}'
 ].join('');document.head.appendChild(css);
 
 var sim=document.querySelector('.lab-sim');if(!sim)return;
@@ -50,6 +50,61 @@ panel.innerHTML='<b>Enter the 3D Lab</b><p>1) Write your name and choose male or
 '<button type="button" id="lab-male" class="sel">👷 Male</button><button type="button" id="lab-female">👷‍♀️ Female</button>'+
 '<button type="button" class="go" id="lab-go">Enter 3D →</button><div class="msg" id="lab-msg" role="status"></div>';
 sim.parentNode.insertBefore(bar,sim);sim.parentNode.insertBefore(panel,sim);
+
+
+/* ---------- Label de-overlap: labels/HUD never sit on each other ----------
+   Page code sets each label's anchor left/top every frame; this pass only
+   adds a smoothed translate offset, pushing overlapping labels apart
+   (mostly vertically into staggered rows) and clamping inside the stage. */
+(function(){
+ var box=document.getElementById('labels');if(!box)return;
+ var state=new WeakMap();
+ function frame(){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  var W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  var items=[];
+  for(var i=0;i<box.children.length;i++){var e=box.children[i];
+   if(e.style.display==='none'||!e.offsetWidth)continue;
+   var ax=parseFloat(e.style.left),ay=parseFloat(e.style.top);
+   if(!isFinite(ax)||!isFinite(ay))continue;
+   var w=e.offsetWidth,h=e.offsetHeight;
+   /* anchor rect: CSS translate(-50%,-135%) */
+   items.push({e:e,w:w,h:h,x:Math.max(4,Math.min(W-w-4,ax-w/2)),y:Math.max(4,Math.min(H-h-4,ay-h*1.35)),ax:ax,ay:ay});
+  }
+  if(items.length<2)return;
+  items.sort(function(a,b){return a.x-b.x||a.y-b.y;});
+  for(var it=0;it<40;it++){
+   var moved=false;
+   for(var a=0;a<items.length;a++)for(var b=a+1;b<items.length;b++){
+    var A=items[a],B=items[b];
+    var ox=Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x);
+    var oy=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y);
+    if(ox<=2||oy<=2)continue;
+    moved=true;
+    /* push apart along the smaller overlap; prefer vertical rows */
+    if(oy<=ox+14){
+     var dir=(B.y+B.h/2)>=(A.y+A.h/2)?1:-1,push=(oy+4)/2;
+     A.y-=dir*push;B.y+=dir*push;
+    }else{
+     var dirx=(B.x+B.w/2)>=(A.x+A.w/2)?1:-1,pushx=(ox+4)/2;
+     A.x-=dirx*pushx;B.x+=dirx*pushx;
+    }
+    A.x=Math.max(4,Math.min(W-A.w-4,A.x));B.x=Math.max(4,Math.min(W-B.w-4,B.x));
+    A.y=Math.max(4,Math.min(H-A.h-4,A.y));B.y=Math.max(4,Math.min(H-B.h-4,B.y));
+   }
+   if(!moved)break;
+  }
+  items.forEach(function(it){
+   var dx=(it.x+it.w/2)-it.ax, dy=(it.y+it.h*1.35)-it.ay;
+   var prev=state.get(it.e)||{dx:0,dy:0};
+   prev.dx+=(dx-prev.dx)*.35;prev.dy+=(dy-prev.dy)*.35;
+   state.set(it.e,prev);
+   it.e.style.transform='translate(calc(-50% + '+prev.dx.toFixed(1)+'px),calc(-135% + '+prev.dy.toFixed(1)+'px))';
+  });
+ }
+ requestAnimationFrame(frame);
+})();
 
 var mode='machine',gender=localStorage.getItem('ec-lab-gender')||'male';
 var nameInput=panel.querySelector('#lab-name');nameInput.value=localStorage.getItem('ec-lab-name')||'';
