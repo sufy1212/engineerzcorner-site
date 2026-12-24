@@ -14,6 +14,18 @@ async function sha256(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
+// Live D1 table was first created with created_at as TEXT, so Date.now()
+// is stored/returned as a numeric string ("1766...") and new Date(that)
+// is Invalid Date in browsers. Always return created_at as ms number.
+const normTime = v => {
+  if (typeof v === 'number') return v < 1e12 ? v * 1000 : v;
+  const s = String(v || '').trim();
+  if (/^\d+$/.test(s)) { const n = Number(s); return n < 1e12 ? n * 1000 : n; }
+  const t = Date.parse(s.replace(' ', 'T') + (/Z$|[+-]\d\d:?\d\d$/.test(s) ? '' : 'Z'));
+  return isNaN(t) ? 0 : t;
+};
+const withTime = rows => rows.map(r => ({ ...r, created_at: normTime(r.created_at) }));
+
 const cleanPage = p => {
   p = String(p || '').split(/[?#]/)[0].replace(/index\.html$/, '').replace(/\.html$/, '');
   if (!p.startsWith('/') || p.length > 200 || /[<>"'\s]/.test(p)) return null;
@@ -54,7 +66,7 @@ export default {
         `SELECT name, text, created_at FROM comments
          WHERE page = ? AND status = 'approved' ORDER BY created_at DESC LIMIT 100`
       ).bind(page).all();
-      return json({ comments: results }, 200, { 'cache-control': 'public, max-age=60' });
+      return json({ comments: withTime(results) }, 200, { 'cache-control': 'public, max-age=60' });
     }
 
     if (path === '/api/comments' && req.method === 'POST') {
@@ -91,7 +103,7 @@ export default {
         const { results } = await env.DB.prepare(
           'SELECT id, page, name, text, status, created_at FROM comments WHERE status = ? ORDER BY created_at DESC LIMIT 200'
         ).bind(status).all();
-        return json({ comments: results });
+        return json({ comments: withTime(results) });
       }
       const m = path.match(/^\/api\/admin\/comments\/(\d+)\/(approve|reject|delete)$/);
       if (m && req.method === 'POST') {
@@ -125,7 +137,8 @@ async function load(){const r=await fetch('/api/admin/comments?status=pending',{
  if(!d.comments.length){L.textContent='No pending comments.';return}
  d.comments.forEach(c=>{const div=document.createElement('div');
   div.style.cssText='border:1px solid #ccc;border-radius:12px;padding:14px;margin:12px 0';
-  const p=document.createElement('p');p.textContent=c.name+' · '+c.page+' · '+new Date(c.created_at).toLocaleString();
+  const dt=new Date(typeof c.created_at==='string'&&/^\\d+$/.test(c.created_at)?Number(c.created_at):c.created_at);
+  const p=document.createElement('p');p.textContent=c.name+' · '+c.page+' · '+(isNaN(dt)?'':dt.toLocaleString());
   const t=document.createElement('p');t.textContent=c.text;div.append(p,t);
   ['approve','reject','delete'].forEach(a=>{const b=document.createElement('button');
    b.textContent=a;b.style.cssText='padding:10px 16px;margin-right:8px';
