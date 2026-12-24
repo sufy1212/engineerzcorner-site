@@ -264,20 +264,24 @@ html[data-theme="dark"] .popular-all{color:var(--amber)}
 html[data-theme="dark"] .popular-cta{color:var(--amber)}
 @media(prefers-reduced-motion:reduce){.popular-card{transition:none}.popular-card:hover{transform:none}}
 
-/* ===== 3D Lab — category card ===== */
-.lab3d-single{margin:18px 0 8px}
-.lab3d-single .card{display:block}
-.lab3d-single .card-face{min-height:220px;background:linear-gradient(135deg,#02141f 0%,#07304a 45%,#2e1657 78%,#02120f 100%)}
-.lab3d-single .card-inner{padding-top:28px;max-width:720px}
-.lab3d-single .status{color:#7ef0c1}
-.lab3d-single .lab-grid-bg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(#22d3ee14 1px,transparent 1px),linear-gradient(90deg,#22d3ee14 1px,transparent 1px);background-size:22px 22px;opacity:.7}
-.lab3d-single .c-3d-lab{--glow:#22d3ee}
-.lab3d-single .orb1{width:260px;height:260px;background:#22d3ee;top:-90px;right:-60px;opacity:.32;animation:labOrb 5s ease-in-out infinite}
-.lab3d-single .orb2{width:200px;height:200px;background:#a78bfa;bottom:-90px;left:38%;opacity:.26;animation:labOrb 6s ease-in-out infinite reverse}
-.lab3d-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.lab3d-chips span{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d9f6ff;background:#ffffff14;border:1px solid #7dd3fc55;border-radius:999px;padding:6px 10px}
-@keyframes labOrb{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,10px)}}
-@media(max-width:420px){.lab3d-single .card-face{padding:22px 20px 20px;min-height:0}.lab3d-single .card-title{font-size:22px}.lab3d-single .status{left:20px}}
+/* ===== 3D Lab — single category card (self-contained) ===== */
+.lab3d-single{margin:6px 0 26px}
+.lab3d-card{position:relative;display:flex;align-items:center;gap:22px;overflow:hidden;border-radius:20px;padding:26px 28px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#041c2c 0%,#07304a 55%,#0a2438 100%);border:1px solid #22d3ee55;box-shadow:0 18px 40px -18px #07304a99;transition:transform .25s ease,border-color .25s ease}
+.lab3d-card:hover{transform:translateY(-3px);border-color:#22d3ee}
+.lab3d-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#22d3ee12 1px,transparent 1px),linear-gradient(90deg,#22d3ee12 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.lab3d-card::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#22d3ee;filter:blur(90px);opacity:.22;top:-140px;right:-60px;pointer-events:none}
+.lab3d-icon{position:relative;z-index:1;flex:0 0 auto;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#ffffff14;border:1px solid #7dd3fc66}
+.lab3d-icon svg{width:34px;height:34px}
+.lab3d-body{position:relative;z-index:1;flex:1;min-width:0}
+.lab3d-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7ef0c1;margin-bottom:6px}
+.lab3d-title{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1.15;color:#fff;margin:0 0 6px}
+.lab3d-desc{font-size:13.5px;line-height:1.6;color:#d7ecf7;margin:0;max-width:58ch}
+.lab3d-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.lab3d-chips span{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d9f6ff;background:#ffffff12;border:1px solid #7dd3fc44;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.lab3d-cta{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:#22d3ee;color:#04202e;font-family:var(--font-mono);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:13px 18px;white-space:nowrap}
+.lab3d-cta svg{width:13px;height:13px}
+@media(max-width:680px){.lab3d-card{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 20px}.lab3d-icon{width:52px;height:52px;border-radius:15px}.lab3d-title{font-size:22px}.lab3d-cta{width:100%;justify-content:center;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.lab3d-card{transition:none}.lab3d-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -779,23 +783,15 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
   </div>
   <p class="popular-sub">Turn equipment around, operate it, and see what the logic allows — and what it blocks. Learning models only, never a guide for real work.</p>
   <div class="lab3d-single">
-    <a class="card c-3d-lab" href="3d-lab/">
-      <div class="card-ring"></div>
-      <div class="card-face">
-        <div class="orb orb1"></div>
-        <div class="orb orb2"></div>
-        <div class="lab-grid-bg"></div>
-        <div class="shine"></div>
-        <span class="status">● Live 3D</span>
-        <span class="card-num">3D LAB</span>
-        <div class="card-inner">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z"></path><path d="M3 7l9 5 9-5M12 12v10" stroke="#7ef0c1"></path></svg></div>
-          <div class="card-title">3D Lab</div>
-          <div class="card-desc">Interactive equipment models with real operating logic — open the lab and choose a model.</div>
-          <div class="lab3d-chips"><span>MV VCB Panel</span><span>RMU</span><span>Current Transformer</span><span>Centrifugal Pump</span></div>
-          <div class="card-cta">Open 3D Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
-        </div>
+    <a class="lab3d-card" href="3d-lab/">
+      <div class="lab3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z"></path><path d="M3 7l9 5 9-5M12 12v10" stroke="#7ef0c1"></path></svg></div>
+      <div class="lab3d-body">
+        <div class="lab3d-eyebrow">● Live 3D · Digital Twin</div>
+        <div class="lab3d-title">3D Lab</div>
+        <p class="lab3d-desc">Interactive equipment models with real operating logic — open the lab and choose a model.</p>
+        <div class="lab3d-chips"><span>MV VCB Panel</span><span>RMU</span><span>Current Transformer</span><span>Centrifugal Pump</span></div>
       </div>
+      <span class="lab3d-cta">Open 3D Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
     </a>
   </div>
 
