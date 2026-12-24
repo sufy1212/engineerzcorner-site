@@ -33,6 +33,13 @@
     'body .ec-comments .ecc-meta strong{color:#172033}',
     'body .ec-comments .ecc-text{white-space:pre-wrap;word-break:break-word;line-height:1.55;color:#172033}',
     'body .ec-comments .ecc-hp{position:absolute;left:-9999px;height:0;overflow:hidden}',
+    'body .ec-comments .ecc-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}',
+    'body .ec-comments button.ecc-emoji-btn{background:#eef4fb;color:#25324a;border:1px solid #8fa1ba;padding:8px 14px;font-size:14px;margin-top:0;min-height:40px}',
+    'body .ec-comments button.ecc-emoji-btn:hover,body .ec-comments button.ecc-emoji-btn:focus-visible{background:#dbeafe;color:#172033}',
+    'body .ec-comments .ecc-emoji-panel{display:none;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:8px;padding:10px;border:1px solid #b8c4d6;border-radius:12px;background:#f8fafc;max-width:420px}',
+    'body .ec-comments .ecc-emoji-panel.open{display:grid}',
+    'body .ec-comments .ecc-emoji-panel button{background:transparent;color:inherit;border:0;border-radius:8px;padding:6px 0;font-size:22px;line-height:1.2;cursor:pointer;min-height:40px;margin-top:0}',
+    'body .ec-comments .ecc-emoji-panel button:hover,body .ec-comments .ecc-emoji-panel button:focus-visible{background:#dbeafe}',
     'html[data-theme="dark"] body .ec-comments{color:#eef4ff}',
     'html[data-theme="dark"] body .ec-comments .ecc-card{border-color:#3d5a80;background:#111c2e;color:#eef4ff;box-shadow:0 8px 28px rgba(0,0,0,.38)}',
     'html[data-theme="dark"] body .ec-comments h2{color:#ffffff}',
@@ -48,7 +55,11 @@
     'html[data-theme="dark"] body .ec-comments .ecc-item{border-color:#365272;background:#16263d;color:#eef4ff}',
     'html[data-theme="dark"] body .ec-comments .ecc-meta{color:#b9cbe2}',
     'html[data-theme="dark"] body .ec-comments .ecc-meta strong,html[data-theme="dark"] body .ec-comments .ecc-text{color:#f4f8ff}',
-    '@media(max-width:560px){body .ec-comments button{width:100%}body .ec-comments .ecc-msg{display:block;margin:10px 0 0}}'
+    'html[data-theme="dark"] body .ec-comments button.ecc-emoji-btn{background:#16263d;color:#e3edfb;border-color:#5b7aa6}',
+    'html[data-theme="dark"] body .ec-comments button.ecc-emoji-btn:hover,html[data-theme="dark"] body .ec-comments button.ecc-emoji-btn:focus-visible{background:#1d3352;color:#ffffff}',
+    'html[data-theme="dark"] body .ec-comments .ecc-emoji-panel{border-color:#365272;background:#0b1524}',
+    'html[data-theme="dark"] body .ec-comments .ecc-emoji-panel button:hover,html[data-theme="dark"] body .ec-comments .ecc-emoji-panel button:focus-visible{background:#1d3352}',
+    '@media(max-width:560px){body .ec-comments button[type=submit]{width:100%}body .ec-comments .ecc-msg{display:block;margin:10px 0 0}body .ec-comments .ecc-emoji-panel{grid-template-columns:repeat(6,1fr);max-width:none}}'
   ].join('');
 
   function build() {
@@ -62,6 +73,8 @@
       '<form novalidate>' +
       '<label>Your name (optional)<input type="text" class="ecc-name" maxlength="40" autocomplete="name" placeholder="e.g. Ahmed"></label>' +
       '<label>Your comment<textarea class="ecc-text-in" maxlength="1000" placeholder="Write your comment here..." required></textarea></label>' +
+      '<div class="ecc-tools"><button type="button" class="ecc-emoji-btn" aria-expanded="false" aria-haspopup="true">😊 Add emoji</button></div>' +
+      '<div class="ecc-emoji-panel" role="group" aria-label="Emoji picker"></div>' +
       '<div class="ecc-hp" aria-hidden="true"><label>Leave empty<input type="text" class="ecc-website" tabindex="-1" autocomplete="off"></label></div>' +
       '<button type="submit">Send comment</button><span class="ecc-msg" role="status" aria-live="polite"></span>' +
       '</form><div class="ecc-list"></div></div>';
@@ -70,6 +83,57 @@
     else document.body.appendChild(sec);
 
     var listEl = sec.querySelector('.ecc-list'), msgEl = sec.querySelector('.ecc-msg');
+
+    /* created_at may arrive as ms number, numeric string (D1 TEXT column
+       stores Date.now() as text, and new Date("1766...") is Invalid Date),
+       seconds, or a "YYYY-MM-DD HH:MM:SS" UTC string. Handle all, and
+       show nothing rather than "Invalid Date" if it still cannot parse. */
+    function formatDate(v) {
+      var d;
+      if (typeof v === 'number' || (typeof v === 'string' && /^\d+$/.test(v.trim()))) {
+        var n = Number(v);
+        if (n > 0 && n < 1e12) n *= 1000; // seconds -> ms
+        d = new Date(n);
+      } else if (typeof v === 'string') {
+        d = new Date(v.replace(' ', 'T') + (/Z$|[+-]\d\d:?\d\d$/.test(v) ? '' : 'Z'));
+      }
+      return d && !isNaN(d) ? d.toLocaleDateString() : '';
+    }
+
+    /* Emoji picker: inserts at the cursor in the comment box. */
+    var EMOJIS = ['😊','😀','😂','🙂','😍','🤔','👍','👏','🙏','❤️','🔥','⭐','✅','❌','⚠️','💡','🔧','⚙️','⚡','🏗️','📐','🧮','📚','🎓','💪','🤝','👷','🏭','🔩','🛠️','📈','🎉','😅','😮','👌','💯','🚀','🌍','☀️','💧'];
+    var textIn = sec.querySelector('.ecc-text-in');
+    var emojiBtn = sec.querySelector('.ecc-emoji-btn');
+    var emojiPanel = sec.querySelector('.ecc-emoji-panel');
+    EMOJIS.forEach(function (em) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = em; b.setAttribute('aria-label', 'Insert emoji ' + em);
+      b.addEventListener('click', function () {
+        var start = textIn.selectionStart == null ? textIn.value.length : textIn.selectionStart;
+        var end = textIn.selectionEnd == null ? start : textIn.selectionEnd;
+        textIn.value = (textIn.value.slice(0, start) + em + textIn.value.slice(end)).slice(0, 1000);
+        var pos = start + em.length;
+        textIn.focus();
+        try { textIn.setSelectionRange(pos, pos); } catch (e) {}
+      });
+      emojiPanel.appendChild(b);
+    });
+    emojiBtn.addEventListener('click', function () {
+      var open = emojiPanel.classList.toggle('open');
+      emojiBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!sec.contains(e.target)) {
+        emojiPanel.classList.remove('open');
+        emojiBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    sec.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        emojiPanel.classList.remove('open');
+        emojiBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
     function render(comments) {
       listEl.innerHTML = '';
       if (!comments.length) {
@@ -80,7 +144,7 @@
         var item = document.createElement('div'); item.className = 'ecc-item';
         var meta = document.createElement('div'); meta.className = 'ecc-meta';
         var who = document.createElement('strong'); who.textContent = c.name || 'Visitor';
-        var when = document.createElement('span'); when.textContent = new Date(c.created_at).toLocaleDateString();
+        var when = document.createElement('span'); when.textContent = formatDate(c.created_at);
         var text = document.createElement('div'); text.className = 'ecc-text'; text.textContent = c.text;
         meta.append(who, when); item.append(meta, text); listEl.appendChild(item);
       });
