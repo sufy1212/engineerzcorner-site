@@ -1,0 +1,35 @@
+/* Learning Paths. Theme variables come from common-blocks.css so
+   night mode remaps automatically. */
+html:root,html:root body{overflow-x:hidden;overflow-x:clip}
+.lp-wrap{max-width:920px;margin:0 auto;padding:24px 18px 70px}
+.lp-hero{margin:10px 0 8px}
+.lp-eyebrow{font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-dim,var(--ink-dim));font-weight:600}
+.lp-hero h1{font-family:var(--font-display,sans-serif);font-size:clamp(28px,6vw,44px);line-height:1.08;margin:8px 0 10px;color:var(--ink)}
+.lp-hero p{color:var(--ink-dim);font-size:16px;line-height:1.6;max-width:64ch;margin:0}
+.lp-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lp-stats span{border:1px solid var(--line);background:var(--sheet,var(--bg-2));color:var(--ink-dim);border-radius:999px;padding:7px 14px;font-size:13px}
+.lp-stats b{color:var(--ink)}
+.lp-path{border:1px solid var(--line);background:var(--sheet,var(--bg-2));border-radius:16px;padding:20px 22px;margin-top:22px}
+.lp-path-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.lp-path-head h2{font-family:var(--font-display,sans-serif);font-size:21px;margin:0;color:var(--ink)}
+.lp-level{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan-dim,var(--ink-dim));border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lp-path-desc{color:var(--ink-dim);font-size:14.5px;line-height:1.6;margin:8px 0 14px}
+.lp-bar{height:8px;border-radius:999px;background:var(--bg-2,var(--paper));border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.lp-bar span{display:block;height:100%;width:0;background:var(--cyan,var(--amber));border-radius:999px;transition:width .35s ease}
+.lp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:lpstep}
+.lp-steps li{border:1px solid var(--line);border-radius:12px;background:var(--bg,var(--paper));padding:12px 14px}
+.lp-steps label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.lp-steps input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--cyan,var(--amber));cursor:pointer}
+.lp-steps a{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
+.lp-steps a:hover{text-decoration:underline}
+.lp-steps small{display:block;color:var(--ink-dim);font-size:13px;line-height:1.55;margin-top:3px}
+.lp-steps li.done a{color:var(--ink-dim);text-decoration:line-through}
+.lp-steps li.done{opacity:.75}
+.lp-how{margin-top:30px;border:1px solid var(--line);background:var(--sheet,var(--bg-2));border-radius:14px;padding:20px 22px}
+.lp-how h2{font-family:var(--font-display,sans-serif);font-size:19px;margin:0 0 10px;color:var(--ink)}
+.lp-how ol{margin:0;padding-left:20px;color:var(--ink-dim);line-height:1.7;font-size:15px}
+.lp-how a{color:var(--cyan-dim,var(--ink));font-weight:700}
+.lp-reset{margin-top:16px;cursor:pointer;border:1px solid var(--line);background:var(--bg,var(--paper));color:var(--ink-dim);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600}
+.lp-reset:hover{color:var(--ink);border-color:var(--cyan,var(--amber))}
+.lp-reset:focus-visible,.lp-steps a:focus-visible,.lp-steps input:focus-visible{outline:2px solid var(--cyan,var(--amber));outline-offset:2px}
+@media(max-width:560px){.lp-path{padding:16px}.lp-steps li{padding:11px 12px}}
