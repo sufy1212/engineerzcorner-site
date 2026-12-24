@@ -48,6 +48,19 @@
     var footer = document.querySelector("footer.site-footer") || document.querySelector("footer");
     if (footer) footer.appendChild(credit); else document.body.appendChild(credit);
 
+    // 2b) Owner card before footer (not homepage/about): clear ownership + safe disclaimer
+    if (!isHome && !/^\/about\/?$|^\/about\.html$/.test(location.pathname) && !document.querySelector(".ec-owner-card")) {
+      var card = el("section", { class: "ec-owner-card", "aria-label": "Website owner" },
+        '<div class="ec-owner-eyebrow">Engineerz CorneR</div>' +
+        '<h2>Created and maintained by ' + esc(CREATOR.name) + '</h2>' +
+        '<p class="ec-owner-role">Electrical Engineer</p>' +
+        '<p>This website is for learning and quick reference only. Content is collected from general engineering practice and may contain errors. Always verify calculations and designs with official standards, manufacturer data and a qualified engineer before using on real projects. The owner is not responsible for any loss from using this information.</p>' +
+        '<div class="ec-owner-actions"><a class="ec-owner-linkedin" href="' + esc(CREATOR.linkedin) + '" rel="me noopener" target="_blank">Connect on LinkedIn</a>' +
+        '<a class="ec-owner-about" href="' + aboutUrl + '">About Me</a></div>');
+      if (footer && footer.parentNode) footer.parentNode.insertBefore(card, footer);
+      else document.body.appendChild(card);
+    }
+
     // 3) Byline + 4) Share/Cite button under the page title (not on the homepage)
     if (!isHome) {
       var h1 = document.querySelector("main h1, article h1, h1");
@@ -97,7 +110,15 @@
       ".ec-share{font:inherit;font-size:.82rem;cursor:pointer;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ccc);background:#123a52;color:#fff;border-color:rgba(255,255,255,.35)}" +
       ".ec-share:hover{background:#1b5273;color:#fff}" +
       ".ec-about-creator{display:flex;gap:18px;align-items:flex-start;margin:20px 0;padding:18px;border:1px solid var(--line,#ccc);border-radius:12px}.ec-about-creator img{border-radius:50%;object-fit:cover;flex:none}.ec-about-creator h2{margin:0 0 6px}.ec-about-creator p{margin:4px 0}" +
-      ".ec-creator-credit{margin-top:8px;font-size:.85rem;color:var(--ink-dim,#666);text-align:center}";
+      ".ec-creator-credit{margin-top:8px;font-size:.85rem;color:var(--ink-dim,#666);text-align:center}" +
+      ".ec-owner-card{box-sizing:border-box;max-width:880px;margin:28px auto;padding:22px;border-radius:16px;background:#0d2f45;color:#eef6fb;border:1px solid rgba(63,232,232,.35);box-shadow:0 8px 24px rgba(0,0,0,.18)}" +
+      ".ec-owner-card *{box-sizing:border-box}.ec-owner-eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8fd8e8;font-weight:700}" +
+      ".ec-owner-card h2{margin:6px 0 2px;font-size:1.35rem;line-height:1.25;color:#fff}.ec-owner-role{margin:0 0 10px;color:#b9d4e4;font-weight:600}" +
+      ".ec-owner-card p{line-height:1.55;color:#d7e7f0}.ec-owner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}" +
+      ".ec-owner-actions a{display:inline-block;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}" +
+      ".ec-owner-linkedin{background:#0a66c2;color:#fff}.ec-owner-linkedin:hover{background:#0958a6;color:#fff}" +
+      ".ec-owner-about{border:1px solid rgba(255,255,255,.55);color:#fff}.ec-owner-about:hover{background:rgba(255,255,255,.12);color:#fff}" +
+      "@media(max-width:640px){.ec-owner-card{margin:22px 14px;padding:18px}.ec-owner-card h2{font-size:1.2rem}}";
     document.head.appendChild(st);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
