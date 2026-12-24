@@ -18,7 +18,8 @@ var SPOTS={
  'current-transformer':{scale:.95,entry:[-3.4,4.6],stand:[0.7,2.8],parts:{primary:[-1.2,2.9],core:[0,2.9],term:[1.1,2.8],meter:[1.9,2.8]}},
  'centrifugal-pump':{scale:1,entry:[-4.2,5],stand:[-0.6,3.2],parts:{impeller:[-1.7,3.1],volute:[-0.7,3.2],seal:[0.5,3.2],motor:[1.7,3.2]}},
  'ahu':{scale:1.05,entry:[-4.6,5.4],stand:[0,3.6],parts:{damper:[-2.2,3.6],filter:[-0.8,3.6],coil:[0.7,3.6],fan:[2.1,3.6]}},
- 'solar-inverter':{scale:1,entry:[-4.8,5.6],stand:[0.7,3.5],parts:{panels:[-2.9,3.7],mppt:[-0.2,3.5],inverter:[1.0,3.5],grid:[3.1,3.5]}}
+ 'solar-inverter':{scale:1,entry:[-4.8,5.6],stand:[0.7,3.5],parts:{panels:[-2.9,3.7],mppt:[-0.2,3.5],inverter:[1.0,3.5],grid:[3.1,3.5]}},
+ 'cable-glands':{scale:1,entry:[-4.8,5.6],stand:[-0.4,3.6],parts:{body:[-1.6,3.6],seal:[-0.9,3.6],armour:[-1.9,3.6],earth:[-0.2,3.6]}}
 };
 var cfg=SPOTS[page]||SPOTS['mv-vcb-panel'];
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
