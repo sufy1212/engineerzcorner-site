@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Air Handling Unit (AHU) — Cooling, Filter &amp; Fan Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D air handling unit: mixing dampers, filter, chilled-water cooling coil, supply fan and VFD. Run it, dirty the filter, change fresh air and see supply temperature, CO2 and fan power respond.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/ahu">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Air Handling Unit (AHU) — Cooling, Filter &amp; Fan Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D AHU with mixing dampers, filter, cooling coil, fan and VFD. See airflow, supply temperature, CO2, filter pressure drop and fan power change live.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/ahu">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Air Handling Unit (AHU) — Cooling, Filter &amp; Fan Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D AHU with mixing dampers, filter, cooling coil, fan and VFD. See airflow, supply temperature, CO2, filter pressure drop and fan power change live.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="ahu.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Air Handling Unit</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · HVAC</div>
+<h1>Air Handling Unit (AHU) in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Start the fan, open the chilled-water valve, then try a dirty filter and too much fresh air — watch supply temperature, CO₂ and fan power.</p><div class="lab-hud-chips"><span>10,000 m³/h AHU</span><span>Filter · Coil · Fan · VFD</span><span>Controls lesson</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D air handling unit">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-act="start">Start fan</button><button data-act="speed">VFD speed: 80%</button>
+<button data-act="valve">Cooling valve: 0%</button><button data-act="damper">Fresh-air damper: 20%</button>
+<button data-act="filter">Filter: Clean</button><button data-act="door">Access door: Closed</button></div>
+<div class="lab-parts"><button data-part="damper">Mixing dampers</button><button data-part="filter">Filter</button><button data-part="coil">Cooling coil</button><button data-part="fan">Fan &amp; VFD</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not a start-up, balancing or maintenance instruction for a real AHU.</li>
+<li>Real AHUs contain rotating fans, electrical supply, pressurised chilled water and sometimes steam, hot water, refrigerant or humidifiers. A fan can start automatically from the building management system.</li>
+<li>Never open an access door while the fan is running. Negative pressure can pull the door, loose clothing or tools towards the fan. Isolate, lock out and prove the fan cannot start before entry.</li>
+<li>Filters, coils and drain pans can carry dust, mould and bacteria. Use correct PPE and site hygiene procedure. Standing condensate is a Legionella risk if systems are poorly maintained.</li>
+<li>Fire and smoke dampers, freeze stats, smoke detectors and duct pressure limits are life-safety and equipment-protection devices. Never bypass them to “keep cooling”.</li>
+<li>Only trained, authorised persons may operate or maintain real AHUs. Follow the manufacturer manual, controls sequence, site procedure and permit-to-work. If unsure, stop and ask.</li></ul></div>
+<h2>How an AHU works</h2>
+<p>Return air from the building mixes with a controlled amount of fresh outdoor air. The mixed air passes through filters, then across the cooling coil where chilled water removes heat and moisture. The supply fan pushes the cooled air through ducts to the rooms. Sensors measure supply-air temperature, duct pressure, filter pressure drop and often CO₂, and the controller moves the cooling valve, dampers and fan speed to hold setpoint without wasting energy.</p>
+<table class="lab-table"><tr><th>Section</th><th>Job</th></tr>
+<tr><td>Mixing box &amp; dampers</td><td>Blends return air with fresh air for ventilation. Too little fresh air raises CO₂; too much on a hot day overloads the coil.</td></tr>
+<tr><td>Filter</td><td>Removes dust before the coil and rooms. As it loads, pressure drop rises and airflow falls unless the fan works harder.</td></tr>
+<tr><td>Cooling coil</td><td>Chilled water inside copper tubes cools and dehumidifies air over aluminium fins. Condensate drains through a trapped drain.</td></tr>
+<tr><td>Supply fan</td><td>Centrifugal fan that overcomes filter, coil and duct resistance. Belt or direct drive, usually with a VFD.</td></tr>
+<tr><td>VFD</td><td>Changes fan speed. Flow follows speed, pressure follows speed squared, power follows speed cubed — small speed cuts save large energy.</td></tr>
+<tr><td>Sensors &amp; controller</td><td>Supply temperature, duct static pressure, filter DP, CO₂ and safety devices. Good control is where most savings are won or lost.</td></tr>
+<tr><td>Drain pan &amp; trap</td><td>Collects coil condensate. A dry or wrong trap lets air leak in and water stay in the pan.</td></tr></table>
+<h2>Typical duty in this model</h2>
+<p class="lab-note">Example only — read the real nameplate, selection schedule and controls sequence: 10,000 m³/h at full speed, return air 24 °C, outdoor air 38 °C, chilled water about 7/12 °C, clean filter about 120 Pa, fan motor 11 kW. Your AHU may differ.</p>
+<h2>The control lessons</h2>
+<table class="lab-table"><tr><th>What you do in the model</th><th>What happens</th></tr>
+<tr><td>Try to open cooling valve before starting fan</td><td>Blocked — no airflow proven. Cooling a still coil wastes energy and can freeze or sweat the unit. Start fan first.</td></tr>
+<tr><td>Start fan, then open valve to 70%</td><td>Supply air cools to about 13 °C. Normal cooling.</td></tr>
+<tr><td>Make the filter dirty while running</td><td>Filter DP jumps, airflow falls, rooms get less air. Change filters on DP, not guesswork.</td></tr>
+<tr><td>Try to change filter while fan runs</td><td>Blocked in the model — stop, isolate and lock out first, as on a real unit.</td></tr>
+<tr><td>Open fresh-air damper to 60% on a hot day</td><td>CO₂ falls, but hot outdoor air overloads the coil and supply temperature rises. Ventilation must be controlled, not maximum.</td></tr>
+<tr><td>Close fresh air to minimum with people inside</td><td>Energy falls but CO₂ climbs — stale air, headaches and complaints. Demand-controlled ventilation balances both.</td></tr>
+<tr><td>Reduce VFD from 100% to 80%</td><td>Airflow 80%, fan power about half. That cube law is why VFDs pay back.</td></tr>
+<tr><td>Open access door while running</td><td>Fan trips in the model. On a real AHU this is dangerous — never do it.</td></tr></table>
+<h2>Example: start and check the AHU</h2>
+<ol><li>Check doors closed and latched, filters fitted, drain trap filled, dampers free to move, no tools or debris inside.</li><li>Confirm fire/smoke and freeze protection healthy, then start the fan and prove airflow / duct pressure.</li><li>Let the controller open the cooling valve to hold supply-air setpoint. Check valve travel against temperature response.</li><li>Record airflow, filter DP, supply/return temperature and humidity, CO₂, fan speed and motor current.</li><li>Compare with design duty. High DP, warm supply or high CO₂ each point to a different fault — do not just raise fan speed.</li></ol>
+<p class="lab-note">Try it in the model: start the fan, open the cooling valve to 70%, then press Filter to Dirty. Watch airflow fall and DP rise. Clean the filter, then open fresh air to 60% and see the coil struggle on a 38 °C day.</p>
+<h2>Related reading</h2><p><a href="../posts/ahu-fahu-fcu-fmahu-csahu-difference-explained">AHU, FAHU &amp; FCU Difference</a> · <a href="../posts/chilled-water-hvac-system-explained">Chilled Water HVAC System</a> · <a href="../hvac/cooling-load-calculator">Cooling Load Calculator</a> · <a href="../hvac/duct-sizing-calculator">Duct Sizing Calculator</a> · <a href="centrifugal-pump">Pump 3D</a> · <a href="mv-vcb-panel">VCB 3D</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={damper:'<b>Mixing dampers.</b> Opposed blades blend return and fresh air. Actuator, linkage and end switches must move together — a damper showing 20% open but physically shut is a common hidden fault.',filter:'<b>Filter.</b> Pleated media gives large area in a small frame. Change on pressure drop: clean about 120 Pa here, dirty above 250 Pa. A collapsed or bypassing filter fouls the coil.',coil:'<b>Cooling coil.</b> Chilled water in copper tubes, aluminium fins outside. Air leaves cooler and drier; condensate must drain freely through a trapped outlet.',fan:'<b>Fan and VFD.</b> Backward-curved centrifugal fan driven through a variable frequency drive. Flow ∝ speed, pressure ∝ speed², power ∝ speed³.'};
+var S={run:false,speed:80,valve:0,damper:20,filter:'clean',door:false,spin:false,labels:true,part:'coil'};
+var MSG='AHU stopped. Doors closed, filter clean, cooling valve shut. Press Start fan.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,20,42);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.9));
+var key=new THREE.DirectionalLight(0xffffff,1.55);key.position.set(5,10,8);key.castShadow=true;scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.85);rim.position.set(-7,6,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var galv=M(0xaebfcc,.38,.72),galv2=M(0x8fa5b8,.45,.68),frame=M(0x54687c,.5,.6),dark=M(0x243447,.58,.45),black=M(0x141a20,.72,.2),blue=M(0x1d6fb8,.4,.35),copper=M(0xc47a3d,.3,.9),alu=M(0xd7e3ec,.3,.85),white=M(0xeef3f6,.65,.05),orange=M(0xe67e22,.48,.2),red=M(0xc0392b,.48,.15),green=M(0x1e9e6a,.5,.15),concrete=M(0x5b6b7a,.92,.04);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis,r2){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,28),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+function plate(p,w,h,x,y,z,draw,ry){var t=tex(512,Math.max(64,Math.round(512*h/w)),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.48,metalness:.12}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;p.add(m);return m;}
+function sign(p,text,x,y,z,w,bg){plate(p,w||1.15,.3,x,y,z,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#fff';c.font='bold 54px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});}
+// plant room
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(36,24),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var grid=new THREE.GridHelper(28,56,0x155e75,0x0e2a3f);grid.position.y=.01;scene.add(grid);
+box(scene,20,9,.2,0,4.5,-3.4,M(0x0d2138,.82,.18));
+for(var i=-3;i<=3;i++)box(scene,.07,6.8,.05,i*2.7,3.8,-3.25,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
+box(scene,11,.012,.1,0,.015,2.55,new THREE.MeshBasicMaterial({color:0xfacc15}));
+box(scene,9.6,.28,3.1,-.1,.14,0,concrete);
+var unit=new THREE.Group();scene.add(unit);
+// AHU casing: sections along X, cutaway front (glass) so internals stay visible
+var Y=2.05,H=2.7,D=2.25;
+function section(x,w,name){
+ var g=new THREE.Group();g.position.x=x;unit.add(g);
+ box(g,w,.12,D,0,Y+H/2,0,galv);box(g,w,.14,D,0,Y-H/2,0,galv2);box(g,w,H,.1,0,Y,-D/2,galv2);
+ [-w/2,w/2].forEach(function(px){box(g,.12,H,.12,px,Y,D/2,frame);box(g,.12,H,.12,px,Y,-D/2,frame);});
+ box(g,w,.12,.12,0,Y+H/2,D/2,frame);box(g,w,.12,.12,0,Y-H/2,D/2,frame);
+ var glass=box(g,w-.16,H-.24,.035,0,Y,D/2-.02,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.08,metalness:.1,transparent:true,opacity:.16}));
+ glass.castShadow=false;
+ sign(g,name,0,Y+H/2+.32,D/2+.03,Math.min(w+.25,1.7));
+ // legs + base rail
+ [-w/2+.25,w/2-.25].forEach(function(px){[-D/2+.25,D/2-.25].forEach(function(pz){box(g,.14,Y-H/2-.28,.14,px,(Y-H/2)/2+.14,pz,dark);});});
+ return g;
+}
+var mix=section(-3.85,1.9,'MIXING BOX');
+var filt=section(-2.05,1.55,'FILTER');
+var coilS=section(-.25,1.95,'COOLING COIL');
+var fanS=section(1.95,2.35,'SUPPLY FAN');
+// return + fresh ducts into mixing box
+box(unit,1.5,1.15,1.5,-5.45,3.15,0,galv);sign(unit,'RETURN AIR',-5.45,3.95,.78,1.5,'#7c4a12');
+box(unit,1.35,.95,1.25,-4.55,4.45,-.35,galv2);sign(unit,'FRESH AIR',-4.55,5.12,.3,1.35,'#14532d');
+for(var lv=0;lv<5;lv++){var louvre=box(unit,1.15,.07,.04,-4.55,4.15+lv*.16,.3,frame);louvre.rotation.x=.55;}
+// mixing dampers: opposed blades that rotate with damper %
+var damperBlades=[];
+for(var db=0;db<5;db++){var blade=box(mix,.08,.42,1.85,-.45,1.05+db*.48,0,alu);damperBlades.push(blade);}
+for(var rb=0;rb<5;rb++){var rblade=box(mix,.08,.42,1.85,.48,1.05+rb*.48,0,M(0xd8c49a,.5,.5));damperBlades.push(rblade);}
+cyl(mix,.05,2.0,-.45,2.05,0,frame,'y');
+var actuator=box(mix,.34,.44,.24,-.45,.52,1.18,orange);sign(mix,'ACTUATOR',-.45,.52,1.32,.72,'#7c2d12');
+// pleated filter (colour darkens when dirty)
+var filterMat=M(0xf3ead2,.9,.02),filterDirtyMat=M(0x8a7355,.95,.02),pleats=[];
+for(var pf=0;pf<11;pf++){var pleat=box(filt,.11,2.25,1.85,-.62+pf*.125,Y,0,filterMat);pleat.rotation.y=(pf%2? .42:-.42);pleats.push(pleat);}
+box(filt,1.45,.1,2.0,0,Y+1.18,0,frame);box(filt,1.45,.1,2.0,0,Y-1.18,0,frame);
+// DP gauge across filter
+function gauge(parent,x,y,z,label){var g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ cyl(g,.27,.09,0,0,0,black,'z');
+ plate(g,.47,.47,0,0,.055,function(c,w,h){c.fillStyle='#f7f4ea';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#12314f';c.lineWidth=7;c.stroke();
+  for(var k=0;k<=8;k++){var an=Math.PI*.78+k*(Math.PI*1.44/8);c.strokeStyle=k>=6?'#c0392b':'#12314f';c.lineWidth=7;c.beginPath();c.moveTo(w/2+Math.cos(an)*w*.39,h/2+Math.sin(an)*w*.39);c.lineTo(w/2+Math.cos(an)*w*.46,h/2+Math.sin(an)*w*.46);c.stroke();}
+  c.fillStyle='#12314f';c.font='bold 40px sans-serif';c.textAlign='center';c.fillText('Pa',w/2,h*.7);c.font='29px sans-serif';c.fillText(label,w/2,h*.84);});
+ var nd=new THREE.Group();nd.position.z=.085;g.add(nd);box(nd,.028,.18,.02,0,.08,0,red);cyl(nd,.035,.04,0,0,0,black,'z');
+ return nd;}
+var dpNeedle=gauge(filt,0,3.15,1.28,'FILTER DP');
+// cooling coil: fin pack + copper tubes/headers
+for(var cf=0;cf<26;cf++)box(coilS,.035,2.3,1.9,-.78+cf*.062,Y,0,alu);
+for(var ct=0;ct<7;ct++){cyl(coilS,.045,1.95,-.55,Y-1.0+ct*.34,0,copper,'z');cyl(coilS,.045,1.95,.45,Y-1.0+ct*.34,0,copper,'z');}
+cyl(coilS,.11,2.35,-.88,Y,.72,copper);cyl(coilS,.11,2.35,.82,Y,.72,copper);
+box(coilS,1.8,.14,2.0,0,Y-1.28,0,M(0x33566e,.5,.5)); // drain pan
+cyl(coilS,.055,.75,.65,.42,.75,galv);var trap=new THREE.Mesh(new THREE.TorusGeometry(.2,.055,12,24,Math.PI),galv);trap.position.set(.65,.08,.75);trap.rotation.z=Math.PI;coilS.add(trap);
+sign(coilS,'DRAIN TRAP',.65,.42,1.22,.85);
+// chilled-water pipes + control valve with actuator (stem moves with valve %)
+cyl(unit,.11,2.1,-1.13,1.0,1.45,blue);cyl(unit,.11,2.1,.57,1.0,1.45,M(0x3b82c4,.4,.35));
+cyl(unit,.11,1.8,-1.13,.12,1.45,blue,'x');cyl(unit,.11,1.8,.57,.12,1.45,blue,'x');
+sign(unit,'CHW 7°C →',-1.55,.62,1.6,1.05,'#0c4a6e');sign(unit,'← CHW 12°C',.95,.62,1.6,1.05,'#155e75');
+var valveBody=new THREE.Group();valveBody.position.set(-1.13,1.05,1.45);unit.add(valveBody);
+var vb=new THREE.Mesh(new THREE.SphereGeometry(.2,24,18),M(0x8a5a2b,.35,.8));vb.castShadow=true;valveBody.add(vb);
+var valveStem=cyl(valveBody,.035,.42,0,.36,0,alu);
+box(valveBody,.42,.34,.34,0,.68,0,orange);sign(valveBody,'VALVE',0,.68,.19,.58,'#7c2d12');
+var valveWheel=new THREE.Group();valveWheel.position.set(.34,0,0);valveBody.add(valveWheel);
+var vw=new THREE.Mesh(new THREE.TorusGeometry(.19,.035,10,28),red);vw.rotation.y=Math.PI/2;valveWheel.add(vw);
+// supply fan: volute, rotating impeller, motor, VFD cabinet
+var fan=new THREE.Group();fan.position.set(1.85,Y,0);unit.add(fan);
+var volute=new THREE.Mesh(new THREE.TorusGeometry(.88,.36,24,56),blue);volute.castShadow=true;fan.add(volute);
+cyl(fan,.98,.55,0,0,-.28,blue,'z');cyl(fan,.55,.2,0,0,.34,dark,'z');
+var impeller=new THREE.Group();impeller.position.z=.38;fan.add(impeller);
+cyl(impeller,.17,.22,0,0,0,steelMat(),'z');function steelMat(){return M(0x9fb2c4,.3,.85);}
+for(var fb=0;fb<12;fb++){var holder=new THREE.Group();holder.rotation.z=fb/12*Math.PI*2;var bl=box(holder,.13,.62,.09,.16,.52,0,alu);bl.rotation.z=-.55;impeller.add(holder);}
+var fanRing=new THREE.Mesh(new THREE.TorusGeometry(.82,.055,12,52),galv);fanRing.position.z=.42;fan.add(fanRing);
+box(unit,.95,.85,.8,1.85,.92,-.35,dark); // fan pedestal
+var motor=new THREE.Group();motor.position.set(2.95,1.15,.55);unit.add(motor);
+cyl(motor,.34,.85,0,0,0,M(0x24507e,.42,.45),'x');
+for(var mf=0;mf<10;mf++){var ma=mf/10*Math.PI*2;var fin=box(motor,.8,.09,.04,0,Math.cos(ma)*.37,Math.sin(ma)*.37,blue);fin.rotation.x=-ma;}
+box(motor,.34,.24,.3,0,.46,0,dark);
+var belt1=box(unit,.07,1.15,.05,2.55,1.62,.55,black);belt1.rotation.z=.42;
+var belt2=box(unit,.07,1.15,.05,2.78,1.62,.55,black);belt2.rotation.z=.42;
+var vfd=box(unit,.78,1.55,.42,3.65,1.35,1.05,M(0x1f3a52,.45,.5));
+var vfdScreen=plate(unit,.55,.4,3.65,1.78,1.28,function(c,w,h){c.fillStyle='#06202e';c.fillRect(0,0,w,h);c.fillStyle='#4ade80';c.font='bold 58px monospace';c.textAlign='center';c.fillText('VFD',w/2,86);c.fillStyle='#7dd3fc';c.font='42px monospace';c.fillText('READY',w/2,150);});
+sign(unit,'VFD',3.65,.82,1.28,.6);
+cyl(unit,.045,.1,3.45,1.28,1.28,green,'z');cyl(unit,.045,.1,3.85,1.28,1.28,red,'z');
+// supply duct up and away + sensor probes
+box(unit,1.45,1.7,1.55,2.45,4.35,0,galv);box(unit,2.6,1.25,1.45,4.35,4.85,0,galv2);
+sign(unit,'SUPPLY AIR →',4.35,4.85,.76,1.75,'#0c4a6e');
+cyl(unit,.035,.65,3.35,4.15,.82,alu,'z');box(unit,.22,.3,.12,3.35,4.15,1.2,white);sign(unit,'T SENSOR',3.35,3.78,1.28,.85);
+// access door on fan section (opens outward)
+var doorPivot=new THREE.Group();doorPivot.position.set(3.12,Y,1.16);unit.add(doorPivot);
+var doorPanel=box(doorPivot,1.15,2.35,.07,-.58,0,0,M(0x7f97ab,.45,.65));
+box(doorPivot,.5,.5,.04,-.58,.55,.06,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.1,transparent:true,opacity:.45}));
+cyl(doorPivot,.045,.34,-1.02,0,.1,black);
+sign(doorPivot,'ACCESS',-.58,-.75,.07,.8,'#7c2d12');
+// rating plate
+plate(unit,1.25,.42,-2.05,.52,1.18,function(c,w,h){c.fillStyle='#dfe7ee';c.fillRect(0,0,w,h);c.fillStyle='#12314f';c.font='bold 48px sans-serif';c.textAlign='center';c.fillText('AHU 10,000 m³/h',w/2,72);c.font='34px monospace';c.fillText('CHW COIL · VFD FAN',w/2,126);});
+// airflow particles: warm in, blue after coil; speed follows airflow
+var parts=[];for(var p=0;p<85;p++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0xf59e0b}));scene.add(sm);parts.push({m:sm,t:Math.random(),off:(Math.random()-.5)*1.5,offY:(Math.random()-.5)*1.7});}
+var warm=new THREE.Color(0xf59e0b),cool=new THREE.Color(0x38bdf8),tmpC=new THREE.Color();
+function calc(){
+ var flow=S.run?Math.round(10000*(S.speed/100)*(S.filter==='dirty'?.78:1)):0;
+ var mixed=24*(1-S.damper/100)+38*(S.damper/100);
+ var coilMax=17-Math.max(0,mixed-27)*.55;var coilDelta=S.run?Math.min(coilMax,(S.valve/100)*18*(9000/Math.max(flow,2500))):0;
+ var supply=S.run?Math.max(10.5,mixed-coilDelta):mixed;
+ var fresh=flow*S.damper/100;
+ var co2=S.run?Math.round(420+1150000/Math.max(fresh+650,650)):1450;
+ var dp=Math.round((S.filter==='dirty'?650:120)*Math.pow(Math.max(flow,0)/10000,2)*(S.run?1:0));
+ var power=S.run?+(11*Math.pow(S.speed/100,3)*(S.filter==='dirty'?1.18:1)).toFixed(1):0;
+ var rh=S.run&&S.valve>0?Math.max(48,72-S.valve*.24):68;
+ return{flow:flow,mixed:+mixed.toFixed(1),supply:+supply.toFixed(1),co2:co2,dp:dp,power:power,rh:Math.round(rh),
+  warm:S.run&&S.valve>=40&&supply>16.5, stale:S.run&&co2>1000, dirty:S.run&&dp>250};
+}
+var labelDefs=[['DAMPERS',-3.85,4.15,0],['FILTER',-2.05,4.15,0],['COIL',-.25,4.15,0],['FAN + VFD',2.2,4.3,0]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+var az=.42,pol=1.13,dist=11.4,target=new THREE.Vector3(-.2,2.35,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.5,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(6,Math.min(17,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(6,Math.min(17,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},200);}}
+function render(){
+ var c=calc();
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Fan: '+(S.run?'RUNNING':'STOPPED')+' · VFD '+S.speed+'% · Cooling valve '+S.valve+'% · Fresh air '+S.damper+'% · Filter '+S.filter.toUpperCase()+' · Door '+(S.door?'OPEN':'CLOSED');
+ document.getElementById('seq').innerHTML=!S.run?'⏸ AHU stopped':c.dirty?'⚠ FILTER DP HIGH — airflow falling, change filter':c.warm?'🌡 SUPPLY TOO WARM — coil overloaded or valve/CHW problem':c.stale?'⚠ CO₂ HIGH — not enough fresh air for the people inside':'❄ Supply '+c.supply.toFixed(1)+' °C · '+c.flow.toLocaleString()+' m³/h · Cooling normally';
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Airflow&nbsp; '+c.flow.toLocaleString()+' m³/h<br>Supply&nbsp;&nbsp; '+c.supply.toFixed(1)+' °C · '+c.rh+'% RH<br>Fan power '+c.power.toFixed(1)+' kW';
+ var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>AIR QUALITY / FILTER</b><br>CO₂ '+c.co2.toLocaleString()+' ppm<br>Filter DP '+c.dp+' Pa<br>'+(c.dirty?'<span style="color:#f87171">CHANGE FILTER 🔴</span>':c.stale?'<span style="color:#fbbf24">STALE AIR ⚠</span>':'<span style="color:#4ade80">HEALTHY ✓</span>');
+ damperBlades.forEach(function(b,idx){b.rotation.z=(idx<5?1:-1)*(.15+S.damper/100*1.05);});
+ pleats.forEach(function(p){p.material=S.filter==='dirty'?filterDirtyMat:filterMat;});
+ valveStem.position.y=.36+S.valve/100*.16;valveWheel.rotation.x=S.valve/100*6.28;
+ doorPivot.rotation.y=S.door?-.95:0;
+ dpNeedle.rotation.z=2.26-Math.min(c.dp/650,1.05)*4.52;
+ document.querySelectorAll('[data-act="start"]').forEach(function(b){b.textContent=S.run?'Stop fan':'Start fan';});
+ document.querySelectorAll('[data-act="speed"]').forEach(function(b){b.textContent='VFD speed: '+S.speed+'%';});
+ document.querySelectorAll('[data-act="valve"]').forEach(function(b){b.textContent='Cooling valve: '+S.valve+'%';});
+ document.querySelectorAll('[data-act="damper"]').forEach(function(b){b.textContent='Fresh-air damper: '+S.damper+'%';});
+ document.querySelectorAll('[data-act="filter"]').forEach(function(b){b.textContent='Filter: '+(S.filter==='clean'?'Clean':'Dirty');});
+ document.querySelectorAll('[data-act="door"]').forEach(function(b){b.textContent='Access door: '+(S.door?'Open':'Closed');});
+}
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');
+ if(a==='start'){
+  if(!S.run&&S.door){MSG='⛔ Start blocked: access door is OPEN. Close and latch all doors before starting — the fan must never run with a door open.';flash();}
+  else{S.run=!S.run;if(!S.run&&S.valve>0){S.valve=0;MSG='Fan stopped. Cooling valve driven shut by interlock — no airflow, no cooling.';}
+   else MSG=S.run?'Fan running, airflow proven. Now open the cooling valve to cool the supply air.':'Fan stopped. Valve shut, dampers hold position. Isolate and lock out before opening doors for work.';}}
+ if(a==='speed'){S.speed=S.speed===60?80:S.speed===80?100:60;
+  MSG='VFD speed '+S.speed+'%. Remember the cube law: 80% speed needs only about half the fan power of 100%.';}
+ if(a==='valve'){
+  if(!S.run){MSG='⛔ Cooling valve blocked: fan is not running and airflow is not proven. Start the fan first — cooling a still coil wastes energy and risks freezing/sweating.';flash();}
+  else{S.valve=S.valve===0?40:S.valve===40?70:S.valve===70?100:0;
+   MSG=S.valve===0?'Cooling valve shut: fan only, supply air will warm to mixed-air temperature.':'Cooling valve '+S.valve+'%: chilled water flowing through the coil, supply air cooling and dehumidifying.';}}
+ if(a==='damper'){S.damper=S.damper===10?20:S.damper===20?40:S.damper===40?60:10;
+  MSG=S.damper<=10?'Fresh air at minimum 10%: energy saved, but watch CO₂ with people inside.':S.damper>=60?'Fresh air 60% on a 38 °C day: CO₂ will fall, but the coil load jumps — watch supply temperature.':'Fresh-air damper '+S.damper+'%: ventilation balanced against cooling load.';}
+ if(a==='filter'){
+  if(S.run){MSG='⛔ Filter change blocked while fan runs. Stop, isolate, lock out and prove zero energy first — then change the filter.';flash();}
+  else{S.filter=S.filter==='clean'?'dirty':'clean';
+   MSG=S.filter==='dirty'?'Dirty filter fitted for the lesson (loaded with dust). Start the fan and watch DP and airflow.':'New clean filter fitted. DP back to normal, airflow restored.';}}
+ if(a==='door'){
+  S.door=!S.door;
+  if(S.door&&S.run){S.run=false;S.valve=0;MSG='⚠ Door opened while running — fan TRIPPED and valve shut. On a real AHU never open a door against a running fan.';flash();}
+  else MSG=S.door?'Access door open for inspection (fan stopped). Start is blocked until it is closed and latched.':'Access door closed and latched. Safe to start.';}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ var c=calc();
+ if(c.dirty)MSG+=' Filter DP is high and airflow has fallen.';
+ if(c.warm)MSG+=' Supply air is too warm — coil cannot keep up.';
+ if(c.stale)MSG+=' CO₂ is high — increase fresh air or reduce occupancy.';
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+setInterval(render,1500);
+resize();render();
+var clock=new THREE.Clock(),angle=0;
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();var c=calc();
+ if(fly<1){fly=Math.min(1,fly+.008);dist=16-(16-11.4)*fly;az=.9-(.9-.42)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ if(S.run)angle+=.12+S.speed/100*.5;
+ impeller.rotation.z=-angle;
+ parts.forEach(function(p){p.t+=c.flow/650000;if(p.t>1)p.t=0;p.m.visible=c.flow>0;
+  var x,y;
+  if(p.t<.82){var u=p.t/.82;x=-5.1+u*7.6;y=Y+p.offY*.75;}
+  else{var u2=(p.t-.82)/.18;x=2.5+u2*2.6;y=Y+1.1+u2*1.75;}
+  p.m.position.set(x,y,p.off*.8);
+  var coolness=S.valve>0?Math.max(0,Math.min(1,(x+.9)/1.6)):0;
+  tmpC.copy(warm).lerp(cool,coolness);p.m.material.color.copy(tmpC);});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(70,Math.min(W-70,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ renderer.render(scene,camera);
+}
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
