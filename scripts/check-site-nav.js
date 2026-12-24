@@ -39,6 +39,7 @@ const CANONICAL_LINKS = [
   ["calculators", "Calculators"],
   ["formulas", "Formulas"],
   ["my-tools", "My Tools"],
+  ["3d-lab/", "3D Lab"],
 ];
 
 const SKIP_DIRS = new Set(["assets", "scripts", ".git", ".github", "node_modules"]);
