@@ -51,29 +51,33 @@
   <a href="./" class="current">3D Lab</a>
 </div>
 </nav>
-<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">3D Lab · Electrical</div>
-<h1>MV VCB Panel in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Follow the 6-step isolation sequence — or try a wrong step first and see why the interlock blocks it.</p></section>
-<section class="lab-sim" aria-label="Interactive 3D MV VCB panel"><div style="font-size:12px;color:var(--ink-dim)">Drag rotate · pinch zoom</div>
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Hologram Substation · Electrical</div>
+<h1>MV VCB Panel in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Follow the 6-step isolation sequence — or try a wrong step first and see why the interlock blocks it.</p><div class="lab-hud-chips"><span>13.8 kV panel</span><span>6-step isolation</span><span>Interlocks ON</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D MV VCB panel">
+  <div class="lab-hud-bar"><span class="lab-live">Hologram live</span><span>Drag rotate · pinch zoom</span></div>
+  <div id="stage">
+    <div id="labels"></div>
+    <div id="fault-flash" aria-hidden="true"></div>
+    <div id="intro-hud" aria-hidden="true"><span>◉ HOLOGRAM SUBSTATION</span><b>13.8 kV · FEEDER 1</b><small>Energy flow live — trip the VCB and watch it stop</small></div>
   </div>
-  <div id="stage" style="position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#2b435f 0%,#16283f 55%,#0a1420 100%);height:460px;touch-action:none">
-    <div id="labels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+  <div id="status"></div>
+  <div id="seq"></div>
+  <div id="info"></div>
+  <div class="lab-actions">
+    <button data-act="trip">Trip VCB</button>
+    <button data-act="rack">Rack out</button>
+    <button data-act="door">Open VCB door</button>
+    <button data-act="trolley">Pull VCB out</button>
+    <button data-act="earth">Earth ON</button>
+    <button data-act="cabledoor">Open cable door</button>
   </div>
-  <div id="status" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
-  <div id="seq" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px"></div>
-  <div id="info" style="margin-top:10px;font-size:14px;line-height:1.45;background:var(--sheet,var(--bg-2));border:1px solid var(--line);border-radius:10px;padding:9px 11px"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
-    <button data-act="trip" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Trip VCB</button>
-    <button data-act="rack" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Rack out</button>
-    <button data-act="door" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Open VCB door</button>
-    <button data-act="trolley" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Pull VCB out</button>
-    <button data-act="earth" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Earth ON</button>
-    <button data-act="cabledoor" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Open cable door</button>
-    <button data-part="relay" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Relay</button>
-    <button data-part="vcb" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">VCB</button>
-    <button data-part="busbar" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Busbar</button>
-    <button data-part="cable" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Cable + CT</button>
-    <button data-act="spin" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Rotate</button>
-    <button data-act="labels" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Labels</button>
+  <div class="lab-parts">
+    <button data-part="relay">Relay</button>
+    <button data-part="vcb">VCB</button>
+    <button data-part="busbar">Busbar</button>
+    <button data-part="cable">Cable + CT</button>
+    <button data-act="spin">Rotate</button>
+    <button data-act="labels">Labels</button>
   </div>
 </section>
 <div class="lab-warn"><b>Learning model only.</b> Real MV switching must follow your site switching procedure, permit-to-work and the panel manufacturer instructions, by authorised persons only.</div>
@@ -202,11 +206,57 @@ function insulator(parent,x,y,z,h,r,mat,part){
  m.position.set(x,y,z); parent.add(reg(m,part)); return m;
 }
 
-// ---- ground ----
-var ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),M(0x22344a,0.85,0.05));
-ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; ground.receiveShadow=true; scene.add(ground);
-var grid=new THREE.GridHelper(16,32,0x3d5a7a,0x2a425e);
-grid.position.y=0.001; grid.material.transparent=true; grid.material.opacity=0.4; scene.add(grid);
+// ---- substation room: backdrop, glossy floor, fake reflection ----
+var roomTex=canvasTex(1024,512,function(x,w,h){
+ var gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0a243f');gr.addColorStop(0.62,'#07182c');gr.addColorStop(1,'#030a16');
+ x.fillStyle=gr;x.fillRect(0,0,w,h);
+ x.strokeStyle='rgba(56,189,248,0.20)';x.lineWidth=2;
+ for(var i=0;i<=8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke();}
+ for(var j=0;j<=4;j++){x.beginPath();x.moveTo(0,j*h/4);x.lineTo(w,j*h/4);x.stroke();}
+ // glowing wall panels / windows of a futuristic substation hall
+ for(var k=0;k<6;k++){
+   var px2=42+k*164;
+   x.fillStyle='rgba(14,116,233,0.20)';x.fillRect(px2,74,116,150);
+   x.strokeStyle='rgba(125,211,252,0.75)';x.lineWidth=3;x.strokeRect(px2,74,116,150);
+   x.fillStyle='rgba(186,230,253,0.85)';x.fillRect(px2,64,116,5);
+ }
+ x.fillStyle='rgba(56,189,248,0.55)';x.fillRect(0,318,w,4);
+ x.fillStyle='rgba(251,191,36,0.65)';x.fillRect(0,330,w,3);
+});
+roomTex.wrapS=THREE.RepeatWrapping;roomTex.repeat.set(3,1);
+var room=new THREE.Mesh(new THREE.CylinderGeometry(15,15,11,48,1,true),
+  new THREE.MeshBasicMaterial({map:roomTex,side:THREE.BackSide,fog:false}));
+room.position.y=4.4;scene.add(room);
+// ceiling light strips
+for(var cs=-1;cs<=1;cs++){
+ var strip=new THREE.Mesh(new THREE.BoxGeometry(7,0.06,0.28),
+   new THREE.MeshBasicMaterial({color:0xbfe9ff,fog:false}));
+ strip.position.set(0,7.4,cs*2.6);scene.add(strip);
+}
+var ground=new THREE.Mesh(new THREE.CircleGeometry(15,64),
+  new THREE.MeshStandardMaterial({color:0x0a1a2e,roughness:0.16,metalness:0.72,envMap:cubeTex,envMapIntensity:0.9,transparent:true,opacity:0.86}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; ground.receiveShadow=true; ground.renderOrder=2; scene.add(ground);
+var grid=new THREE.GridHelper(24,48,0x1e6fa8,0x123a5f);
+grid.position.y=0.001; grid.material.transparent=true; grid.material.opacity=0.42; grid.renderOrder=3; scene.add(grid);
+// mirrored reflection under the glossy floor (simplified cabinet silhouette)
+var reflMat=new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.13,depthWrite:false,blending:THREE.AdditiveBlending});
+var refl=new THREE.Group();refl.scale.y=-1;refl.renderOrder=1;scene.add(refl);
+function reflBox(w,h,d,x,y,z,op){
+ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),reflMat.clone());
+ if(op)m.material.opacity=op;m.position.set(x,y,z);refl.add(m);return m;
+}
+reflBox(2.16,3.5,1.86,0,1.78,0,0.10);
+reflBox(1.86,0.82,0.1,0,2.94,0.84,0.20);
+reflBox(1.86,1.26,0.1,0,1.87,0.88,0.16);
+reflBox(1.86,0.98,0.1,0,0.66,0.88,0.14);
+var reflTrolley=reflBox(1.52,1.5,1.2,0,1.95,0.02,0.18);
+// hologram rings rotating around the plinth
+var holoRings=new THREE.Group();scene.add(holoRings);
+[[1.85,0.03,0.5],[2.25,0.1,0.32],[2.65,0.18,0.2]].forEach(function(r){
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(r[0],0.016,10,90),
+   new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:r[2],depthWrite:false,blending:THREE.AdditiveBlending}));
+ ring.rotation.x=Math.PI/2;ring.position.y=r[1];holoRings.add(ring);
+});
 
 // ---- cabinet ----
 var cab=new THREE.Group(); scene.add(cab);
@@ -422,23 +472,70 @@ var warnTex=canvasTex(300,360,function(x,w,h){
 texPlane(doorCable,0.4,0.48,1.38,0.72,0.065,warnTex,null);
 bolts(doorCable,[[0.14,1.08],[1.74,1.08],[0.14,0.24],[1.74,0.24]],0.06,null);
 
+// ---- energy flow: busbar -> VCB -> cable (stops on trip / rack out) ----
+var energyPaths=[],energyLevel=1,flowDist=0;
+var phaseGlow=[0xff6b5e,0xffd166,0x4cc9f0];
+for(var ep=0;ep<3;ep++){
+ var ex=[-0.52,0,0.52][ep];
+ var curveE=new THREE.CatmullRomCurve3([
+   new THREE.Vector3(ex,3.08,bz[ep]),
+   new THREE.Vector3(ex,2.78,bz[ep]),
+   new THREE.Vector3(ex,2.62,-0.34),
+   new THREE.Vector3(ex,2.34,-0.08),
+   new THREE.Vector3(ex,1.92,-0.34),
+   new THREE.Vector3(ex,1.5,-0.34),
+   new THREE.Vector3(ex,0.92,-0.27),
+   new THREE.Vector3(ex*1.15,0.28,0.28)
+ ]);
+ energyPaths.push(curveE);
+ var lineGeo=new THREE.BufferGeometry().setFromPoints(curveE.getPoints(60));
+ var flowLine=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:phaseGlow[ep],transparent:true,opacity:0.4,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));
+ flowLine.renderOrder=4;scene.add(flowLine);curveE.userLine=flowLine;
+}
+var P_COUNT=108,pPos=new Float32Array(P_COUNT*3),pCol=new Float32Array(P_COUNT*3),pSeed=[];
+for(var pi=0;pi<P_COUNT;pi++){
+ pSeed.push({phase:pi%3,u:Math.random(),sp:0.75+Math.random()*0.6});
+ var pc=new THREE.Color(phaseGlow[pi%3]);
+ pCol[pi*3]=pc.r;pCol[pi*3+1]=pc.g;pCol[pi*3+2]=pc.b;
+}
+var pGeo=new THREE.BufferGeometry();
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+var spriteTex=canvasTex(64,64,function(x){
+ var g=x.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.35,'rgba(255,255,255,0.85)');g.addColorStop(1,'rgba(255,255,255,0)');
+ x.fillStyle=g;x.fillRect(0,0,64,64);
+});
+var energyPts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.14,map:spriteTex,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));
+energyPts.renderOrder=5;energyPts.frustumCulled=false;scene.add(energyPts);
+var energyLight=new THREE.PointLight(0x38bdf8,0.9,7);energyLight.position.set(0,2.2,1.4);scene.add(energyLight);
+var faultLight=new THREE.PointLight(0xff3b30,0,10);faultLight.position.set(0,2.1,1.8);scene.add(faultLight);
+var shake=0;
+function faultFlash(strong){
+ var el=document.getElementById('fault-flash');
+ if(el){el.classList.remove('go','soft');void el.offsetWidth;el.classList.add(strong?'go':'soft');}
+ faultLight.intensity=strong?3.2:1.4;shake=strong?1:0.45;
+}
+
 // ---- labels overlay ----
 var labelDefs=[
- {t:'Relay',p:new THREE.Vector3(-0.44,3.32,0.9)},
- {t:'VCB trolley',p:new THREE.Vector3(0,2.86,0),trolley:true},
- {t:'Busbar R-Y-B',p:new THREE.Vector3(0,3.24,-0.3)},
- {t:'CT + Cable',p:new THREE.Vector3(0,1.05,-0.27)}
+ {t:'RELAY',s:'protection brain',p:new THREE.Vector3(-0.44,3.42,0.9)},
+ {t:'VCB TROLLEY',s:'630 A · vacuum',p:new THREE.Vector3(0,2.98,0),trolley:true},
+ {t:'BUSBAR R-Y-B',s:'1250 A · 13.8 kV',p:new THREE.Vector3(0,3.36,-0.3)},
+ {t:'CT + CABLE',s:'earth before work',p:new THREE.Vector3(0,1.12,-0.27)}
 ];
 var labelBox=document.getElementById('labels');
 labelDefs.forEach(function(d){
  var el=document.createElement('div');
- el.textContent=d.t;
- el.style.cssText='position:absolute;transform:translate(-50%,-130%);background:rgba(8,18,30,0.85);color:#ffd166;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,209,102,0.5)';
+ el.className='lab-holo-label';
+ el.innerHTML='<b>'+d.t+'</b><small>'+d.s+'</small>';
  labelBox.appendChild(el); d.el=el;
 });
 
 // ---- camera control ----
-var theta=0.5,phi=0.34,radius=7.6,thetaT=null,phiT=null;
+var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var theta=reducedMotion?0.5:-1.35,phi=reducedMotion?0.34:0.78,radius=reducedMotion?7.6:14.5,thetaT=null,phiT=null;
+var fly=reducedMotion?null:{t:0,dur:3.0,from:{theta:theta,phi:phi,radius:radius},to:{theta:0.5,phi:0.34,radius:7.6}};
 var target=new THREE.Vector3(0,1.68,0);
 function placeCam(){
  camera.position.set(
@@ -456,7 +553,7 @@ window.addEventListener('resize',resize); resize();
 var pointers={},pinchD=0;
 stage.addEventListener('pointerdown',function(e){
  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
- stage.setPointerCapture(e.pointerId); thetaT=null; phiT=null;
+ stage.setPointerCapture(e.pointerId); thetaT=null; phiT=null; fly=null;
 });
 stage.addEventListener('pointermove',function(e){
  if(!pointers[e.pointerId])return;
@@ -477,7 +574,7 @@ function endPointer(e){ delete pointers[e.pointerId]; pinchD=0; }
 stage.addEventListener('pointerup',endPointer);
 stage.addEventListener('pointercancel',endPointer);
 stage.addEventListener('wheel',function(e){
- e.preventDefault();
+ e.preventDefault(); fly=null;
  radius=Math.max(4.2,Math.min(12,radius*(e.deltaY>0?1.08:0.93)));
 },{passive:false});
 
@@ -507,6 +604,7 @@ function setInfo(){
  }).join('');
 }
 function blocked(reason){
+ faultFlash(false);
  MSG='<b style="color:#e74c3c">🔒 INTERLOCK BLOCKED:</b> '+reason;
 }
 function ok(msg){ MSG='<b style="color:#1e9e62">✓ Done:</b> '+msg; }
@@ -534,11 +632,11 @@ document.querySelectorAll('[data-act]').forEach(function(btn){
  btn.addEventListener('click',function(){
    var a=btn.getAttribute('data-act'); MSG='';
    if(a==='trip'){
-     if(S.closed){ S.closed=false; ok('VCB TRIPPED — now OPEN. Load is disconnected.'); }
+     if(S.closed){ S.closed=false; faultFlash(true); ok('VCB TRIPPED — now OPEN. Load is disconnected.'); }
      else if(S.door||S.cableDoor) blocked('Door is open. Close doors first, then close VCB.');
      else if(S.pos==='out') blocked('VCB trolley is OUT of panel. Push in + rack in first.');
      else if(S.earth) blocked('Earth switch is ON. Closing VCB now = direct earth fault. Earth OFF first.');
-     else { S.closed=true; ok('VCB CLOSED — supply ON to load.'); }
+     else { S.closed=true; faultFlash(false); ok('VCB CLOSED — supply ON to load.'); }
      S.part='vcb';
    }
    if(a==='rack'){
@@ -601,7 +699,7 @@ document.querySelectorAll('[data-act]').forEach(function(btn){
 var VIEWS={relay:[0.25,0.3],vcb:[0.5,0.34],busbar:[2.85,0.55],cable:[0.4,0.18]};
 document.querySelectorAll('[data-part]').forEach(function(btn){
  btn.addEventListener('click',function(){
-   S.part=btn.getAttribute('data-part');
+   fly=null; S.part=btn.getAttribute('data-part');
    thetaT=VIEWS[S.part][0]; phiT=VIEWS[S.part][1]; S.spin=false;
    save(); setInfo(); refresh();
  });
@@ -611,7 +709,31 @@ document.querySelectorAll('[data-part]').forEach(function(btn){
 var doorAng=0,cableAng=0,trolZ=0,lastTrolZ=0,earthAng=1.0,shutOpen=1,clock=new THREE.Clock();
 function animate(){
  requestAnimationFrame(animate);
- var t=clock.getElapsedTime();
+ var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+ if(fly){
+   fly.t+=dt;var fk=Math.min(fly.t/fly.dur,1),fe=1-Math.pow(1-fk,3);
+   theta=fly.from.theta+(fly.to.theta-fly.from.theta)*fe;
+   phi=fly.from.phi+(fly.to.phi-fly.from.phi)*fe;
+   radius=fly.from.radius+(fly.to.radius-fly.from.radius)*fe;
+   if(fk>=1)fly=null;
+ }
+ // energy flows only when VCB closed AND in service; trip freezes + fades it
+ var eTarget=(S.closed&&S.pos==='service')?1:0;
+ energyLevel+=(eTarget-energyLevel)*Math.min(dt*3.2,1);
+ flowDist+=dt*0.16*energyLevel;
+ for(var ppi=0;ppi<P_COUNT;ppi++){
+   var seed=pSeed[ppi];
+   var pt=energyPaths[seed.phase].getPointAt((seed.u+flowDist*seed.sp)%1);
+   pPos[ppi*3]=pt.x;pPos[ppi*3+1]=pt.y;pPos[ppi*3+2]=pt.z;
+ }
+ pGeo.attributes.position.needsUpdate=true;
+ energyPts.material.opacity=0.95*energyLevel;
+ energyPts.visible=energyLevel>0.02;
+ energyPaths.forEach(function(c){c.userLine.material.opacity=0.4*energyLevel;});
+ energyLight.intensity=energyLevel*(0.75+0.3*Math.sin(t*5));
+ faultLight.intensity*=Math.pow(0.02,dt);if(faultLight.intensity<0.01)faultLight.intensity=0;
+ holoRings.rotation.y=t*0.25;
+ holoRings.children.forEach(function(r,i){r.material.opacity=(0.32+0.18*Math.sin(t*2+i*1.4))*(0.45+0.55*energyLevel);});
  var dT=S.door?-1.92:0, cT=S.cableDoor?-1.92:0;
  var tT=S.pos==='out'?1.55:(S.pos==='isolated'?0.45:0);
  doorAng+=(dT-doorAng)*0.07;
@@ -627,7 +749,7 @@ function animate(){
  shutterTop.position.y=2.52+shutOpen*0.42;
  shutterBot.position.y=1.62-shutOpen*0.42;
  shutterLabel.position.y=shutterTop.position.y;
- trolley.position.z=trolZ;
+ trolley.position.z=trolZ; reflTrolley.position.z=0.02+trolZ;
  var dz=trolZ-lastTrolZ; lastTrolZ=trolZ;
  wheels.forEach(function(w){w.rotation.x+=dz/0.115;});
  if(S.spin)theta+=0.006;
@@ -642,6 +764,11 @@ function animate(){
    });
  });
  placeCam();
+ if(shake>0.01&&!reducedMotion){
+   camera.position.x+=(Math.random()-0.5)*0.09*shake;
+   camera.position.y+=(Math.random()-0.5)*0.07*shake;
+   camera.lookAt(target);shake*=Math.pow(0.001,dt);
+ }else shake=0;
  renderer.render(scene,camera);
  // labels
  var w=stage.clientWidth,h=stage.clientHeight;
