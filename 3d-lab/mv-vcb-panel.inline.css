@@ -213,3 +213,24 @@ html[data-theme="dark"] body:has(>.lab-wrap){
   .lab-holo-label,#intro-hud,#fault-flash.go,#fault-flash.soft{animation:none}
   #intro-hud{display:none}
 }
+
+/* ---- Digital Twin merge (wow-theme): HUD title, live feed, interlock card, scan ---- */
+.twin-title{position:absolute;top:14px;left:16px;z-index:7;pointer-events:none;color:#dff6ff}
+.twin-title span{display:block;font-size:10px;letter-spacing:3px;color:#57e6ff;font-weight:700}
+.twin-title b{display:block;font-size:26px;font-weight:900;letter-spacing:1px;text-shadow:0 0 18px rgba(87,230,255,.65)}
+.twin-title small{font-size:12px;color:#9fc6da}
+.twin-clock{position:absolute;top:14px;right:16px;z-index:7;text-align:right;color:#dff6ff;font-family:monospace;font-size:12px;pointer-events:none;text-shadow:0 0 10px rgba(87,230,255,.5)}
+.twin-dot{color:#ff5a5a;animation:twin-blink 1.4s infinite}
+@keyframes twin-blink{50%{opacity:.25}}
+.twin-card{position:absolute;bottom:14px;z-index:7;background:rgba(10,25,40,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(87,230,255,.45);border-radius:12px;padding:10px 12px;color:#dff6ff;font-family:monospace;font-size:12px;line-height:1.7;pointer-events:none}
+.twin-feed{left:14px}.twin-lock{right:14px;text-align:right;font-family:inherit}
+.twin-card b{color:#57e6ff;font-weight:700;letter-spacing:2px}
+.twin-ok{color:#2eff8a;font-weight:900}.twin-warn{color:#ffb02e;font-weight:900}
+.twin-scan{position:absolute;top:0;bottom:0;width:90px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(87,230,255,.13),transparent);animation:twin-scan 7s linear infinite}
+@keyframes twin-scan{from{left:-12%}to{left:104%}}
+.twin-corner{position:absolute;width:34px;height:34px;z-index:7;pointer-events:none;border-color:rgba(87,230,255,.8);border-style:solid}
+.twin-corner.tl{top:10px;left:10px;border-width:2px 0 0 2px}.twin-corner.tr{top:10px;right:10px;border-width:2px 2px 0 0}
+.twin-corner.bl{bottom:10px;left:10px;border-width:0 0 2px 2px}.twin-corner.br{bottom:10px;right:10px;border-width:0 2px 2px 0}
+#intro-hud{bottom:104px}
+@media(max-width:640px){.twin-title b{font-size:19px}.twin-title small{display:none}.twin-card{font-size:10px;padding:7px 9px;bottom:10px}.twin-feed{left:10px}.twin-lock{right:10px}#intro-hud{bottom:96px}}
+@media(prefers-reduced-motion:reduce){.twin-scan,.twin-dot{animation:none}.twin-scan{display:none}}

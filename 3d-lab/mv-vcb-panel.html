@@ -51,14 +51,20 @@
   <a href="./" class="current">3D Lab</a>
 </div>
 </nav>
-<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Hologram Substation · Electrical</div>
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Live Substation</div>
 <h1>MV VCB Panel in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Follow the 6-step isolation sequence — or try a wrong step first and see why the interlock blocks it.</p><div class="lab-hud-chips"><span>13.8 kV panel</span><span>6-step isolation</span><span>Interlocks ON</span></div></section>
 <section class="lab-sim" aria-label="Interactive 3D MV VCB panel">
-  <div class="lab-hud-bar"><span class="lab-live">Hologram live</span><span>Drag rotate · pinch zoom</span></div>
+  <div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
   <div id="stage">
     <div id="labels"></div>
+    <div class="twin-title" aria-hidden="true"><span>ENGINEERZ CORNER · 3D LAB</span><b>DIGITAL TWIN</b><small>MV Switchgear · Live Substation</small></div>
+    <div class="twin-clock" id="twin-clock" aria-hidden="true"></div>
+    <div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div>
+    <div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div>
+    <div class="twin-scan" aria-hidden="true"></div>
+    <i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
     <div id="fault-flash" aria-hidden="true"></div>
-    <div id="intro-hud" aria-hidden="true"><span>◉ HOLOGRAM SUBSTATION</span><b>13.8 kV · FEEDER 1</b><small>Energy flow live — trip the VCB and watch it stop</small></div>
+    <div id="intro-hud" aria-hidden="true"><span>◉ DIGITAL TWIN — LIVE SUBSTATION</span><b>13.8 kV · FEEDER 1</b><small>Energy flow live — trip the VCB and watch it stop</small></div>
   </div>
   <div id="status"></div>
   <div id="seq"></div>
@@ -789,6 +795,16 @@ setInfo(); refresh(); animate();
 </script>
 
 <a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script>
+/* Digital Twin HUD: read-only overlay, observes simulator status, never touches interlocks */
+(function(){var feed=document.getElementById('twin-feed'),lock=document.getElementById('twin-lock'),clock=document.getElementById('twin-clock'),status=document.getElementById('status');if(!feed||!lock||!status)return;var t=0;
+function tick(){t+=0.5;var txt=status.textContent||'';var closed=/CLOSED/.test(txt)&&!/OPEN/.test(txt.split('CLOSED')[0]);var live=/CLOSED/.test(txt)&&/service/i.test(txt);
+var amps=live?(83.7+Math.sin(t*1.7)*2.4).toFixed(1):'0.0';
+feed.innerHTML='VOLTAGE&nbsp; 13.80 kV<br>CURRENT&nbsp; '+amps+' A<br>FREQ&nbsp;&nbsp;&nbsp;&nbsp; '+(50+Math.sin(t)*0.03).toFixed(2)+' Hz';
+lock.innerHTML='<b>INTERLOCK</b><br>'+(live?'<span class="twin-ok">VCB CLOSED · LIVE</span><br>Door locked 🔒':/OPEN/.test(txt)?'<span class="twin-warn">VCB OPEN · SAFE</span><br>Rack out allowed ✓':'<span class="twin-warn">ISOLATED</span><br>Follow 6-step sequence');
+clock.innerHTML='<span class="twin-dot">●</span> LIVE TWIN<br>'+new Date().toLocaleTimeString();}
+tick();setInterval(tick,500);new MutationObserver(tick).observe(status,{childList:true,characterData:true,subtree:true});})();
+</script>
 <script src="../assets/sidebars.js" defer></script>
 <footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
 <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
