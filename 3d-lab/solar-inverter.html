@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Solar Inverter — MPPT, Clipping &amp; Anti-Islanding Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D solar inverter with PV array, MPPT, DC isolator and grid connection. Change the sun, shade the panels, block the vents and cut the grid to see clipping, derating and anti-islanding respond.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/solar-inverter">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Solar Inverter — MPPT, Clipping &amp; Anti-Islanding Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D solar inverter: PV array, MPPT, DC isolator, grid export, clipping, shading loss and anti-islanding protection.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/solar-inverter">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Solar Inverter — MPPT, Clipping &amp; Anti-Islanding Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D solar inverter: MPPT, clipping, shading, derating and anti-islanding.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="solar-inverter.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Solar Inverter</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Solar</div>
+<h1>Solar Inverter in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Start the inverter at noon, then shade the panels, block the cooling vents and cut the grid — watch MPPT, clipping and anti-islanding do their jobs.</p><div class="lab-hud-chips"><span>6.5 kWp array · 5 kW inverter</span><span>MPPT · DC isolator · Grid</span><span>Protection lesson</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D solar inverter">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-act="start">Start inverter</button><button data-act="sun">Sun: Noon</button>
+<button data-act="shade">Shading: None</button><button data-act="dc">DC isolator: Closed</button>
+<button data-act="grid">Grid: Healthy</button><button data-act="vent">Cooling vents: Clear</button></div>
+<div class="lab-parts"><button data-part="panels">PV array</button><button data-part="mppt">MPPT</button><button data-part="inverter">Inverter</button><button data-part="grid">Grid &amp; anti-islanding</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not an installation, commissioning or maintenance instruction for a real solar system.</li>
+<li>PV strings are live whenever light falls on the panels. DC voltage can be several hundred volts, it does not switch off at the inverter, and DC arcs do not self-extinguish like AC. Treat every DC cable as live.</li>
+<li>Never open DC connectors under load, and only operate isolators that are rated and approved for the duty. Follow the manufacturer shutdown sequence exactly.</li>
+<li>A grid-tie inverter must stop energising a dead grid (anti-islanding) to protect line workers. Never defeat, bypass or “test” this protection, and never back-feed a building from an unapproved source.</li>
+<li>Roof work, working at height, manual handling of panels and grid-connection approval all carry their own rules. Export settings, protection and metering must meet your utility and local code.</li>
+<li>Only trained, authorised persons may install or work on real PV systems. Follow manufacturer manuals, site procedure and permit-to-work. If unsure, stop and ask.</li></ul></div>
+<h2>How a solar inverter works</h2>
+<p>The panels produce DC power that rises and falls with sunlight and temperature. The MPPT (maximum power point tracker) continuously hunts for the voltage where the string gives most power, the inverter converts that DC to grid-synchronised AC, and the building uses what it needs first — surplus is exported, shortfall is imported. The inverter is also a protection device: it watches grid voltage and frequency and disconnects within a fraction of a second if the grid fails.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>PV array</td><td>Series strings set the voltage, parallel strings set the current. Output depends on irradiance, cell temperature, soiling and shading.</td></tr>
+<tr><td>DC isolator &amp; cables</td><td>Safe isolation point for the DC side. Cables, connectors and isolator must be DC-rated for the full string voltage and current.</td></tr>
+<tr><td>MPPT</td><td>Tracks the maximum power point as sun and temperature move it. Separate MPPTs let different roof faces or shaded strings work independently.</td></tr>
+<tr><td>Inverter bridge</td><td>Switches DC into clean AC, synchronised to grid voltage and frequency, with filters to keep harmonics low.</td></tr>
+<tr><td>Heatsink &amp; fan</td><td>Removes conversion losses as heat. Blocked vents or a failed fan make the inverter derate — it cuts power to protect itself.</td></tr>
+<tr><td>Anti-islanding</td><td>Detects loss of grid and stops exporting immediately, so a “dead” line is never energised by rooftop solar.</td></tr>
+<tr><td>Metering</td><td>Generation and import/export metering show self-consumption, export and whether the system performs as designed.</td></tr></table>
+<h2>Typical duty in this model</h2>
+<p class="lab-note">Example only — read the real nameplates, string design and grid approval: 6.5 kWp of panels (DC/AC ratio 1.3), 5 kW single-phase inverter, string voltage around 380–450 V DC, house load 1.4 kW. Your system may differ.</p>
+<h2>The operating lessons</h2>
+<table class="lab-table"><tr><th>What you do in the model</th><th>What happens</th></tr>
+<tr><td>Start at noon</td><td>Panels can make more than 5 kW DC, so AC output sits flat at the 5 kW limit — clipping. A little clipping is normal design, not a fault.</td></tr>
+<tr><td>Shade part of the array</td><td>Power falls much more than the shaded area suggests. Bypass diodes and MPPT re-tracking limit the damage, but shade is expensive.</td></tr>
+<tr><td>Try to open the DC isolator while generating</td><td>Blocked in the model — stop the inverter first, then isolate, as the manufacturer sequence requires. DC arcs are unforgiving.</td></tr>
+<tr><td>Cut the grid while exporting</td><td>Anti-islanding trips the inverter instantly. The house goes dark even though the sun is shining — that is the protection working.</td></tr>
+<tr><td>Restore the grid and start immediately</td><td>Blocked for a reconnection delay while the inverter checks the grid is stable. Real delays are set by grid code.</td></tr>
+<tr><td>Block the cooling vents at noon</td><td>Heatsink temperature climbs and the inverter derates. Clear airflow and correct clearances are part of the design.</td></tr>
+<tr><td>Move to morning, cloud, then evening</td><td>MPPT voltage and power follow the sun. Cloudy output can fall to a quarter of noon output in seconds.</td></tr></table>
+<h2>Example: start and check the system</h2>
+<ol><li>Inspect panels, mountings, cables and connectors; confirm isolators, labels and warning signs are correct and undamaged.</li><li>With the inverter off, close the DC isolator, then the AC isolator, following the manufacturer sequence for that model.</li><li>Let the inverter self-test and synchronise. Confirm no alarms, correct grid settings and export limit.</li><li>Record DC voltage/current per MPPT, AC power, heatsink temperature and daily yield; compare strings against each other.</li><li>A string far below its neighbour, repeated derating or anti-islanding trips each point to a different fault — investigate, do not just restart.</li></ol>
+<p class="lab-note">Try it in the model: start at noon and note the flat 5 kW clipping, press Shading and watch output fall, clear it, then cut the grid and see anti-islanding stop everything.</p>
+<h2>Related reading</h2><p><a href="../posts/solar-inverter-topologies-string-vs-micro-vs-optimizer">String vs Micro vs Optimizer</a> · <a href="../posts/dc-ac-ratio-inverter-clipping-explained">DC/AC Ratio &amp; Clipping</a> · <a href="../solar/inverter-sizing-calculator">Inverter Sizing Calculator</a> · <a href="../solar/pv-string-sizing-calculator">PV String Sizing Calculator</a> · <a href="ahu">AHU 3D</a> · <a href="mv-vcb-panel">VCB 3D</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={panels:'<b>PV array.</b> 6.5 kWp here. Series modules set string voltage, parallel strings set current. Cold bright mornings raise voltage — string design must respect the inverter maximum.',mppt:'<b>MPPT.</b> The tracker sweeps the string voltage to stay on the maximum power point as irradiance and temperature move it, and re-tracks after shading changes.',inverter:'<b>Inverter.</b> Converts DC to grid-synchronised AC at about 97–98% efficiency. The lost 2–3% leaves as heat through the heatsink — hence clearances and clean vents.',grid:'<b>Grid and anti-islanding.</b> The inverter follows grid voltage and frequency; it cannot form its own island. Lose the grid and it must disconnect fast, then wait before reconnecting.'};
+var S={run:false,sun:'noon',grid:true,dc:true,shade:false,vent:false,spin:false,labels:true,part:'inverter',waitUntil:0};
+var SUN={morning:{irr:450,label:'Morning',x:-7,y:4.2},noon:{irr:1000,label:'Noon',x:-1,y:8.6},cloudy:{irr:280,label:'Cloudy',x:-2,y:7.4},evening:{irr:180,label:'Evening',x:6.5,y:3.4}};
+var MSG='Inverter stopped, DC isolator closed, grid healthy, noon sun on the array. Press Start inverter.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,22,46);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.85));
+var key=new THREE.DirectionalLight(0xfff2d8,1.7);key.position.set(-4,11,7);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-7,6,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var alu=M(0xc8d6e2,.32,.85),frame=M(0x54687c,.5,.6),dark=M(0x243447,.58,.45),black=M(0x141a20,.72,.2),white=M(0xeef3f6,.55,.08),orange=M(0xe67e22,.48,.2),red=M(0xc0392b,.48,.15),green=M(0x1e9e6a,.5,.15),concrete=M(0x5b6b7a,.92,.04),copper=M(0xc47a3d,.3,.9);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis,r2){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,24),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+function plate(p,w,h,x,y,z,draw,ry){var t=tex(512,Math.max(64,Math.round(512*h/w)),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.48,metalness:.12}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;p.add(m);return m;}
+function sign(p,text,x,y,z,w,bg){plate(p,w||1.15,.3,x,y,z,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#fff';c.font='bold 50px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});}
+// ground, backdrop, safety line
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(38,24),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var gridH=new THREE.GridHelper(30,60,0x155e75,0x0e2a3f);gridH.position.y=.01;scene.add(gridH);
+box(scene,22,10,.2,0,5,-3.6,M(0x0d2138,.82,.18));
+for(var i=-3;i<=3;i++)box(scene,.07,7.4,.05,i*2.9,4.1,-3.45,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
+box(scene,12,.012,.1,0,.015,3.1,new THREE.MeshBasicMaterial({color:0xfacc15}));
+// sun with glow
+var sunBall=new THREE.Mesh(new THREE.SphereGeometry(.55,28,22),new THREE.MeshBasicMaterial({color:0xffd34d}));scene.add(sunBall);
+var sunGlow=new THREE.Mesh(new THREE.SphereGeometry(.95,24,18),new THREE.MeshBasicMaterial({color:0xffb703,transparent:true,opacity:.28}));scene.add(sunGlow);
+var cloud=new THREE.Group();scene.add(cloud);
+[[-.8,0,0,1],[0,.25,.1,1.3],[.85,0,0,1.05]].forEach(function(s){var m=new THREE.Mesh(new THREE.SphereGeometry(s[3]*.62,20,16),M(0x9fb4c6,.95,0));m.position.set(s[0],s[1],s[2]);m.scale.y=.55;cloud.add(m);});
+cloud.visible=false;
+// PV array: 2 rows x 4 modules on tilted frames, cell texture
+var cellTex=tex(256,384,function(c,w,h){c.fillStyle='#0b2a5b';c.fillRect(0,0,w,h);
+ for(var r=0;r<12;r++)for(var col=0;col<6;col++){var g=c.createLinearGradient(col*42,r*32,col*42+40,r*32+30);g.addColorStop(0,'#1557a8');g.addColorStop(.5,'#0d3f82');g.addColorStop(1,'#082c5e');c.fillStyle=g;c.fillRect(3+col*42,3+r*32,38,28);}
+ c.strokeStyle='rgba(190,220,255,.75)';c.lineWidth=1.4;for(var b=0;b<6;b++){c.beginPath();c.moveTo(22+b*42,0);c.lineTo(22+b*42,h);c.stroke();}});
+var pvMat=new THREE.MeshStandardMaterial({map:cellTex,roughness:.22,metalness:.35});
+var arrayG=new THREE.Group();arrayG.position.set(-3.1,0,-.5);scene.add(arrayG);
+box(arrayG,4.6,.24,3.4,0,.12,0,concrete);
+for(var row=0;row<2;row++)for(var col2=0;col2<4;col2++){
+ var mod=new THREE.Group();mod.position.set(-1.68+col2*1.12,1.32-row*.55,-.85+row*1.55);mod.rotation.x=-.52;arrayG.add(mod);
+ box(mod,1.04,1.62,.07,0,0,0,alu);
+ var glass=box(mod,.96,1.54,.03,0,0,.05,pvMat);glass.castShadow=false;
+ box(mod,.7,.16,.12,0,-.55,-.1,dark);
+}
+[[-2,-1.5],[2,-1.5],[-2,1.4],[2,1.4]].forEach(function(p){cyl(arrayG,.06,1.5,p[0],.85,p[1],frame);});
+sign(arrayG,'PV ARRAY 6.5 kWp',0,2.75,.9,1.9,'#7c4a12');
+// shade shadow blanket (visible when shading on)
+var shadeMesh=box(arrayG,2.3,.03,3.1,1.05,1.62,0,new THREE.MeshStandardMaterial({color:0x020617,transparent:true,opacity:.55,roughness:1}));
+shadeMesh.rotation.x=-.52;shadeMesh.visible=false;shadeMesh.castShadow=false;
+// combiner + DC cables to inverter
+box(scene,.62,.85,.3,-.55,1.05,-.5,M(0x8fa5b8,.45,.6));sign(scene,'COMBINER',-.55,1.05,-.33,.78);
+function cable(points,mat,r){var curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,32,r||.045,10),mat);m.castShadow=true;scene.add(m);return m;}
+cable([[-1.6,.75,-.5],[-.9,.55,-.5],[-.55,.8,-.5]],red);
+cable([[-1.6,.55,-.35],[-.9,.38,-.35],[-.55,.62,-.42]],black);
+cable([[-.25,.95,-.45],[.15,.7,-.2],[.45,1.15,.25]],red,.05);
+cable([[-.25,.72,-.3],[.15,.5,-.05],[.55,1.0,.35]],black,.05);
+// DC isolator with rotating handle
+var iso=new THREE.Group();iso.position.set(.05,1.75,.55);scene.add(iso);
+box(iso,.55,.75,.3,0,0,0,M(0xd7dee6,.5,.25));
+var isoHandle=new THREE.Group();isoHandle.position.z=.2;iso.add(isoHandle);
+box(isoHandle,.11,.5,.09,0,.16,0,red);cyl(isoHandle,.09,.1,0,0,0,dark,'z');
+sign(iso,'DC ISOLATOR',0,-.55,.18,1.0,'#7c2d12');
+plate(iso,.4,.4,.0,.22,.16,function(c,w,h){c.fillStyle='#facc15';c.beginPath();c.moveTo(w/2,18);c.lineTo(w-24,h-24);c.lineTo(24,h-24);c.closePath();c.fill();c.strokeStyle='#111';c.lineWidth=9;c.stroke();c.fillStyle='#111';c.font='bold 92px sans-serif';c.textAlign='center';c.fillText('⚡',w/2,h*.82);});
+// inverter cabinet: cutaway glass front, heatsink fins, fan, display, LEDs
+var inv=new THREE.Group();inv.position.set(1.55,0,.15);scene.add(inv);
+box(inv,1.7,.26,1.5,0,.13,0,concrete);
+var cab=box(inv,1.35,2.5,.72,0,1.62,0,M(0xe8edf2,.42,.3));
+box(inv,1.45,.12,.82,0,2.93,0,frame);
+var invGlass=box(inv,1.12,1.5,.035,-.02,1.95,.38,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.08,metalness:.1,transparent:true,opacity:.18}));
+invGlass.castShadow=false;
+// inside: MPPT board, capacitors, bridge
+box(inv,1.0,.72,.06,-.02,2.28,.3,M(0x14532d,.6,.2));
+for(var cp=0;cp<4;cp++)cyl(inv,.11,.42,-.36+cp*.24,1.68,.3,M(0x1d4ed8,.4,.4));
+for(var tr=0;tr<5;tr++)box(inv,.15,.2,.08,-.4+tr*.2,2.3,.36,black);
+sign(inv,'MPPT',-.02,2.62,.42,.62,'#14532d');
+// heatsink fins right side (glow when derating)
+var sinkMat=M(0x8fa5b8,.38,.75);
+for(var sf=0;sf<7;sf++)box(inv,.1,2.1,.09,.74,1.62,-.3+sf*.1,sinkMat);
+// cooling fan front-low, spins when running
+var fanG=new THREE.Group();fanG.position.set(-.34,.78,.4);inv.add(fanG);
+var fanRing=new THREE.Mesh(new THREE.TorusGeometry(.27,.04,10,32),dark);fanG.add(fanRing);
+var fanBlades=new THREE.Group();fanG.add(fanBlades);
+for(var fb=0;fb<7;fb++){var hold=new THREE.Group();hold.rotation.z=fb/7*Math.PI*2;var bl=box(hold,.11,.24,.03,.07,.15,0,M(0x9fb2c4,.4,.6));bl.rotation.z=-.5;fanBlades.add(hold);}
+cyl(fanG,.07,.08,0,0,.02,dark,'z');
+sign(inv,'FAN',-.34,.38,.42,.5);
+// display + LEDs + rating plate
+plate(inv,.62,.4,.34,.85,.39,function(c,w,h){c.fillStyle='#06202e';c.fillRect(0,0,w,h);c.fillStyle='#4ade80';c.font='bold 62px monospace';c.textAlign='center';c.fillText('5.0 kW',w/2,92);c.fillStyle='#7dd3fc';c.font='40px monospace';c.fillText('GRID OK',w/2,158);});
+var ledRun=cyl(inv,.05,.06,.14,1.18,.4,green,'z');
+var ledFault=cyl(inv,.05,.06,.34,1.18,.4,M(0x5b2121,.5,.1),'z');
+var ledDc=cyl(inv,.05,.06,.54,1.18,.4,M(0xb45309,.5,.1),'z');
+plate(inv,1.05,.34,0,3.28,.2,function(c,w,h){c.fillStyle='#dfe7ee';c.fillRect(0,0,w,h);c.fillStyle='#12314f';c.font='bold 52px sans-serif';c.textAlign='center';c.fillText('INVERTER 5 kW',w/2,72);c.font='34px monospace';c.fillText('2 MPPT · IP65',w/2,128);});
+sign(inv,'⚡ DC LIVE IN SUNLIGHT',0,.3,.42,1.5,'#7c2d12');
+// AC cable to house board + grid pole
+cable([[2.25,1.1,.35],[2.9,.8,.5],[3.35,1.25,.45]],M(0x1d6fb8,.45,.3),.055);
+var board=new THREE.Group();board.position.set(3.55,0,.4);scene.add(board);
+box(board,.95,1.7,.34,0,1.35,0,M(0xcfd9e3,.5,.35));
+sign(board,'AC BOARD',0,1.95,.2,.95);
+for(var br=0;br<4;br++)box(board,.14,.34,.08,-.3+br*.2,1.35,.2,br===0?green:dark);
+plate(board,.62,.3,0,.82,.2,function(c,w,h){c.fillStyle='#06202e';c.fillRect(0,0,w,h);c.fillStyle='#7dd3fc';c.font='bold 54px monospace';c.textAlign='center';c.fillText('kWh',w/2,86);});
+// house load silhouette + grid pole with lines
+var house=new THREE.Group();house.position.set(5.1,0,-.7);scene.add(house);
+box(house,1.5,1.25,1.2,0,.85,0,M(0x33475e,.8,.1));
+var roof=box(house,1.75,.12,1.45,0,1.62,0,M(0x7c3f21,.7,.1));roof.rotation.z=.0;
+var roof2=new THREE.Mesh(new THREE.ConeGeometry(1.25,.75,4),M(0x8a4a28,.7,.1));roof2.position.y=1.95;roof2.rotation.y=Math.PI/4;roof2.castShadow=true;house.add(roof2);
+box(house,.34,.55,.05,-.35,.78,.62,M(0xfacc15,.4,.1));box(house,.34,.45,.05,.38,.9,.62,M(0xfde68a,.4,.1));
+sign(house,'HOUSE 1.4 kW',0,.28,.68,1.25,'#7c4a12');
+cyl(scene,.09,4.6,4.55,2.3,-1.9,M(0x6b4a2f,.85,.05));
+box(scene,1.7,.12,.12,4.55,4.25,-1.9,dark);
+cable([[3.9,4.25,-1.9],[5.2,3.95,-1.9],[6.8,4.25,-1.9]],black,.03);
+cable([[3.9,4.05,-1.9],[5.2,3.78,-1.9],[6.8,4.05,-1.9]],black,.03);
+cable([[3.9,2.1,.3],[4.2,3.2,-.8],[4.45,4.15,-1.85]],M(0x1d6fb8,.45,.3),.045);
+sign(scene,'GRID',4.55,4.72,-1.75,.75,'#0c4a6e');
+// energy particles: yellow DC array->inverter, cyan AC inverter->grid
+var dcParts=[],acParts=[];
+for(var p=0;p<42;p++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0xfacc15}));scene.add(sm);dcParts.push({m:sm,t:Math.random()});}
+for(var p2=0;p2<42;p2++){var sm2=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0x38bdf8}));scene.add(sm2);acParts.push({m:sm2,t:Math.random()});}
+function calc(){
+ var irr=SUN[S.sun].irr*(S.shade?.82:1);
+ var cellT=28+irr*.032, tempF=1-(cellT-25)*.0038;
+ var dcKw=6.5*(irr/1000)*tempF*(S.shade?.58:1);
+ var mpptV=S.dc?Math.round(360+irr*.09-(S.shade?55:0)):0;
+ var cap=S.vent?3.0:5.0;
+ var acKw=(S.run&&S.grid&&S.dc)?Math.min(cap,dcKw*.975):0;
+ var clipping=S.run&&dcKw*.975>5.05&&!S.vent;
+ var derate=S.run&&S.vent&&dcKw*.975>3.05;
+ var sinkT=S.run?Math.round(46+acKw*6+(S.vent?26:0)):32;
+ var house=1.4, net=+(acKw-house).toFixed(2);
+ var waitS=Math.max(0,Math.ceil((S.waitUntil-Date.now())/1000));
+ return{irr:Math.round(irr),cellT:Math.round(cellT),dcKw:+dcKw.toFixed(2),mpptV:mpptV,acKw:+acKw.toFixed(2),
+  clipping:clipping,derate:derate,sinkT:sinkT,net:net,waitS:waitS};
+}
+var labelDefs=[['PV ARRAY',-3.1,3.35,-.5],['MPPT',1.2,3.6,.2],['INVERTER',1.9,3.6,.2],['GRID',4.3,3.2,0]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+var az=.4,pol=1.12,dist=12.2,target=new THREE.Vector3(.5,1.9,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.5,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(6,Math.min(18,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(6,Math.min(18,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},200);}}
+function render(){
+ var c=calc();
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Inverter: '+(S.run?'GENERATING':'STOPPED')+' · Sun '+SUN[S.sun].label+' · DC isolator '+(S.dc?'CLOSED':'OPEN')+' · Grid '+(S.grid?'HEALTHY':'FAILED')+' · Shading '+(S.shade?'PARTIAL':'NONE')+' · Vents '+(S.vent?'BLOCKED':'CLEAR');
+ document.getElementById('seq').innerHTML=!S.grid?'⛔ GRID FAILED — anti-islanding: inverter disconnected, no export':c.waitS>0?'⏳ Grid back — reconnection delay '+c.waitS+' s (model shortened), checking grid stability':!S.run?'⏸ Inverter stopped — panels are still live in sunlight':c.derate?'🌡 DERATING — heatsink '+c.sinkT+' °C, vents blocked, output limited':c.clipping?'☀ CLIPPING — AC flat at 5.0 kW, extra DC power not converted':S.shade?'🌥 SHADED — MPPT re-tracked to a lower peak':'☀ Generating '+c.acKw.toFixed(2)+' kW AC · '+(c.net>=0?'exporting '+c.net.toFixed(2)+' kW':'importing '+Math.abs(c.net).toFixed(2)+' kW');
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Sun&nbsp;&nbsp;&nbsp; '+c.irr+' W/m² · cells '+c.cellT+' °C<br>DC&nbsp;&nbsp;&nbsp;&nbsp; '+c.dcKw.toFixed(2)+' kW · MPPT '+c.mpptV+' V<br>AC out&nbsp; '+c.acKw.toFixed(2)+' kW · house 1.40 kW';
+ var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>GRID / PROTECTION</b><br>'+(S.grid?'Grid healthy ✓':'<span style="color:#f87171">GRID FAILED 🔴</span>')+'<br>'+(c.net>=0&&S.run?'Export '+c.net.toFixed(2)+' kW':'Import '+(S.run?Math.abs(c.net).toFixed(2):'1.40')+' kW')+'<br>'+(c.derate?'<span style="color:#fbbf24">DERATING '+c.sinkT+' °C ⚠</span>':c.clipping?'<span style="color:#fde68a">CLIPPING AT 5 kW ☀</span>':'<span style="color:#4ade80">HEALTHY ✓</span>');
+ isoHandle.rotation.z=S.dc?0:-1.15;
+ shadeMesh.visible=S.shade;
+ cloud.visible=(S.sun==='cloudy');
+ ledRun.material=(S.run&&S.grid)?green:M(0x14532d,.5,.1);
+ ledFault.material=(!S.grid||c.derate)?red:M(0x5b2121,.5,.1);
+ ledDc.material=S.dc?M(0xf59e0b,.45,.1):M(0x5b3a12,.5,.1);
+ sinkMat.emissive=new THREE.Color(c.derate?0x7c1d12:0x000000);
+ document.querySelectorAll('[data-act="start"]').forEach(function(b){b.textContent=S.run?'Stop inverter':'Start inverter';});
+ document.querySelectorAll('[data-act="sun"]').forEach(function(b){b.textContent='Sun: '+SUN[S.sun].label;});
+ document.querySelectorAll('[data-act="shade"]').forEach(function(b){b.textContent='Shading: '+(S.shade?'Partial':'None');});
+ document.querySelectorAll('[data-act="dc"]').forEach(function(b){b.textContent='DC isolator: '+(S.dc?'Closed':'Open');});
+ document.querySelectorAll('[data-act="grid"]').forEach(function(b){b.textContent='Grid: '+(S.grid?'Healthy':'Failed');});
+ document.querySelectorAll('[data-act="vent"]').forEach(function(b){b.textContent='Cooling vents: '+(S.vent?'Blocked':'Clear');});
+}
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');var c=calc();
+ if(a==='start'){
+  if(!S.run&&!S.dc){MSG='⛔ Start blocked: DC isolator is OPEN, no DC supply to the inverter. Close it following the manufacturer sequence.';flash();}
+  else if(!S.run&&!S.grid){MSG='⛔ Start blocked: grid has failed. A grid-tie inverter must not energise a dead grid — anti-islanding protection.';flash();}
+  else if(!S.run&&c.waitS>0){MSG='⛔ Start blocked: reconnection delay running ('+c.waitS+' s left in the model). The inverter is proving the grid is stable before exporting.';flash();}
+  else{S.run=!S.run;MSG=S.run?'Inverter synchronised and generating. MPPT is tracking the array; house load is fed first, surplus exported.':'Inverter stopped. Remember: panels and DC cables are still live in sunlight.';}}
+ if(a==='sun'){S.sun=S.sun==='morning'?'noon':S.sun==='noon'?'cloudy':S.sun==='cloudy'?'evening':'morning';
+  MSG='Sun: '+SUN[S.sun].label+'. '+(S.sun==='noon'?'Full irradiance — watch for clipping at the 5 kW AC limit.':S.sun==='cloudy'?'Cloud cover: output falls fast, MPPT keeps hunting the moving peak.':'Low sun angle: less irradiance, lower MPPT power.');}
+ if(a==='shade'){S.shade=!S.shade;
+  MSG=S.shade?'Partial shading on the array (tree/building). Output drops far more than the shaded area — bypass diodes and MPPT re-tracking limit the loss.':'Shade removed. Full array back in sun.';}
+ if(a==='dc'){
+  if(S.dc&&S.run){MSG='⛔ DC isolator blocked while generating. Stop the inverter first, then isolate per manufacturer sequence — never break DC load current casually.';flash();}
+  else{S.dc=!S.dc;MSG=S.dc?'DC isolator closed: string voltage present at the inverter input.':'DC isolator open. Panels side is still live in sunlight — only the inverter side is isolated.';}}
+ if(a==='grid'){S.grid=!S.grid;
+  if(!S.grid){if(S.run){S.run=false;flash();}MSG='⚠ Grid failed — anti-islanding tripped the inverter instantly. No export, house dark, even in full sun. That protects line workers.';}
+  else{S.waitUntil=Date.now()+20000;MSG='Grid restored. Reconnection delay started — the inverter must see a stable grid before it may export again.';}}
+ if(a==='vent'){S.vent=!S.vent;
+  MSG=S.vent?'Cooling vents blocked (dust, boxes, no clearance). Heatsink temperature will climb and the inverter will derate to protect itself.':'Vents cleared. Full cooling restored.';}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+setInterval(render,1000);
+resize();render();
+var clock=new THREE.Clock(),fanAngle=0;
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();var c=calc();
+ if(fly<1){fly=Math.min(1,fly+.008);dist=17-(17-12.2)*fly;az=.95-(.95-.4)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ var sp=SUN[S.sun];sunBall.position.set(sp.x,sp.y,-2.2);sunGlow.position.copy(sunBall.position);
+ var sunScale=S.sun==='cloudy'?.55:S.sun==='evening'?.8:1;sunBall.scale.setScalar(sunScale);
+ sunGlow.material.opacity=S.sun==='cloudy'?.1:.24+.07*Math.sin(t*2.4);
+ key.position.set(sp.x,sp.y+2,7);key.intensity=S.sun==='cloudy'?.85:S.sun==='evening'?1.0:1.7;
+ cloud.position.set(sp.x+.4,sp.y+.35,-1.9);
+ if(S.run)fanAngle+=.55;fanBlades.rotation.z=-fanAngle;
+ dcParts.forEach(function(p){p.t+=.0016+c.dcKw*.0011;if(p.t>1)p.t=0;p.m.visible=S.dc&&c.dcKw>.05;
+  var x=-2.2+p.t*3.5,y=1.15+Math.sin(p.t*Math.PI)*.55;p.m.position.set(x,y,-.1+p.t*.35);});
+ acParts.forEach(function(p){p.t+=.0016+c.acKw*.0011;if(p.t>1)p.t=0;p.m.visible=c.acKw>.05;
+  var x=2.2+p.t*2.3,y=1.2+Math.sin(p.t*Math.PI)*1.5;p.m.position.set(x,y,.4-p.t*1.4);});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(74,Math.min(W-74,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ renderer.render(scene,camera);
+}
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){az+=d;},zoom:function(d){dist=Math.max(5,Math.min(18,dist+d));}};
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/lab-character.js" defer></script>
+<script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
