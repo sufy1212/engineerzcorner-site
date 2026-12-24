@@ -237,11 +237,14 @@ function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();
   l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
  renderer.render(scene,camera);
 }
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){az+=d;},zoom:function(d){dist=Math.max(4.5,Math.min(17,dist+d));}};
 animate();
 })();
 </script>
 <a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/lab-character.js" defer></script>
 <script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
 <footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
 <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
 <script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>

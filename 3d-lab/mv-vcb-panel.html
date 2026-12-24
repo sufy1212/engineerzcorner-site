@@ -804,7 +804,7 @@ function animate(){
    d.el.style.opacity=dist>10?'0.55':'1';
  });
 }
-setInfo(); refresh(); animate();
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){theta+=d;},zoom:function(d){radius=Math.max(4.5,Math.min(15,radius+d));}};setInfo(); refresh(); animate();
 })();
 </script>
 
@@ -819,7 +819,9 @@ lock.innerHTML='<b>INTERLOCK</b><br>'+(live?'<span class="twin-ok">VCB CLOSED ·
 if(clock)clock.innerHTML='<span class="twin-dot">●</span> LIVE TWIN<br>'+new Date().toLocaleTimeString();}
 tick();setInterval(tick,500);new MutationObserver(tick).observe(status,{childList:true,characterData:true,subtree:true});})();
 </script>
+<script src="../assets/lab-character.js" defer></script>
 <script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
 <footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
 <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
 <script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
