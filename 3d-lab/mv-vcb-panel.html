@@ -86,13 +86,30 @@
     <button data-act="labels">Labels</button>
   </div>
 </section>
-<div class="lab-warn"><b>Learning model only.</b> Real MV switching must follow your site switching procedure, permit-to-work and the panel manufacturer instructions, by authorised persons only.</div>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b>
+<ul>
+<li>This is a simplified 3D teaching model, not a real panel and not an operating instruction.</li>
+<li>Real MV switching can kill. Only trained, authorised persons may operate real switchgear.</li>
+<li>Always follow the panel manufacturer manual, your site switching procedure, permit-to-work, lock-out/tag-out and local electrical safety rules.</li>
+<li>Panel designs, interlocks, ratings and sequences differ by manufacturer and site. Verify everything on the actual equipment nameplate and documents.</li>
+<li>Never open, rack, earth or touch real equipment because a step worked in this model. If unsure, stop and ask a competent authorised person.</li>
+<li>The owner is not responsible for any loss or injury from using this model as an operating guide.</li>
+</ul></div>
 <h2>What is inside the panel?</h2>
 <table class="lab-table"><tr><th>Compartment</th><th>What it does</th></tr>
 <tr><td>Relay compartment</td><td>Protection relay, mimic diagram, lamps and trip/close pushbuttons. The relay watches CT current and trips the VCB on fault.</td></tr>
 <tr><td>VCB trolley</td><td>Vacuum circuit breaker on wheels. Tulip contacts connect it to busbar and cable in service position; racking out disconnects it.</td></tr>
 <tr><td>Busbar chamber</td><td>Copper R-Y-B busbars joining the lineup. Red shutters automatically cover live fixed contacts when the VCB is racked out.</td></tr>
 <tr><td>Cable compartment</td><td>MV cable terminations, ring CTs and the earthing switch that earths the cable before work.</td></tr></table>
+<h2>Typical ratings shown in this model</h2>
+<p class="lab-note">Illustrative example only — always read the real nameplate: 13.8 kV system, 1250 A busbar, 630 A feeder VCB, 25 kA short-circuit rating. Your panel may be different.</p>
+<h2>Interlock rules in this VCB model</h2>
+<table class="lab-table"><tr><th>Rule</th><th>Why</th></tr>
+<tr><td>Cannot rack a CLOSED breaker</td><td>Racking under load can cause arc flash.</td></tr>
+<tr><td>VCB door opens only after trip + rack out</td><td>Keeps people away from live contacts.</td></tr>
+<tr><td>Earth ON only after isolation</td><td>Earthing a live cable is a short circuit.</td></tr>
+<tr><td>Cable door opens only after earth ON</td><td>Cable must be earthed before work.</td></tr>
+<tr><td>Cannot close VCB onto earth</td><td>Prevents closing onto a short circuit.</td></tr></table>
 <h2>Correct isolation sequence</h2>
 <ol><li>Trip the VCB (OPEN).</li><li>Rack out to isolated position, door closed.</li><li>Open the VCB door.</li><li>Pull the trolley out.</li><li>Earth switch ON.</li><li>Open the cable door.</li></ol>
 <p class="lab-note">Restore in exact reverse order. The simulator blocks closing onto earth, racking a closed breaker, opening doors on a live panel, and opening the cable door before earthing.</p>

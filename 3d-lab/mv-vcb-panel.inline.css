@@ -234,3 +234,11 @@ html[data-theme="dark"] body:has(>.lab-wrap){
 #intro-hud{bottom:104px}
 @media(max-width:640px){.twin-title b{font-size:19px}.twin-title small{display:none}.twin-card{font-size:10px;padding:7px 9px;bottom:10px}.twin-feed{left:10px}.twin-lock{right:10px}#intro-hud{bottom:96px}}
 @media(prefers-reduced-motion:reduce){.twin-scan,.twin-dot{animation:none}.twin-scan{display:none}}
+
+/* Dedicated Digital Twin theme: 3D Lab only, distinct from normal pages */
+body:has(>.lab-wrap){background:#020617!important}
+.lab-wrap{color:#e0f2fe}
+.lab-models-title{color:#7dd3fc;letter-spacing:.08em;text-transform:uppercase}
+.lab-warn{border:1px solid #f59e0b;background:rgba(120,53,15,.35);color:#fef3c7;border-radius:14px;padding:16px 18px;margin:18px 0;line-height:1.55}
+.lab-warn ul{margin:8px 0 0;padding-left:20px}
+.lab-hero{border-color:#22d3ee;box-shadow:0 0 34px rgba(34,211,238,.35)}
