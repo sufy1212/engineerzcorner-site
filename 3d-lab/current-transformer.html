@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Current Transformer (CT) — 400/5 A Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D current transformer: primary busbar, secondary winding, S1-S2 terminals, shorting link and ammeter. Learn why a CT secondary must never be left open.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/current-transformer">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Current Transformer (CT) — 400/5 A Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D current transformer: primary busbar, secondary winding, S1-S2 terminals, shorting link and ammeter. Learn why a CT secondary must never be left open.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/current-transformer">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Current Transformer (CT) — 400/5 A Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D current transformer: primary busbar, secondary winding, S1-S2 terminals, shorting link and ammeter. Learn why a CT secondary must never be left open.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="current-transformer.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Current Transformer (CT)</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Live Substation</div>
+<h1>Current Transformer (CT) in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Change the primary current, watch the ammeter, then try removing the meter the wrong way — and see why the shorting link comes first.</p><div class="lab-hud-chips"><span>400 / 5 A</span><span>Ring type CT</span><span>Short before you open</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D current transformer">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-p="0">Primary 0 A</button><button data-p="200">Primary 200 A</button><button data-p="400">Primary 400 A</button><button data-p="600">Primary 600 A</button>
+<button data-act="short">Apply shorting link S1–S2</button><button data-act="meter">Disconnect ammeter</button></div>
+<div class="lab-parts"><button data-part="primary">Primary busbar</button><button data-part="core">Core &amp; winding</button><button data-part="term">S1 / S2 terminals</button><button data-part="meter">Ammeter</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not a wiring instruction for a real panel.</li>
+<li><b>Never open-circuit a CT secondary while primary current is flowing.</b> Dangerous high voltage can appear at S1–S2. It can kill, damage insulation and start a fire.</li>
+<li>Before disconnecting any meter or relay, short the CT secondary at the test block / shorting link first — or isolate the primary.</li>
+<li>Only trained, authorised persons may work on real CT circuits. Follow the manufacturer manual, approved drawings, site procedure, permit-to-work and lock-out/tag-out.</li>
+<li>Check ratio, polarity (P1/P2, S1/S2), burden, accuracy class and earthing of one secondary point from the actual nameplate and drawings. Designs differ.</li>
+<li>If unsure, stop and ask a competent authorised person. Never copy a step from this model onto live equipment.</li></ul></div>
+<h2>What a CT does</h2>
+<p>A current transformer steps a large primary current down to a small, standard secondary current — here 400 A primary gives 5 A secondary. The busbar or cable passing through the ring is the primary (one turn). Many turns of wire wound on the iron core form the secondary, connected to an ammeter, energy meter or protection relay. The meter never carries the 400 A; it only sees the safe 5 A copy.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>Primary busbar (P1 → P2)</td><td>Carries the load current through the centre of the ring. Direction matters for polarity.</td></tr>
+<tr><td>Iron core</td><td>Carries the magnetic flux from primary to secondary.</td></tr>
+<tr><td>Secondary winding</td><td>Many turns giving 5 A (or 1 A) at rated primary current.</td></tr>
+<tr><td>S1 / S2 terminals</td><td>Secondary connections to meter or relay. S1 matches P1 polarity.</td></tr>
+<tr><td>Shorting link / test block</td><td>Shorts S1–S2 safely so the meter can be removed while the primary stays live.</td></tr>
+<tr><td>Ammeter / relay (burden)</td><td>The load on the secondary. Total burden in VA must stay within the CT rating.</td></tr></table>
+<h2>Typical ratings in this model</h2>
+<p class="lab-note">Example only — read the real nameplate: ratio 400/5 A, class 1.0 metering (protection cores are marked like 5P10), burden 15 VA, rated voltage 0.72 kV for an LV ring CT. Your CT may differ.</p>
+<h2>Rules in this CT model</h2>
+<table class="lab-table"><tr><th>Rule</th><th>Why</th></tr>
+<tr><td>Secondary current = primary ÷ 80 (400/5)</td><td>200 A primary → 2.5 A secondary. 600 A → 7.5 A, over the 5 A meter range.</td></tr>
+<tr><td>Ammeter cannot be disconnected unless S1–S2 is shorted, or primary is 0 A</td><td>An open secondary with primary current flowing produces dangerous high voltage.</td></tr>
+<tr><td>Shorting link cannot be removed while the meter is disconnected and primary is live</td><td>That would open-circuit the secondary — the same danger.</td></tr>
+<tr><td>With the short applied, meter reads 0</td><td>Secondary current flows through the short instead of the meter. That is normal during testing.</td></tr></table>
+<h2>Example: remove the ammeter safely</h2>
+<ol><li>Apply the shorting link across S1–S2 at the test block.</li><li>Check the ammeter has fallen to zero — current is going through the short.</li><li>Now disconnect the ammeter.</li><li>Reconnect the ammeter first, then remove the shorting link last.</li></ol>
+<p class="lab-note">Try the wrong order in the model: disconnect the ammeter first with 400 A flowing. The model blocks it — a real CT will not block you, it will produce high voltage instead. That is the whole lesson.</p>
+<h2>Related reading</h2><p><a href="../posts/ct-sizing-burden-explained">CT Sizing &amp; Burden Explained</a> · <a href="../electrical/ct-sizing-burden-calculator">CT Sizing Calculator</a> · <a href="mv-vcb-panel">MV VCB Panel 3D</a> · <a href="rmu">RMU 3D</a> · <a href="../posts/power-transformer-ct-pt-construction-explained">CT &amp; PT Construction</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={primary:'<b>Primary busbar.</b> One turn through the ring. 400 A here becomes 5 A in the secondary. P1 side faces the source for correct polarity.',core:'<b>Core and secondary winding.</b> Iron ring core with many turns of insulated copper wire, cast in resin on a real ring CT.',term:'<b>S1 / S2 terminals.</b> Secondary output. Short these two together before opening the meter circuit. One point is normally earthed.',meter:'<b>Ammeter.</b> Reads the 5 A secondary. Its burden plus lead resistance must stay within the CT VA rating.'};
+var S={p:400,short:false,meter:true,spin:false,labels:true,part:'primary'};
+var MSG='Primary 400 A flowing. Secondary gives 5.0 A to the ammeter.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,16,34);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.85));
+var key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(5,8,7);key.castShadow=true;scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-5,5,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var copper=M(0xc47a3d,.28,.92),dark=M(0x2b3a4a,.55,.5),black=M(0x141a20,.7,.2),resin=M(0x7a2e22,.42,.12),galv=M(0x8fa3b5,.38,.75),red=M(0xc0392b,.45,.15),green=M(0x1e9e62,.4,.1),brass=M(0xc9a227,.3,.9),rubber=M(0x1b1f24,.85,.05),white=M(0xeef2f5,.5,.1);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+function plate(p,w,h,x,y,z,draw){var t=tex(512,Math.round(512*h/w),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.45,metalness:.15}));m.position.set(x,y,z);p.add(m);return m;}
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(30,20),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var grid=new THREE.GridHelper(24,48,0x155e75,0x0e2a3f);grid.position.y=.01;scene.add(grid);
+box(scene,16,7,.2,0,3.5,-3.2,M(0x0d2138,.8,.2));
+for(var i=-2;i<=2;i++)box(scene,.08,5,.05,i*3,3,-3.05,new THREE.MeshBasicMaterial({color:0x22d3ee}));
+box(scene,6,.012,.09,0,.015,1.9,new THREE.MeshBasicMaterial({color:0xfacc15}));
+var unit=new THREE.Group();scene.add(unit);
+// mounting plate + feet
+box(unit,3.6,.12,1.5,-.3,.06,0,dark);box(unit,3.6,.5,.08,-.3,.37,-.55,M(0x46586b,.5,.6));
+[-1.9,1.3].forEach(function(x){box(unit,.18,.3,1.3,x,.15,0,dark);});
+// primary copper busbar vertical through CT, with bolted joints top/bottom
+box(unit,.34,4.4,.1,-.9,2.5,0,copper);
+[-.9].forEach(function(x){[4.45,.6].forEach(function(y){box(unit,.5,.34,.16,x,y,0,copper);[-.13,.13].forEach(function(dx){cyl(unit,.045,.22,x+dx,y,0,galv,'z');cyl(unit,.07,.05,x+dx,y,.12,galv,'z');});});});
+plate(unit,.3,.2,-.9,4.05,.06,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText('P1',w/2,110);});
+plate(unit,.3,.2,-.9,.95,.06,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText('P2',w/2,110);});
+// CT resin ring body: torus + inner sleeve + outer band + rating plate
+var ring=new THREE.Mesh(new THREE.TorusGeometry(.78,.34,24,64),resin);ring.position.set(-.9,2.5,0);ring.castShadow=true;unit.add(ring);
+var sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.72,40,1,true),M(0x3a3f45,.5,.4));sleeve.rotation.x=Math.PI/2;sleeve.position.set(-.9,2.5,0);unit.add(sleeve);
+var band=new THREE.Mesh(new THREE.TorusGeometry(1.13,.035,12,64),galv);band.position.set(-.9,2.5,0);unit.add(band);
+// visible secondary winding turns on lower half of ring
+for(var a=0;a<26;a++){var ang=Math.PI*(1.08+a*.033);var wx=-.9+Math.cos(ang)*.78,wy=2.5+Math.sin(ang)*.78;
+ var turn=new THREE.Mesh(new THREE.TorusGeometry(.36,.028,8,24),copper);turn.position.set(wx,wy,0);turn.rotation.y=ang+Math.PI/2;unit.add(turn);}
+// CT feet / brackets
+[-1.45,-.35].forEach(function(x){box(unit,.12,.95,.5,x,1.05,0,galv);box(unit,.3,.08,.7,x,.6,0,galv);});
+plate(unit,.85,.42,-.9,3.62,.36,function(x,w,h){x.fillStyle='#dfe7ee';x.fillRect(0,0,w,h);x.strokeStyle='#345';x.lineWidth=6;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#12314f';x.textAlign='center';x.font='bold 62px sans-serif';x.fillText('400 / 5 A',w/2,86);x.font='36px monospace';x.fillText('CL 1.0   15 VA',w/2,142);x.fillText('0.72 kV  IEC 61869',w/2,194);});
+// terminal box on side of CT with S1 S2 studs
+box(unit,.72,.62,.5,.28,1.95,0,dark);box(unit,.76,.08,.54,.28,2.3,0,galv);
+var studs={};
+[['S1',.08],['S2',.48]].forEach(function(s){cyl(unit,.04,.22,s[1],2.42,0,brass);cyl(unit,.075,.06,s[1],2.5,0,galv);studs[s[0]]=s[1];
+ plate(unit,.22,.15,s[1],1.78,.26,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText(s[0],w/2,115);});});
+cyl(unit,.03,.2,.28,1.58,.1,green);plate(unit,.26,.15,.28,1.42,.26,function(x,w,h){x.fillStyle='#1e9e62';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText('⏚',w/2,115);});
+// shorting link bar (visible when applied)
+var shortBar=box(unit,.56,.07,.12,.28,2.62,0,copper);shortBar.visible=false;
+var shortKnob=cyl(unit,.07,.14,.28,2.72,0,red);shortKnob.visible=false;
+// secondary leads S1/S2 to ammeter (curved tubes), meter group slides when disconnected
+function lead(points,color){var curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.035,10),M(color,.6,.1));m.castShadow=true;unit.add(m);return m;}
+var lead1=lead([[.08,2.55,0],[.75,2.95,.15],[1.35,2.9,.15],[1.55,2.62,.15]],0xc0392b);
+var lead2=lead([[.48,2.55,0],[1.0,3.05,-.1],[1.75,2.95,-.05],[1.95,2.62,.05]],0x22262c);
+// ammeter panel
+var meterG=new THREE.Group();meterG.position.set(1.75,1.85,.1);unit.add(meterG);
+box(meterG,1.05,1.35,.22,0,0,0,M(0x1f2c3a,.5,.5));box(meterG,1.13,.08,.26,0,.72,0,galv);
+var dial=plate(meterG,.86,.86,0,.12,.12,function(x,w,h){x.fillStyle='#f7f4ea';x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();x.strokeStyle='#12314f';x.lineWidth=8;x.stroke();
+ for(var k=0;k<=10;k++){var an=Math.PI*.78+k*(Math.PI*1.44/10);var r1=w*.4,r2=w*(k%2?w*.45:w*.47);
+  x.strokeStyle=k>=8?'#c0392b':'#12314f';x.lineWidth=k%2?5:9;x.beginPath();
+  x.moveTo(w/2+Math.cos(an)*r1,h/2+Math.sin(an)*r1);x.lineTo(w/2+Math.cos(an)*r2,h/2+Math.sin(an)*r2);x.stroke();
+  if(k%2===0){x.fillStyle='#12314f';x.font='bold 52px sans-serif';x.textAlign='center';
+   x.fillText(String(k/2),w/2+Math.cos(an)*w*.31,h/2+Math.sin(an)*w*.31+18);}}
+ x.fillStyle='#12314f';x.font='bold 44px sans-serif';x.textAlign='center';x.fillText('A',w/2,h*.72);x.font='30px sans-serif';x.fillText('400/5',w/2,h*.82);});
+var needle=new THREE.Group();needle.position.set(0,.12,.15);meterG.add(needle);
+box(needle,.035,.34,.02,0,.15,0,red);cyl(needle,.05,.04,0,0,0,black,'z');
+plate(meterG,.8,.2,0,-.52,.12,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 52px sans-serif';x.textAlign='center';x.fillText('AMMETER',w/2,72);});
+[-.2,.2].forEach(function(dx){cyl(meterG,.04,.16,dx,.82,0,brass);});
+box(unit,.14,1.25,.5,1.75,.62,-.25,galv);
+// energy particles up primary, then secondary loop
+var parts=[];for(var p=0;p<54;p++){var s=new THREE.Mesh(new THREE.SphereGeometry(.04,10,10),new THREE.MeshBasicMaterial({color:p%3?0xfacc15:0xef4444}));scene.add(s);parts.push({m:s,t:Math.random()});}
+function sec(){return S.p/80;}
+function meterA(){return (S.meter&&!S.short)?sec():0;}
+var labelDefs=[['PRIMARY 400 A',-.9,4.95,0],['CT RING',-2.05,3.15,0],['S1 · S2',.28,3.15,0],['AMMETER',1.75,3.05,0]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+var az=.42,pol=1.14,dist=8.2,target=new THREE.Vector3(0,2.2,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.55,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(4.5,Math.min(13,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(4.5,Math.min(13,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.8;setTimeout(function(){f.style.opacity=0;},200);}}
+function render(){
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Primary: '+S.p+' A · Secondary: '+sec().toFixed(1)+' A · Shorting link: '+(S.short?'APPLIED':'OFF')+' · Ammeter: '+(S.meter?'CONNECTED':'DISCONNECTED');
+ document.getElementById('seq').innerHTML='⚡ Meter reads '+meterA().toFixed(1)+' A'+(S.p>400?' — over 5 A range!':'');
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Primary&nbsp;&nbsp; '+S.p+' A<br>Secondary '+sec().toFixed(1)+' A<br>Ratio&nbsp;&nbsp;&nbsp;&nbsp; 400 / 5';
+ var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>CT SAFETY</b><br>'+(S.short?'S1–S2 SHORTED · SAFE<br>Meter can be removed ✓':S.p>0?'SECONDARY LIVE<br>Never open S1–S2 🔒':'PRIMARY DEAD<br>Safe to open ✓');
+ shortBar.visible=shortKnob.visible=S.short;
+ meterG.position.x=S.meter?1.75:2.35;lead1.visible=lead2.visible=S.meter;
+ var frac=Math.min(meterA()/5,1.12);needle.rotation.z=2.26-frac*4.52;
+ document.querySelectorAll('[data-act="short"]').forEach(function(b){b.textContent=S.short?'Remove shorting link':'Apply shorting link S1–S2';});
+ document.querySelectorAll('[data-act="meter"]').forEach(function(b){b.textContent=S.meter?'Disconnect ammeter':'Reconnect ammeter';});
+}
+document.querySelectorAll('[data-p]').forEach(function(btn){btn.addEventListener('click',function(){
+ S.p=parseInt(btn.getAttribute('data-p'),10);
+ MSG='Primary now '+S.p+' A. Secondary gives '+sec().toFixed(1)+' A.'+(S.short?' Shorting link is applied, so meter reads 0.':'')+(S.p>400?' Primary is above the 400 A rating — meter over-ranges.':'');
+ render();
+});});
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');
+ if(a==='short'){
+  if(!S.short){S.short=true;MSG='Shorting link applied across S1–S2. Secondary current now flows through the short. Meter reads 0 — safe to disconnect it.';}
+  else if(!S.meter&&S.p>0){MSG='⛔ BLOCKED: Ammeter is disconnected and primary is live. Removing the short would open-circuit the CT secondary — dangerous high voltage. Reconnect the meter first.';flash();}
+  else{S.short=false;MSG='Shorting link removed. Secondary current flows through the ammeter again.';}
+ }
+ if(a==='meter'){
+  if(S.meter&&!S.short&&S.p>0){MSG='⛔ BLOCKED: Never disconnect the ammeter with primary live and no short. Open CT secondary = dangerous high voltage at S1–S2. Apply the shorting link first.';flash();}
+  else{S.meter=!S.meter;MSG=S.meter?'Ammeter reconnected. Now the shorting link can be removed.':'Ammeter disconnected safely — secondary is '+(S.short?'shorted at S1–S2.':'dead, primary is 0 A.');}
+ }
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+setInterval(render,1500);
+resize();render();
+var clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();
+ if(fly<1){fly=Math.min(1,fly+.008);dist=12.5-(12.5-8.2)*fly;az=.85-(.85-.42)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ parts.forEach(function(p){p.t+=.004+S.p/60000;if(p.t>1)p.t=0;p.m.visible=S.p>0;
+  if(p.t<.62){p.m.position.set(-.9,.35+p.t/.62*4.4,.12);}
+  else{var u=(p.t-.62)/.38;p.m.position.set(.1+u*1.65,2.62+Math.sin(u*Math.PI)*.42,.18);p.m.visible=S.p>0&&(S.meter||S.short);}});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(64,Math.min(W-64,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ renderer.render(scene,camera);
+}
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
