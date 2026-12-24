@@ -20,8 +20,30 @@ const cleanPage = p => {
   return p.length > 1 ? p.replace(/\/$/, '') : p;
 };
 
+// Email the owner when a comment is waiting for approval (free on Workers
+// Free plan: send_email binding may mail verified destination addresses).
+// Failure here must never break commenting, so errors are only logged.
+async function notifyOwner(env, { page, name, text }) {
+  if (!env.EMAIL) return; // binding not configured yet
+  try {
+    await env.EMAIL.send({
+      to: env.NOTIFY_EMAIL || 'Sufyan120929@gmail.com',
+      from: { email: 'comments@engineerzcorner.com', name: 'Engineerz CorneR' },
+      subject: 'New comment waiting for approval — Engineerz CorneR',
+      text:
+        'A visitor comment is waiting for your approval.\n\n' +
+        'Page: https://www.engineerzcorner.com' + page + '\n' +
+        'Name: ' + name + '\n' +
+        'Comment: ' + text + '\n\n' +
+        'Approve or reject here:\nhttps://www.engineerzcorner.com/admin/comments\n',
+    });
+  } catch (e) {
+    console.log('comment email notification failed:', e && e.code, e && e.message);
+  }
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const path = url.pathname;
 
@@ -56,6 +78,7 @@ export default {
         `INSERT INTO comments (page, name, text, status, created_at, ip_hash)
          VALUES (?, ?, ?, 'pending', ?, ?)`
       ).bind(page, name || 'Visitor', text, Date.now(), ipHash).run();
+      ctx.waitUntil(notifyOwner(env, { page, name: name || 'Visitor', text }));
       return json({ ok: true, message: 'Thank you. Your comment will appear after approval.' });
     }
 
