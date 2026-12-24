@@ -30,6 +30,28 @@
   var sameAs = [CREATOR.linkedin, CREATOR.github, CREATOR.youtube].concat(CREATOR.extraProfiles).filter(Boolean);
 
   function init() {
+    // 0) Top home bar on every page: Home button + site name, both go home.
+    // In normal page flow (not fixed), so it pushes content down and
+    // can never overlap menus, headings or floating buttons.
+    if (!document.querySelector(".ec-topbar")) {
+      var topbar = el("div", { class: "ec-topbar" },
+        '<a class="ec-topbar-home" href="/" aria-label="Go to homepage">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' +
+        '<span>Home</span></a>' +
+        '<a class="ec-topbar-name" href="/" aria-label="Engineerz CorneR — home">Engineerz<span>CorneR</span></a>');
+      document.body.insertBefore(topbar, document.body.firstChild);
+    }
+    // Existing site-name words in page headers also go home when pressed.
+    var nameEls = document.querySelectorAll('[class*="-nav-word"], .brand, .sf-brand-name, .site-name, .logo-text');
+    Array.prototype.forEach.call(nameEls, function (n) {
+      if (n.closest && (n.closest("a") || n.closest(".ec-topbar"))) return;
+      var txt = (n.textContent || "").replace(/\s+/g, "").toLowerCase();
+      if (txt !== "engineerzcorner") return;
+      var a = el("a", { href: "/", class: "ec-name-home", "aria-label": "Engineerz CorneR — home" });
+      while (n.firstChild) a.appendChild(n.firstChild);
+      n.appendChild(a);
+    });
+
     // 1) Person schema (sitewide) so search engines tie the site to the creator's name
     var person = { "@context": "https://schema.org", "@type": "Person", "name": CREATOR.name, "url": aboutUrl, "sameAs": sameAs };
     if (CREATOR.jobTitle) person.jobTitle = CREATOR.jobTitle;
@@ -104,6 +126,17 @@
     // Minimal styles using the site's CSS variables (with fallbacks)
     var st = el("style");
     st.textContent =
+      ".ec-topbar{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:6px 14px;background:#0d2f45;color:#fff;position:relative;z-index:60}" +
+      ".ec-topbar *{box-sizing:border-box}" +
+      ".ec-topbar-home{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:34px;padding:6px 14px;border-radius:999px;background:#123f5c;border:1px solid rgba(143,216,232,.55);color:#fff;font:700 .86rem/1 system-ui,sans-serif;text-decoration:none}" +
+      ".ec-topbar-home:hover{background:#1b5273;color:#fff}" +
+      ".ec-topbar-home:focus-visible,.ec-topbar-name:focus-visible,.ec-name-home:focus-visible{outline:2px solid #3fe8e8;outline-offset:2px}" +
+      ".ec-topbar-name{color:#fff;font:800 1.02rem/1.2 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".ec-topbar-name span{color:#3fe8e8}" +
+      ".ec-topbar-name:hover{color:#fff;text-decoration:underline}" +
+      ".ec-name-home{color:inherit;text-decoration:none;cursor:pointer}" +
+      "@media(max-width:420px){.ec-topbar{gap:10px;padding:6px 10px}.ec-topbar-home{padding:6px 11px}.ec-topbar-name{font-size:.95rem}}" +
+      "@media print{.ec-topbar{display:none}}" +
       ".ec-byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px;font-size:.9rem;color:#e8f1f8;background:#123a52;padding:6px 12px;border-radius:999px;width:fit-content;max-width:100%}" +
       ".ec-byline a{color:inherit;text-decoration:underline}.ec-creator-credit a{color:var(--blue,#2b6cb0);text-decoration:none}" +
       ".ec-byline a:hover,.ec-creator-credit a:hover{text-decoration:underline}" +
