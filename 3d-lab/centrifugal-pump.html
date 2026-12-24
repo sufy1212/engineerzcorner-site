@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Centrifugal Pump — Cavitation Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D end-suction centrifugal pump: volute casing, impeller, mechanical seal, motor and gauges. Run it, lower the suction level and see cavitation happen.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/centrifugal-pump">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Centrifugal Pump — Cavitation Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D end-suction centrifugal pump: volute casing, impeller, mechanical seal, motor and gauges. Run it, lower the suction level and see cavitation happen.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/centrifugal-pump">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Centrifugal Pump — Cavitation Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D end-suction centrifugal pump: volute casing, impeller, mechanical seal, motor and gauges. Run it, lower the suction level and see cavitation happen.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="centrifugal-pump.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Centrifugal Pump</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Mechanical</div>
+<h1>Centrifugal Pump in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Start the pump, watch flow and pressure, then drop the suction tank level and see what cavitation does.</p><div class="lab-hud-chips"><span>End-suction pump</span><span>50 m³/h · 40 m head</span><span>NPSH lesson</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D centrifugal pump">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-act="start">Start pump</button><button data-act="prime">Prime pump</button>
+<button data-act="level">Suction level: Normal</button><button data-act="svalve">Suction valve: Open</button>
+<button data-act="dvalve">Discharge valve: Open</button></div>
+<div class="lab-parts"><button data-part="impeller">Impeller</button><button data-part="volute">Volute casing</button><button data-part="seal">Seal &amp; bearings</button><button data-part="motor">Motor</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not a start-up or operating instruction for a real pump.</li>
+<li>Real pumps have rotating shafts, pressurised liquid and electrical supply. Guards must stay fitted. Never reach near a coupling or open a casing under pressure.</li>
+<li>Before any real work: isolate and lock out the motor, close and lock suction/discharge valves as per procedure, drain and vent pressure, and prove zero energy.</li>
+<li>Never run a centrifugal pump dry, against a closed discharge for long, or below minimum flow. The seal and bearings can fail quickly and hot liquid can be released.</li>
+<li>Never throttle the suction valve to control flow. It starves the pump and causes cavitation damage.</li>
+<li>Only trained, authorised persons may operate or maintain real pumps. Follow the manufacturer manual, site procedure and permit-to-work. If unsure, stop and ask.</li></ul></div>
+<h2>How this pump works</h2>
+<p>Liquid enters through the suction nozzle into the eye of the impeller. The spinning impeller throws it outward at high velocity. The spiral volute casing collects that liquid and slows it down, converting velocity into pressure, and sends it out of the discharge nozzle on top. The motor drives the shaft through a coupling; a mechanical seal stops liquid leaking along the shaft, and bearings carry the shaft in the bearing housing.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>Suction nozzle &amp; pipe</td><td>Brings liquid to the impeller eye. Keep it short, flooded and fully open — suction conditions decide cavitation.</td></tr>
+<tr><td>Impeller</td><td>Rotating part that adds energy. Its diameter and speed set the head.</td></tr>
+<tr><td>Volute casing</td><td>Spiral casing that converts velocity to pressure and guides flow to discharge.</td></tr>
+<tr><td>Mechanical seal</td><td>Seals the shaft where it leaves the casing. Needs liquid for cooling — dry running destroys it.</td></tr>
+<tr><td>Bearing housing</td><td>Supports the shaft, holds bearing oil. Check oil level, temperature and vibration.</td></tr>
+<tr><td>Coupling &amp; guard</td><td>Connects pump and motor shafts. Guard is a safety part, not decoration.</td></tr>
+<tr><td>Motor</td><td>Drives the pump. Check rotation direction after any electrical work.</td></tr>
+<tr><td>Baseplate</td><td>Holds pump and motor in alignment on a grouted foundation.</td></tr></table>
+<h2>Typical duty in this model</h2>
+<p class="lab-note">Example only — read the real nameplate and pump curve: 50 m³/h at 40 m head, 2900 rpm, NPSH required about 3.5 m at duty flow. Your pump may differ.</p>
+<h2>Cavitation — the main lesson</h2>
+<p>Cavitation happens when pressure at the impeller eye falls below the liquid vapour pressure. Vapour bubbles form, then collapse violently as pressure rises in the impeller. It sounds like gravel passing through the pump, vibration rises, flow and head fall, and the impeller gets pitted like a sponge. The cure is on the suction side: raise tank level, open the suction valve fully, clean the strainer, shorten/raise suction piping, cool the liquid, or reduce flow. In short: NPSH available must stay above NPSH required, with margin.</p>
+<table class="lab-table"><tr><th>What you do in the model</th><th>What happens</th></tr>
+<tr><td>Start primed, level normal, valves open</td><td>Steady 50 m³/h, about 4 bar discharge. Normal running.</td></tr>
+<tr><td>Drop suction level to Low while running</td><td>NPSH available falls below required — bubbles, noise, vibration, flow and pressure drop. That is cavitation.</td></tr>
+<tr><td>Partly close the suction valve</td><td>Same starvation, even worse. Never control flow from the suction side.</td></tr>
+<tr><td>Throttle the discharge valve</td><td>Flow reduces, NPSH required falls, cavitation eases — but stay above minimum flow.</td></tr>
+<tr><td>Close discharge fully while running</td><td>Dead-head: no flow, pressure peaks, liquid in casing heats up. Stop the pump.</td></tr>
+<tr><td>Start without priming</td><td>No flow, no pressure — impeller spinning in air. Seal damage risk. Stop and prime.</td></tr></table>
+<h2>Example: start and protect the pump</h2>
+<ol><li>Check suction level, suction valve fully open, strainer clean, seal flush and bearing oil OK.</li><li>Prime the pump — casing and suction line full of liquid, air vented.</li><li>Start with discharge valve as per site procedure, then open to duty flow.</li><li>Check discharge pressure, flow, motor current, noise, vibration and seal leakage.</li><li>If it sounds like gravel: reduce flow from discharge side and fix suction conditions. Do not keep running.</li></ol>
+<p class="lab-note">Try it in the model: start the pump, then press “Suction level” to Low. Watch the bubbles at the impeller eye, the shaking and the falling gauges. Raise the level again and it recovers — a real impeller keeps the pitting damage.</p>
+<h2>Related reading</h2><p><a href="../posts/centrifugal-pump-components-explained">Centrifugal Pump Components</a> · <a href="../posts/centrifugal-pump-curve-explained">Pump Curve Explained</a> · <a href="../mechanical/pump-power-npsh-calculator">Pump Power &amp; NPSH Calculator</a> · <a href="../posts/mechanical-seals-explained">Mechanical Seals</a> · <a href="current-transformer">CT 3D</a> · <a href="rmu">RMU 3D</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={impeller:'<b>Impeller.</b> Closed impeller with curved vanes. Liquid enters the eye and is thrown outward. Cavitation pits these vanes near the eye first.',volute:'<b>Volute casing.</b> Spiral shape grows towards discharge, slowing liquid and building pressure. Cut-outs and tongue keep flow smooth.',seal:'<b>Seal and bearings.</b> Mechanical seal faces need a liquid film. Bearing housing holds oil — check level glass, temperature and vibration.',motor:'<b>Motor.</b> TEFC motor with cooling fins and fan cowl. Confirm rotation arrow before coupling up after maintenance.'};
+var S={run:false,primed:true,level:'normal',svalve:'open',dvalve:'open',spin:false,labels:true,part:'impeller'};
+var MSG='Pump stopped and primed. Suction level normal, valves open. Press Start pump.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,18,38);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.85));
+var key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(5,9,7);key.castShadow=true;scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-6,5,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var blue=M(0x1d5fa8,.38,.35),blue2=M(0x174a85,.42,.35),steel=M(0x9fb2c4,.32,.85),dark=M(0x2b3a4a,.55,.5),black=M(0x141a20,.7,.2),orange=M(0xe67e22,.45,.25),red=M(0xc0392b,.45,.15),galv=M(0x8fa3b5,.38,.75),copper=M(0xc47a3d,.3,.9),white=M(0xeef2f5,.5,.1),concrete=M(0x5b6b7a,.9,.05);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis,r2){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,32),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+function plate(p,w,h,x,y,z,draw,ry){var t=tex(512,Math.round(512*h/w),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.45,metalness:.15}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;p.add(m);return m;}
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(34,22),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var grid=new THREE.GridHelper(26,52,0x155e75,0x0e2a3f);grid.position.y=.01;scene.add(grid);
+box(scene,18,8,.2,0,4,-3.6,M(0x0d2138,.8,.2));
+for(var i=-2;i<=2;i++)box(scene,.08,6,.05,i*3.4,3.4,-3.45,new THREE.MeshBasicMaterial({color:0x22d3ee}));
+box(scene,8,.012,.09,0,.015,2.2,new THREE.MeshBasicMaterial({color:0xfacc15}));
+var unit=new THREE.Group();scene.add(unit);
+// concrete plinth + baseplate with anchor bolts
+box(unit,6.4,.35,2.2,.2,.18,0,concrete);box(unit,5.9,.14,1.8,.2,.43,0,dark);
+[-2.5,2.9].forEach(function(x){[-.75,.75].forEach(function(z){cyl(unit,.05,.22,x,.55,z,galv);});});
+// suction tank left with liquid level
+var tank=new THREE.Group();tank.position.set(-4.3,0,-.4);unit.add(tank);
+cyl(tank,.95,3.4,0,2.1,0,M(0x3d5a73,.45,.55));
+var tankTop=new THREE.Mesh(new THREE.SphereGeometry(.95,32,16,0,Math.PI*2,0,Math.PI/2),M(0x3d5a73,.45,.55));tankTop.position.y=3.8;tankTop.castShadow=true;tank.add(tankTop);
+[-.7,.7].forEach(function(x){[-.55,.55].forEach(function(z){box(tank,.14,.45,.14,x,.22,z,dark);});});
+var liquid=cyl(tank,.88,2.2,0,1.85,0,new THREE.MeshStandardMaterial({color:0x1e9fd8,roughness:.15,metalness:.1,transparent:true,opacity:.75}));
+plate(tank,1.1,.34,0,3.25,.97,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 58px sans-serif';x.textAlign='center';x.fillText('SUCTION TANK',w/2,92);});
+cyl(tank,.09,.5,0,4.55,0,galv);
+// pump group (shakes when cavitating)
+var pump=new THREE.Group();unit.add(pump);
+var shaftY=1.65;
+// volute casing: flattened spiral-ish body (torus + disc) facing camera-left, axis along X
+var casing=new THREE.Group();casing.position.set(-1.55,shaftY,0);pump.add(casing);
+var vol=new THREE.Mesh(new THREE.TorusGeometry(.78,.34,24,56),blue);vol.rotation.y=Math.PI/2;vol.scale.set(1,1.12,1);vol.castShadow=true;casing.add(vol);
+cyl(casing,1.02,.52,0,0,0,blue,'x');cyl(casing,1.08,.12,-.3,0,0,blue2,'x');cyl(casing,.62,.16,.34,0,0,blue2,'x');
+for(var b=0;b<10;b++){var ba=b/10*Math.PI*2;cyl(casing,.045,.14,-.38,Math.cos(ba)*.92,Math.sin(ba)*.92,galv,'x');}
+// feet + drain + priming/vent plug
+[-.55,.55].forEach(function(z){box(pump,.55,1.0,.18,-1.55,.95,z,blue2);});
+cyl(pump,.06,.3,-1.55,.62,.45,galv);cyl(pump,.09,.1,-1.55,.45,.45,red);
+cyl(pump,.07,.22,-1.95,2.72,.3,brassMat(),'y');function brassMat(){return M(0xc9a227,.3,.9);}
+// suction nozzle axial (to left) with flange, transparent spool showing bubbles
+cyl(pump,.34,.7,-2.35,shaftY,0,blue,'x');cyl(pump,.5,.12,-2.72,shaftY,0,blue2,'x');
+for(var b2=0;b2<8;b2++){var bb=b2/8*Math.PI*2;cyl(pump,.04,.18,-2.72,shaftY+Math.cos(bb)*.42,Math.sin(bb)*.42,galv,'x');}
+var spool=cyl(pump,.3,.85,-3.25,shaftY,0,new THREE.MeshStandardMaterial({color:0x7dd3fc,roughness:.1,metalness:.1,transparent:true,opacity:.32}),'x');
+cyl(pump,.3,1.5,-3.72,1.05,-.2,steel,'y');var elbow=new THREE.Mesh(new THREE.TorusGeometry(.42,.3,18,28,Math.PI/2),steel);elbow.position.set(-3.72,shaftY,-.2);elbow.rotation.y=Math.PI/2;pump.add(elbow);
+cyl(pump,.3,.75,-3.72,shaftY,-.2,steel,'x');
+// suction gate valve with handwheel
+var sValve=new THREE.Group();sValve.position.set(-3.25,shaftY+.62,0);pump.add(sValve);
+cyl(sValve,.16,.5,0,-.18,0,red);var sWheel=new THREE.Group();sWheel.position.y=.22;sValve.add(sWheel);
+var sw=new THREE.Mesh(new THREE.TorusGeometry(.3,.045,12,36),red);sw.rotation.x=Math.PI/2;sWheel.add(sw);
+for(var s2=0;s2<3;s2++){var sp=box(sWheel,.56,.05,.05,0,0,0,red);sp.rotation.y=s2*Math.PI/3;}
+// impeller visible through suction eye: hub + curved vanes, rotates about X
+var impeller=new THREE.Group();impeller.position.set(-1.98,shaftY,0);pump.add(impeller);
+cyl(impeller,.16,.3,0,0,0,steel,'x');
+for(var v=0;v<6;v++){var vane=box(impeller,.1,.62,.16,0,.42,0,copper);var holder=new THREE.Group();holder.rotation.x=v/6*Math.PI*2;impeller.remove(vane);vane.position.set(0,.42,0);vane.rotation.x=.5;holder.add(vane);impeller.add(holder);}
+var shroud=new THREE.Mesh(new THREE.TorusGeometry(.68,.07,14,48),copper);shroud.rotation.y=Math.PI/2;shroud.position.x=-.08;impeller.add(shroud);
+// discharge nozzle up + pipe + check/gate valve + gauge
+cyl(pump,.27,.75,-1.35,2.95,0,blue);cyl(pump,.43,.12,-1.35,3.36,0,blue2);
+cyl(pump,.24,1.6,-1.35,4.15,0,steel);
+var dValve=new THREE.Group();dValve.position.set(-1.35,3.85,.55);pump.add(dValve);
+cyl(dValve,.15,.45,0,0,-.28,red,'z');var dWheel=new THREE.Group();dWheel.position.z=.05;dValve.add(dWheel);
+var dw=new THREE.Mesh(new THREE.TorusGeometry(.3,.045,12,36),red);dWheel.add(dw);
+for(var d2=0;d2<3;d2++){var dp=box(dWheel,.56,.05,.05,0,0,0,red);dp.rotation.z=d2*Math.PI/3;}
+plate(pump,.72,.3,-1.35,4.72,.26,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 66px sans-serif';x.textAlign='center';x.fillText('DISCHARGE ↑',w/2,100);});
+// bearing housing + oil sight glass + seal gland
+box(pump,1.05,.72,.72,-.35,shaftY,0,M(0x37485c,.45,.55));
+for(var f=0;f<5;f++)box(pump,.08,.86,.84,-.75+f*.2,shaftY,0,M(0x2c3c4e,.5,.55));
+box(pump,.8,.75,.6,-.35,.92,0,dark);
+cyl(pump,.3,.24,-1.02,shaftY,0,galv,'x'); // seal gland
+var sight=cyl(pump,.11,.05,-.35,1.42,.39,new THREE.MeshStandardMaterial({color:0xf59e0b,roughness:.15,transparent:true,opacity:.85}),'z');
+plate(pump,.78,.3,-.35,2.28,.37,function(x,w,h){x.fillStyle='#dfe7ee';x.fillRect(0,0,w,h);x.fillStyle='#12314f';x.font='bold 52px sans-serif';x.textAlign='center';x.fillText('50 m³/h · 40 m',w/2,84);x.font='34px monospace';x.fillText('2900 rpm',w/2,132);});
+// shaft + coupling + orange guard
+var shaft=cyl(pump,.09,1.5,.55,shaftY,0,steel,'x');
+var coupling=new THREE.Group();coupling.position.set(.62,shaftY,0);pump.add(coupling);
+cyl(coupling,.24,.3,0,0,0,orange,'x');
+var guard=box(pump,.85,.62,.72,.62,shaftY+.12,0,orange);guard.material=new THREE.MeshStandardMaterial({color:0xe67e22,roughness:.5,metalness:.2,transparent:true,opacity:.92});
+box(pump,.1,.75,.6,.62,.95,0,dark);
+plate(pump,.62,.24,.62,shaftY+.12,.38,function(x,w,h){x.fillStyle='#7c2d12';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 54px sans-serif';x.textAlign='center';x.fillText('⚠ GUARD',w/2,86);});
+// motor: finned TEFC body, fan cowl, terminal box, feet, eyebolt
+var motor=new THREE.Group();motor.position.set(2.05,shaftY,0);pump.add(motor);
+cyl(motor,.72,1.9,0,0,0,M(0x24507e,.4,.45),'x');
+for(var mf=0;mf<14;mf++){var ma=mf/14*Math.PI*2;var fin=box(motor,1.75,.16,.05,0,Math.cos(ma)*.76,Math.sin(ma)*.76,blue2);fin.rotation.x=-ma;}
+cyl(motor,.62,.4,1.12,0,0,dark,'x');cyl(motor,.2,.12,1.36,0,0,black,'x');
+for(var fh=0;fh<8;fh++){var fa=fh/8*Math.PI*2;cyl(motor,.07,.06,1.33,Math.cos(fa)*.42,Math.sin(fa)*.42,black,'x');}
+box(motor,.62,.42,.55,-.1,.88,0,dark);cyl(motor,.07,.3,-.1,1.2,0,galv);
+[-.65,.65].forEach(function(x){[-.45,.45].forEach(function(z){box(motor,.28,.85,.18,x,-.95,z,blue2);});});
+var eye=new THREE.Mesh(new THREE.TorusGeometry(.13,.035,10,24),galv);eye.position.set(.55,.85,0);motor.add(eye);
+plate(motor,.85,.34,0,.1,.78,function(x,w,h){x.fillStyle='#dfe7ee';x.fillRect(0,0,w,h);x.fillStyle='#12314f';x.font='bold 56px sans-serif';x.textAlign='center';x.fillText('15 kW · 2900 rpm',w/2,88);x.font='34px monospace';x.fillText('400 V  TEFC',w/2,140);});
+// pressure gauges suction + discharge with needles
+function gauge(x,y,z,label,max){var g=new THREE.Group();g.position.set(x,y,z);pump.add(g);
+ cyl(g,.3,.1,0,0,0,black,'z');
+ plate(g,.52,.52,0,0,.06,function(c,w,h){c.fillStyle='#f7f4ea';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#12314f';c.lineWidth=7;c.stroke();
+  for(var k=0;k<=8;k++){var an=Math.PI*.78+k*(Math.PI*1.44/8);c.strokeStyle=k>=7?'#c0392b':'#12314f';c.lineWidth=7;c.beginPath();
+   c.moveTo(w/2+Math.cos(an)*w*.4,h/2+Math.sin(an)*w*.4);c.lineTo(w/2+Math.cos(an)*w*.46,h/2+Math.sin(an)*w*.46);c.stroke();}
+  c.fillStyle='#12314f';c.font='bold 44px sans-serif';c.textAlign='center';c.fillText('bar',w/2,h*.72);c.font='30px sans-serif';c.fillText(label,w/2,h*.84);});
+ var nd=new THREE.Group();nd.position.z=.09;g.add(nd);box(nd,.03,.2,.02,0,.09,0,red);cyl(nd,.04,.04,0,0,0,black,'z');
+ cyl(g,.035,.4,0,-.45,-.05,galv);return{needle:nd,max:max};}
+var gSuc=gauge(-2.55,2.75,.45,'SUCTION',4),gDis=gauge(-.75,3.65,.5,'DISCHARGE',10);
+// flow particles suction -> impeller -> discharge; bubbles when cavitating
+var parts=[];for(var p=0;p<60;p++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),new THREE.MeshBasicMaterial({color:0x38bdf8}));scene.add(sm);parts.push({m:sm,t:Math.random()});}
+var bubbles=[];for(var q=0;q<36;q++){var bm=new THREE.Mesh(new THREE.SphereGeometry(.035+Math.random()*.035,10,10),new THREE.MeshBasicMaterial({color:0xe0f2fe,transparent:true,opacity:.85}));scene.add(bm);bubbles.push({m:bm,t:Math.random(),r:Math.random()*.2,a:Math.random()*6.28});}
+function calc(){
+ var flow=0,head=0,npsha=S.level==='normal'?6:2.4,npshr=3.5,cav=false,dead=false,dry=false;
+ if(S.svalve==='part')npsha-=2.2; if(S.svalve==='closed')npsha=0;
+ if(S.run&&S.primed){
+  if(S.dvalve==='closed'){dead=true;head=52;}
+  else{flow=S.dvalve==='open'?50:28;head=S.dvalve==='open'?40:46;npshr=S.dvalve==='open'?3.5:2.2;
+   if(S.svalve==='closed'){flow=4;head=18;cav=true;}
+   else if(npsha<npshr){cav=true;flow=Math.round(flow*.62);head=Math.round(head*.7);}}
+ }
+ if(S.run&&!S.primed)dry=true;
+ return{flow:flow,head:head,npsha:Math.max(npsha,0),npshr:npshr,cav:cav,dead:dead,dry:dry,
+  sucP:S.run&&S.primed?Math.max(npsha/10,.05):(S.level==='normal'?.55:.22),
+  disP:S.run&&S.primed?head/10+.5:0};
+}
+var labelDefs=[['SUCTION',-3.25,2.55,0],['IMPELLER',-1.7,3.05,0],['DISCHARGE',-1.35,5.15,0],['MOTOR',2.05,3.0,0]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+var az=.5,pol=1.12,dist=9.6,target=new THREE.Vector3(-.4,2.1,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.5,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(5,Math.min(15,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(5,Math.min(15,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},200);}}
+function render(){
+ var c=calc();
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Pump: '+(S.run?'RUNNING':'STOPPED')+' · Primed: '+(S.primed?'YES':'NO')+' · Level: '+S.level.toUpperCase()+' · Suction valve: '+S.svalve.toUpperCase()+' · Discharge: '+S.dvalve.toUpperCase();
+ document.getElementById('seq').innerHTML=c.cav?'🫧 CAVITATION — bubbles collapsing, gravel noise, vibration high!':c.dead?'🌡 DEAD-HEAD — no flow, casing heating up. Stop the pump.':c.dry?'⚠ DRY RUNNING — no liquid, seal in danger. Stop and prime.':S.run?'💧 Flow '+c.flow+' m³/h · Head '+c.head+' m · Smooth running':'⏸ Pump stopped';
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Flow&nbsp;&nbsp;&nbsp;&nbsp; '+c.flow+' m³/h<br>Head&nbsp;&nbsp;&nbsp;&nbsp; '+c.head+' m<br>Discharge '+c.disP.toFixed(1)+' bar';
+ var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>NPSH CHECK</b><br>Available '+c.npsha.toFixed(1)+' m<br>Required&nbsp; '+c.npshr.toFixed(1)+' m<br>'+(c.cav?'<span style="color:#f87171">CAVITATION 🔴</span>':'<span style="color:#4ade80">MARGIN OK ✓</span>');
+ liquid.scale.y=S.level==='normal'?1:.38;liquid.position.y=S.level==='normal'?1.85:1.17;
+ sWheel.rotation.y=S.svalve==='open'?0:S.svalve==='part'?2.2:4.4;
+ dWheel.rotation.z=S.dvalve==='open'?0:S.dvalve==='throttled'?2.2:4.4;
+ gSuc.needle.rotation.z=2.26-Math.min(c.sucP/gSuc.max,1.05)*4.52;
+ gDis.needle.rotation.z=2.26-Math.min(c.disP/gDis.max,1.05)*4.52;
+ document.querySelectorAll('[data-act="start"]').forEach(function(b){b.textContent=S.run?'Stop pump':'Start pump';});
+ document.querySelectorAll('[data-act="level"]').forEach(function(b){b.textContent='Suction level: '+(S.level==='normal'?'Normal':'Low');});
+ document.querySelectorAll('[data-act="svalve"]').forEach(function(b){b.textContent='Suction valve: '+S.svalve;});
+ document.querySelectorAll('[data-act="dvalve"]').forEach(function(b){b.textContent='Discharge valve: '+S.dvalve;});
+}
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');
+ if(a==='start'){S.run=!S.run;
+  if(S.run&&!S.primed){MSG='Pump started WITHOUT priming: impeller spins in air, no flow, no pressure. Mechanical seal is dry — stop and prime first.';flash();}
+  else if(S.run&&S.dvalve==='closed'){MSG='Pump started against a CLOSED discharge: dead-head, pressure peaks, no flow. Open discharge or stop — casing will heat up.';flash();}
+  else MSG=S.run?'Pump running. Flow to discharge, gauges steady. Now try dropping the suction level.':'Pump stopped. Check seal, bearings and gauges before restart.';}
+ if(a==='prime'){if(S.run){MSG='⛔ Stop the pump first. Priming and venting is done stopped, as per procedure.';flash();}
+  else{S.primed=!S.primed;MSG=S.primed?'Pump primed: casing and suction line full of liquid, air vented. Ready to start.':'Pump drained / prime lost (maintenance). It must be primed again before starting.';}}
+ if(a==='level'){S.level=S.level==='normal'?'low':'normal';
+  MSG=S.level==='low'?'Suction tank level LOW: NPSH available has fallen. Watch for cavitation if running.':'Suction level back to normal: NPSH margin restored.';}
+ if(a==='svalve'){S.svalve=S.svalve==='open'?'part':S.svalve==='part'?'closed':'open';
+  MSG=S.svalve==='open'?'Suction valve fully open. Correct for running.':'⚠ Suction valve '+S.svalve+': this starves the pump. Never control flow from suction side — cavitation and seal damage follow.';if(S.svalve!=='open')flash();}
+ if(a==='dvalve'){S.dvalve=S.dvalve==='open'?'throttled':S.dvalve==='throttled'?'closed':'open';
+  MSG=S.dvalve==='open'?'Discharge valve open: full duty flow.':S.dvalve==='throttled'?'Discharge throttled: flow reduced, NPSH required falls. Stay above minimum flow.':'Discharge CLOSED: if running, this is dead-head — stop the pump.';}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ var c=calc();if(c.cav)MSG+=' 🫧 Cavitation now: bubbles at impeller eye, gravel noise, vibration — fix suction conditions.';
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+setInterval(render,1500);
+resize();render();
+var clock=new THREE.Clock(),angle=0;
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();var c=calc();
+ if(fly<1){fly=Math.min(1,fly+.008);dist=14-(14-9.6)*fly;az=.95-(.95-.5)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ if(S.run)angle+=.55;
+ impeller.rotation.x=angle;coupling.rotation.x=angle;shaft.rotation.x=angle;
+ var shake=c.cav?.028:c.dead||c.dry?.012:0;
+ pump.position.y=shake?Math.sin(t*70)*shake:0;pump.position.x=shake?Math.cos(t*63)*shake*.6:0;
+ parts.forEach(function(p){p.t+=c.flow/9000;if(p.t>1)p.t=0;p.m.visible=c.flow>0;
+  if(p.t<.45){var u=p.t/.45;p.m.position.set(-3.65+u*1.75,shaftY+Math.sin(u*9+p.t*20)*.08,Math.cos(u*7)*.08);}
+  else if(p.t<.62){var u2=(p.t-.45)/.17,an=u2*4.5;p.m.position.set(-1.75+u2*.5,shaftY+Math.sin(an)*.55,Math.cos(an)*.55);}
+  else{var u3=(p.t-.62)/.38;p.m.position.set(-1.35+Math.sin(u3*12)*.05,2.6+u3*2.5,Math.cos(u3*10)*.05);}});
+ bubbles.forEach(function(b){b.t+=.012;if(b.t>1)b.t=0;b.m.visible=c.cav;
+  b.m.position.set(-3.55+b.t*1.7,shaftY+Math.cos(b.a+b.t*9)*b.r,Math.sin(b.a+b.t*9)*b.r);});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(64,Math.min(W-64,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ renderer.render(scene,camera);
+}
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
