@@ -125,42 +125,118 @@ function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h
 // hall + floor
 var floor=new THREE.Mesh(new THREE.PlaneGeometry(30,20),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 var grid=new THREE.GridHelper(24,48,0x155e75,0x0e2a3f);grid.position.y=.01;scene.add(grid);
-box(scene,16,7,.2,0,3.5,-3.2,M(0x0d2138,.8,.2));
-for(var i=-2;i<=2;i++)box(scene,.08,5,.05,i*3,3,-3.05,new THREE.MeshBasicMaterial({color:0x22d3ee}));
+box(scene,16,7,.2,0,3.5,-3.4,M(0x0d2138,.8,.2));
+for(var i=-2;i<=2;i++)box(scene,.08,5,.05,i*3,3,-3.25,new THREE.MeshBasicMaterial({color:0x22d3ee}));
+// yellow safety line + cable trench covers
+box(scene,5.6,.012,.09,0,.015,1.55,new THREE.MeshBasicMaterial({color:0xfacc15}));
+for(var ti=-2;ti<=2;ti++)box(scene,.95,.03,.8,ti*1.02,.015,1.05,M(0x334155,.6,.5));
 var unit=new THREE.Group();scene.add(unit);
-// plinth + tank + 3 bays
-box(unit,4.6,.18,1.5,0,.09,0,dark);
-box(unit,4.3,2.5,1.15,0,1.55,0,steel);
-box(unit,4.45,.16,1.3,0,2.88,0,frame);
-var bays=[{id:'in',x:-1.42,label:'RING IN'},{id:'out',x:0,label:'RING OUT'},{id:'tee',x:1.42,label:'TEE OFF'}];
-var handles={},lamps={},doors={};
+// painted-metal texture (subtle speckle + brush lines)
+function paintTex(base){return tex(256,256,function(x,w,h){x.fillStyle=base;x.fillRect(0,0,w,h);for(var n=0;n<2600;n++){x.fillStyle='rgba('+(Math.random()>.5?'255,255,255':'0,0,0')+','+(Math.random()*.05)+')';x.fillRect(Math.random()*w,Math.random()*h,2,1);}for(var l=0;l<h;l+=3){x.fillStyle='rgba(255,255,255,.018)';x.fillRect(0,l,w,1);}});}
+var paint=new THREE.MeshStandardMaterial({map:paintTex('#b8c4cf'),roughness:.48,metalness:.35});
+var paintD=new THREE.MeshStandardMaterial({map:paintTex('#5b6b7a'),roughness:.55,metalness:.4});
+var galv=M(0x8fa3b5,.38,.75),rubber=M(0x1b1f24,.85,.05),bootM=M(0x8e2323,.55,.1),brass=M(0xc9a227,.3,.9);
+function bolt(p,x,y,z){cyl(p,.022,.03,x,y,z,galv,'z');}
+function plate(p,w,h,x,y,z,draw){var t=tex(512,Math.round(512*h/w),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.45,metalness:.15}));m.position.set(x,y,z);p.add(m);return m;}
+// base channels + plinth
+box(unit,4.7,.14,1.45,0,.07,0,dark);box(unit,4.7,.1,.16,0,.19,.62,frame);box(unit,4.7,.1,.16,0,.19,-.62,frame);
+[-2.15,2.15].forEach(function(x){box(unit,.16,.24,1.3,x,.12,0,dark);});
+// main sealed tank (behind front doors) with welded seams + side walls
+box(unit,4.35,2.62,1.05,0,1.62,-.08,paint);
+box(unit,4.42,.1,1.12,0,2.97,-.08,paintD);box(unit,4.42,.08,1.12,0,.3,-.08,paintD);
+[-2.19,2.19].forEach(function(x){box(unit,.06,2.62,1.08,x,1.62,-.08,paintD);
+ for(var sy=.55;sy<2.9;sy+=.47)box(unit,.02,.025,1.0,x+(x<0?-.035:.035),sy,-.08,galv);});
+// lifting eyes on roof
+[-1.7,1.7].forEach(function(x){var lug=box(unit,.07,.3,.34,x,3.16,-.08,paintD);cyl(unit,.06,.1,x,3.24,-.08,black,'x');});
+// gas density monitor + filling valve + relief on right side of roof front
+cyl(unit,.11,.07,1.95,2.78,.48,black,'z');
+plate(unit,.19,.19,1.95,2.78,.525,function(x,w,h){x.fillStyle='#f4f7f9';x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();x.strokeStyle='#1e9e62';x.lineWidth=26;x.beginPath();x.arc(w/2,h/2,w/2-24,Math.PI*.75,Math.PI*1.65);x.stroke();x.strokeStyle='#c0392b';x.beginPath();x.arc(w/2,h/2,w/2-24,Math.PI*1.65,Math.PI*2.05);x.stroke();x.strokeStyle='#12314f';x.lineWidth=10;x.beginPath();x.moveTo(w/2,h/2);x.lineTo(w*.68,h*.34);x.stroke();x.fillStyle='#12314f';x.font='bold 44px sans-serif';x.textAlign='center';x.fillText('SF6',w/2,h*.78);});
+cyl(unit,.035,.14,1.72,2.62,.48,brass,'z');cyl(unit,.05,.05,1.72,2.62,.56,red,'z');
+// rating plate
+plate(unit,.62,.34,-1.72,2.74,.46,function(x,w,h){x.fillStyle='#dfe7ee';x.fillRect(0,0,w,h);x.strokeStyle='#345';x.lineWidth=6;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#12314f';x.textAlign='left';x.font='bold 40px sans-serif';x.fillText('RING MAIN UNIT',28,54);x.font='32px monospace';x.fillText('12 kV   630 A   20 kA/3s',28,108);x.fillText('IP3X    SF6  0.4 bar',28,156);x.fillText('IEC 62271-200',28,204);});
+var bays=[{id:'in',x:-1.42,label:'RING IN',sub:'630 A LBS'},{id:'out',x:0,label:'RING OUT',sub:'630 A LBS'},{id:'tee',x:1.42,label:'TEE OFF',sub:'200 A SWITCH-FUSE'}];
+var handles={},lamps={},doors={},vpis={},indicators={},blades={};
 bays.forEach(function(b){
- box(unit,1.28,2.3,.06,b.x,1.55,.6,frame);
- var mimic=tex(256,300,function(x,w,h){x.fillStyle='#e8eef4';x.fillRect(0,0,w,h);x.fillStyle='#12314f';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText(b.label,w/2,42);x.strokeStyle='#c0392b';x.lineWidth=8;x.beginPath();x.moveTo(w/2,70);x.lineTo(w/2,150);x.lineTo(w/2+55,205);x.stroke();x.fillStyle='#12314f';x.font='bold 24px sans-serif';x.fillText('11 kV',w/2,265);});
- var mp=new THREE.Mesh(new THREE.PlaneGeometry(.82,.96),new THREE.MeshStandardMaterial({map:mimic,roughness:.5}));mp.position.set(b.x,2.05,.64);unit.add(mp);
- // handle
- var hg=new THREE.Group();hg.position.set(b.x,1.18,.66);unit.add(hg);
- cyl(hg,.11,.1,0,0,0,dark,'z');box(hg,.09,.62,.09,0,.24,.05,red);cyl(hg,.07,.16,0,.55,.05,black,'z');
+ // front door panel with folded edges + bolts + hinges
+ box(unit,1.34,2.56,.07,b.x,1.62,.45,paint);
+ box(unit,1.34,.05,.1,b.x,2.92,.45,paintD);box(unit,1.34,.05,.1,b.x,.34,.45,paintD);
+ [-.6,.6].forEach(function(dx){[.45,1.62,2.8].forEach(function(y){bolt(unit,b.x+dx,y,.5);});});
+ [.75,1.55,2.35].forEach(function(y){box(unit,.07,.2,.06,b.x-.69,y,.47,galv);cyl(unit,.028,.22,b.x-.69,y,.5,dark);});
+ // bay name plate
+ plate(unit,1.05,.2,b.x,2.76,.495,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textAlign='center';x.font='bold 52px sans-serif';x.fillText(b.label,w/2,58);x.fillStyle='#9fd8ef';x.font='30px sans-serif';x.fillText(b.sub,w/2,96);});
+ // mimic diagram panel (recessed, printed)
+ box(unit,1.02,1.02,.03,b.x,2.08,.485,paintD);
+ plate(unit,.94,.94,b.x,2.08,.505,function(x,w,h){x.fillStyle='#eef3f7';x.fillRect(0,0,w,h);x.strokeStyle='#7d93a8';x.lineWidth=5;x.strokeRect(5,5,w-10,h-10);
+  x.strokeStyle='#c0392b';x.lineWidth=13;x.beginPath();x.moveTo(18,64);x.lineTo(w-18,64);x.stroke();
+  x.fillStyle='#c0392b';[-1,0,1].forEach(function(k){x.beginPath();x.arc(w/2+k*70,64,13,0,7);x.fill();});
+  x.strokeStyle='#12314f';x.lineWidth=10;x.beginPath();x.moveTo(w/2,64);x.lineTo(w/2,168);x.stroke();
+  x.beginPath();x.arc(w/2,190,17,0,7);x.fillStyle='#12314f';x.fill();
+  x.strokeStyle='#12314f';x.beginPath();x.moveTo(w/2,190);x.lineTo(w/2+88,300);x.stroke();
+  x.beginPath();x.arc(w/2,352,17,0,7);x.fill();
+  x.strokeStyle='#1e9e62';x.lineWidth=10;x.beginPath();x.moveTo(w/2,352);x.lineTo(w/2+110,438);x.stroke();
+  x.strokeStyle='#12314f';x.beginPath();x.moveTo(w/2,352);x.lineTo(w/2,452);x.stroke();
+  if(b.id==='tee'){x.strokeStyle='#12314f';x.lineWidth=7;x.strokeRect(w/2-34,386,68,58);x.beginPath();x.moveTo(w/2,386);x.lineTo(w/2,444);x.stroke();}
+  x.fillStyle='#12314f';x.font='bold 34px sans-serif';x.textAlign='left';x.fillText('I',w/2+112,330);x.fillText('O',w/2+40,470);x.fillStyle='#1e9e62';x.fillText('⏚',w/2+122,462);
+  x.fillStyle='#c0392b';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('11 kV BUSBAR',w/2,40);});
+ // moving mimic blade over printed diagram
+ var bl=new THREE.Group();bl.position.set(b.x,1.86,.53);unit.add(bl);box(bl,.035,.34,.02,0,.15,0,red);blades[b.id]=bl;
+ // position indicator window (rotating disc: green I / white O / blue earth)
+ cyl(unit,.105,.04,b.x-.38,1.42,.5,black,'z');
+ var ind=new THREE.Group();ind.position.set(b.x-.38,1.42,.53);unit.add(ind);
+ plate(ind,.17,.17,0,0,0,function(x,w,h){x.fillStyle='#fff';x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();
+  x.fillStyle='#1e9e62';x.beginPath();x.moveTo(w/2,h/2);x.arc(w/2,h/2,w/2,-Math.PI/2,Math.PI/6);x.closePath();x.fill();
+  x.fillStyle='#2f7fd0';x.beginPath();x.moveTo(w/2,h/2);x.arc(w/2,h/2,w/2,Math.PI/6,Math.PI*5/6);x.closePath();x.fill();
+  x.fillStyle='#fff';x.font='bold 92px sans-serif';x.textAlign='center';x.fillText('I',w*.66,h*.36);x.fillText('⏚',w/2,h*.88);x.fillStyle='#12314f';x.fillText('O',w*.3,h*.4);});
+ indicators[b.id]=ind;
+ // operating shaft socket (hex) + removable handle parked in clips
+ cyl(unit,.09,.07,b.x+.05,1.42,.5,galv,'z');cyl(unit,.05,.1,b.x+.05,1.42,.53,dark,'z');
+ var hg=new THREE.Group();hg.position.set(b.x+.05,1.42,.58);unit.add(hg);
+ cyl(hg,.075,.09,0,0,0,dark,'z');box(hg,.07,.56,.07,0,.24,.03,red);cyl(hg,.055,.2,0,.55,.03,rubber,'z');box(hg,.16,.05,.05,0,-.02,.03,galv);
  handles[b.id]=hg;
- // position lamp
- var lamp=new THREE.Mesh(new THREE.SphereGeometry(.07,18,18),new THREE.MeshBasicMaterial({color:0x22c55e}));lamp.position.set(b.x+.42,1.18,.66);unit.add(lamp);lamps[b.id]=lamp;
- // cable door lower
- var dg=new THREE.Group();dg.position.set(b.x-.55,.62,.6);unit.add(dg);
- var door=box(dg,1.1,.72,.05,.55,0,0,steel);doors[b.id]=dg;
- // cables below
- for(var k=-1;k<=1;k++){cyl(unit,.055,.75,b.x+k*.22,.28,.25,black);cyl(unit,.075,.18,b.x+k*.22,.62,.25,copper);}
- // bushings top
- for(var k2=-1;k2<=1;k2++){cyl(unit,.06,.42,b.x+k2*.24,3.15,0,M(0x7a2d20,.35,.1));}
+ // padlock hasp beside socket
+ box(unit,.05,.16,.04,b.x+.34,1.42,.5,galv);var shackle=new THREE.Mesh(new THREE.TorusGeometry(.05,.014,10,20,Math.PI),galv);shackle.position.set(b.x+.34,1.36,.54);unit.add(shackle);box(unit,.09,.11,.045,b.x+.34,1.28,.54,brass);
+ // VPIS voltage indicators L1 L2 L3 + test sockets
+ vpis[b.id]=[];
+ [-1,0,1].forEach(function(k,idx){
+  cyl(unit,.052,.04,b.x+k*.2,1.13,.5,black,'z');
+  var v=new THREE.Mesh(new THREE.CircleGeometry(.04,20),new THREE.MeshBasicMaterial({color:0xffd23f}));v.position.set(b.x+k*.2,1.13,.525);unit.add(v);vpis[b.id].push(v);
+  cyl(unit,.02,.03,b.x+k*.2,1.02,.5,dark,'z');
+ });
+ plate(unit,.62,.09,b.x,.92,.495,function(x,w,h){x.fillStyle='#12314f';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 34px sans-serif';x.textAlign='center';x.fillText('VPIS  L1   L2   L3',w/2,44);});
+ var lamp=new THREE.Mesh(new THREE.SphereGeometry(.045,16,16),new THREE.MeshBasicMaterial({color:0x22c55e}));lamp.position.set(b.x+.52,1.13,.52);unit.add(lamp);lamps[b.id]=lamp;
+ // cable compartment: interior (bushings, boots, lugs, earth bar) behind lower door
+ box(unit,1.2,.62,.5,b.x,.58,.18,M(0x24313f,.7,.3));
+ [-1,0,1].forEach(function(k){
+  var bx=b.x+k*.3;
+  for(var sh=0;sh<4;sh++)cyl(unit,.085-sh*.012,.05,bx,.82-sh*.07,.3,M(0x6e2a1e,.4,.1));
+  cyl(unit,.045,.3,bx,.52,.3,bootM);cyl(unit,.06,.1,bx,.68,.3,rubber);
+  box(unit,.09,.16,.03,bx,.74,.36,copper);bolt(unit,bx,.78,.39);
+  cyl(unit,.05,.62,bx,.18,.3,rubber);
+  var scr=cyl(unit,.012,.5,bx+.09,.42,.34,copper);scr.rotation.z=.35;
+ });
+ box(unit,1.1,.05,.04,b.x,.36,.42,copper); // earth bar
+ plate(unit,.3,.14,b.x+.38,.48,.45,function(x,w,h){x.fillStyle='#1e9e62';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText('⏚',w/2,100);});
+ // lower cable door with vents, quarter-turn latch, warning sign (tee door opens)
+ var dg=new THREE.Group();dg.position.set(b.x-.62,.58,.5);unit.add(dg);
+ box(dg,1.24,.66,.05,.62,0,0,paint);
+ for(var vn=0;vn<5;vn++)box(dg,.7,.028,.02,.5,-.2+vn*.07,.035,paintD);
+ cyl(dg,.045,.05,1.12,0,.04,galv,'z');box(dg,.1,.025,.03,1.12,0,.07,dark);
+ plate(dg,.34,.3,.95,.16,.03,function(x,w,h){x.fillStyle='#f7c948';x.beginPath();x.moveTo(w/2,14);x.lineTo(w-16,h-40);x.lineTo(16,h-40);x.closePath();x.fill();x.strokeStyle='#111';x.lineWidth=9;x.stroke();x.fillStyle='#111';x.font='bold 120px sans-serif';x.textAlign='center';x.fillText('⚡',w/2,h-78);x.font='bold 34px sans-serif';x.fillText('11 kV',w/2,h-6);});
+ doors[b.id]=dg;
 });
-// busbar glow line
-var bus=box(unit,4.0,.07,.07,0,2.62,.35,copper);
+// earth bar along front base + earth lead to floor
+box(unit,4.3,.06,.04,0,.26,.56,copper);
+var lead=cyl(unit,.02,.3,2.05,.12,.56,copper);lead.rotation.z=.2;
+// busbar glow line inside mimic level
+var bus=box(unit,4.0,.05,.05,0,2.42,.3,copper);
 // energy particles
 var parts=[];var cols=[0xef4444,0xfacc15,0x3b82f6];
-for(var p=0;p<72;p++){var s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),new THREE.MeshBasicMaterial({color:cols[p%3]}));scene.add(s);parts.push({m:s,t:Math.random(),lane:p%3});}
+for(var p=0;p<72;p++){var s=new THREE.Mesh(new THREE.SphereGeometry(.04,10,10),new THREE.MeshBasicMaterial({color:cols[p%3]}));scene.add(s);parts.push({m:s,t:Math.random(),lane:p%3});}
 function flowOn(){return S.tee==='closed'&&(S.in==='closed'||S.out==='closed');}
 function ringOn(){return S.in==='closed'||S.out==='closed';}
+function bayLive(id){if(id==='tee')return flowOn();return ringOn();}
 // labels
-var labelDefs=[['RING IN',-1.55,3.35,0],['RING OUT',0,3.65,0],['TEE OFF',1.55,3.35,0],['SEALED TANK',-1.45,.55,1.0]];
+var labelDefs=[['RING IN',-1.42,3.42,0],['RING OUT',0,3.72,0],['TEE OFF',1.42,3.42,0]];
 var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
 // camera orbit
 var az=.45,pol=1.12,dist=8.5,target=new THREE.Vector3(0,1.55,0),fly=0;
@@ -182,7 +258,7 @@ function render(){
  document.getElementById('info').innerHTML=INFO[S.part]||'';
  var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Voltage&nbsp; 11.00 kV<br>Current&nbsp; '+(flowOn()?(52+Math.sin(Date.now()/900)*1.5).toFixed(1):'0.0')+' A<br>Frequency 50.00 Hz';
  var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>INTERLOCK</b><br>'+(S.tee==='earth'?'TEE EARTHED · SAFE<br>Cable door allowed ✓':S.tee==='closed'?'TEE CLOSED · LIVE<br>Cable door locked 🔒':'TEE OPEN<br>Earth before door');
- bays.forEach(function(b){var st=S[b.id];handles[b.id].rotation.z=st==='closed'?0:st==='open'?.8:1.55;lamps[b.id].material.color.set(st==='closed'?0x22c55e:st==='open'?0xf59e0b:0x38bdf8);});
+ bays.forEach(function(b){var st=S[b.id];handles[b.id].rotation.z=st==='closed'?0:st==='open'?.8:1.55;lamps[b.id].material.color.set(st==='closed'?0x22c55e:st==='open'?0xf59e0b:0x38bdf8);indicators[b.id].rotation.z=st==='closed'?0:st==='open'?2.1:4.2;blades[b.id].rotation.z=st==='closed'?0:st==='open'?.75:1.5;var live=bayLive(b.id);vpis[b.id].forEach(function(v){v.material.color.set(live?0xffd23f:0x3a3f45);});});
  doors.tee.rotation.y=S.door?-1.9:0;
  labelEls.forEach(function(l){l.e.style.display=S.labels?'block':'none';});
 }
