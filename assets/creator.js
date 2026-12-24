@@ -122,4 +122,12 @@
     document.head.appendChild(st);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  // Site-wide visitor comments (owner approval before anything shows).
+  if (!/^\/404/.test(location.pathname) && !document.querySelector('script[src="/assets/comments.js"]')) {
+    var cs = document.createElement("script");
+    cs.src = "/assets/comments.js";
+    cs.defer = true;
+    document.head.appendChild(cs);
+  }
 })();
