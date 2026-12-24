@@ -1,8 +1,1 @@
-{
-  "name": "engineerzcorner-site",
-  "compatibility_date": "2026-08-01",
-  "assets": {
-    "directory": "./",
-    "not_found_handling": "404-page"
-  }
-}
+{"assets":{"binding":"ASSETS","directory":"./","not_found_handling":"404-page","run_worker_first":["/api/*","/admin/comments"]},"compatibility_date":"2026-08-01","d1_databases":[{"binding":"DB","database_id":"237e02cf-1813-4982-994e-f659418009ae","database_name":"engineerzcorner-comments"}],"main":"worker/index.js","name":"engineerzcorner-site"}
