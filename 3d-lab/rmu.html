@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Ring Main Unit (RMU) — Switching Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D ring main unit: ring in, ring out and tee-off switching with earthing and cable-door interlocks.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/rmu">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Ring Main Unit (RMU) — Switching Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D ring main unit: ring in, ring out and tee-off switching with earthing and cable-door interlocks.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/rmu">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Ring Main Unit (RMU) — Switching Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D ring main unit: ring in, ring out and tee-off switching with earthing and cable-door interlocks.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="rmu.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Ring Main Unit (RMU)</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Live Substation</div>
+<h1>Ring Main Unit (RMU) in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Switch the ring in, ring out and transformer tee-off — then try a wrong step and see why it is blocked.</p><div class="lab-hud-chips"><span>11 kV ring</span><span>3-position switches</span><span>Interlocks ON</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D ring main unit">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-title" aria-hidden="true"><span>ENGINEERZ CORNER · 3D LAB</span><b>DIGITAL TWIN</b><small>Ring Main Unit · Live Substation</small></div>
+<div class="twin-clock" id="twin-clock" aria-hidden="true"></div>
+<div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div>
+<div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div>
+<div id="intro-hud" aria-hidden="true"><span>◉ DIGITAL TWIN — RING MAIN UNIT</span><b>11 kV · RING IN — RING OUT — TEE OFF</b><small>Energy flow live — open a switch and watch it stop</small></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-sw="in" data-to="closed">Ring In Close</button><button data-sw="in" data-to="open">Ring In Open</button><button data-sw="in" data-to="earth">Ring In Earth</button>
+<button data-sw="out" data-to="closed">Ring Out Close</button><button data-sw="out" data-to="open">Ring Out Open</button><button data-sw="out" data-to="earth">Ring Out Earth</button>
+<button data-sw="tee" data-to="closed">Tee Close</button><button data-sw="tee" data-to="open">Tee Open</button><button data-sw="tee" data-to="earth">Tee Earth</button>
+<button data-act="door">Open cable door</button></div>
+<div class="lab-parts"><button data-part="ring">Ring switches</button><button data-part="tee">Tee-off</button><button data-part="tank">SF6 tank</button><button data-part="cable">Cables</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not a real RMU and not a switching instruction.</li>
+<li>Real MV switching can kill. Only trained, authorised persons may operate real switchgear.</li>
+<li>Always follow the manufacturer manual, site switching procedure, permit-to-work, lock-out/tag-out and local safety rules.</li>
+<li>RMU designs differ — SF6, air-insulated, switch-fuse or VCB tee-off, motorised or manual. Check the actual nameplate and documents.</li>
+<li>SF6 is a strong greenhouse gas. Real gas handling needs trained persons and proper equipment — never open a gas tank.</li>
+<li>Never operate real equipment because a step worked in this model. If unsure, stop and ask a competent authorised person.</li></ul></div>
+<h2>What an RMU does</h2>
+<p>An RMU sits on a ring (loop) cable network. Power can arrive from either side of the ring, so one cable fault does not have to cut supply to the transformer. Two ring switches pass the ring through; the tee-off switch feeds the local transformer, usually through fuses or a vacuum breaker.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>Ring In switch</td><td>Load-break switch connecting the incoming ring cable to the RMU busbar.</td></tr>
+<tr><td>Ring Out switch</td><td>Load-break switch connecting the outgoing ring cable. Open one ring switch and the ring is split at that point.</td></tr>
+<tr><td>Tee-off</td><td>Switch-fuse or VCB feeding the transformer. Fuses clear transformer faults; the switch gives isolation and earthing.</td></tr>
+<tr><td>Sealed tank</td><td>Switches and busbar inside a welded tank, commonly SF6-insulated, so contacts are protected from dust and moisture.</td></tr>
+<tr><td>Voltage indicators</td><td>Capacitive indicators / VPIS showing whether each cable is live before earthing or opening.</td></tr>
+<tr><td>Cable compartment</td><td>Screened cable terminations below. Door access is interlocked with the earthing position.</td></tr></table>
+<h2>Typical ratings in this model</h2>
+<p class="lab-note">Example only — read the real nameplate: 11 kV system (12 kV class), 630 A ring switches, 200 A switch-fuse tee-off, 20 kA short-time rating. Your RMU may differ.</p>
+<h2>Switching and interlock rules in this RMU model</h2>
+<table class="lab-table"><tr><th>Rule</th><th>Why</th></tr>
+<tr><td>Each switch has 3 positions: CLOSED – OPEN – EARTH</td><td>One mechanism cannot connect a cable to busbar and earth at the same time.</td></tr>
+<tr><td>Earth only from OPEN, never straight from CLOSED</td><td>Earthing a live cable is a short circuit. Open first, prove dead, then earth.</td></tr>
+<tr><td>Close only from OPEN, never straight from EARTH</td><td>Stops closing onto an applied earth.</td></tr>
+<tr><td>Cable door opens only with tee-off EARTHED</td><td>Transformer cable must be earthed before access.</td></tr>
+<tr><td>No switching while cable door is open</td><td>People and live parts must stay separated.</td></tr></table>
+<h2>Example: isolate the transformer tee-off</h2>
+<ol><li>Open the tee-off switch. Transformer supply stops; ring stays live through Ring In and Ring Out.</li><li>Check voltage indicators show dead on the tee-off cable.</li><li>Move tee-off to EARTH.</li><li>Open the cable door.</li></ol>
+<p class="lab-note">Restore in reverse: close door, earth to open, then close tee-off. For a ring cable fault, open the ring switch on the faulted side and feed from the other side — that is the whole point of the ring.</p>
+<h2>Related reading</h2><p><a href="../posts/ring-main-unit-rmu-explained">Ring Main Unit (RMU) Explained</a> · <a href="mv-vcb-panel">MV VCB Panel 3D</a> · <a href="../posts/gas-insulated-substation-gis-explained">GIS Explained</a> · <a href="../posts/earthing-grounding-systems-explained">Earthing Explained</a> · <a href="../electrical/">Electrical calculators</a></p>
+</main>
+<script src="../assets/three.min.js"></script>
+
+<script>
+(function(){
+var INFO={ring:'<b>Ring switches.</b> Load-break switches, typically 630 A. They carry ring current through the RMU and can break load current, but they are not fault-breaking circuit breakers.',tee:'<b>Tee-off.</b> Feeds the transformer. In a switch-fuse unit the fuses clear faults and a striker pin trips the switch so all three phases open together.',tank:'<b>Sealed tank.</b> Busbar and switch contacts inside a welded, gas-filled tank. No routine contact maintenance, but gas pressure must be monitored.',cable:'<b>Cables.</b> Screened terminations for ring in, ring out and transformer cables. Earth the tee-off before opening this door.'};
+var S={in:'closed',out:'closed',tee:'closed',door:false,spin:false,labels:true,part:'ring'};
+var MSG='Ring is live. Transformer is being fed through the tee-off.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,16,34);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.8));
+var key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(5,8,7);key.castShadow=true;scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-5,5,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var steel=M(0x9fb4c6,.42,.55),dark=M(0x2b3a4a,.55,.5),frame=M(0x46586b,.5,.6),copper=M(0xc47a3d,.3,.9),red=M(0xc0392b,.45,.15),green=M(0x1e9e62,.4,.1),amber=M(0xf39c12,.4,.1),black=M(0x141a20,.7,.2),white=M(0xeef2f5,.5,.1);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+// hall + floor
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(30,20),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var grid=new THREE.GridHelper(24,48,0x155e75,0x0e2a3f);grid.position.y=.01;scene.add(grid);
+box(scene,16,7,.2,0,3.5,-3.2,M(0x0d2138,.8,.2));
+for(var i=-2;i<=2;i++)box(scene,.08,5,.05,i*3,3,-3.05,new THREE.MeshBasicMaterial({color:0x22d3ee}));
+var unit=new THREE.Group();scene.add(unit);
+// plinth + tank + 3 bays
+box(unit,4.6,.18,1.5,0,.09,0,dark);
+box(unit,4.3,2.5,1.15,0,1.55,0,steel);
+box(unit,4.45,.16,1.3,0,2.88,0,frame);
+var bays=[{id:'in',x:-1.42,label:'RING IN'},{id:'out',x:0,label:'RING OUT'},{id:'tee',x:1.42,label:'TEE OFF'}];
+var handles={},lamps={},doors={};
+bays.forEach(function(b){
+ box(unit,1.28,2.3,.06,b.x,1.55,.6,frame);
+ var mimic=tex(256,300,function(x,w,h){x.fillStyle='#e8eef4';x.fillRect(0,0,w,h);x.fillStyle='#12314f';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText(b.label,w/2,42);x.strokeStyle='#c0392b';x.lineWidth=8;x.beginPath();x.moveTo(w/2,70);x.lineTo(w/2,150);x.lineTo(w/2+55,205);x.stroke();x.fillStyle='#12314f';x.font='bold 24px sans-serif';x.fillText('11 kV',w/2,265);});
+ var mp=new THREE.Mesh(new THREE.PlaneGeometry(.82,.96),new THREE.MeshStandardMaterial({map:mimic,roughness:.5}));mp.position.set(b.x,2.05,.64);unit.add(mp);
+ // handle
+ var hg=new THREE.Group();hg.position.set(b.x,1.18,.66);unit.add(hg);
+ cyl(hg,.11,.1,0,0,0,dark,'z');box(hg,.09,.62,.09,0,.24,.05,red);cyl(hg,.07,.16,0,.55,.05,black,'z');
+ handles[b.id]=hg;
+ // position lamp
+ var lamp=new THREE.Mesh(new THREE.SphereGeometry(.07,18,18),new THREE.MeshBasicMaterial({color:0x22c55e}));lamp.position.set(b.x+.42,1.18,.66);unit.add(lamp);lamps[b.id]=lamp;
+ // cable door lower
+ var dg=new THREE.Group();dg.position.set(b.x-.55,.62,.6);unit.add(dg);
+ var door=box(dg,1.1,.72,.05,.55,0,0,steel);doors[b.id]=dg;
+ // cables below
+ for(var k=-1;k<=1;k++){cyl(unit,.055,.75,b.x+k*.22,.28,.25,black);cyl(unit,.075,.18,b.x+k*.22,.62,.25,copper);}
+ // bushings top
+ for(var k2=-1;k2<=1;k2++){cyl(unit,.06,.42,b.x+k2*.24,3.15,0,M(0x7a2d20,.35,.1));}
+});
+// busbar glow line
+var bus=box(unit,4.0,.07,.07,0,2.62,.35,copper);
+// energy particles
+var parts=[];var cols=[0xef4444,0xfacc15,0x3b82f6];
+for(var p=0;p<72;p++){var s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),new THREE.MeshBasicMaterial({color:cols[p%3]}));scene.add(s);parts.push({m:s,t:Math.random(),lane:p%3});}
+function flowOn(){return S.tee==='closed'&&(S.in==='closed'||S.out==='closed');}
+function ringOn(){return S.in==='closed'||S.out==='closed';}
+// labels
+var labelDefs=[['RING IN — 630 A',-1.42,3.55,0],['RING OUT — 630 A',0,3.55,0],['TEE OFF — TO TRANSFORMER',1.42,3.55,0],['SEALED TANK',0,.35,1.0]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+// camera orbit
+var az=.45,pol=1.12,dist=8.5,target=new THREE.Vector3(0,1.55,0),fly=0;
+var dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.55,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(4.5,Math.min(13,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(4.5,Math.min(13,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.75;setTimeout(function(){f.style.opacity=0;},180);}}
+function name(id){return id==='in'?'Ring In':id==='out'?'Ring Out':'Tee-off';}
+function render(){
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Ring In: '+S.in.toUpperCase()+' · Ring Out: '+S.out.toUpperCase()+' · Tee-off: '+S.tee.toUpperCase()+' · Cable door: '+(S.door?'OPEN':'CLOSED');
+ document.getElementById('seq').innerHTML=flowOn()?'⚡ Transformer fed':'○ Transformer not fed';
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Voltage&nbsp; 11.00 kV<br>Current&nbsp; '+(flowOn()?(52+Math.sin(Date.now()/900)*1.5).toFixed(1):'0.0')+' A<br>Frequency 50.00 Hz';
+ var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>INTERLOCK</b><br>'+(S.tee==='earth'?'TEE EARTHED · SAFE<br>Cable door allowed ✓':S.tee==='closed'?'TEE CLOSED · LIVE<br>Cable door locked 🔒':'TEE OPEN<br>Earth before door');
+ bays.forEach(function(b){var st=S[b.id];handles[b.id].rotation.z=st==='closed'?0:st==='open'?.8:1.55;lamps[b.id].material.color.set(st==='closed'?0x22c55e:st==='open'?0xf59e0b:0x38bdf8);});
+ doors.tee.rotation.y=S.door?-1.9:0;
+ labelEls.forEach(function(l){l.e.style.display=S.labels?'block':'none';});
+}
+document.querySelectorAll('[data-sw]').forEach(function(btn){btn.addEventListener('click',function(){
+ var id=btn.getAttribute('data-sw'),to=btn.getAttribute('data-to'),cur=S[id];
+ if(S.door){MSG='⛔ INTERLOCK: Cable door is open. Close the door before any switching.';flash();render();return;}
+ if(cur===to){MSG=name(id)+' is already '+to.toUpperCase()+'.';render();return;}
+ if(to==='earth'&&cur==='closed'){MSG='⛔ INTERLOCK: Cannot earth '+name(id)+' while CLOSED. Open it first, prove dead, then earth.';flash();render();return;}
+ if(to==='closed'&&cur==='earth'){MSG='⛔ INTERLOCK: Cannot close '+name(id)+' straight from EARTH. Move to OPEN first.';flash();render();return;}
+ S[id]=to;if(to==='open'||to==='earth')flash();
+ MSG=name(id)+' now '+to.toUpperCase()+'. '+(flowOn()?'Transformer is fed.':'Transformer is not fed.')+(ringOn()?' Ring has a live side.':' Ring is dead from both sides in this model.');
+ render();
+});});
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');
+ if(a==='door'){if(!S.door&&S.tee!=='earth'){MSG='⛔ INTERLOCK: Cable door locked. Open tee-off first, then earth it, then open the door.';flash();}
+ else{S.door=!S.door;MSG=S.door?'Cable door open. Tee-off is earthed. No switching while door is open.':'Cable door closed. Switching allowed again.';}}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+setInterval(function(){var c=document.getElementById('twin-clock');if(c)c.textContent='● LIVE '+new Date().toLocaleTimeString();render();},1000);
+resize();render();
+var clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();
+ if(fly<1){fly=Math.min(1,fly+.008);dist=13-(13-8.5)*fly;az=.9-(.9-.45)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ parts.forEach(function(p){p.t+=.006;if(p.t>1)p.t=0;var on=flowOn();p.m.visible=on;
+  if(on){var x=-2+4*p.t;var y=p.t<.7?2.62:2.62-(p.t-.7)/.3*1.9;if(p.t>=.7)x=1.42+(p.lane-1)*.22;p.m.position.set(x,y,.42);}});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);l.e.style.left=((v.x*.5+.5)*stage.clientWidth)+'px';l.e.style.top=((-v.y*.5+.5)*stage.clientHeight)+'px';});
+ renderer.render(scene,camera);
+}
+animate();
+})();
+</script>
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
