@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrifugal Compressor Explained | Engineerz CorneR</title>
+<meta name="description" content="Centrifugal compressor explained: impeller, diffuser, volute, performance curve, surge, stonewall, anti-surge control and seals.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/centrifugal-compressor-explained-surge-stonewall">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Centrifugal Compressor Explained: Impeller, Surge and Stonewall">
+<meta property="og:description" content="How a centrifugal compressor turns speed into pressure, why it surges at low flow and chokes at high flow, and how anti-surge control protects it.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/centrifugal-compressor-explained-surge-stonewall">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/posts/centrifugal-compressor-explained-surge-stonewall.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Centrifugal Compressor Explained: Surge and Stonewall">
+<meta name="twitter:description" content="Impeller, diffuser, volute, performance curve, surge, stonewall, anti-surge recycle, dry gas seals and intercooling — with a worked temperature example.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/posts/centrifugal-compressor-explained-surge-stonewall.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Centrifugal Compressor Explained", "item": "https://www.engineerzcorner.com/posts/centrifugal-compressor-explained-surge-stonewall" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Centrifugal Compressor Explained: Impeller, Surge and Stonewall",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "description": "How a centrifugal compressor works: impeller, diffuser and volute, stages and intercooling, the head-flow performance curve, surge and stonewall limits, anti-surge control, capacity control, bearings and dry gas seals, comparison with reciprocating and screw compressors, and a worked discharge-temperature example.",
+  "url": "https://www.engineerzcorner.com/posts/centrifugal-compressor-explained-surge-stonewall",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/centrifugal-compressor-explained-surge-stonewall" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does a centrifugal compressor work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Gas enters the eye of a fast-spinning impeller and is flung outward, gaining velocity. The diffuser and volute then slow the gas down, converting that velocity into pressure. One impeller plus its diffuser is a stage; several stages in series, often with intercooling between groups, build up a large overall pressure ratio." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is compressor surge?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Surge is a violent flow instability at low flow for the head being produced. The compressor can no longer sustain the discharge pressure, flow momentarily reverses, pressure collapses, flow recovers, and the cycle repeats — with banging, vibration and possible seal and bearing damage. An anti-surge controller opens a recycle or blow-off valve to keep flow through the machine above the surge line." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is stonewall in a centrifugal compressor?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Stonewall, or choke, is the high-flow limit. Gas velocity in the impeller or diffuser passages reaches sonic velocity, so flow cannot increase further no matter how far the discharge opens; head falls steeply and efficiency drops. It is usually less destructive than surge but wastes energy and can excite vibration." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do centrifugal compressors need intercooling?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compression heats the gas. Hot gas is less dense, so later stages must do more work for the same pressure rise, and discharge temperature may exceed seal and material limits. Cooling the gas between stages (or between casings) reduces the work of compression and keeps temperatures manageable." }
+    },
+    {
+      "@type": "Question",
+      "name": "Centrifugal vs reciprocating compressor: which is better?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Centrifugal machines suit large, steady gas flows at moderate pressure ratio per stage, run oil-free in the gas path, and have low maintenance per unit of flow. Reciprocating compressors suit smaller flows and very high pressure ratios, tolerate varying conditions, but pulsate and need more maintenance. Screw compressors fill the middle ground, especially for plant air and refrigeration." }
+    },
+    {
+      "@type": "Question",
+      "name": "What seals does a centrifugal compressor use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Modern process centrifugal compressors usually use dry gas seals at the shaft ends: two faces separated by a thin gas film, with no liquid oil in the process. Labyrinth seals are used internally between stages. Older machines may use oil film seals with a seal-oil system." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .fw-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .fw-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .fw-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body .fw-fig .fig-accent{stroke:#009999;stroke-width:3;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Centrifugal Compressor Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">⚙ Mechanical &middot; Rotating Equipment</span>
+    <h1>Centrifugal Compressor Explained: Impeller, Surge and Stonewall</h1>
+    <p class="hero-sub">A centrifugal compressor does not squeeze gas in a closed space. It throws gas outward at high speed, then slows it down — and that slowing-down is what makes the pressure.</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Rotating Equipment</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text">The <b>impeller adds velocity</b>; the <b>diffuser and volute</b> convert velocity into pressure.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Surge</b> is the low-flow limit: flow reverses in cycles and can damage seals and bearings.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text"><b>Stonewall (choke)</b> is the high-flow limit: passages reach sonic velocity and head collapses.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">Compression heats gas, so <b>intercooling</b> between stages saves power and protects the machine.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>How a centrifugal compressor works</h2>
+    <p>A <b>centrifugal compressor</b> is a dynamic (turbo) machine, like its liquid cousin the <a href="centrifugal-pump-components-explained">centrifugal pump</a> — but gas is compressible, and that one difference drives almost everything about its behaviour: density changes through the machine, temperature rises sharply, and the stable operating range is limited at both ends.</p>
+    <p>Gas enters axially into the <b>eye of the impeller</b>, is turned radial by the rotating blades, and leaves the impeller tip at high velocity. It then passes through the <b>diffuser</b> — a ring of widening passages (vaned or vaneless) around the impeller — where it slows down and its kinetic energy becomes static pressure. In a single-stage machine the gas collects in the <b>volute</b>, a spiral casing, and leaves through the discharge nozzle. In a multistage machine a <b>return channel</b> guides the gas back to the eye of the next impeller. One impeller plus its diffuser is a <b>stage</b>; pressure ratio per stage is modest, so high overall ratios need many stages, sometimes in several casings in series.</p>
+
+    <svg class="fw-fig" viewBox="0 0 760 360" role="img" aria-label="Diagram of one centrifugal compressor stage: gas enters the impeller eye, is flung outward gaining velocity, slows in the diffuser where velocity becomes pressure, and collects in the volute before discharge">
+      <circle class="fig-line" cx="380" cy="180" r="70"/>
+      <circle class="fig-line" cx="380" cy="180" r="118"/>
+      <circle class="fig-line" cx="380" cy="180" r="152"/>
+      <path class="fig-accent" d="M380 180 L430 128 M380 180 L452 180 M380 180 L430 232 M380 180 L380 252 M380 180 L330 232 M380 180 L308 180 M380 180 L330 128 M380 180 L380 108"/>
+      <circle cx="380" cy="180" r="14" fill="#C1662B"/>
+      <path class="fig-line" d="M532 120 H660 M660 120 V70"/>
+      <text x="380" y="188" text-anchor="middle" font-size="12">eye</text>
+      <text x="380" y="286" text-anchor="middle" font-size="12">impeller: adds velocity</text>
+      <text x="600" y="200" text-anchor="middle" font-size="12">diffuser: velocity</text>
+      <text x="600" y="218" text-anchor="middle" font-size="12">becomes pressure</text>
+      <text x="380" y="352" text-anchor="middle" font-size="12">volute collects the gas to the discharge nozzle</text>
+      <text x="660" y="58" text-anchor="middle" font-size="12">discharge</text>
+      <text x="120" y="120" text-anchor="middle" font-size="12">suction gas</text>
+      <text x="120" y="138" text-anchor="middle" font-size="12">enters the eye</text>
+    </svg>
+    <p class="fig-caption">One stage: the impeller throws gas outward, the diffuser slows it into pressure, the volute collects it.</p>
+
+    <h2><span class="h2-dot"></span>Main parts and what each one does</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Part</th><th>Job</th><th>Watch out</th></tr></thead>
+        <tbody>
+          <tr><td>Impeller</td><td>Rotating bladed wheel; adds kinetic energy to the gas</td><td>Fouling and erosion change its balance and performance</td></tr>
+          <tr><td>Diffuser</td><td>Stationary widening passages; converts velocity to pressure</td><td>Vaned diffusers are efficient but narrow the stable range</td></tr>
+          <tr><td>Volute / return channel</td><td>Collects gas to discharge, or guides it to the next stage</td><td>Poor matching distorts flow into the next impeller</td></tr>
+          <tr><td>Balance drum / piston</td><td>Opposes axial thrust from pressure acting on impellers</td><td>Worn labyrinth here raises thrust-bearing load</td></tr>
+          <tr><td>Labyrinth seals</td><td>Limit internal leakage between stages</td><td>Rubbing wears clearances open; efficiency falls slowly</td></tr>
+          <tr><td>Dry gas seals</td><td>Seal the shaft ends with a thin gas film, no oil in process</td><td>Need clean, dry seal gas; liquid or dirt can destroy faces</td></tr>
+          <tr><td>Bearings</td><td>Journal (radial) and thrust bearings carry the rotor</td><td>Usually tilting-pad; need clean lube oil at right temperature</td></tr>
+          <tr><td>Lube oil system</td><td>Supplies and cools bearing oil, often with rundown tank</td><td>Oil must keep flowing while the rotor coasts down on a trip</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Process centrifugal compressors for refinery and petrochemical service are typically specified to <b>API 617</b>; plant-air machines follow other standards. The driver may be an electric motor (often through a speed-increasing gearbox), a steam turbine, or a gas turbine. Shaft-end sealing deserves respect: <b>dry gas seals</b> are reliable but unforgiving of contaminated seal gas, which is why seal-gas filtration and conditioning get so much attention — the same face-and-film thinking as <a href="mechanical-seals-explained">mechanical seals</a> on pumps.</p>
+
+    <h2><span class="h2-dot"></span>The performance curve: head against flow</h2>
+    <p>At a fixed speed, a centrifugal compressor produces its highest <b>head</b> (energy per unit mass of gas) at low flow, and head falls as flow increases. Plotted as head versus inlet volumetric flow, the curve slopes down from left to right, with efficiency peaking somewhere in the middle. The machine can only operate where its curve meets the resistance of the connected system — the same idea as a pump curve meeting a system curve, explained for liquids in <a href="centrifugal-pump-curve-explained">centrifugal pump curve explained</a>.</p>
+    <p>Two limits fence in that curve. On the left is <b>surge</b>. On the right is <b>stonewall</b>. Normal operation must stay between them, ideally near the best-efficiency point. Changing speed shifts the whole curve: head rises roughly with speed squared and flow with speed, the compressor version of the <a href="pump-fan-affinity-laws-explained">affinity laws</a> — approximately, because gas density and Mach number also change.</p>
+
+    <h2><span class="h2-dot"></span>Surge: the low-flow limit</h2>
+    <p>If flow is reduced too far for the head being produced — a discharge valve closes, suction pressure drops, or the process simply needs less gas — the compressor reaches a point where it can no longer sustain the discharge pressure. Flow through the machine <b>momentarily reverses</b>, discharge pressure collapses, forward flow re-establishes, pressure builds again, and the cycle repeats, sometimes several times per second. This is <b>surge</b>: loud banging, large vibration, swinging pressures and temperatures, and real risk of seal, bearing and impeller damage if it continues.</p>
+    <p>Protection is an <b>anti-surge controller</b> that tracks the operating point against the surge line and opens a fast <b>recycle (spillback) valve</b> from discharge back to suction — or a blow-off valve to flare or atmosphere for air machines — so flow <i>through the compressor</i> stays safely above surge even when the process takes little gas. Recycle wastes energy (you compress the same gas again, and it returns hot, so a recycle cooler is often fitted), which is why good control keeps the margin small but never zero. A related but milder instability, <b>rotating stall</b>, can appear before full surge: pockets of stalled flow rotate around the diffuser or impeller, causing vibration and noise.</p>
+
+    <h2><span class="h2-dot"></span>Stonewall: the high-flow limit</h2>
+    <p>At the other end, opening the discharge further eventually stops increasing flow. Gas velocity in the narrowest passages of the impeller or diffuser reaches <b>sonic velocity (Mach 1)</b> and the passages choke: mass flow cannot rise, head falls steeply, and efficiency collapses. This is <b>stonewall</b> or choke. It rarely destroys a machine the way surge can, but it wastes power, can excite vibration, and means the compressor simply cannot deliver more — the cure is a larger machine, higher suction pressure, or lower required head, not a wider-open valve.</p>
+
+    <h2><span class="h2-dot"></span>Capacity control</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Speed control</b> (steam turbine, gas turbine or variable-speed drive): the most efficient method, because head falls with speed squared instead of being throttled away.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Inlet guide vanes (IGV):</b> pre-whirl the incoming gas in the direction of rotation, reducing work input and shifting the curve; common on plant-air and refrigeration machines.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Suction throttling:</b> simple but wasteful, and it moves the operating point toward surge; used for starting and limited trimming.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Recycle / blow-off:</b> keeps the machine safe at low process demand but burns the full compression power on recycled gas — a protection device, not an efficiency strategy.</span></li>
+    </ul>
+    <p>For plant air, the same thinking applies at smaller scale: running any compressor against leaks and unnecessarily high pressure wastes serious energy, as covered in <a href="compressed-air-system-leaks-pressure-energy-explained">compressed air leaks and pressure energy</a>.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: why discharge gets hot</h2>
+    <div class="formula-box">
+      <div class="formula-row"><b>Air compressed from 1.0 bar abs, 27 °C (300 K) to 3.0 bar abs</b> — pressure ratio r = 3.0</div>
+      <div class="formula-row">Ideal (isentropic) discharge: T<sub>2</sub> = T<sub>1</sub> × r<sup>(k−1)/k</sup> = 300 × 3<sup>0.286</sup> ≈ 300 × 1.37 ≈ <b>411 K (138 °C)</b></div>
+      <div class="formula-row">Ideal temperature rise = 411 − 300 = 111 K</div>
+      <div class="formula-row">At 75% adiabatic efficiency, actual rise = 111 ÷ 0.75 ≈ 148 K</div>
+      <div class="formula-row">Actual discharge ≈ 300 + 148 = <b>448 K ≈ 175 °C</b></div>
+    </div>
+    <p class="formula-note">Illustrative air example with k = 1.4. Even a modest 3:1 ratio makes discharge gas hot enough to matter for seals, coatings and downstream equipment — which is why multistage machines cool the gas between stages or casings (intercooling) and why suction temperature control is part of compressor operation. To estimate shaft power for your own conditions, use the <a href="../process/gas-compressor-power-calculator">Gas Compressor Power Calculator</a>.</p>
+
+    <h2><span class="h2-dot"></span>Centrifugal vs reciprocating vs screw</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Feature</th><th>Centrifugal</th><th>Reciprocating</th><th>Screw</th></tr></thead>
+        <tbody>
+          <tr><td>Best flow range</td><td>Large, steady flows</td><td>Small to medium flows</td><td>Small to medium flows</td></tr>
+          <tr><td>Pressure ratio</td><td>Modest per stage; many stages for high ratio</td><td>Very high ratio possible</td><td>Moderate, often single stage</td></tr>
+          <tr><td>Flow character</td><td>Smooth, continuous</td><td>Pulsating; needs dampers</td><td>Smooth, continuous</td></tr>
+          <tr><td>Oil in gas</td><td>Oil-free gas path</td><td>May carry cylinder oil</td><td>Oil-flooded or oil-free types</td></tr>
+          <tr><td>Turndown</td><td>Limited by surge line</td><td>Good, with unloaders / clearance pockets</td><td>Good, with slide valve or VSD</td></tr>
+          <tr><td>Maintenance</td><td>Low per unit flow; high-speed rotor care</td><td>Valves, rings, packing need regular work</td><td>Moderate; rotor and bearing life key</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span class="h2-dot"></span>Common problems</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Surge events</b> from a slow or stuck recycle valve, wrong anti-surge settings after a gas-composition change, or operating too close to the surge line to save energy.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Fouling</b> of impellers and diffusers by process deposits: head and efficiency fall, the surge line effectively moves, and rotor balance changes.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Dry gas seal distress</b> from wet or dirty seal gas, or liquid carryover from the suction drum — check suction knockout and seal-gas filters first.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Bearing and vibration issues:</b> oil temperature or contamination, misalignment, and rotor instability; trend vibration against severity zones as in <a href="vibration-analysis-iso-20816-severity-spectrum-explained">vibration analysis basics</a>, and remember <a href="bearing-failure-modes-causes-prevention">bearing failure modes</a> start with lubrication.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Running far from the design point</b> — chronic recycle, stonewall operation, or suction throttling — quietly burning power and shortening machine life.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>How does a centrifugal compressor work?</summary><p>Gas enters the impeller eye, is flung outward gaining velocity, then slows in the diffuser and volute so velocity becomes pressure. Stages in series build the overall pressure ratio.</p></details>
+    <details class="faq"><summary>What is compressor surge?</summary><p>A violent low-flow instability: the machine cannot sustain discharge pressure, flow reverses in cycles, with banging and vibration. Anti-surge recycle keeps flow through the machine above the surge line.</p></details>
+    <details class="faq"><summary>What is stonewall?</summary><p>The high-flow choke limit: passages reach sonic velocity, flow cannot increase, head and efficiency fall steeply.</p></details>
+    <details class="faq"><summary>Why intercool between stages?</summary><p>Compression heats gas; hot gas is less dense and costs more work to compress further. Cooling between stages saves power and limits discharge temperature.</p></details>
+    <details class="faq"><summary>Centrifugal or reciprocating?</summary><p>Centrifugal for large steady flows and oil-free gas; reciprocating for smaller flows and very high pressure ratios; screw in between, especially plant air and refrigeration.</p></details>
+    <details class="faq"><summary>What seals does it use?</summary><p>Usually dry gas seals at the shaft ends and labyrinth seals internally. Dry gas seals need clean, dry seal gas to survive.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>Impeller adds velocity; diffuser and volute turn velocity into pressure.</span></li>
+      <li><span class="tk-check">✓</span><span>Surge (low flow) and stonewall (high flow) fence in the usable curve.</span></li>
+      <li><span class="tk-check">✓</span><span>Anti-surge recycle protects the machine but wastes energy — margin, not habit.</span></li>
+      <li><span class="tk-check">✓</span><span>Speed control and inlet guide vanes beat throttling and recycle for efficiency.</span></li>
+      <li><span class="tk-check">✓</span><span>Intercooling, clean seal gas and clean lube oil decide reliability more than the nameplate.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Centrifugal%20Compressor%20Explained%20%E2%80%94%20impeller%2C%20surge%20and%20stonewall.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fcentrifugal-compressor-explained-surge-stonewall" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fcentrifugal-compressor-explained-surge-stonewall" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Centrifugal%20Compressor%20Explained&text=Impeller%2C%20diffuser%2C%20surge%2C%20stonewall%20and%20anti-surge%20control.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fcentrifugal-compressor-explained-surge-stonewall" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Centrifugal%20Compressor%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ACentrifugal%20Compressor%20Explained%3A%20Impeller%2C%20Surge%20and%20Stonewall%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fcentrifugal-compressor-explained-surge-stonewall">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="../process/gas-compressor-power-calculator">Gas Compressor Power Calculator</a></li><li><a href="centrifugal-pump-components-explained">Centrifugal Pump Components Explained</a></li><li><a href="centrifugal-pump-curve-explained">Centrifugal Pump Curve Explained</a></li><li><a href="mechanical-seals-explained">Mechanical Seals Explained: Faces, Flush Plans and Failure Modes</a></li><li><a href="compressed-air-system-leaks-pressure-energy-explained">Compressed Air System: Leaks, Pressure and Energy</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="../process/gas-compressor-power-calculator">Try: Gas Compressor Power Calculator &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
