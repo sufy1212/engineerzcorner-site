@@ -8,20 +8,20 @@
 <script src="../assets/creator.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Cable Glands — Fixing a Gland to an Enclosure, IP Rating Simulator | Engineerz CorneR</title>
-<meta name="description" content="Interactive 3D cable gland fixing: drill the gland plate, fit a double-compression brass gland with earth tag, prepare an SWA cable, clamp the armour, tighten to torque and water-test the IP66 seal.">
+<title>3D Cable Gland — Exploded Parts, Types BW CW E1W A2 and Sizes M16–M50 | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D cable gland, big and exploded: every part explained, gland types BW, CW, E1W, A2, nylon and Ex barrier, sizes M16 to M50, cable OD selection, armour clamping, sealing and torque.">
 <link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/cable-glands">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engineerz CorneR">
-<meta property="og:title" content="3D Cable Glands — Fixing a Gland to an Enclosure, IP Rating Simulator | Engineerz CorneR">
-<meta property="og:description" content="Interactive 3D cable gland: gland sizes, drilling, earth tag, armour clamping, tightening torque and IP66 water test.">
+<meta property="og:title" content="3D Cable Gland — Exploded Parts, Types BW CW E1W A2 and Sizes M16–M50 | Engineerz CorneR">
+<meta property="og:description" content="Exploded 3D cable gland: parts, types, sizes, armour clamp, seal and torque — learn the gland itself.">
 <meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/cable-glands">
 <meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="3D Cable Glands — Fixing a Gland to an Enclosure | Engineerz CorneR">
-<meta name="twitter:description" content="Drill, fit, clamp, tighten and water-test a cable gland in 3D.">
+<meta name="twitter:title" content="3D Cable Gland — Parts, Types and Sizes | Engineerz CorneR">
+<meta name="twitter:description" content="Explode, assemble, size and test a cable gland in 3D.">
 <meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
@@ -52,352 +52,337 @@
 </div>
 </nav>
 
-<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Electrical</div>
-<h1>Cable Glands &amp; Enclosure Entry in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Fix a double-compression brass gland into an IP66 enclosure the right way: choose the gland size, drill the gland plate, fit body, earth tag and locknut, prepare the SWA cable, clamp the armour, tighten — then prove it with a pull test and a water-jet IP test.</p><div class="lab-hud-chips"><span>4-core SWA · OD 21 mm</span><span>M25 gland · Ø25.5 hole</span><span>IP66 enclosure</span></div></section>
-<section class="lab-sim" aria-label="Interactive 3D cable gland fixing">
-<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Electrical · Cable Gland</div>
+<h1>Cable Gland in 3D — Every Part, Type and Size</h1><p>This model is about the <b>gland itself</b>, shown big in the centre. It starts <b>exploded</b> so you can see every part in order, then press Assemble and watch it close up on the cable. Change the gland <b>type</b> (BW, CW, E1W, A2, nylon, Ex barrier), change the <b>size</b> (M16–M50), change the cable diameter — and learn why the right gland is chosen on cable OD, armour and environment, never on conductor size alone. The enclosure is only a small wall slice on the left, just to show where the entry thread goes.</p><div class="lab-hud-chips"><span>Exploded view first</span><span>6 gland types</span><span>M16 – M50</span><span>SWA cable OD 21 mm</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D cable gland">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom · 360°</span></div>
 <div id="stage"><div id="labels"></div>
 <div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
 <div id="fault-flash" aria-hidden="true"></div></div>
-<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>GLAND DATA</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
 <div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-parts" aria-label="Gland type">
+<button data-type="BW">BW · indoor armoured</button><button data-type="CW">CW · outdoor armoured</button><button data-type="E1W">E1W · double compression</button><button data-type="A2">A2 · unarmoured</button><button data-type="NYLON">Nylon dome</button><button data-type="EX">Ex barrier</button></div>
+<div class="lab-parts" aria-label="Gland size">
+<button data-size="M16">M16</button><button data-size="M20">M20</button><button data-size="M25">M25</button><button data-size="M32">M32</button><button data-size="M40">M40</button><button data-size="M50">M50</button></div>
 <div class="lab-actions">
-<button data-act="size">Gland size: M25</button><button data-act="drill">1 · Drill gland plate</button>
-<button data-act="fit">2 · Fit gland + earth tag</button><button data-act="prepare">3 · Prepare SWA cable</button>
-<button data-act="insert">4 · Insert cable</button><button data-act="cone">5 · Tighten armour cone</button>
-<button data-act="compress">6 · Tighten compression nut</button><button data-act="oring">Face O-ring: Fitted</button>
-<button data-act="blank">Spare entry: Blanking plug</button><button data-act="pull">Pull test</button>
-<button data-act="water">Water-jet IP test</button><button data-act="reset">Reset job</button></div>
-<div class="lab-parts"><button data-part="body">Gland body</button><button data-part="seal">Sealing ring</button><button data-part="armour">Armour cone</button><button data-part="earth">Earth tag</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+<button data-act="explode">▶ Assemble gland</button><button data-act="odminus">Cable OD −</button><button data-act="odplus">Cable OD +</button>
+<button data-act="torque">Dome nut: loose</button><button data-act="oring">Face O-ring: fitted</button>
+<button data-act="pull">Pull test</button><button data-act="water">Water test</button><button data-act="reset">Reset</button></div>
+<div class="lab-parts" aria-label="Learn each part">
+<button data-part="locknut">Locknut</button><button data-part="earth">Earth tag</button><button data-part="oring">O-ring</button><button data-part="body">Gland body</button><button data-part="armour">Armour cone</button><button data-part="clamp">Clamp ring</button><button data-part="seal">Sealing ring</button><button data-part="nut">Dome nut</button><button data-part="shroud">Shroud</button><button data-part="cable">SWA cable</button>
+<button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
 </section>
 <div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
-<li>This is a simplified 3D teaching model, not an installation instruction. Real gland selection, hole size, stripping lengths and tightening torque come from the gland and cable manufacturers for the exact parts in your hand.</li>
-<li>Isolate, lock out and prove dead before opening any enclosure or cutting any cable. Armour and earth tag are part of the earthing system — a loose clamp is a shock and fire risk, not a cosmetic defect.</li>
-<li>Drilling a gland plate makes sharp swarf and burrs that cut cable sheaths and hands. Remove swarf from the enclosure, deburr the hole, and never drill a live enclosure.</li>
-<li>The IP rating belongs to the whole enclosure: one wrong gland, missing O-ring, loose locknut or open spare entry downgrades the complete box, whatever the nameplate says.</li>
-<li>Hazardous-area (Ex) glands, EMC glands and fire-rated entries are certified systems. Never substitute parts, mix brands or reuse a damaged seal in those duties.</li>
+<li>This is a simplified 3D teaching model, not an installation instruction. Real gland type, size range, hole diameter, stripping lengths and tightening torque come from the gland and cable manufacturers for the exact parts in your hand.</li>
+<li>Isolate, lock out and prove dead before opening any enclosure or cutting any cable. The armour clamp and earth tag are part of the earthing system — a loose clamp is a shock and fire risk.</li>
+<li>Hazardous-area (Ex) glands are certified systems. Never substitute parts, mix brands, omit compound/seals or reuse a damaged seal in Ex duty.</li>
 <li>Only trained, authorised persons may terminate real cables. Follow manufacturer manuals, site procedure and permit-to-work. If unsure, stop and ask.</li></ul></div>
-<h2>What a cable gland actually does</h2>
-<p>A gland is doing four jobs at the weakest point of the installation — where the cable enters the box. It grips the cable so pulling force never reaches the terminals, seals the entry against dust and water, clamps and earths the steel-wire armour of an SWA cable, and protects the sheath from the sharp edge of the hole. The enclosure's IP rating survives only if every entry is made up correctly.</p>
-<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
-<tr><td>Gland body (entry thread)</td><td>Screws through the gland plate. Thread size (M20, M25, M32…) must match the drilled or punched hole, with enough thread inside for the locknut.</td></tr>
-<tr><td>Face O-ring / sealing washer</td><td>Seals body to enclosure face. Missing, pinched or perished O-ring is the most common cause of a leaking “IP66” box.</td></tr>
-<tr><td>Locknut</td><td>Clamps the body to the plate from inside so vibration cannot unscrew the gland. Serrated face bites through paint for earth continuity where required.</td></tr>
-<tr><td>Earth tag</td><td>Ring tag under the locknut giving a bolted point for the armour earth lead to the enclosure earth bar.</td></tr>
-<tr><td>Armour cone &amp; clamp ring</td><td>Traps the SWA wires between cone and clamp. This is the mechanical grip and the armour earth path — tighten it before the outer seal.</td></tr>
-<tr><td>Sealing ring</td><td>Rubber ring compressed onto the cable bedding/sheath. It can only seal if the cable OD is inside the gland's stated clamping range.</td></tr>
-<tr><td>Compression (dome) nut</td><td>Drives the sealing ring down. Correct torque seals; hand-tight leaks, over-tight extrudes the seal and can crush the cable.</td></tr>
-<tr><td>Blanking plug / stopper</td><td>Seals every unused entry to the same IP rating. An open spare hole fails the whole enclosure.</td></tr></table>
-<h2>Gland size, cable OD and hole — example in this model</h2>
-<p class="lab-note">Example only — ranges differ by manufacturer and gland type, always check the datasheet: 4-core SWA cable, overall diameter 21 mm. The M25 double-compression gland here clamps 16–24 mm and needs a Ø25.5 mm clearance hole. The M20 (11–17 mm) cannot pass the cable; the M32 (22–30 mm) cannot close its seal on a 21 mm cable. Try all three in the model.</p>
-<table class="lab-table"><tr><th>Gland thread</th><th>Typical cable OD range*</th><th>Clearance hole</th><th>Typical use</th></tr>
-<tr><td>M16</td><td>5–10 mm</td><td>Ø16.5 mm</td><td>Small control / instrument cables</td></tr>
-<tr><td>M20</td><td>9–16 mm</td><td>Ø20.5 mm</td><td>Lighting, small power, control</td></tr>
-<tr><td>M25</td><td>13–20 mm (CW armoured to 24 mm)</td><td>Ø25.5 mm</td><td>Distribution SWA feeders</td></tr>
-<tr><td>M32</td><td>18–27 mm</td><td>Ø32.5 mm</td><td>Larger feeders</td></tr>
-<tr><td>M40</td><td>24–35 mm</td><td>Ø40.5 mm</td><td>Main incomers</td></tr></table>
-<p class="lab-note">*Illustrative ranges only. A gland is selected on measured cable OD (over sheath, and over bedding for double-compression types), armour type, thread form (metric/PG/NPT), material (brass, nickel-plated brass, stainless, nylon), environment and IP/Ex duty — never on conductor mm² alone.</p>
-<h2>IP rating — the entry decides</h2>
-<table class="lab-table"><tr><th>Rating</th><th>Meaning</th><th>What it takes at the gland</th></tr>
-<tr><td>IP54</td><td>Dust-protected, water splash</td><td>Seal present and nipped up; indoor general duty</td></tr>
-<tr><td>IP65</td><td>Dust-tight, water jets</td><td>Correct size, O-ring fitted, proper torque, spare entries plugged</td></tr>
-<tr><td>IP66</td><td>Dust-tight, powerful water jets</td><td>All of IP65 plus undamaged seals and correct clamping range — this model's enclosure</td></tr>
-<tr><td>IP68</td><td>Dust-tight, continuous immersion</td><td>Special immersion-rated glands, depth/time stated by manufacturer</td></tr></table>
-<h2>The fixing lessons</h2>
-<table class="lab-table"><tr><th>What you do in the model</th><th>What happens</th></tr>
-<tr><td>Choose M20 for the 21 mm cable</td><td>Insertion is blocked — the cable physically cannot pass a gland below its clamping range. Measure OD, then select.</td></tr>
-<tr><td>Choose M32</td><td>Cable enters but the seal never closes on it: pull test slips and the water test leaks around the sheath.</td></tr>
-<tr><td>Tighten compression nut before the armour cone</td><td>Blocked — on a double-compression gland the armour clamp is made first, outer seal second, in the manufacturer's order.</td></tr>
-<tr><td>Leave the nut hand-tight, then water-test</td><td>Jet finds the gap: leak at the seal, IP66 failed. Correct torque is part of the rating.</td></tr>
-<tr><td>Keep tightening past correct torque</td><td>Seal extrudes and the sheath is crushed — over-torque fails the test too, and can damage insulation.</td></tr>
-<tr><td>Remove the face O-ring or the blanking plug</td><td>Water enters at the plate face / spare entry even with a perfect gland. The box is only as good as its worst entry.</td></tr>
-<tr><td>Pull test with armour cone loose</td><td>Cable slides — strain would land on the terminals. The armour clamp is the strain relief.</td></tr></table>
-<h2>Example: fixing sequence used in this model</h2>
-<ol><li>Measure the cable OD, select the gland from the manufacturer's range table, and confirm thread, material and IP duty.</li><li>Mark and drill/punch the gland plate to the stated clearance hole; deburr both faces and clean out every trace of swarf.</li><li>Fit the body with its face O-ring, earth tag and locknut; tighten the locknut so the body cannot rotate.</li><li>Slide the compression nut, sealing ring and clamp parts onto the cable in the correct order before stripping — the classic forgotten-nut mistake.</li><li>Strip sheath, armour and bedding to the manufacturer's lengths; dress the armour wires evenly over the cone.</li><li>Insert, tighten the armour cone/clamp, then the compression nut to the stated torque with the correct spanner size.</li><li>Connect the earth lead from tag to earth bar, plug spare entries, then inspect: seal even, no sheath damage, bending radius respected, continuity proven.</li></ol>
-<p class="lab-note">Try it in the model: complete the job correctly and pass both tests, then press Reset, pick the M32 gland or remove the O-ring, and watch the same water test fail.</p>
+<h2>First understand: what one gland is doing</h2>
+<p>A cable gland is not just a nut. At the exact point where the cable passes through the enclosure wall, one gland must do four jobs at the same time: <b>grip</b> the cable so pulling force never reaches the terminals, <b>seal</b> the entry against dust and water, <b>clamp and earth the steel-wire armour</b> of an SWA cable, and <b>protect the sheath</b> from the sharp edge of the hole. Every part you see in the exploded view exists for one of those four jobs — remove any part and one job fails.</p>
+<table class="lab-table"><tr><th>Part (left → right in exploded view)</th><th>Its job</th><th>If it is wrong or missing</th></tr>
+<tr><td>Locknut</td><td>Clamps the gland body to the wall from inside so vibration cannot unscrew it. Serrated face bites through paint for earth continuity where required.</td><td>Gland works loose, earth path breaks, seal opens.</td></tr>
+<tr><td>Earth tag</td><td>Ring tag under the locknut with a bolted lug for the earth lead to the enclosure earth bar. This is how SWA armour earthing is proven.</td><td>Armour may be clamped but not earthed — fault current has no safe path.</td></tr>
+<tr><td>Face O-ring / sealing washer</td><td>Seals gland body to the enclosure face.</td><td>Water enters at the plate face even with a perfect cable seal. Most common leak.</td></tr>
+<tr><td>Gland body + entry thread</td><td>The main brass body. Thread (M16, M20, M25…) passes through the wall hole; the hex is where the spanner holds it. Thread length must suit wall thickness plus locknut.</td><td>Wrong thread/hole, or plate too thick: locknut cannot engage.</td></tr>
+<tr><td>Armour cone</td><td>SWA wires are spread over this cone. When the clamp ring is tightened, wires are trapped between cone and clamp.</td><td>Armour slips: no strain relief, no armour earth.</td></tr>
+<tr><td>Clamp ring / middle nut</td><td>Drives onto the cone and traps the armour wires. On double-compression glands this is tightened <b>before</b> the outer dome nut.</td><td>Wrong order traps armour badly and the outer seal cannot seat.</td></tr>
+<tr><td>Sealing ring</td><td>Rubber ring compressed onto the cable bedding or outer sheath. It can only seal if cable OD is inside the gland's stated clamping range.</td><td>Oversize gland: ring never touches cable. Undersize: cable cannot pass, seal splits.</td></tr>
+<tr><td>Dome / compression nut</td><td>Drives the sealing ring down evenly. Correct torque seals; hand-tight leaks; over-tight extrudes rubber and can crush the cable.</td><td>Torque is part of the IP rating — both loose and over-tight fail.</td></tr>
+<tr><td>Shroud</td><td>PVC cover over the finished gland. Extra weather protection and a neat finish — it is <b>not</b> the seal.</td><td>Missing shroud is cosmetic outdoors; relying on it instead of the seal is the mistake.</td></tr>
+<tr><td>SWA cable layers</td><td>Outer sheath → steel-wire armour → bedding → cores. The gland grips armour and seals on bedding/sheath; cores pass through to terminals.</td><td>Stripping lengths wrong: armour too short to clamp, or seal lands on armour wires and leaks.</td></tr></table>
+<h2>Gland types — try each one in the model</h2>
+<table class="lab-table"><tr><th>Type</th><th>Cable</th><th>Seals</th><th>Where it belongs</th></tr>
+<tr><td><b>BW</b></td><td>SWA armoured</td><td>Armour clamp only, <b>no outer sheath seal</b></td><td>Indoor, dry areas. In the model its water test fails — that is correct, BW is not a weatherproof gland.</td></tr>
+<tr><td><b>CW</b></td><td>SWA armoured</td><td>Armour clamp + outer sheath seal</td><td>Outdoor / wet areas, general weatherproof SWA entry. The most common site gland.</td></tr>
+<tr><td><b>E1W</b></td><td>SWA armoured</td><td><b>Double compression:</b> inner seal on bedding + outer seal on sheath, plus armour clamp</td><td>Higher IP duty, deluge, where both bedding and sheath sealing are specified.</td></tr>
+<tr><td><b>A2</b></td><td>Unarmoured</td><td>Outer sheath seal only, no armour parts</td><td>Unarmoured cables indoors/outdoors per its IP rating. On an SWA cable it cannot clamp armour — pull test fails in the model.</td></tr>
+<tr><td><b>Nylon dome</b></td><td>Unarmoured, small</td><td>Claw fingers + rubber ring, plastic body</td><td>Control, instrument and small power cables, corrosion areas. No armour earthing possible.</td></tr>
+<tr><td><b>Ex barrier / compound</b></td><td>Armoured or unarmoured, hazardous area</td><td>Seals plus compound-filled barrier around individual cores</td><td>Explosive atmospheres where gas must not migrate along the cable. Certified system — exact manufacturer procedure only.</td></tr></table>
+<p class="lab-note">Type letters vary a little by manufacturer (BW/CW/E1W/A2 are common British-pattern names). Always confirm from the datasheet: cable type, clamping range, IP rating, material, thread form and any Ex certification.</p>
+<h2>Size selection — cable OD decides, not mm²</h2>
+<p class="lab-note">Example ranges in this model only — real ranges differ by manufacturer and type. Measure the cable overall diameter with calipers (over sheath, and over bedding for double-compression types), then pick the gland whose clamping range contains that OD, ideally not at the very edge of the range.</p>
+<table class="lab-table"><tr><th>Gland thread</th><th>Example cable OD range*</th><th>Clearance hole</th><th>Typical duty</th></tr>
+<tr><td>M16</td><td>5–10 mm</td><td>Ø16.5 mm</td><td>Small control / instrument</td></tr>
+<tr><td>M20</td><td>10–16 mm</td><td>Ø20.5 mm</td><td>Lighting, small power, control</td></tr>
+<tr><td>M25</td><td>16–24 mm</td><td>Ø25.5 mm</td><td>Distribution SWA feeders — the 21 mm cable in this model</td></tr>
+<tr><td>M32</td><td>24–32 mm</td><td>Ø32.5 mm</td><td>Larger feeders</td></tr>
+<tr><td>M40</td><td>32–40 mm</td><td>Ø40.5 mm</td><td>Main incomers</td></tr>
+<tr><td>M50</td><td>40–48 mm</td><td>Ø50.5 mm</td><td>Large incomers</td></tr></table>
+<p class="lab-note">*Illustrative only. Also check: thread form (metric / PG / NPT), material (brass, nickel-plated brass, stainless steel, nylon), environment (corrosion, UV, temperature), IP duty and armour wire size. A gland chosen only from conductor mm² is a classic site mistake — two 16 mm² cables from different makers can have different overall diameters.</p>
+<h2>Lessons to try in the model</h2>
+<table class="lab-table"><tr><th>Try this</th><th>What you learn</th></tr>
+<tr><td>Start exploded, tap every part button</td><td>Part order on the cable: dome nut, sealing ring and clamp parts must be slid on <b>before</b> stripping — forgetting the nut is the classic mistake that means re-making the end.</td></tr>
+<tr><td>Assemble, tighten dome nut to correct, pull + water test</td><td>CW M25 on 21 mm cable passes both: armour grip + seal + O-ring all doing their jobs.</td></tr>
+<tr><td>Change size to M20</td><td>Cable OD is above the range — it cannot pass. Forcing it splits the seal.</td></tr>
+<tr><td>Change size to M32</td><td>Seal never closes on a 21 mm cable: pull slips, water leaks around the sheath.</td></tr>
+<tr><td>Change type to BW, water test</td><td>Fails correctly — BW has no outer seal. Indoor dry only.</td></tr>
+<tr><td>Change type to A2 or nylon, pull test</td><td>Fails on SWA — no armour clamp, strain would land on terminals. These types are for unarmoured cable.</td></tr>
+<tr><td>Remove face O-ring, water test</td><td>Leak at the wall face. Two seals, two jobs — both are needed.</td></tr>
+<tr><td>Keep tightening past correct torque</td><td>Seal extrudes, sheath crushes. More torque is not more sealing.</td></tr>
+<tr><td>Increase cable OD to 30 mm, then select M32</td><td>Size follows measured OD. Same gland family, next size up, tests pass again.</td></tr></table>
+<h2>Correct selection in 6 steps</h2>
+<ol><li>Identify the cable: armoured SWA or unarmoured? Measure overall diameter, and bedding diameter if double-compression.</li><li>Identify the place: indoor dry, outdoor wet, deluge, corrosive, or hazardous (Ex) area?</li><li>Pick the type first (BW / CW / E1W / A2 / nylon / Ex), then the size whose clamping range contains the measured OD.</li><li>Check thread form and length against enclosure wall thickness, plus locknut and earth tag space inside.</li><li>Check material and IP rating for the environment; plug every spare entry to the same rating.</li><li>Terminate to the manufacturer's stripping lengths and torque, earth the tag, then inspect: seal even, armour trapped, no sheath damage, bending radius respected.</li></ol>
 <h2>Related reading</h2><p><a href="../posts/cable-gland-overview-selection-guide">Cable Glands Selection Guide</a> · <a href="../posts/ingress-protection-ip-rating-explained">IP Rating Explained</a> · <a href="../electrical/cable-sizing-calculator">Cable Sizing Calculator</a> · <a href="../posts/earthing-grounding-systems-explained">Earthing Systems Explained</a> · <a href="current-transformer">CT 3D</a> · <a href="mv-vcb-panel">VCB 3D</a></p>
 </main><aside class="ec-side" hidden aria-hidden="true"></aside>
 <script src="../assets/three.min.js"></script>
 <script>
 (function(){
-var INFO={body:'<b>Gland body.</b> The entry thread passes through the gland plate and is clamped by the locknut inside. Hole diameter, plate thickness and thread length must all suit — too thick a plate leaves no thread for the locknut.',seal:'<b>Sealing ring + face O-ring.</b> Two seals, two jobs: the O-ring seals body-to-plate, the rubber ring seals onto the cable. Both need the cable OD inside the stated range and correct compression — pinched, dry or perished rubber leaks.',armour:'<b>Armour cone and clamp.</b> SWA wires are trapped between cone and clamp ring. This grip is the strain relief and the armour earth path, so it is tightened before the outer compression nut.',earth:'<b>Earth tag.</b> Fitted under the locknut, it gives a bolted point for the earth lead to the enclosure earth bar. Paint, rust or a loose locknut here breaks armour earthing continuity.'};
-var S={size:'M25',drilled:false,fitted:false,prepared:false,inserted:false,cone:false,torque:0,oring:true,blank:true,spin:false,labels:true,part:'body',
- drillT:0,spannerT:0,waterT:0,waterPass:null,pullT:0,pullPass:null};
-var SIZES={'M20':{lo:11,hi:17,hole:20.5,scale:.82},'M25':{lo:16,hi:24,hole:25.5,scale:1},'M32':{lo:22,hi:30,hole:32.5,scale:1.22}};
-var CABLE_OD=21;
-var MSG='New job: IP66 enclosure, 4-core SWA cable OD 21 mm. Choose the gland size, then follow steps 1 to 6.';
+var INFO={
+locknut:'<b>Locknut.</b> Inside the wall, it clamps the gland body so vibration cannot unscrew it. Serrated face bites through paint for earth continuity where required. Too thick a wall leaves no thread for it — check thread length.',
+earth:'<b>Earth tag.</b> Ring tag under the locknut with a bolted lug. The earth lead from here to the enclosure earth bar is how SWA armour earthing is proven. Paint, rust or a loose locknut breaks that path.',
+oring:'<b>Face O-ring.</b> Seals gland body to the enclosure face. This is separate from the cable sealing ring — two seals, two jobs. Missing or pinched O-ring is the most common cause of a leaking “IP66” box.',
+body:'<b>Gland body + entry thread.</b> The main brass body. Thread size (M16–M50) must match the wall hole; the big hex is where the spanner holds it while the locknut and nuts are tightened.',
+armour:'<b>Armour cone.</b> SWA steel wires are spread evenly over this cone. When the clamp ring tightens, the wires are trapped between cone and clamp — that grip is the strain relief and the armour earth path.',
+clamp:'<b>Clamp ring.</b> Drives onto the cone and traps the armour wires. On double-compression glands (E1W) this armour clamp is made before the outer dome nut — wrong order traps armour badly.',
+seal:'<b>Sealing ring.</b> Rubber ring compressed onto the cable bedding or sheath. It can only seal if the cable OD is inside the gland clamping range. Oversize gland: ring never touches. Undersize: cable cannot pass.',
+nut:'<b>Dome / compression nut.</b> Drives the sealing ring down evenly. Correct torque seals, hand-tight leaks, over-tight extrudes the rubber and can crush the cable. Torque is part of the IP rating.',
+shroud:'<b>Shroud.</b> PVC cover over the finished gland for extra weather protection and neat finish. It is not the seal — never rely on a shroud instead of a correct sealing ring.',
+cable:'<b>SWA cable.</b> Layers from outside: outer sheath, steel-wire armour, bedding, then the cores. The gland clamps the armour and seals on bedding/sheath; cores pass through to the terminals. Stripping lengths must match the gland maker table.'};
+var TYPES={
+BW:{name:'BW — indoor armoured',armour:true,outerSeal:false,innerSeal:false,shroud:false,plastic:false,ex:false,desc:'Armour clamp only, no outer sheath seal. Indoor dry areas only.'},
+CW:{name:'CW — outdoor armoured',armour:true,outerSeal:true,innerSeal:false,shroud:true,plastic:false,ex:false,desc:'Armour clamp + outer sheath seal. General outdoor weatherproof SWA entry.'},
+E1W:{name:'E1W — double compression',armour:true,outerSeal:true,innerSeal:true,shroud:true,plastic:false,ex:false,desc:'Inner seal on bedding + outer seal on sheath + armour clamp. Higher IP / deluge duty.'},
+A2:{name:'A2 — unarmoured',armour:false,outerSeal:true,innerSeal:false,shroud:true,plastic:false,ex:false,desc:'Outer sheath seal only, no armour parts. For unarmoured cables.'},
+NYLON:{name:'Nylon dome — unarmoured',armour:false,outerSeal:true,innerSeal:false,shroud:false,plastic:true,ex:false,desc:'Plastic dome gland with claw fingers. Small control/instrument cables, no armour earthing.'},
+EX:{name:'Ex barrier — hazardous area',armour:true,outerSeal:true,innerSeal:true,shroud:false,plastic:false,ex:true,desc:'Compound-filled barrier around cores stops gas migrating along the cable. Certified system only.'}};
+var SIZES={M16:{lo:5,hi:10,hole:16.5,scale:.68},M20:{lo:10,hi:16,hole:20.5,scale:.82},M25:{lo:16,hi:24,hole:25.5,scale:1},M32:{lo:24,hi:32,hole:32.5,scale:1.2},M40:{lo:32,hi:40,hole:40.5,scale:1.42},M50:{lo:40,hi:48,hole:50.5,scale:1.62}};
+var S={type:'CW',size:'M25',od:21,explode:1,explodeTarget:1,torque:0,oring:true,spin:false,labels:true,part:'body',waterT:0,waterPass:null,pullT:0,pullPass:null};
+var MSG='Exploded view: every gland part in order. Tap a part to learn it, then press Assemble.';
 var stage=document.getElementById('stage');
 var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
 stage.insertBefore(renderer.domElement,document.getElementById('labels'));
 renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
-var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,24,48);
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,26,52);
 var camera=new THREE.PerspectiveCamera(38,1,.1,100);
-scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.85));
-var key=new THREE.DirectionalLight(0xfff2d8,1.7);key.position.set(-4,11,7);key.castShadow=true;
-key.shadow.mapSize.set(1024,1024);scene.add(key);
-var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-7,6,-6);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.9));
+var key=new THREE.DirectionalLight(0xfff2d8,1.8);key.position.set(-4,11,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.9);rim.position.set(-8,6,-6);scene.add(rim);
+var fill=new THREE.PointLight(0x7dd3fc,.7,30);fill.position.set(4,5,6);scene.add(fill);
 function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
-var brass=M(0xc9a24d,.3,.92),brassDark=M(0xa67f33,.38,.9),steel=M(0xb9c7d4,.32,.88),galv=M(0x8fa5b8,.5,.7),
-dark=M(0x243447,.58,.45),black=M(0x141a20,.72,.2),rubber=M(0x1c2126,.92,.05),red=M(0xc0392b,.48,.15),
-green=M(0x1e9e6a,.5,.15),concrete=M(0x5b6b7a,.92,.04),copper=M(0xc47a3d,.3,.9),cabGrey=M(0xd3dce4,.46,.35),
-sheath=M(0x22282e,.78,.08),armourMat=M(0xaebfcd,.34,.9),yellow=M(0xfacc15,.5,.1);
+var brass=M(0xd8ab55,.26,.95),brassDark=M(0xb08234,.34,.92),steel=M(0xc3d2de,.3,.9),galv=M(0x8fa5b8,.5,.7),
+dark=M(0x243447,.58,.45),black=M(0x171c22,.66,.15),rubber=M(0x20262c,.92,.05),red=M(0xc0392b,.48,.15),
+copper=M(0xc47a3d,.3,.9),sheath=M(0x232a31,.74,.08),armourMat=M(0xb9c9d6,.3,.92),yellow=M(0xfacc15,.5,.1),
+green=M(0x2f9e44,.55,.1),compound=M(0x7c4a12,.85,.05),wallMat=M(0xd3dce4,.46,.35);
 function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
-function cyl(p,r,h,x,y,z,mat,axis,r2,seg){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,seg||28),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function cylX(p,r,len,x,mat,r2,seg){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,len,seg||36),mat);m.rotation.z=Math.PI/2;m.position.x=x;m.castShadow=true;p.add(m);return m;}
+function torusX(p,R,t,x,mat){var m=new THREE.Mesh(new THREE.TorusGeometry(R,t,14,40),mat);m.rotation.y=Math.PI/2;m.position.x=x;m.castShadow=true;p.add(m);return m;}
 function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
-function plate(p,w,h,x,y,z,draw){var t=tex(512,Math.max(64,Math.round(512*h/w)),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.48,metalness:.12}));m.position.set(x,y,z);p.add(m);return m;}
-function sign(p,text,x,y,z,w,bg){plate(p,w||1.15,.3,x,y,z,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#fff';c.font='bold 50px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});}
-function cableRun(points,mat,r,parent){var curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
- var m=new THREE.Mesh(new THREE.TubeGeometry(curve,36,r||.045,10),mat);m.castShadow=true;(parent||scene).add(m);return m;}
-// floor, backdrop, safety line, cable trench
-var floor=new THREE.Mesh(new THREE.PlaneGeometry(38,24),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-var gridH=new THREE.GridHelper(30,60,0x155e75,0x0e2a3f);gridH.position.y=.01;scene.add(gridH);
-box(scene,22,10,.2,0,5,-3.4,M(0x0d2138,.82,.18));
-for(var i=-3;i<=3;i++)box(scene,.07,7.4,.05,i*2.9,4.1,-3.25,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
-box(scene,12,.012,.1,0,.015,3.2,new THREE.MeshBasicMaterial({color:0xfacc15}));
-box(scene,7.5,.1,1.7,-.2,.05,1.15,M(0x33475e,.9,.1));
-for(var tc=0;tc<6;tc++)box(scene,1.16,.06,1.55,-3.3+tc*1.24,.12,1.15,galv);
-// ===== enclosure: cabinet, glass door, gland plate at bottom =====
-var enc=new THREE.Group();enc.position.set(-.35,0,-.35);scene.add(enc);
-box(enc,5.2,.22,2.1,0,.32,0,concrete);
-[[-2.35,-.85],[2.35,-.85],[-2.35,.85],[2.35,.85]].forEach(function(p){box(enc,.18,1.15,.18,p[0],1.0,p[1],frame0());});
-function frame0(){return M(0x54687c,.5,.6);}
-var PLATE_Y=1.62;
-box(enc,5.0,3.3,.14,0,PLATE_Y+1.72,-.82,cabGrey);              // back
-box(enc,.14,3.3,1.7,-2.5,PLATE_Y+1.72,0,cabGrey);              // left
-box(enc,.14,3.3,1.7,2.5,PLATE_Y+1.72,0,cabGrey);               // right
-box(enc,5.14,.16,1.84,0,PLATE_Y+3.42,0,frame0());              // roof lip
-var doorGlass=box(enc,4.7,3.05,.05,0,PLATE_Y+1.72,.86,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.08,metalness:.1,transparent:true,opacity:.16}));
-doorGlass.castShadow=false;
-box(enc,4.86,.12,.1,0,PLATE_Y+3.28,.86,frame0());box(enc,4.86,.12,.1,0,PLATE_Y+.16,.86,frame0());
-box(enc,.12,3.2,.1,-2.43,PLATE_Y+1.72,.86,frame0());box(enc,.12,3.2,.1,2.43,PLATE_Y+1.72,.86,frame0());
-cyl(enc,.07,.5,2.28,PLATE_Y+1.72,.98,dark);                    // door handle
-sign(enc,'IP66 ENCLOSURE',0,PLATE_Y+3.62,.2,2.1,'#0c4a6e');
-plate(enc,1.5,.5,-1.55,PLATE_Y+2.95,.92,function(c,w,h){c.fillStyle='#dfe7ee';c.fillRect(0,0,w,h);c.fillStyle='#12314f';c.font='bold 54px sans-serif';c.textAlign='center';c.fillText('IP66 · IK10',w/2,78);c.font='36px monospace';c.fillText('GLAND PLATE ↓',w/2,140);});
-// gland plate (removable bottom plate) with bolts
-var gplate=box(enc,4.9,.13,1.66,0,PLATE_Y,0,galv);
-for(var gb=0;gb<6;gb++){cyl(enc,.07,.09,-2.2+gb*.88,PLATE_Y-.09,.68,steel);cyl(enc,.07,.09,-2.2+gb*.88,PLATE_Y-.09,-.68,steel);}
-sign(enc,'GLAND PLATE',1.55,PLATE_Y-.34,.86,1.35,'#33475e');
-// inside: DIN rail, terminals, earth bar
-box(enc,3.6,.1,.08,-.3,PLATE_Y+2.55,-.62,steel);
-var termCols=[0x8a5a2b,0x222222,0x6b7280,0x1d6fb8];
-for(var tm=0;tm<4;tm++){box(enc,.52,.78,.5,-1.55+tm*.68,PLATE_Y+2.2,-.55,M(0xe8edf2,.5,.15));
- box(enc,.52,.16,.52,-1.55+tm*.68,PLATE_Y+2.66,-.55,M(termCols[tm],.5,.2));
- cyl(enc,.09,.1,-1.55+tm*.68,PLATE_Y+1.95,-.28,brass,'z');}
-sign(enc,'L1 L2 L3 N',-.55,PLATE_Y+1.72,-.2,1.1);
-box(enc,3.4,.16,.1,.1,PLATE_Y+.42,-.66,copper);                // earth bar
-for(var eb=0;eb<5;eb++)cyl(enc,.06,.14,-1.3+eb*.7,PLATE_Y+.42,-.58,brass,'z');
-sign(enc,'EARTH BAR',1.65,PLATE_Y+.42,-.55,.95,'#14532d');
-// ===== main gland assembly (parts animate between bench and fitted) =====
-var GX=-1.25; // main entry x (world-ish, inside enc group coords: enc at -.35 so world -1.6)
-var gland=new THREE.Group();enc.add(gland);
-function hexNut(p,r,h,x,y,z,mat){return cyl(p,r,h,x,y,z,mat,null,undefined,6);}
-var gBody=new THREE.Group();gland.add(gBody);
-cyl(gBody,.30,.5,0,0,0,brass);                                  // entry thread barrel
-for(var th=0;th<5;th++){var ring=new THREE.Mesh(new THREE.TorusGeometry(.305,.022,8,28),brassDark);ring.rotation.x=Math.PI/2;ring.position.y=-.18+th*.09;gBody.add(ring);}
-hexNut(gBody,.42,.3,0,-.42,0,brass);                            // body hex
-cyl(gBody,.34,.34,0,-.74,0,brass,null,.40);                     // cone housing taper
-var gOring=new THREE.Group();gland.add(gOring);
-var oringMesh=new THREE.Mesh(new THREE.TorusGeometry(.33,.065,12,32),rubber);oringMesh.rotation.x=Math.PI/2;gOring.add(oringMesh);
-var gLock=new THREE.Group();gland.add(gLock);
-hexNut(gLock,.44,.2,0,0,0,steel);
-var gTag=new THREE.Group();gland.add(gTag);
-var tagMesh=cyl(gTag,.52,.045,0,0,0,brass);tagMesh.scale.z=.72;
-box(gTag,.5,.045,.34,.62,0,0,brass);cyl(gTag,.09,.09,.78,0,0,dark);
-var gCone=new THREE.Group();gland.add(gCone);
-cyl(gCone,.20,.4,0,0,0,brassDark,null,.34);                     // armour cone
-var gClamp=new THREE.Group();gland.add(gClamp);
-cyl(gClamp,.40,.3,0,0,0,brass,null,.34);
-var gSeal=new THREE.Group();gland.add(gSeal);
-cyl(gSeal,.30,.3,0,0,0,rubber,null,.30);
-var gNut=new THREE.Group();gland.add(gNut);
-hexNut(gNut,.46,.42,0,0,0,brass);
-cyl(gNut,.30,.3,0,-.34,0,brass,null,.44);                       // dome taper
-// drilled hole visual
-var holeMesh=cyl(enc,.34,.16,GX,PLATE_Y,0,M(0x05090f,.9,.1));holeMesh.visible=false;
-var holeRim=new THREE.Mesh(new THREE.TorusGeometry(.34,.03,8,32),steel);holeRim.rotation.x=Math.PI/2;holeRim.position.set(GX,PLATE_Y-.07,0);enc.add(holeRim);holeRim.visible=false;
-// spare entry (right) with blanking plug + small nylon control gland
-var spareHole=cyl(enc,.30,.16,1.15,PLATE_Y,0,M(0x05090f,.9,.1));
-var blankPlug=new THREE.Group();blankPlug.position.set(1.15,PLATE_Y-.18,0);enc.add(blankPlug);
-hexNut(blankPlug,.40,.3,0,0,0,brass);cyl(blankPlug,.28,.35,0,.3,0,brass);
-sign(enc,'SPARE',1.15,PLATE_Y-.62,.55,.8,'#33475e');
-var ctrl=new THREE.Group();ctrl.position.set(2.0,PLATE_Y,0);enc.add(ctrl);
-hexNut(ctrl,.26,.26,0,-.2,0,black);cyl(ctrl,.2,.42,0,-.52,0,black,null,.26);
-cableRun([[1.65,PLATE_Y-.7,-.35],[1.75,.55,.35],[2.5,.16,1.0]],black,.085);
-sign(enc,'M20 NYLON',2.0,PLATE_Y-.95,.4,1.0,'#33475e');
-// earth lead tag -> earth bar (appears when fitted)
-var earthLead=cableRun([[GX+.78,PLATE_Y+.16,-.35],[GX+1.15,PLATE_Y+.3,-.7],[-.6,PLATE_Y+.42,-.95]],M(0x2f9e44,.55,.1),.05,enc);
-earthLead.visible=false;
-cableRun([[GX+.78,PLATE_Y+.16,-.35],[GX+1.0,PLATE_Y+.22,-.55]],yellow,.052,enc).visible=false;
-// ===== SWA cable: sheath, armour wires, bedding, cores =====
-var cableG=new THREE.Group();scene.add(cableG);
-var CX=GX-.35; // world x of main entry
-cableRun([[CX-1.9,.18,1.35],[CX-.7,.16,.95],[CX,.35,.55],[CX,1.0,.05]],sheath,.27,cableG);
-var sheathTop=cyl(cableG,.27,1.15,CX,1.55,-.35,sheath);sheathTop.rotation.x=.12;
-var armourG=new THREE.Group();cableG.add(armourG);
-for(var aw=0;aw<16;aw++){var ang=aw/16*Math.PI*2;
- var wire=cyl(armourG,.035,.85,CX+Math.cos(ang)*.24,2.35,-.35+Math.sin(ang)*.24,armourMat);
- wire.rotation.z=Math.cos(ang)*.34;wire.rotation.x=-Math.sin(ang)*.34;}
-var bedding=cyl(cableG,.21,.8,CX,2.5,-.35,M(0x3a4149,.8,.05));
-var coreCols=[0x8a5a2b,0x222222,0x6b7280,0x1d6fb8];
-var cores=[];
-for(var co=0;co<4;co++){var core=cableRun([[CX,2.8,-.35],[CX-.45+co*.3,3.6,-.7],[CX-.3+co*.68,4.25,-.9]],M(coreCols[co],.55,.1),.085,cableG);
- cyl(cableG,.07,.3,CX-.3+co*.68,4.32,-.9,copper);cores.push(core);}
-armourG.visible=false;bedding.visible=false;cores.forEach(function(c){c.visible=false;});
-sign(scene,'SWA 4-CORE OD 21',CX-1.5,.62,1.35,1.7,'#33475e');
-// bench with spare gland parts labels
-box(scene,3.4,.12,1.1,3.6,.55,.9,M(0x33475e,.8,.2));
-[[-1.3],[1.3]].forEach(function(p){box(scene,.12,.55,.9,3.6+p[0],.27,.9,dark);});
-sign(scene,'GLAND KIT',3.6,1.05,1.5,1.1,'#7c4a12');
-// drill (holesaw) + spanner tools
-var drillG=new THREE.Group();scene.add(drillG);drillG.visible=false;
-cyl(drillG,.34,.5,0,0,0,steel);cyl(drillG,.1,.7,0,.55,0,dark);
-box(drillG,.42,.85,.42,0,1.25,0,M(0x1d6fb8,.5,.3));box(drillG,.16,.6,.3,.3,.85,0,dark);
-var spanner=new THREE.Group();scene.add(spanner);spanner.visible=false;
-var spanRing=new THREE.Mesh(new THREE.TorusGeometry(.5,.09,10,6),steel);spanRing.rotation.x=Math.PI/2;spanner.add(spanRing);
-box(spanner,1.15,.09,.2,.95,0,0,steel);
-// water jet + leak particles
-var jet=[],leaks=[];
-for(var jp=0;jp<70;jp++){var jm=new THREE.Mesh(new THREE.SphereGeometry(.04,8,8),new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.85}));jm.visible=false;scene.add(jm);jet.push({m:jm,t:Math.random()});}
-for(var lp=0;lp<26;lp++){var lm=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0x38bdf8}));lm.visible=false;scene.add(lm);leaks.push({m:lm,t:Math.random()});}
-var swarf=[];
-for(var sw=0;sw<30;sw++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.03,6,6),new THREE.MeshBasicMaterial({color:0xfde68a}));sm.visible=false;scene.add(sm);swarf.push({m:sm,t:Math.random(),a:Math.random()*6.28});}
+function sign(p,text,x,y,z,w,bg){var t=tex(512,128,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#fff';c.font='bold 46px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w||1.3,(w||1.3)/4),new THREE.MeshStandardMaterial({map:t,roughness:.48,metalness:.12}));m.position.set(x,y,z);p.add(m);return m;}
+/* floor + backdrop */
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(40,24),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var gridH=new THREE.GridHelper(32,64,0x155e75,0x0e2a3f);gridH.position.y=.01;scene.add(gridH);
+box(scene,24,11,.2,0,5.5,-3.6,M(0x0d2138,.82,.18));
+for(var i=-3;i<=3;i++)box(scene,.07,8,.05,i*3.1,4.4,-3.45,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
+box(scene,13,.012,.1,0,.015,3.4,new THREE.MeshBasicMaterial({color:0xfacc15}));
+/* display stand under the big gland */
+box(scene,7.6,.16,1.5,0,.62,0,M(0x33475e,.8,.25));
+[-3.2,3.2].forEach(function(x){box(scene,.18,.62,1.2,x,.31,0,dark);});
+sign(scene,'CABLE GLAND — EXPLODED',0,1.02,.82,3.1,'#7c4a12');
+var CY=3.15; /* gland axis height */
+/* small enclosure wall slice only (context, far left) */
+var wall=new THREE.Group();wall.position.set(-3.62,CY,0);scene.add(wall);
+box(wall,.2,3.5,2.5,0,0,0,wallMat);
+box(wall,.24,.3,2.6,0,1.85,0,galv);box(wall,.24,.3,2.6,0,-1.85,0,galv);
+var wallHole=cylX(wall,.52,.26,0,M(0x05090f,.9,.1));
+sign(wall,'WALL',0,2.25,.4,1.05,'#33475e');
+sign(scene,'inside →',-4.35,CY-2.05,.5,1.15,'#14532d');
+sign(scene,'← cable side',3.5,CY-2.05,.5,1.5,'#33475e');
+/* gland parts: group per part, local origin on axis */
+var gland=new THREE.Group();gland.position.y=CY;scene.add(gland);
+function partGroup(){var g=new THREE.Group();gland.add(g);return g;}
+var pLock=partGroup();cylX(pLock,.78,.34,0,steel,.78,6);torusX(pLock,.55,.05,.2,galv);
+var pTag=partGroup();var tagRing=cylX(pTag,.92,.07,0,brass);tagRing.scale.z=.78;
+box(pTag,.07,.95,.5,0,-1.05,0,brass);var tagBolt=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.16,20),dark);tagBolt.rotation.x=Math.PI/2;tagBolt.position.set(0,-1.45,.1);pTag.add(tagBolt);
+var pOring=partGroup();torusX(pOring,.58,.13,0,rubber);
+var pBody=partGroup();
+cylX(pBody,.5,.95,-.62,brass);for(var th=0;th<6;th++)torusX(pBody,.515,.035,-1.0+th*.15,brassDark);
+cylX(pBody,.86,.55,.05,brass,.86,6);
+cylX(pBody,.66,.62,.62,brass,.86);
+torusX(pBody,.67,.045,.92,brassDark);
+torusX(pBody,.86,.04,.34,brassDark);
+var pCone=partGroup();cylX(pCone,.34,.72,0,brassDark,.62);
+var pClamp=partGroup();cylX(pClamp,.72,.5,0,brass,.6);cylX(pClamp,.78,.34,-.42,brass,.78,6);
+var pInner=partGroup();cylX(pInner,.5,.34,0,M(0x8a3324,.9,.05),.5);
+var pSeal=partGroup();cylX(pSeal,.56,.42,0,rubber,.56);torusX(pSeal,.56,.06,-.2,rubber);torusX(pSeal,.56,.06,.2,rubber);
+var pNut=partGroup();cylX(pNut,.82,.62,-.1,brass,.82,6);cylX(pNut,.5,.55,.45,brass,.78);
+var pClaws=partGroup();for(var cw=0;cw<10;cw++){var ca=cw/10*Math.PI*2;var claw=box(pClaws,.62,.09,.16,.1,Math.cos(ca)*.5,Math.sin(ca)*.5,black);claw.rotation.x=-ca;}
+var pShroud=partGroup();cylX(pShroud,.46,1.05,0,M(0x1f2937,.72,.08),.84);
+var pCompound=partGroup();cylX(pCompound,.6,.8,0,compound,.6);torusX(pCompound,.6,.05,-.4,brassDark);
+/* armour wires fanning over cone */
+var pArmour=partGroup();
+for(var aw=0;aw<22;aw++){var aa=aw/22*Math.PI*2;
+ var wire=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.25,8),armourMat);
+ wire.position.set(.25,Math.cos(aa)*.5,Math.sin(aa)*.5);
+ wire.rotation.z=Math.PI/2-.38;wire.rotation.y=Math.sin(aa)*.38;wire.castShadow=true;pArmour.add(wire);}
+/* cable: sheath, bedding, cores cross-section, earth lead */
+var cable=new THREE.Group();cable.position.y=CY;scene.add(cable);
+var sheathMesh=cylX(cable,.55,4.4,2.6,sheath);
+torusX(cable,.55,.04,.45,yellow);
+var beddingMesh=cylX(cable,.42,.9,.15,M(0x3a4149,.8,.05));
+var coreCols=[0x8a5a2b,0x222222,0x6b7280,0x1d6fb8],corePos=[[.2,.2],[-.2,.2],[.2,-.2],[-.2,-.2]];
+corePos.forEach(function(p,idx){cylX(cable,.17,.25,4.85,M(coreCols[idx],.5,.15)).position.set(4.85,p[0],p[1]);
+ cylX(cable,.09,.3,4.9,copper).position.set(4.9,p[0],p[1]);});
+cylX(cable,.55,.12,4.78,M(0x11161c,.8,.1));
+var earthLead=new THREE.Group();scene.add(earthLead);
+(function(){var curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-3.85,CY-1.45,.15),new THREE.Vector3(-4.35,CY-1.9,.7),new THREE.Vector3(-3.4,.85,1.15)]);
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.055,10),green);m.castShadow=true;earthLead.add(m);})();
+sign(scene,'EARTH LEAD',-3.55,.55,1.2,1.25,'#14532d');
+/* part layout: assembled x, exploded x, label */
+var PARTS=[
+ {g:pLock,key:'locknut',ax:-4.05,ex:-4.75,label:'LOCKNUT'},
+ {g:pTag,key:'earth',ax:-3.82,ex:-4.28,label:'EARTH TAG'},
+ {g:pOring,key:'oring',ax:-3.38,ex:-3.05,label:'O-RING'},
+ {g:pBody,key:'body',ax:-2.35,ex:-2.15,label:'GLAND BODY'},
+ {g:pCone,key:'armour',ax:-1.28,ex:-1.05,label:'ARMOUR CONE'},
+ {g:pArmour,key:'armour',ax:-1.05,ex:-.55,label:''},
+ {g:pClamp,key:'clamp',ax:-.82,ex:-.18,label:'CLAMP RING'},
+ {g:pCompound,key:'seal',ax:-.35,ex:.42,label:'COMPOUND'},
+ {g:pInner,key:'seal',ax:-.28,ex:.42,label:'INNER SEAL'},
+ {g:pSeal,key:'seal',ax:-.05,ex:.95,label:'SEALING RING'},
+ {g:pClaws,key:'nut',ax:.42,ex:1.55,label:'CLAW FINGERS'},
+ {g:pNut,key:'nut',ax:.55,ex:1.72,label:'DOME NUT'},
+ {g:pShroud,key:'shroud',ax:1.45,ex:2.75,label:'SHROUD'}];
+var origMats=new Map();
+gland.traverse(function(o){if(o.isMesh)origMats.set(o,o.material);});
+function applyType(){
+ var t=TYPES[S.type];
+ pCone.visible=pClamp.visible=pTag.visible=pArmour.visible=t.armour;
+ pSeal.visible=pNut.visible=t.outerSeal;
+ pInner.visible=t.innerSeal&&!t.ex;
+ pCompound.visible=t.ex;
+ pClaws.visible=t.plastic;
+ pShroud.visible=t.shroud;
+ earthLead.visible=t.armour;
+ gland.traverse(function(o){if(o.isMesh)o.material=t.plastic&&o.material!==rubber?black:origMats.get(o);});
+ if(t.plastic){pSeal.visible=true;pNut.visible=true;}
+}
+function fit(){var sz=SIZES[S.size];return S.od>=sz.lo&&S.od<=sz.hi;}
 function faults(){
- var f=[];var sz=SIZES[S.size];
- if(CABLE_OD<sz.lo)f.push('gland too big — seal cannot close on 21 mm cable');
- if(CABLE_OD>sz.hi)f.push('gland too small — cable cannot pass');
- if(!S.drilled)f.push('plate not drilled');
- if(!S.fitted)f.push('gland body / locknut / earth tag not fitted');
- if(!S.oring)f.push('face O-ring missing');
- if(!S.prepared)f.push('cable not prepared');
- if(!S.inserted)f.push('cable not inserted');
- if(!S.cone)f.push('armour cone not clamped');
- if(S.torque===0)f.push('compression nut loose');
- if(S.torque===2)f.push('compression nut over-tight — seal extruded');
- if(!S.blank)f.push('spare entry open — no blanking plug');
+ var f=[],t=TYPES[S.type],sz=SIZES[S.size];
+ if(S.explodeTarget>0||S.explode>.25)f.push('gland still exploded — assemble it first');
+ if(S.od>sz.hi)f.push('cable OD '+S.od+' mm above '+S.size+' range '+sz.lo+'–'+sz.hi+' mm — cannot pass');
+ if(S.od<sz.lo)f.push('cable OD '+S.od+' mm below '+S.size+' range '+sz.lo+'–'+sz.hi+' mm — seal cannot close');
+ if(!S.oring)f.push('face O-ring missing — leak at wall face');
+ if(t.outerSeal&&S.torque===0)f.push('dome nut loose — seal not compressed');
+ if(t.outerSeal&&S.torque===2)f.push('dome nut over-tight — seal extruded, sheath crushed');
  return f;
 }
-function ipResult(){var f=faults();return f.length===0?'IP66 PASS':(S.inserted&&S.cone?'IP FAIL':'NOT READY');}
-var labelDefs=[['ENCLOSURE IP66',-.35,5.55,-.35],['GLAND',CX,1.05,.3],['EARTH TAG',CX+.85,2.15,0],['SWA CABLE',CX-1.35,.95,1.0]];
-var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
-var az=.42,pol=1.14,dist=12.4,target=new THREE.Vector3(-.2,2.7,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+function pullVerdict(){
+ var t=TYPES[S.type];
+ if(S.explodeTarget>0||S.explode>.25)return{pass:false,why:'gland is exploded — assemble it first'};
+ if(!t.armour)return{pass:false,why:S.type+' has no armour clamp — on SWA cable the strain would land on the terminals. This type is for unarmoured cable'};
+ if(!fit())return{pass:false,why:'wrong size for '+S.od+' mm cable — armour grip cannot be trusted'};
+ return{pass:true,why:'armour wires trapped between cone and clamp, no movement at the terminals'};
+}
+function waterVerdict(){
+ var t=TYPES[S.type],f=faults();
+ if(!t.outerSeal)return{pass:false,why:'BW has no outer sheath seal — indoor dry only, water walks straight in'};
+ if(f.length)return{pass:false,why:f.join('; ')};
+ return{pass:true,why:'outer seal compressed on the sheath, O-ring sealing the wall face — inside dry'};
+}
+var labelDefs=PARTS.filter(function(p){return p.label;}).map(function(p){var e=document.createElement('div');e.className='lab-label';e.textContent=p.label;document.getElementById('labels').appendChild(e);return{e:e,p:p};});
+var cableLabel=document.createElement('div');cableLabel.className='lab-label';cableLabel.textContent='SWA CABLE';document.getElementById('labels').appendChild(cableLabel);
+var az=.34,pol=1.16,dist=13.2,target=new THREE.Vector3(-.15,2.95,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
 var el=renderer.domElement;
 el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
 window.addEventListener('pointerup',function(){dragging=false;});
-window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.45,Math.min(1.48,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
-el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(6,Math.min(18,dist+e.deltaY*.01));fly=1;},{passive:false});
-el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(6,Math.min(18,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.4,Math.min(1.5,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(6,Math.min(19,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(6,Math.min(19,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
 el.addEventListener('touchend',function(){pinch=0;});
 function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);
-function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},200);}}
-function stepMark(done,label){return (done?'✅ ':'⬜ ')+label;}
+function flash(){var f=document.getElementById('fault-flash');if(f){f.className='go';setTimeout(function(){f.className='';},700);}}
+/* water jet + leaks */
+var jet=[],leaks=[];
+for(var jp=0;jp<70;jp++){var jm=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.85}));jm.visible=false;scene.add(jm);jet.push({m:jm,t:Math.random()});}
+for(var lp=0;lp<24;lp++){var lm=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),new THREE.MeshBasicMaterial({color:0x38bdf8}));lm.visible=false;scene.add(lm);leaks.push({m:lm,t:Math.random()});}
 function render(){
- var sz=SIZES[S.size],f=faults();
- document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Gland '+S.size+' (clamps '+sz.lo+'–'+sz.hi+' mm) · Cable OD '+CABLE_OD+' mm · Hole Ø'+sz.hole+' mm · O-ring '+(S.oring?'fitted':'MISSING')+' · Spare entry '+(S.blank?'plugged':'OPEN')+' · Torque '+['loose','correct','OVER'][S.torque];
- document.getElementById('seq').innerHTML=[stepMark(S.drilled,'Drill'),stepMark(S.fitted,'Fit gland'),stepMark(S.prepared,'Prepare cable'),stepMark(S.inserted,'Insert'),stepMark(S.cone,'Armour cone'),stepMark(S.torque===1,'Torque')].join(' · ')+
-  '<br>'+(f.length===0?'✅ Job complete — IP66 entry, armour earthed, strain relief proven':S.waterPass===false?'💧 WATER TEST FAILED — '+f[0]:S.pullPass===false?'⚠ PULL TEST FAILED — cable slipped, strain would reach the terminals':'Next: '+(f[0]||'test it'));
+ var t=TYPES[S.type],sz=SIZES[S.size];
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b>';
+ document.getElementById('seq').innerHTML='Type <b>'+t.name+'</b> · Size <b>'+S.size+'</b> (range '+sz.lo+'–'+sz.hi+' mm, hole Ø'+sz.hole+') · Cable OD <b>'+S.od+' mm</b> '+(fit()?'<span style="color:#4ade80">✓ inside range</span>':'<span style="color:#f87171">✗ outside range</span>')+' · '+(S.explodeTarget?'Exploded view':'Assembled')+' · O-ring '+(S.oring?'fitted':'MISSING')+' · Dome nut '+['loose','correct torque','OVER-tight'][S.torque];
  document.getElementById('info').innerHTML=INFO[S.part]||'';
- var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Cable&nbsp;&nbsp; SWA OD '+CABLE_OD+' mm<br>Gland&nbsp;&nbsp; '+S.size+' · range '+sz.lo+'–'+sz.hi+' mm<br>Hole&nbsp;&nbsp;&nbsp; Ø'+sz.hole+' mm · torque '+['loose','correct','OVER'][S.torque];
- var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>SEAL / IP RATING</b><br>'+(f.length===0?'<span style="color:#4ade80">IP66 ✓ dust-tight, water jets</span>':'<span style="color:#fbbf24">'+ipResult()+' — '+f.length+' fault'+(f.length>1?'s':'')+'</span>')+'<br>'+(S.cone&&S.fitted?'Armour earthed via tag ✓':'Armour earth not proven')+'<br>'+(S.blank?'Spare entry plugged ✓':'<span style="color:#f87171">Spare entry OPEN 🔴</span>');
- holeMesh.visible=S.drilled;holeRim.visible=S.drilled;
- blankPlug.visible=S.blank;spareHole.visible=!S.blank;
- earthLead.visible=S.fitted;
- armourG.visible=S.prepared;bedding.visible=S.prepared;cores.forEach(function(c){c.visible=S.inserted;});
- gOring.visible=S.oring;
- var sc=sz.scale;gland.scale.set(sc,1,sc);
- document.querySelectorAll('[data-act="size"]').forEach(function(b){b.textContent='Gland size: '+S.size;});
- document.querySelectorAll('[data-act="oring"]').forEach(function(b){b.textContent='Face O-ring: '+(S.oring?'Fitted':'Missing');});
- document.querySelectorAll('[data-act="blank"]').forEach(function(b){b.textContent='Spare entry: '+(S.blank?'Blanking plug':'Open hole');});
- document.querySelectorAll('[data-act="compress"]').forEach(function(b){b.textContent='6 · Compression nut: '+['loose','correct torque','OVER-tight'][S.torque];});
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Type&nbsp;&nbsp;&nbsp; '+t.name+'<br>'+t.desc+'<br>Size&nbsp;&nbsp;&nbsp; '+S.size+' · clamps '+sz.lo+'–'+sz.hi+' mm · hole Ø'+sz.hole+' mm';
+ var lock=document.getElementById('twin-lock');if(lock){var f=faults();
+  lock.innerHTML='<b>SEAL CHECK</b><br>'+(f.length===0&&t.outerSeal?'<span style="color:#4ade80">Ready: grip + seal + earth ✓</span>':!t.outerSeal?'<span style="color:#fbbf24">No outer seal — indoor dry only</span>':'<span style="color:#fbbf24">'+f[0]+'</span>')+'<br>'+(t.armour?'Armour clamp + earth tag ✓':'No armour clamp — unarmoured cable only');}
+ pOring.visible=S.oring;
+ document.querySelectorAll('[data-act="explode"]').forEach(function(b){b.textContent=S.explodeTarget?'▶ Assemble gland':'◀ Explode gland';});
+ document.querySelectorAll('[data-act="torque"]').forEach(function(b){b.textContent='Dome nut: '+['loose','correct torque','OVER-tight'][S.torque];});
+ document.querySelectorAll('[data-act="oring"]').forEach(function(b){b.textContent='Face O-ring: '+(S.oring?'fitted':'missing');});
+ document.querySelectorAll('[data-type]').forEach(function(b){b.style.outline=b.getAttribute('data-type')===S.type?'2px solid #facc15':'';});
+ document.querySelectorAll('[data-size]').forEach(function(b){b.style.outline=b.getAttribute('data-size')===S.size?'2px solid #facc15':'';});
 }
+document.querySelectorAll('[data-type]').forEach(function(btn){btn.addEventListener('click',function(){
+ S.type=btn.getAttribute('data-type');applyType();
+ MSG=TYPES[S.type].name+': '+TYPES[S.type].desc+' Watch which parts appear or disappear in the exploded view.';
+ render();});});
+document.querySelectorAll('[data-size]').forEach(function(btn){btn.addEventListener('click',function(){
+ S.size=btn.getAttribute('data-size');var sz=SIZES[S.size];
+ MSG='Size '+S.size+': clamps '+sz.lo+'–'+sz.hi+' mm cable, needs Ø'+sz.hole+' mm hole. Cable OD is '+S.od+' mm — '+(fit()?'inside the range ✓':'OUTSIDE the range ✗');
+ render();});});
 document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
- var a=btn.getAttribute('data-act');var sz=SIZES[S.size];
- if(a==='size'){if(S.fitted){MSG='⛔ Gland already fitted. Reset the job to change gland size — on site that means removing the entry and re-making it.';flash();}
-  else{S.size=S.size==='M20'?'M25':S.size==='M25'?'M32':'M20';var n=SIZES[S.size];
-  MSG='Gland '+S.size+' selected: clamps '+n.lo+'–'+n.hi+' mm, needs Ø'+n.hole+' mm hole. Cable OD is '+CABLE_OD+' mm — '+(CABLE_OD>=n.lo&&CABLE_OD<=n.hi?'inside the range ✓':'OUTSIDE the range ✗');}}
- if(a==='drill'){if(S.drilled)MSG='Hole already drilled Ø'+sz.hole+' mm, deburred and swarf cleaned out.';
-  else{S.drilled=true;S.drillT=2.2;MSG='Holesaw through the gland plate: Ø'+sz.hole+' mm for the '+S.size+' thread. Deburr both faces and remove all swarf — sharp edges cut sheaths.';}}
- if(a==='fit'){if(!S.drilled){MSG='⛔ Nothing to fit into — drill the gland plate first (step 1).';flash();}
-  else if(S.fitted)MSG='Gland body, face O-ring, earth tag and locknut already fitted and tight.';
-  else{S.fitted=true;S.spannerT=1.6;MSG='Body through the hole with face O-ring'+(S.oring?'':' — wait, O-ring is missing!')+', earth tag and locknut inside, tightened so the body cannot rotate. Earth lead connected to the earth bar.';}}
- if(a==='prepare'){if(S.prepared)MSG='Cable already prepared: sheath, armour and bedding stripped to length, armour wires dressed evenly.';
-  else{S.prepared=true;MSG='Cable prepared: outer sheath stripped, armour wires cut and dressed over the cone length, bedding exposed for the seal. Compression nut and seal were slid on first — in the right order.';}}
- if(a==='insert'){if(!S.fitted){MSG='⛔ No gland fitted yet — fit the body, earth tag and locknut first (step 2).';flash();}
-  else if(!S.prepared){MSG='⛔ Cable not prepared — strip sheath, armour and bedding before insertion (step 3).';flash();}
-  else if(CABLE_OD>sz.hi){MSG='⛔ Cable will not pass: OD '+CABLE_OD+' mm is above the '+S.size+' range '+sz.lo+'–'+sz.hi+' mm. Forcing it splits the seal. Select the correct gland.';flash();}
-  else if(S.inserted)MSG='Cable already inserted, cores dressed to the terminals.';
-  else{S.inserted=true;MSG='Cable inserted through the gland, armour wires sitting over the cone, cores dressed to L1 L2 L3 N with bending radius respected.'+(CABLE_OD<sz.lo?' Note: this gland is too big for the cable — the seal will not close.':'');}}
- if(a==='cone'){if(!S.inserted){MSG='⛔ Insert the cable first — the cone clamps the armour wires (step 4 before step 5).';flash();}
-  else{S.cone=!S.cone;S.spannerT=1.6;MSG=S.cone?'Armour cone tightened: SWA wires trapped between cone and clamp. Strain relief made and armour earthed through body and tag.':'Armour cone loosened — strain relief and armour earth are now broken.';}}
- if(a==='compress'){if(!S.inserted){MSG='⛔ Insert the cable first (step 4).';flash();}
-  else if(!S.cone){MSG='⛔ Blocked: on a double-compression gland the armour cone is tightened before the outer compression nut. Wrong order traps the armour badly.';flash();}
-  else{S.torque=(S.torque+1)%3;S.spannerT=1.6;
-   MSG=S.torque===1?'Compression nut at correct torque: sealing ring compressed evenly on the bedding. This torque is part of the IP rating.':
-       S.torque===2?'⚠ Over-tightened: seal extruding, sheath being crushed. More torque is not more sealing — back off to the manufacturer value.':
-       'Compression nut loosened to hand-tight. The seal is not compressed — water will find this gap.';}}
- if(a==='oring'){S.oring=!S.oring;MSG=S.oring?'Face O-ring fitted between gland body and plate.':'Face O-ring removed. Even a perfect gland now leaks at the plate face — try the water test.';}
- if(a==='blank'){S.blank=!S.blank;MSG=S.blank?'Blanking plug fitted in the spare entry, sealed to the same IP rating.':'Spare entry left open. The whole enclosure IP rating is now gone, whatever the main gland does.';}
- if(a==='pull'){if(!S.inserted){MSG='⛔ Nothing to pull — insert the cable first.';flash();}
-  else{S.pullT=1.8;S.pullPass=!!(S.cone&&CABLE_OD>=sz.lo&&CABLE_OD<=sz.hi);
-   MSG=S.pullPass?'Pull test PASSED: armour clamp holds, no movement at the terminals. Strain relief is doing its job.':'Pull test FAILED: cable slipped. '+(S.cone?'The oversize gland cannot grip a '+CABLE_OD+' mm cable.':'Armour cone is loose — pulling force would land on the terminals.');if(!S.pullPass)flash();}}
- if(a==='water'){S.waterT=3;var f=faults();S.waterPass=f.length===0;
-  MSG=S.waterPass?'Water-jet test PASSED 💧 Powerful jets from all directions, inside bone dry — IP66 entry proven.':'Water-jet test FAILED 💧 Leak path: '+f.join('; ')+'.';if(!S.waterPass)flash();}
- if(a==='reset'){S={size:'M25',drilled:false,fitted:false,prepared:false,inserted:false,cone:false,torque:0,oring:true,blank:true,spin:S.spin,labels:S.labels,part:S.part,drillT:0,spannerT:0,waterT:0,waterPass:null,pullT:0,pullPass:null};
-  MSG='Job reset. New IP66 enclosure, SWA cable OD 21 mm. Choose the gland size, then steps 1 to 6.';}
+ var a=btn.getAttribute('data-act');
+ if(a==='explode'){S.explodeTarget=S.explodeTarget?0:1;
+  MSG=S.explodeTarget?'Exploded again — parts in fitting order. Remember: dome nut, seal and clamp parts slide onto the cable before stripping.':'Assembling: locknut and tag inside the wall, O-ring on the face, body through the hole, armour trapped on the cone, seal compressed by the dome nut, shroud last.';}
+ if(a==='odminus'||a==='odplus'){S.od=Math.max(6,Math.min(40,S.od+(a==='odplus'?3:-3)));
+  MSG='Cable OD now '+S.od+' mm. '+S.size+' clamps '+SIZES[S.size].lo+'–'+SIZES[S.size].hi+' mm — '+(fit()?'still inside the range ✓':'outside the range now ✗ choose the correct size');}
+ if(a==='torque'){if(S.explodeTarget){MSG='⛔ Gland is exploded — assemble it before tightening anything.';flash();}
+  else if(!TYPES[S.type].outerSeal){MSG='BW has no dome nut or outer seal to tighten — that is exactly why it is indoor-dry only.';}
+  else{S.torque=(S.torque+1)%3;
+   MSG=S.torque===1?'Dome nut at correct torque: sealing ring compressed evenly on the cable. This torque is part of the IP rating.':
+       S.torque===2?'⚠ Over-tightened: seal extruding, sheath being crushed. More torque is not more sealing.':
+       'Dome nut loosened to hand-tight. The seal is not compressed — water will find this gap.';}}
+ if(a==='oring'){S.oring=!S.oring;MSG=S.oring?'Face O-ring fitted between gland body and wall face.':'Face O-ring removed. Even a perfect cable seal now leaks at the wall face — try the water test.';}
+ if(a==='pull'){var v=pullVerdict();S.pullT=1.8;S.pullPass=v.pass;
+  MSG=(v.pass?'Pull test PASSED ✓ ':'Pull test FAILED ✗ ')+v.why+'.';if(!v.pass)flash();}
+ if(a==='water'){var w=waterVerdict();S.waterT=3;S.waterPass=w.pass;
+  MSG=(w.pass?'Water test PASSED 💧 ':'Water test FAILED 💧 ')+w.why+'.';if(!w.pass)flash();}
+ if(a==='reset'){S={type:'CW',size:'M25',od:21,explode:S.explode,explodeTarget:1,torque:0,oring:true,spin:S.spin,labels:S.labels,part:'body',waterT:0,waterPass:null,pullT:0,pullPass:null};
+  applyType();MSG='Reset: CW M25 gland, SWA cable OD 21 mm, exploded view. Tap parts to learn, then assemble.';}
  if(a==='spin')S.spin=!S.spin;
  if(a==='labels')S.labels=!S.labels;
- render();
-});});
+ render();});});
 document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
-resize();render();
+applyType();resize();render();
 var clock=new THREE.Clock();
-function lerpTo(obj,x,y,z,k){obj.position.x+=(x-obj.position.x)*k;obj.position.y+=(y-obj.position.y)*k;obj.position.z+=(z-obj.position.z)*k;}
 function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();
- if(fly<1){fly=Math.min(1,fly+.008);dist=17-(17-12.4)*fly;az=.95-(.95-.42)*fly;}
+ if(fly<1){fly=Math.min(1,fly+.008);dist=18-(18-13.2)*fly;az=.85-(.85-.34)*fly;}
  if(S.spin)az+=.004;
+ S.explode+=(S.explodeTarget-S.explode)*.06;
+ var sz=SIZES[S.size];
+ gland.scale.set(1,sz.scale,sz.scale);
+ PARTS.forEach(function(p){p.g.position.x=p.ax+(p.ex-p.ax)*S.explode;});
+ var cableR=S.od/21;
+ cable.scale.set(1,cableR,cableR);
+ cable.position.x=S.explode*1.15+((S.pullT>0&&S.pullPass===false)?Math.sin(Math.min(1,(1.8-S.pullT)/1.8)*Math.PI)*.55:0);
+ if(S.pullT>0)S.pullT-=.016;
+ var squeeze=S.torque===2?1.24:S.torque===1?1.08:.96;
+ pSeal.scale.set(1,squeeze,squeeze);pInner.scale.set(1,squeeze,squeeze);
+ wallHole.scale.set(1,sz.scale,sz.scale);
  camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
  camera.lookAt(target);
- var k=.07,sz=SIZES[S.size];
- // gland parts: bench (right) -> fitted positions under plate
- var benchY=.95;
- lerpTo(gBody,S.fitted?GX:2.6,S.fitted?PLATE_Y+.05:benchY,S.fitted?0:.9,k);
- lerpTo(gOring,S.fitted?GX:3.25,S.fitted?PLATE_Y-.12:benchY-.25,S.fitted?0:.9,k);
- lerpTo(gTag,S.fitted?GX:3.85,S.fitted?PLATE_Y+.13:benchY-.25,S.fitted?0:.9,k);
- lerpTo(gLock,S.fitted?GX:4.45,S.fitted?PLATE_Y+.3:benchY-.2,S.fitted?0:.9,k);
- lerpTo(gCone,S.inserted?GX:3.0,(S.cone?PLATE_Y-.78:S.inserted?PLATE_Y-1.0:benchY+.35),S.inserted?0:.9,k);
- lerpTo(gClamp,S.inserted?GX:3.6,S.inserted?PLATE_Y-.95:benchY+.35,S.inserted?0:.9,k);
- lerpTo(gSeal,S.inserted?GX:4.2,S.inserted?PLATE_Y-1.22:benchY+.35,S.inserted?0:.9,k);
- var nutY=S.torque===0?PLATE_Y-1.62:S.torque===1?PLATE_Y-1.42:PLATE_Y-1.3;
- lerpTo(gNut,S.inserted?GX:4.75,S.inserted?nutY:benchY+.3,S.inserted?0:.9,k);
- gSeal.scale.y=S.torque===2?.62:S.torque===1?.85:1;
- gSeal.scale.x=gSeal.scale.z=S.torque===2?1.22:1;
- // cable rises into place when inserted; dips on failed pull
- var pullDip=(S.pullT>0&&S.pullPass===false)?Math.sin(Math.min(1,(1.8-S.pullT)/1.8)*Math.PI)*-.3:0;
- cableG.position.y+=(((S.inserted?.55:0)+pullDip)-cableG.position.y)*k;
- if(S.pullT>0)S.pullT-=.016;
- // drill animation
- if(S.drillT>0){S.drillT-=.016;drillG.visible=true;drillG.position.set(CX,PLATE_Y-.75+Math.sin(t*30)*.02,-.35);drillG.rotation.y+=.6;
-  swarf.forEach(function(s){s.m.visible=true;s.t+=.03;if(s.t>1)s.t=0;s.m.position.set(CX+Math.cos(s.a)*s.t*.8,PLATE_Y-.1-s.t*.7,-.35+Math.sin(s.a)*s.t*.8);});
- }else{drillG.visible=false;swarf.forEach(function(s){s.m.visible=false;});}
- // spanner on nut/cone while tightening
- if(S.spannerT>0){S.spannerT-=.016;spanner.visible=true;var sy=S.cone&&S.torque===0?PLATE_Y-.78:nutY;
-  spanner.position.set(CX,sy,-.35);spanner.rotation.y=Math.sin(t*4.5)*.55;
- }else spanner.visible=false;
- // water jet test
  if(S.waterT>0){S.waterT-=.016;
   jet.forEach(function(p){p.t+=.022;if(p.t>1)p.t=0;p.m.visible=true;
-   var ang=p.t*6.28;p.m.position.set(CX-2.6+p.t*2.45,1.0+Math.sin(p.t*Math.PI)*.9+Math.cos(ang)*.12,-.35+Math.sin(ang)*.35);});
+   var ang=p.t*6.28;p.m.position.set(3.4-p.t*3.1,CY+.4+Math.sin(p.t*Math.PI)*.7+Math.cos(ang)*.14,Math.sin(ang)*.45);});
   leaks.forEach(function(p){p.t+=.014;if(p.t>1)p.t=0;p.m.visible=S.waterPass===false;
-   p.m.position.set(CX+(Math.random()-.5)*.3,PLATE_Y+.1-p.t*1.15,-.35+(Math.random()-.5)*.3);});
+   p.m.position.set(-3.55+(Math.random()-.5)*.35,CY+.5-p.t*2.1,(Math.random()-.5)*.5);});
  }else{jet.forEach(function(p){p.m.visible=false;});leaks.forEach(function(p){p.m.visible=false;});}
- labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
-  l.e.style.left=Math.max(74,Math.min(W-74,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
-  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ var W=stage.clientWidth,H=stage.clientHeight;
+ labelDefs.forEach(function(l,idx){var v=new THREE.Vector3(l.p.g.position.x,CY+(idx%2?1.75:1.35)*sz.scale,0).project(camera);
+  l.e.style.left=Math.max(64,Math.min(W-64,(v.x*.5+.5)*W))+'px';
+  l.e.style.top=Math.max(30,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&l.p.g.visible&&v.z<1)?'block':'none';});
+ var cv=new THREE.Vector3(3.6+S.explode*1.15,CY+1.05*cableR,0).project(camera);
+ cableLabel.style.left=Math.max(64,Math.min(W-64,(cv.x*.5+.5)*W))+'px';
+ cableLabel.style.top=Math.max(30,Math.min(H-14,(-cv.y*.5+.5)*H))+'px';
+ cableLabel.style.display=(S.labels&&cv.z<1)?'block':'none';
  renderer.render(scene,camera);
 }
-window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){az+=d;},zoom:function(d){dist=Math.max(5,Math.min(18,dist+d));}};
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){az+=d;},zoom:function(d){dist=Math.max(5,Math.min(19,dist+d));}};
 animate();
 })();
 </script>
