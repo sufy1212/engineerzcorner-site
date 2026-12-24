@@ -57,14 +57,11 @@
 <section class="lab-sim" aria-label="Interactive 3D ring main unit">
 <div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
 <div id="stage"><div id="labels"></div>
-<div class="twin-title" aria-hidden="true"><span>ENGINEERZ CORNER · 3D LAB</span><b>DIGITAL TWIN</b><small>Ring Main Unit · Live Substation</small></div>
-<div class="twin-clock" id="twin-clock" aria-hidden="true"></div>
-<div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div>
-<div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div>
+
 <div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
-<div id="fault-flash" aria-hidden="true"></div>
-<div id="intro-hud" aria-hidden="true"><span>◉ DIGITAL TWIN — RING MAIN UNIT</span><b>11 kV · RING IN — RING OUT — TEE OFF</b><small>Energy flow live — open a switch and watch it stop</small></div></div>
-<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+  <div id="status"></div><div id="seq"></div><div id="info"></div>
 <div class="lab-actions">
 <button data-sw="in" data-to="closed">Ring In Close</button><button data-sw="in" data-to="open">Ring In Open</button><button data-sw="in" data-to="earth">Ring In Earth</button>
 <button data-sw="out" data-to="closed">Ring Out Close</button><button data-sw="out" data-to="open">Ring Out Open</button><button data-sw="out" data-to="earth">Ring Out Earth</button>
@@ -101,7 +98,7 @@
 <ol><li>Open the tee-off switch. Transformer supply stops; ring stays live through Ring In and Ring Out.</li><li>Check voltage indicators show dead on the tee-off cable.</li><li>Move tee-off to EARTH.</li><li>Open the cable door.</li></ol>
 <p class="lab-note">Restore in reverse: close door, earth to open, then close tee-off. For a ring cable fault, open the ring switch on the faulted side and feed from the other side — that is the whole point of the ring.</p>
 <h2>Related reading</h2><p><a href="../posts/ring-main-unit-rmu-explained">Ring Main Unit (RMU) Explained</a> · <a href="mv-vcb-panel">MV VCB Panel 3D</a> · <a href="../posts/gas-insulated-substation-gis-explained">GIS Explained</a> · <a href="../posts/earthing-grounding-systems-explained">Earthing Explained</a> · <a href="../electrical/">Electrical calculators</a></p>
-</main>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
 <script src="../assets/three.min.js"></script>
 
 <script>
@@ -163,7 +160,7 @@ for(var p=0;p<72;p++){var s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),
 function flowOn(){return S.tee==='closed'&&(S.in==='closed'||S.out==='closed');}
 function ringOn(){return S.in==='closed'||S.out==='closed';}
 // labels
-var labelDefs=[['RING IN — 630 A',-1.42,3.55,0],['RING OUT — 630 A',0,3.55,0],['TEE OFF — TO TRANSFORMER',1.42,3.55,0],['SEALED TANK',0,.35,1.0]];
+var labelDefs=[['RING IN',-1.55,3.35,0],['RING OUT',0,3.65,0],['TEE OFF',1.55,3.35,0],['SEALED TANK',-1.45,.55,1.0]];
 var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
 // camera orbit
 var az=.45,pol=1.12,dist=8.5,target=new THREE.Vector3(0,1.55,0),fly=0;
@@ -218,7 +215,7 @@ function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();
  camera.lookAt(target);
  parts.forEach(function(p){p.t+=.006;if(p.t>1)p.t=0;var on=flowOn();p.m.visible=on;
   if(on){var x=-2+4*p.t;var y=p.t<.7?2.62:2.62-(p.t-.7)/.3*1.9;if(p.t>=.7)x=1.42+(p.lane-1)*.22;p.m.position.set(x,y,.42);}});
- labelEls.forEach(function(l){var v=l.v.clone().project(camera);l.e.style.left=((v.x*.5+.5)*stage.clientWidth)+'px';l.e.style.top=((-v.y*.5+.5)*stage.clientHeight)+'px';});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;l.e.style.left=Math.max(56,Math.min(W-56,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(40,Math.min(H-14,(-v.y*.5+.5)*H))+'px';l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
  renderer.render(scene,camera);
 }
 animate();
