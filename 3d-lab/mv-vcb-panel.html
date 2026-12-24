@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D MV VCB Panel Simulator — Interlock Sequence | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D MV VCB switchgear panel: trip, rack out, trolley, earthing switch and cable door with real interlock logic.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/mv-vcb-panel">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D MV VCB Panel Simulator — Interlock Sequence | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D MV VCB switchgear panel: trip, rack out, trolley, earthing switch and cable door with real interlock logic.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/mv-vcb-panel">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D MV VCB Panel Simulator — Interlock Sequence | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D MV VCB switchgear panel: trip, rack out, trolley, earthing switch and cable door with real interlock logic.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="mv-vcb-panel.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">MV VCB Panel</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">3D Lab · Electrical</div>
+<h1>MV VCB Panel in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Follow the 6-step isolation sequence — or try a wrong step first and see why the interlock blocks it.</p></section>
+<section class="lab-sim" aria-label="Interactive 3D MV VCB panel"><div style="font-size:12px;color:var(--ink-dim)">Drag rotate · pinch zoom</div>
+  </div>
+  <div id="stage" style="position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#2b435f 0%,#16283f 55%,#0a1420 100%);height:460px;touch-action:none">
+    <div id="labels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+  </div>
+  <div id="status" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
+  <div id="seq" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px"></div>
+  <div id="info" style="margin-top:10px;font-size:14px;line-height:1.45;background:var(--sheet,var(--bg-2));border:1px solid var(--line);border-radius:10px;padding:9px 11px"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
+    <button data-act="trip" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Trip VCB</button>
+    <button data-act="rack" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Rack out</button>
+    <button data-act="door" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Open VCB door</button>
+    <button data-act="trolley" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Pull VCB out</button>
+    <button data-act="earth" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Earth ON</button>
+    <button data-act="cabledoor" style="flex:1 1 30%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-weight:700;font-size:13px">Open cable door</button>
+    <button data-part="relay" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Relay</button>
+    <button data-part="vcb" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">VCB</button>
+    <button data-part="busbar" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Busbar</button>
+    <button data-part="cable" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Cable + CT</button>
+    <button data-act="spin" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Rotate</button>
+    <button data-act="labels" style="flex:1 1 15%;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet,var(--bg));color:var(--ink);font-size:13px">Labels</button>
+  </div>
+</section>
+<div class="lab-warn"><b>Learning model only.</b> Real MV switching must follow your site switching procedure, permit-to-work and the panel manufacturer instructions, by authorised persons only.</div>
+<h2>What is inside the panel?</h2>
+<table class="lab-table"><tr><th>Compartment</th><th>What it does</th></tr>
+<tr><td>Relay compartment</td><td>Protection relay, mimic diagram, lamps and trip/close pushbuttons. The relay watches CT current and trips the VCB on fault.</td></tr>
+<tr><td>VCB trolley</td><td>Vacuum circuit breaker on wheels. Tulip contacts connect it to busbar and cable in service position; racking out disconnects it.</td></tr>
+<tr><td>Busbar chamber</td><td>Copper R-Y-B busbars joining the lineup. Red shutters automatically cover live fixed contacts when the VCB is racked out.</td></tr>
+<tr><td>Cable compartment</td><td>MV cable terminations, ring CTs and the earthing switch that earths the cable before work.</td></tr></table>
+<h2>Correct isolation sequence</h2>
+<ol><li>Trip the VCB (OPEN).</li><li>Rack out to isolated position, door closed.</li><li>Open the VCB door.</li><li>Pull the trolley out.</li><li>Earth switch ON.</li><li>Open the cable door.</li></ol>
+<p class="lab-note">Restore in exact reverse order. The simulator blocks closing onto earth, racking a closed breaker, opening doors on a live panel, and opening the cable door before earthing.</p>
+<h2>Related reading</h2><p><a href="../posts/ring-main-unit-rmu-explained">Ring Main Unit (RMU) Explained</a> · <a href="../posts/circuit-breaker-types-explained">Circuit Breaker Types</a> · <a href="../posts/electrical-switchgear-protection-devices-explained">Switchgear Protection Devices</a> · <a href="../electrical/">Electrical calculators</a></p>
+</main>
+<script src="../assets/three.min.js"></script>
+
+<script>
+(function(){
+var INFO={
+ relay:'<b>Relay compartment.</b> Protection relay screen, mimic diagram, trip/close buttons and lights. This is the brain — it watches the CT current and trips the VCB on fault.',
+ vcb:'<b>VCB trolley.</b> 3 epoxy poles, vacuum bottle inside each pole, tulip contacts at the back, spring mechanism in front. Open doors, then pull it out like real maintenance.',
+ busbar:'<b>Busbar chamber.</b> Copper R-Y-B bars on insulators at the top back, joining every panel in the lineup. Red shutters below cover live contacts when VCB is out.',
+ cable:'<b>Cable compartment.</b> 3 MV cables from below, ring CTs around them, earthing switch blades and copper earth bar. Cable is earthed here before work.'
+};
+var S={door:false,cableDoor:false,pos:'service',earth:false,spin:false,labels:true,part:'vcb',closed:true};
+var MSG='';
+
+function save(){}
+if(S.trolley&&S.pos==='service')S.pos='out'; delete S.trolley;
+
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+
+var scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x0d1a29,14,30);
+var camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+
+// simple studio environment for metal reflections
+function envFace(top,bottom,win){
+ var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');
+ var gr=x.createLinearGradient(0,0,0,128);gr.addColorStop(0,top);gr.addColorStop(1,bottom);
+ x.fillStyle=gr;x.fillRect(0,0,128,128);
+ if(win){x.fillStyle='rgba(255,255,255,0.95)';x.fillRect(18,14,52,34);x.fillRect(84,22,26,22);}
+ return c;
+}
+var cubeTex=new THREE.CubeTexture([envFace('#9db8d2','#26313d',true),envFace('#7e97b0','#222c36',true),envFace('#d7e5f2','#8aa2b8',false),envFace('#39434d','#141a20',false),envFace('#a9c2da','#2a3644',true),envFace('#6d849c','#202a34',false)]);
+cubeTex.needsUpdate=true;
+
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x2a3138,0.75));
+var key=new THREE.DirectionalLight(0xffffff,1.55);
+key.position.set(5,8,6); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);
+key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=7;key.shadow.camera.bottom=-3;
+key.shadow.bias=-0.0004;
+scene.add(key);
+var fill=new THREE.DirectionalLight(0xbcd4ee,0.5); fill.position.set(-6,4,3); scene.add(fill);
+var rim=new THREE.DirectionalLight(0xffd9a0,0.65); rim.position.set(-3,6,-7); scene.add(rim);
+var front=new THREE.PointLight(0xffffff,0.35,20); front.position.set(0,3,7); scene.add(front);
+
+function M(color,rough,metal,extra){
+ var m=new THREE.MeshStandardMaterial(Object.assign({color:color,roughness:rough,metalness:metal,envMap:cubeTex,envMapIntensity:0.55},extra||{}));
+ return m;
+}
+var steel=M(0xaebfcc,0.42,0.55), steelDark=M(0x7d90a4,0.48,0.55), frame=M(0x54687c,0.5,0.6),
+ inner=M(0x39485a,0.65,0.4), dark=M(0x1b2530,0.6,0.4), black=M(0x11161c,0.75,0.2),
+ copper=M(0xc47a3d,0.28,0.95), brass=M(0xc9a24b,0.32,0.95), silver=M(0xd6dde3,0.25,0.95),
+ epoxy=M(0x9c3a2b,0.32,0.08), epoxyDark=M(0x74291e,0.4,0.05), red=M(0xc0392b,0.45,0.15),
+ green=M(0x1e9e62,0.4,0.1), amber=M(0xf39c12,0.4,0.1), white=M(0xeef2f5,0.5,0.1),
+ glass=new THREE.MeshPhysicalMaterial({color:0x9fc4d8,roughness:0.08,metalness:0,transparent:true,opacity:0.32,envMap:cubeTex,envMapIntensity:1.2}),
+ cableMat=M(0x161c22,0.55,0.1);
+
+var partMeshes={relay:[],vcb:[],busbar:[],cable:[]};
+function reg(mesh,part){
+ mesh.castShadow=true; mesh.receiveShadow=true;
+ if(part&&partMeshes[part]){ mesh.material=mesh.material.clone(); partMeshes[part].push(mesh); }
+ return mesh;
+}
+function box(parent,w,h,d,x,y,z,mat,part){
+ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z); parent.add(reg(m,part)); return m;
+}
+function cyl(parent,rt,rb,h,x,y,z,mat,part,axis,seg){
+ var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||28),mat);
+ if(axis==='z')m.rotation.x=Math.PI/2;
+ if(axis==='x')m.rotation.z=Math.PI/2;
+ m.position.set(x,y,z); parent.add(reg(m,part)); return m;
+}
+function panel(parent,w,h,d,x,y,z,mat,part,r){
+ r=r||0.035;
+ var s=new THREE.Shape(),hw=w/2,hh=h/2;
+ s.moveTo(-hw+r,-hh); s.lineTo(hw-r,-hh); s.quadraticCurveTo(hw,-hh,hw,-hh+r);
+ s.lineTo(hw,hh-r); s.quadraticCurveTo(hw,hh,hw-r,hh);
+ s.lineTo(-hw+r,hh); s.quadraticCurveTo(-hw,hh,-hw,hh-r);
+ s.lineTo(-hw,-hh+r); s.quadraticCurveTo(-hw,-hh,-hw+r,-hh);
+ var geo=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:0.012,bevelSize:0.012,bevelSegments:2,curveSegments:6});
+ geo.translate(0,0,-d/2);
+ var m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); parent.add(reg(m,part)); return m;
+}
+function texPlane(parent,w,h,x,y,z,texture,part){
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+   new THREE.MeshStandardMaterial({map:texture,roughness:0.45,metalness:0.15,envMap:cubeTex,envMapIntensity:0.35}));
+ m.position.set(x,y,z); parent.add(reg(m,part)); m.castShadow=false; return m;
+}
+function canvasTex(w,h,fn){
+ var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8; return t;
+}
+function bolts(parent,pts,z,part){
+ pts.forEach(function(p){ cyl(parent,0.028,0.028,0.035,p[0],p[1],z,silver,part,'z',6); });
+}
+function insulator(parent,x,y,z,h,r,mat,part){
+ var pts=[],n=9,i;
+ pts.push(new THREE.Vector2(r*0.55,0));
+ for(i=0;i<=n;i++){
+   var yy=i/n*h;
+   pts.push(new THREE.Vector2(r*(i%2?0.72:1.0),yy));
+ }
+ pts.push(new THREE.Vector2(r*0.55,h));
+ var m=new THREE.Mesh(new THREE.LatheGeometry(pts,30),mat);
+ m.position.set(x,y,z); parent.add(reg(m,part)); return m;
+}
+
+// ---- ground ----
+var ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),M(0x22344a,0.85,0.05));
+ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; ground.receiveShadow=true; scene.add(ground);
+var grid=new THREE.GridHelper(16,32,0x3d5a7a,0x2a425e);
+grid.position.y=0.001; grid.material.transparent=true; grid.material.opacity=0.4; scene.add(grid);
+
+// ---- cabinet ----
+var cab=new THREE.Group(); scene.add(cab);
+box(cab,2.16,0.16,1.86,0,0.08,0,frame);
+box(cab,2.0,0.1,1.7,0,0.2,0,steelDark);
+box(cab,0.09,3.15,1.66,-0.965,1.82,0,steelDark);
+box(cab,0.09,3.15,1.66,0.965,1.82,0,steelDark);
+box(cab,2.02,3.15,0.08,0,1.82,-0.79,steelDark);
+box(cab,1.86,3.0,0.05,0,1.8,-0.66,inner);
+panel(cab,2.18,0.14,1.88,0,3.46,0,steel,null,0.04).rotation.x=Math.PI/2;
+box(cab,2.02,0.09,1.72,0,3.38,0,frame);
+// roof lifting eyes + pressure flap
+[-0.7,0.7].forEach(function(x){
+ var eye=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.025,12,28),frame);
+ eye.position.set(x,3.62,-0.45); cab.add(reg(eye,null));
+});
+box(cab,1.5,0.04,0.7,0,3.56,0.32,steelDark);
+// side louvers
+for(var i=0;i<6;i++){
+ var lv1=box(cab,0.04,0.055,0.95,1.02,0.62+i*0.17,0.18,dark); lv1.rotation.z=0.5;
+ var lv2=box(cab,0.04,0.055,0.95,-1.02,0.62+i*0.17,0.18,dark); lv2.rotation.z=-0.5;
+}
+// side rating plate
+var plateTex=canvasTex(512,340,function(x,w,h){
+ x.fillStyle='#18222d';x.fillRect(0,0,w,h);x.strokeStyle='#c9a24b';x.lineWidth=8;x.strokeRect(10,10,w-20,h-20);
+ x.fillStyle='#f4d03f';x.font='bold 44px sans-serif';x.textAlign='center';x.fillText('MV SWITCHGEAR',w/2,70);
+ x.fillStyle='#ffffff';x.font='34px sans-serif';
+ x.fillText('Rated voltage   17.5 kV',w/2,140);
+ x.fillText('Busbar current  1250 A',w/2,195);
+ x.fillText('Short circuit   25 kA / 3s',w/2,250);
+ x.fillText('BIL             95 kV',w/2,305);
+});
+var plate=texPlane(cab,0.85,0.56,1.015,2.55,-0.1,plateTex,null); plate.rotation.y=Math.PI/2;
+
+// ---- busbar chamber ----
+var phaseCols=[0xc0392b,0xd4ac0d,0x2471a3], bz=[-0.52,-0.3,-0.08];
+for(var b=0;b<3;b++){
+ box(cab,1.88,0.1,0.2,0,3.08,bz[b],copper,'busbar');
+ box(cab,0.34,0.13,0.24,-0.72,3.08,bz[b],M(phaseCols[b],0.45,0.1),'busbar');
+ box(cab,0.34,0.13,0.24,0.72,3.08,bz[b],M(phaseCols[b],0.45,0.1),'busbar');
+ [-0.45,0.45].forEach(function(x){
+   insulator(cab,x,2.72,bz[b],0.3,0.1,epoxyDark,'busbar');
+   cyl(cab,0.035,0.035,0.06,x,3.16,bz[b],silver,'busbar','y',6);
+ });
+ // dropper down to VCB fixed contact
+ box(cab,0.13,0.5,0.06,[-0.52,0,0.52][b],2.78,bz[b],copper,'busbar');
+}
+// red insulating shutters behind VCB
+var shutterTop=box(cab,1.55,0.62,0.05,0,2.52,-0.58,red,'busbar');
+var shutterBot=box(cab,1.55,0.62,0.05,0,1.62,-0.58,red,'busbar');
+var shutTex=canvasTex(512,128,function(x,w,h){
+ x.fillStyle='#ffffff';x.font='bold 52px sans-serif';x.textAlign='center';
+ x.fillText('⚠ LIVE CONTACTS',w/2,82);
+});
+var shutterLabel=texPlane(cab,1.1,0.27,0,2.52,-0.545,shutTex,'busbar');
+
+// ---- relay compartment (fixed front) ----
+var relayG=new THREE.Group(); cab.add(relayG);
+panel(relayG,1.86,0.82,0.09,0,2.94,0.8,steel,'relay');
+var screenTex=canvasTex(512,300,function(x,w,h){
+ x.fillStyle='#07181f';x.fillRect(0,0,w,h);
+ x.fillStyle='#0e2f3a';x.fillRect(0,0,w,58);
+ x.fillStyle='#7ff0d4';x.font='bold 34px monospace';x.textAlign='left';
+ x.fillText('PROTECTION RELAY',24,42);
+ x.font='bold 64px monospace';x.fillStyle='#ffffff';
+ x.fillText('13.8 kV',24,140); x.fillText('83.7 A',24,220);
+ x.font='34px monospace';x.fillStyle='#7ff0d4';
+ x.fillText('50.02 Hz',310,140); x.fillText('PF 0.92',310,220);
+ x.strokeStyle='#1abc9c';x.lineWidth=4;x.beginPath();
+ for(var i=0;i<=20;i++){var px=24+i*23,py=272-Math.abs(Math.sin(i*0.9))*34; i?x.lineTo(px,py):x.moveTo(px,py);}
+ x.stroke();
+});
+box(relayG,0.82,0.52,0.06,-0.44,3.0,0.86,dark,'relay');
+texPlane(relayG,0.74,0.44,-0.44,3.0,0.895,screenTex,'relay');
+var mimicTex=canvasTex(420,300,function(x,w,h){
+ x.fillStyle='#e8edf1';x.fillRect(0,0,w,h);
+ x.strokeStyle='#22303f';x.lineWidth=7;x.beginPath();x.moveTo(30,45);x.lineTo(w-30,45);x.stroke();
+ x.fillStyle='#22303f';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('BUSBAR 13.8kV',w/2,32);
+ x.beginPath();x.moveTo(w/2,45);x.lineTo(w/2,105);x.stroke();
+ x.strokeRect(w/2-32,105,64,64);
+ x.beginPath();x.moveTo(w/2-32,169);x.lineTo(w/2+32,105);x.stroke();
+ x.beginPath();x.moveTo(w/2,169);x.lineTo(w/2,215);x.stroke();
+ x.beginPath();x.arc(w/2,240,26,0,7);x.stroke();
+ x.font='bold 26px sans-serif';x.fillText('VCB',w/2+78,145);x.fillText('CT',w/2+62,248);
+});
+texPlane(relayG,0.56,0.4,0.52,3.02,0.855,mimicTex,'relay');
+// lamps + buttons
+[[0.18,green],[0.38,red],[0.58,amber],[0.78,M(0x2471a3,0.4,0.1)]].forEach(function(l){
+ cyl(relayG,0.045,0.05,0.05,l[0],2.68,0.86,silver,'relay','z');
+ cyl(relayG,0.036,0.036,0.055,l[0],2.68,0.875,l[1],'relay','z');
+});
+cyl(relayG,0.06,0.065,0.06,-0.68,2.66,0.87,green,'relay','z');
+cyl(relayG,0.06,0.065,0.06,-0.44,2.66,0.87,red,'relay','z');
+box(relayG,0.16,0.1,0.05,-0.18,2.66,0.86,dark,'relay');
+bolts(relayG,[[-0.85,3.28],[0.85,3.28],[-0.85,2.6],[0.85,2.6]],0.86,'relay');
+
+// ---- VCB trolley ----
+var trolley=new THREE.Group(); cab.add(trolley);
+box(trolley,1.52,0.09,1.2,0,1.24,0.02,frame,'vcb');
+box(trolley,1.52,0.16,0.08,0,1.32,0.6,steelDark,'vcb');
+var wheels=[];
+[[-0.62,0.42],[0.62,0.42],[-0.62,-0.38],[0.62,-0.38]].forEach(function(wp){
+ var wh=cyl(trolley,0.115,0.115,0.09,wp[0],1.13,wp[1],black,'vcb','x',32);
+ cyl(trolley,0.045,0.045,0.11,wp[0],1.13,wp[1],silver,'vcb','x',20);
+ wheels.push(wh);
+});
+// mechanism housing
+panel(trolley,1.44,0.58,0.3,0,1.58,0.4,steelDark,'vcb');
+var indClosed=canvasTex(360,160,function(x,w,h){
+ x.fillStyle='#14532d';x.fillRect(0,0,w,h);x.fillStyle='#ffffff';
+ x.font='bold 74px sans-serif';x.textAlign='center';x.fillText('CLOSED',w/2,105);
+});
+var indOpen=canvasTex(360,160,function(x,w,h){
+ x.fillStyle='#7b241c';x.fillRect(0,0,w,h);x.fillStyle='#ffffff';
+ x.font='bold 84px sans-serif';x.textAlign='center';x.fillText('OPEN',w/2,108);
+});
+var indC=texPlane(trolley,0.46,0.2,-0.36,1.66,0.565,indClosed,'vcb');
+var indO=texPlane(trolley,0.46,0.2,-0.36,1.66,0.566,indOpen,'vcb');
+box(trolley,0.5,0.26,0.03,-0.36,1.66,0.55,dark,'vcb');
+cyl(trolley,0.075,0.08,0.07,0.28,1.66,0.57,green,'vcb','z');
+cyl(trolley,0.075,0.08,0.07,0.52,1.66,0.57,red,'vcb','z');
+cyl(trolley,0.06,0.06,0.12,0.05,1.42,0.58,dark,'vcb','z',6);
+box(trolley,0.34,0.07,0.05,-0.42,1.4,0.56,amber,'vcb');
+bolts(trolley,[[-0.64,1.8],[0.64,1.8],[-0.64,1.36],[0.64,1.36]],0.56,'vcb');
+// 3 poles
+var px=[-0.52,0,0.52];
+for(var q=0;q<3;q++){
+ box(trolley,0.3,0.34,0.34,px[q],1.98,-0.08,frame,'vcb');
+ insulator(trolley,px[q],1.82,-0.08,0.92,0.185,epoxy,'vcb');
+ cyl(trolley,0.13,0.15,0.12,px[q],2.78,-0.08,silver,'vcb','y');
+ cyl(trolley,0.15,0.13,0.12,px[q],1.8,-0.08,silver,'vcb','y');
+ // top + bottom terminal arms to back with tulip contacts
+ [2.62,1.92].forEach(function(ty){
+   box(trolley,0.14,0.09,0.52,px[q],ty,-0.34,copper,'vcb');
+   cyl(trolley,0.095,0.095,0.2,px[q],ty,-0.62,silver,'vcb','z',24);
+   for(var f=0;f<8;f++){
+     var a=f/8*Math.PI*2;
+     box(trolley,0.035,0.035,0.16,px[q]+Math.cos(a)*0.1,ty+Math.sin(a)*0.1,-0.66,brass,'vcb');
+   }
+ });
+}
+
+// ---- cable compartment inside ----
+for(var k=0;k<3;k++){
+ var curve=new THREE.CatmullRomCurve3([
+   new THREE.Vector3(px[k]*1.15,0.18,0.28),
+   new THREE.Vector3(px[k],0.45,-0.05),
+   new THREE.Vector3(px[k],0.85,-0.28),
+   new THREE.Vector3(px[k],1.28,-0.34)
+ ]);
+ var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,32,0.075,16),cableMat);
+ cab.add(reg(tube,'cable'));
+ cyl(cab,0.085,0.1,0.22,px[k],1.34,-0.34,M(phaseCols[k],0.45,0.1),'cable','y');
+ box(cab,0.1,0.2,0.06,px[k],1.5,-0.34,copper,'cable');
+ var ct=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.075,18,40),M(0x2e4a62,0.4,0.35));
+ ct.rotation.x=Math.PI/2; ct.position.set(px[k],0.92,-0.27); cab.add(reg(ct,'cable'));
+ box(cab,0.2,0.14,0.12,px[k]+0.2,0.92,-0.27,dark,'cable');
+ cyl(cab,0.11,0.13,0.14,px[k]*1.15,0.24,0.28,brass,'cable','y');
+}
+// earthing switch + earth bar
+box(cab,1.7,0.08,0.08,0,0.34,0.52,copper,'cable');
+cyl(cab,0.045,0.045,1.5,0,0.62,0.42,silver,'cable','x');
+var earthBlades=[];
+for(var e=0;e<3;e++){
+ var blade=box(cab,0.07,0.62,0.03,px[e],0.88,0.3,copper,'cable');
+ blade.rotation.x=1.0; earthBlades.push(blade);
+ insulator(cab,px[e],0.42,0.05,0.3,0.09,epoxyDark,'cable');
+}
+
+// ---- doors ----
+function makeDoor(h,cy){
+ var pivot=new THREE.Group(); pivot.position.set(-0.94,0,0.84); cab.add(pivot);
+ panel(pivot,1.86,h,0.08,0.94,cy,0,steel,null);
+ // hinges
+ [cy+h/2-0.14,cy-h/2+0.14].forEach(function(hy){
+   cyl(pivot,0.045,0.045,0.24,0,hy,0,frame,null,'y',20);
+   box(pivot,0.16,0.12,0.04,0.09,hy,0.03,frame);
+ });
+ // handle
+ cyl(pivot,0.035,0.035,0.34,1.72,cy,0.13,dark,null,'y',20);
+ box(pivot,0.07,0.07,0.13,1.72,cy+0.17,0.06,dark);
+ box(pivot,0.07,0.07,0.13,1.72,cy-0.17,0.06,dark);
+ cyl(pivot,0.05,0.05,0.06,1.72,cy-0.34,0.07,silver,null,'z',20);
+ return pivot;
+}
+var doorVCB=makeDoor(1.26,1.87);
+box(doorVCB,0.98,0.62,0.05,0.94,2.08,0.045,frame);
+var win=new THREE.Mesh(new THREE.PlaneGeometry(0.88,0.52),glass);
+win.position.set(0.94,2.08,0.075); doorVCB.add(win);
+var doorLabelTex=canvasTex(640,110,function(x,w,h){
+ x.fillStyle='#18222d';x.fillRect(0,0,w,h);
+ x.fillStyle='#ffffff';x.font='bold 52px sans-serif';x.textAlign='center';
+ x.fillText('FEEDER 1 · VCB 630A',w/2,72);
+});
+texPlane(doorVCB,1.15,0.2,0.94,1.48,0.065,doorLabelTex,null);
+bolts(doorVCB,[[0.14,2.42],[1.74,2.42],[0.14,1.32],[1.74,1.32]],0.06,null);
+
+var doorCable=makeDoor(0.98,0.66);
+for(var s=0;s<4;s++){
+ var vent=box(doorCable,0.78,0.06,0.04,0.55,0.36+s*0.16,0.06,dark);
+ vent.rotation.x=0.45;
+}
+var warnTex=canvasTex(300,360,function(x,w,h){
+ x.fillStyle='#f4d03f';x.fillRect(0,0,w,h);
+ x.strokeStyle='#111';x.lineWidth=10;x.beginPath();
+ x.moveTo(w/2,26);x.lineTo(w-30,215);x.lineTo(30,215);x.closePath();x.stroke();
+ x.fillStyle='#111';x.beginPath();
+ x.moveTo(w/2+22,70);x.lineTo(w/2-38,165);x.lineTo(w/2-2,165);x.lineTo(w/2-26,205);
+ x.lineTo(w/2+44,118);x.lineTo(w/2+4,118);x.closePath();x.fill();
+ x.font='bold 40px sans-serif';x.textAlign='center';
+ x.fillText('13.8 kV',w/2,272);x.fillText('DANGER',w/2,322);
+});
+texPlane(doorCable,0.4,0.48,1.38,0.72,0.065,warnTex,null);
+bolts(doorCable,[[0.14,1.08],[1.74,1.08],[0.14,0.24],[1.74,0.24]],0.06,null);
+
+// ---- labels overlay ----
+var labelDefs=[
+ {t:'Relay',p:new THREE.Vector3(-0.44,3.32,0.9)},
+ {t:'VCB trolley',p:new THREE.Vector3(0,2.86,0),trolley:true},
+ {t:'Busbar R-Y-B',p:new THREE.Vector3(0,3.24,-0.3)},
+ {t:'CT + Cable',p:new THREE.Vector3(0,1.05,-0.27)}
+];
+var labelBox=document.getElementById('labels');
+labelDefs.forEach(function(d){
+ var el=document.createElement('div');
+ el.textContent=d.t;
+ el.style.cssText='position:absolute;transform:translate(-50%,-130%);background:rgba(8,18,30,0.85);color:#ffd166;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,209,102,0.5)';
+ labelBox.appendChild(el); d.el=el;
+});
+
+// ---- camera control ----
+var theta=0.5,phi=0.34,radius=7.6,thetaT=null,phiT=null;
+var target=new THREE.Vector3(0,1.68,0);
+function placeCam(){
+ camera.position.set(
+   target.x+radius*Math.sin(theta)*Math.cos(phi),
+   target.y+radius*Math.sin(phi),
+   target.z+radius*Math.cos(theta)*Math.cos(phi));
+ camera.lookAt(target);
+}
+function resize(){
+ var w=stage.clientWidth||340,h=stage.clientHeight||460;
+ renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize',resize); resize();
+
+var pointers={},pinchD=0;
+stage.addEventListener('pointerdown',function(e){
+ pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+ stage.setPointerCapture(e.pointerId); thetaT=null; phiT=null;
+});
+stage.addEventListener('pointermove',function(e){
+ if(!pointers[e.pointerId])return;
+ var prev=pointers[e.pointerId];
+ pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+ var ids=Object.keys(pointers);
+ if(ids.length===2){
+   var a=pointers[ids[0]],bb=pointers[ids[1]];
+   var d=Math.hypot(a.x-bb.x,a.y-bb.y);
+   if(pinchD) radius=Math.max(4.2,Math.min(12,radius*pinchD/d));
+   pinchD=d;
+ }else{
+   theta-=(e.clientX-prev.x)*0.007;
+   phi=Math.max(0.03,Math.min(1.15,phi+(e.clientY-prev.y)*0.005));
+ }
+});
+function endPointer(e){ delete pointers[e.pointerId]; pinchD=0; }
+stage.addEventListener('pointerup',endPointer);
+stage.addEventListener('pointercancel',endPointer);
+stage.addEventListener('wheel',function(e){
+ e.preventDefault();
+ radius=Math.max(4.2,Math.min(12,radius*(e.deltaY>0?1.08:0.93)));
+},{passive:false});
+
+// ---- UI + INTERLOCK LOGIC ----
+function chip(t,bg){return '<span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:'+bg+';color:#fff">'+t+'</span>';}
+function nextStep(){
+ if(S.closed)return 'Step 1: TRIP the VCB (make it OPEN)';
+ if(S.pos==='service')return 'Step 2: RACK OUT to isolated position (door closed)';
+ if(S.pos==='isolated'&&!S.door)return 'Step 3: OPEN the VCB door';
+ if(S.pos==='isolated'&&S.door)return 'Step 4: PULL the VCB trolley out';
+ if(S.pos==='out'&&!S.earth)return 'Step 5: Earth switch ON (cable safe)';
+ if(S.pos==='out'&&S.earth&&!S.cableDoor)return 'Step 6: OPEN cable door — now safe for work';
+ return 'Fully isolated + earthed in this simulator. Reverse the steps to restore supply.';
+}
+function setInfo(){
+ document.getElementById('info').innerHTML=(MSG?MSG+'<br>':'')+
+  '<b>Next:</b> '+nextStep()+'<br><span style="color:var(--ink-dim)">'+INFO[S.part]+'</span>';
+ var st=document.getElementById('status');
+ st.innerHTML=
+  chip('VCB: '+(S.closed?'CLOSED (ON)':'OPEN (OFF)'),S.closed?'#c0392b':'#1e9e62')+
+  chip('Position: '+S.pos.toUpperCase(),S.pos==='service'?'#c0392b':(S.pos==='isolated'?'#d4820a':'#2471a3'))+
+  chip('Earth: '+(S.earth?'ON':'OFF'),S.earth?'#1e9e62':'#5d6d7e')+
+  chip('Shutters: '+(S.pos==='service'?'OPEN (live)':'CLOSED (safe)'),S.pos==='service'?'#c0392b':'#1e9e62');
+ var steps=[['1 Trip',!S.closed],['2 Rack out',S.pos!=='service'],['3 Door',S.door||S.pos==='out'],['4 Trolley out',S.pos==='out'],['5 Earth ON',S.earth],['6 Cable door',S.cableDoor]];
+ document.getElementById('seq').innerHTML=steps.map(function(x){
+   return '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);'+(x[1]?'background:#1e9e62;color:#fff':'color:var(--ink-dim)')+'">'+(x[1]?'✓ ':'')+x[0]+'</span>';
+ }).join('');
+}
+function blocked(reason){
+ MSG='<b style="color:#e74c3c">🔒 INTERLOCK BLOCKED:</b> '+reason;
+}
+function ok(msg){ MSG='<b style="color:#1e9e62">✓ Done:</b> '+msg; }
+function refresh(){
+ document.querySelectorAll('[data-act]').forEach(function(btn){
+   var a=btn.getAttribute('data-act');
+   if(a==='door')btn.textContent=(S.door?'Close VCB door':'Open VCB door');
+   if(a==='cabledoor')btn.textContent=(S.cableDoor?'Close cable door':'Open cable door');
+   if(a==='trolley')btn.textContent=(S.pos==='out'?'Push VCB in':'Pull VCB out');
+   if(a==='rack')btn.textContent=(S.pos==='service'?'Rack out':'Rack in');
+   if(a==='earth')btn.textContent=(S.earth?'Earth OFF':'Earth ON');
+   if(a==='trip')btn.textContent=(S.closed?'Trip VCB':'Close VCB');
+   if(a==='spin')btn.textContent=S.spin?'Stop rotate':'Rotate';
+   if(a==='labels')btn.textContent=S.labels?'Labels ON':'Labels OFF';
+ });
+ document.querySelectorAll('[data-part]').forEach(function(btn){
+   var on=btn.getAttribute('data-part')===S.part;
+   btn.style.background=on?'#0a66c2':'var(--sheet,var(--bg))';
+   btn.style.color=on?'#fff':'var(--ink)';
+   btn.style.fontWeight=on?'700':'400';
+ });
+ indC.visible=S.closed; indO.visible=!S.closed;
+}
+document.querySelectorAll('[data-act]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+   var a=btn.getAttribute('data-act'); MSG='';
+   if(a==='trip'){
+     if(S.closed){ S.closed=false; ok('VCB TRIPPED — now OPEN. Load is disconnected.'); }
+     else if(S.door||S.cableDoor) blocked('Door is open. Close doors first, then close VCB.');
+     else if(S.pos==='out') blocked('VCB trolley is OUT of panel. Push in + rack in first.');
+     else if(S.earth) blocked('Earth switch is ON. Closing VCB now = direct earth fault. Earth OFF first.');
+     else { S.closed=true; ok('VCB CLOSED — supply ON to load.'); }
+     S.part='vcb';
+   }
+   if(a==='rack'){
+     if(S.pos==='service'){
+       if(S.closed) blocked('VCB is CLOSED (ON). Racking out a closed breaker will draw arc and blast. TRIP first.');
+       else if(S.door) blocked('Door is open. Racking is done with door CLOSED for arc safety.');
+       else { S.pos='isolated'; ok('Racked OUT to isolated/test position. Tulip contacts disconnected, red shutters closed over live busbar contacts.'); }
+     }else if(S.pos==='isolated'){
+       if(S.closed) blocked('VCB is CLOSED. Rack in only with breaker OPEN.');
+       else if(S.earth) blocked('Earth switch is ON. Racking in now will earth the busbar. Earth OFF first.');
+       else if(S.door) blocked('Close VCB door first — racking in with door closed only.');
+       else { S.pos='service'; ok('Racked IN to service position. Shutters opened, tulip contacts connected to busbar + cable.'); }
+     }else blocked('Trolley is fully OUT. First push it in to isolated position.');
+     S.part='vcb';
+   }
+   if(a==='door'){
+     if(!S.door){
+       if(S.closed) blocked('VCB is ON (CLOSED) in service. Door cannot open — first TRIP, then rack out.');
+       else if(S.pos==='service') blocked('VCB is still in SERVICE position, connected to live busbar. Rack out to isolated first, then door opens.');
+       else { S.door=true; ok('VCB door opened. Breaker is isolated, shutters cover live contacts — safe.'); }
+     }else{
+       if(S.pos==='out') blocked('Trolley is out in the doorway. Push trolley in first, then door can close.');
+       else { S.door=false; ok('VCB door closed.'); }
+     }
+   }
+   if(a==='trolley'){
+     if(S.pos==='isolated'){
+       if(S.closed) blocked('VCB is CLOSED. A closed breaker trolley cannot move.');
+       else if(!S.door) blocked('Door is closed. Open VCB door first, then trolley rolls out.');
+       else { S.pos='out'; ok('VCB trolley pulled OUT. Full maintenance position.'); }
+     }else if(S.pos==='out'){
+       if(S.closed) blocked('VCB is CLOSED. Open it before pushing in.');
+       else { S.pos='isolated'; ok('Trolley pushed in to isolated position. Now close door, then rack in.'); }
+     }else blocked('VCB is in SERVICE position, locked to busbar. Trip + rack out first — direct pull is impossible.');
+     S.part='vcb';
+   }
+   if(a==='earth'){
+     if(!S.earth){
+       if(S.closed) blocked('VCB is CLOSED (live). Earth ON now = short circuit blast. Trip first.');
+       else if(S.pos==='service') blocked('VCB still connected to busbar in service position. Rack out / pull out first, then earth the cable.');
+       else { S.earth=true; ok('Earth switch ON — cable is earthed. Stored charge + accidental supply both safe now.'); }
+     }else{
+       if(S.cableDoor) blocked('Cable door is open and men may be working. Close cable door first, then earth OFF.');
+       else { S.earth=false; ok('Earth switch OFF. Cable is no longer earthed.'); }
+     }
+     S.part='cable';
+   }
+   if(a==='cabledoor'){
+     if(!S.cableDoor){
+       if(!S.earth) blocked('Cable may be LIVE. Cable door opens only after earth switch ON.');
+       else { S.cableDoor=true; ok('Cable door opened. Cable earthed — safe to touch CT, cable, terminations.'); }
+     }else { S.cableDoor=false; ok('Cable door closed.'); }
+     S.part='cable';
+   }
+   if(a==='spin')S.spin=!S.spin;
+   if(a==='labels')S.labels=!S.labels;
+   save(); setInfo(); refresh();
+ });
+});
+var VIEWS={relay:[0.25,0.3],vcb:[0.5,0.34],busbar:[2.85,0.55],cable:[0.4,0.18]};
+document.querySelectorAll('[data-part]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+   S.part=btn.getAttribute('data-part');
+   thetaT=VIEWS[S.part][0]; phiT=VIEWS[S.part][1]; S.spin=false;
+   save(); setInfo(); refresh();
+ });
+});
+
+// ---- animation ----
+var doorAng=0,cableAng=0,trolZ=0,lastTrolZ=0,earthAng=1.0,shutOpen=1,clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ var t=clock.getElapsedTime();
+ var dT=S.door?-1.92:0, cT=S.cableDoor?-1.92:0;
+ var tT=S.pos==='out'?1.55:(S.pos==='isolated'?0.45:0);
+ doorAng+=(dT-doorAng)*0.07;
+ cableAng+=(cT-cableAng)*0.07;
+ trolZ+=(tT-trolZ)*0.06;
+ doorVCB.rotation.y=doorAng;
+ doorCable.rotation.y=cableAng;
+ var eT=S.earth?0.12:1.0;
+ earthAng+=(eT-earthAng)*0.08;
+ earthBlades.forEach(function(bl){bl.rotation.x=earthAng;});
+ var sT=S.pos==='service'?1:0;
+ shutOpen+=(sT-shutOpen)*0.06;
+ shutterTop.position.y=2.52+shutOpen*0.42;
+ shutterBot.position.y=1.62-shutOpen*0.42;
+ shutterLabel.position.y=shutterTop.position.y;
+ trolley.position.z=trolZ;
+ var dz=trolZ-lastTrolZ; lastTrolZ=trolZ;
+ wheels.forEach(function(w){w.rotation.x+=dz/0.115;});
+ if(S.spin)theta+=0.006;
+ if(thetaT!==null){theta+=(thetaT-theta)*0.07; if(Math.abs(thetaT-theta)<0.01)thetaT=null;}
+ if(phiT!==null){phi+=(phiT-phi)*0.07; if(Math.abs(phiT-phi)<0.01)phiT=null;}
+ // highlight selected part with soft amber pulse
+ Object.keys(partMeshes).forEach(function(part){
+   var on=part===S.part;
+   var e=on?0.22+0.13*Math.sin(t*4):0;
+   partMeshes[part].forEach(function(m){
+     if(m.material.emissive)m.material.emissive.setRGB(e,e*0.62,e*0.08);
+   });
+ });
+ placeCam();
+ renderer.render(scene,camera);
+ // labels
+ var w=stage.clientWidth,h=stage.clientHeight;
+ labelDefs.forEach(function(d){
+   if(!S.labels){d.el.style.display='none';return;}
+   var v=d.p.clone(); if(d.trolley)v.z+=trolZ;
+   var dist=v.distanceTo(camera.position);
+   v.project(camera);
+   if(v.z>1||v.x<-1.05||v.x>1.05||v.y<-1.05||v.y>1.05){d.el.style.display='none';return;}
+   d.el.style.display='block';
+   d.el.style.left=((v.x*0.5+0.5)*w)+'px';
+   d.el.style.top=((-v.y*0.5+0.5)*h)+'px';
+   d.el.style.opacity=dist>10?'0.55':'1';
+ });
+}
+setInfo(); refresh(); animate();
+})();
+</script>
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
