@@ -19,7 +19,8 @@ var SPOTS={
  'centrifugal-pump':{scale:1,entry:[-4.2,5],stand:[-0.6,3.2],parts:{impeller:[-1.7,3.1],volute:[-0.7,3.2],seal:[0.5,3.2],motor:[1.7,3.2]}},
  'ahu':{scale:1.05,entry:[-4.6,5.4],stand:[0,3.6],parts:{damper:[-2.2,3.6],filter:[-0.8,3.6],coil:[0.7,3.6],fan:[2.1,3.6]}},
  'solar-inverter':{scale:1,entry:[-4.8,5.6],stand:[0.7,3.5],parts:{panels:[-2.9,3.7],mppt:[-0.2,3.5],inverter:[1.0,3.5],grid:[3.1,3.5]}},
- 'cable-glands':{scale:.95,entry:[-4.8,5.4],stand:[0,3.5],parts:{locknut:[-3.6,3.5],earth:[-3.1,3.5],oring:[-2.6,3.5],body:[-1.9,3.5],armour:[-1.1,3.5],clamp:[-0.5,3.5],seal:[0.4,3.5],nut:[1.2,3.5],shroud:[2.0,3.5],cable:[2.9,3.5]}}
+ 'cable-glands':{scale:.95,entry:[-4.8,5.4],stand:[0,3.5],parts:{locknut:[-3.6,3.5],earth:[-3.1,3.5],oring:[-2.6,3.5],body:[-1.9,3.5],armour:[-1.1,3.5],clamp:[-0.5,3.5],seal:[0.4,3.5],nut:[1.2,3.5],shroud:[2.0,3.5],cable:[2.9,3.5]}},
+ 'transformer':{scale:1,entry:[-5.0,5.8],stand:[0,3.9],parts:{core:[-1.1,3.9],bushings:[0,4.1],conservator:[-2.4,4.1],breather:[-3.5,3.9],radiators:[2.5,3.9],tap:[1.4,3.9]}}
 };
 var cfg=SPOTS[page]||SPOTS['mv-vcb-panel'];
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
