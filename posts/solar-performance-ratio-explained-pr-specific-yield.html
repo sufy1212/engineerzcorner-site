@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23B5502D'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Performance Ratio Explained | Engineerz CorneR</title>
+<meta name="description" content="Solar performance ratio (PR) explained: formula, worked example, specific yield, capacity factor, typical values and the losses that pull PR down.">
+<link rel="canonical" href="https://www.engineerzcorner.com/posts/solar-performance-ratio-explained-pr-specific-yield">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Solar Performance Ratio Explained: PR, Specific Yield and Capacity Factor">
+<meta property="og:description" content="Performance ratio compares what a solar plant actually produced with what its nameplate capacity should have produced from the sunlight it received.">
+<meta property="og:url" content="https://www.engineerzcorner.com/posts/solar-performance-ratio-explained-pr-specific-yield">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/posts/solar-performance-ratio-explained-pr-specific-yield.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solar Performance Ratio Explained: PR and Specific Yield">
+<meta name="twitter:description" content="PR formula, a worked 100 kWp example, specific yield, capacity factor, typical PR values and why hot, dusty sites read lower.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/posts/solar-performance-ratio-explained-pr-specific-yield.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.engineerzcorner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Posts", "item": "https://www.engineerzcorner.com/posts/" },
+    { "@type": "ListItem", "position": 3, "name": "Solar Performance Ratio Explained", "item": "https://www.engineerzcorner.com/posts/solar-performance-ratio-explained-pr-specific-yield" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Solar Performance Ratio Explained: PR, Specific Yield and Capacity Factor",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "description": "What solar performance ratio means, the PR formula with a worked 100 kWp example, how PR differs from specific yield and capacity factor, typical values, temperature correction, and the losses that reduce PR.",
+  "url": "https://www.engineerzcorner.com/posts/solar-performance-ratio-explained-pr-specific-yield",
+  "image": "https://www.engineerzcorner.com/assets/og/og-posts.png",
+  "author": { "@type": "Organization", "name": "Engineerz CorneR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Engineerz CorneR",
+    "logo": { "@type": "ImageObject", "url": "https://www.engineerzcorner.com/og-image.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.engineerzcorner.com/posts/solar-performance-ratio-explained-pr-specific-yield" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is solar performance ratio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Performance ratio (PR) is the actual energy a solar plant produced divided by the energy its nameplate DC capacity would have produced if it converted all the sunlight falling on the panels at nameplate efficiency, with no losses. A PR of 80% means the plant delivered 80% of that ideal; the other 20% went to temperature, inverter, cable, soiling, shading, mismatch and availability losses." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good performance ratio for a solar plant?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Many well-run grid-connected plants report PR roughly in the 75 to 85% range, but the right value depends on climate, mounting, inverter loading and how irradiation is measured. Hot climates read lower because module temperature loss is larger. PR should be compared against the plant's own design estimate and its own history, not against a universal number." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between performance ratio and specific yield?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Specific yield is energy produced per unit of installed capacity, for example kWh per kWp per year. It depends strongly on how sunny the site is. Performance ratio divides that yield by the sunlight actually received, so it removes most of the location effect and shows how well the plant itself performed." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can performance ratio be more than 100%?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A true PR above 100% is not physically expected for a normal plant, because losses always exist. Readings above 100% usually mean a measurement problem: the irradiation sensor is shaded, dirty, tilted differently from the modules, or the installed capacity used in the calculation is understated. Bifacial gain and cold, bright conditions can push PR high, but a sustained value over 100% should trigger a sensor check." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does PR fall in summer even though production rises?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Summer brings more sunlight, so total energy rises, but modules also run much hotter. Crystalline silicon modules lose roughly 0.3 to 0.45% of power per degree Celsius above 25 C cell temperature, so a larger share of the extra sunlight is lost as heat. That is why temperature-corrected PR is used when comparing seasons or guaranteeing performance." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+<style>
+.post-body .fw-fig{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);margin:6px 0 8px}
+.post-body .fig-caption{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-align:center;margin:0 0 30px}
+.post-body .fw-fig text{font-family:var(--font-mono);fill:var(--ink)}
+.post-body .fw-fig .fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.post-body details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:var(--bg-2)}
+.post-body details.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.post-body details.faq p{margin:8px 0 2px}
+</style>
+</head>
+<body>
+
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Posts</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Solar Performance Ratio Explained</span></div></nav>
+
+<nav class="nt-nav">
+  <div class="nt-nav-word">Engineerz<span>CorneR</span></div>
+  <a class="nt-back" href="./">&larr; All posts</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="post-tag">☀ Solar &middot; Solar PV</span>
+    <h1>Solar Performance Ratio Explained: PR, Specific Yield and Capacity Factor</h1>
+    <p class="hero-sub">Two solar plants can produce very different energy simply because one site is sunnier. Performance ratio removes the weather from the comparison and asks a sharper question: of the sunlight that actually arrived, how much did the plant turn into delivered energy?</p>
+    <div class="post-meta"><span>Engineerz CorneR</span><span>Reference &middot; Solar PV</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="highlights">
+    <div class="hl-card"><div class="hl-num">01</div><div class="hl-text"><b>PR = actual energy ÷ ideal energy</b> from the sunlight received and the nameplate capacity.</div></div>
+    <div class="hl-card"><div class="hl-num">02</div><div class="hl-text"><b>Specific yield</b> is kWh per kWp — useful, but it mostly tells you how sunny the site is.</div></div>
+    <div class="hl-card"><div class="hl-num">03</div><div class="hl-text">Heat is usually the biggest single loss, so <b>hot sites read lower PR</b> even when healthy.</div></div>
+    <div class="hl-card"><div class="hl-num">04</div><div class="hl-text">PR is only as honest as its <b>irradiation sensor</b> — a dirty or shaded sensor invents good performance.</div></div>
+  </div>
+
+  <div class="post-body">
+
+    <h2><span class="h2-dot"></span>What performance ratio means</h2>
+    <p>A solar module's nameplate watt-peak (Wp) rating is measured at <b>standard test conditions</b>: 1,000 W/m² of sunlight falling on the module, 25 °C cell temperature, and a standard light spectrum. Real plants almost never see those conditions. Sunlight varies, cells run hot, inverters and cables lose a little, dust settles, and sometimes the grid or the plant itself is unavailable.</p>
+    <p><b>Performance ratio (PR)</b> bundles all of those real-world losses into one number. It compares the AC energy the plant actually delivered with the energy it would have delivered if every watt-peak of installed capacity had converted the measured sunlight at nameplate efficiency with zero losses. A PR of 80% means 20% of the ideal was lost somewhere between the glass surface and the meter. The definition and measurement approach follow the IEC 61724 family of standards for photovoltaic system performance monitoring.</p>
+    <p>PR is <b>not module efficiency</b>. Efficiency describes how much of the sunlight hitting a module becomes electricity at the module terminals. PR describes how the whole installed system — modules, wiring, inverter, availability, cleanliness — performed against its own nameplate. A plant built from 22%-efficient modules and a plant built from 20%-efficient modules can have exactly the same PR.</p>
+
+    <svg class="fw-fig" viewBox="0 0 760 340" role="img" aria-label="Diagram showing sunlight falling on solar panels, losses for temperature, soiling, cables and inverter, and delivered AC energy, with performance ratio comparing delivered energy to the ideal">
+      <circle cx="120" cy="70" r="34" fill="#C1662B"/>
+      <path class="fig-line" d="M170 95 L300 190 M205 70 L340 180 M150 115 L270 205"/>
+      <path class="fig-line" d="M250 230 L470 170 L520 235 L300 295 Z"/>
+      <path class="fig-line" d="M305 215 L355 280 M360 200 L410 265 M415 185 L465 250 M275 255 L495 195"/>
+      <path class="fig-line" d="M520 235 H610 M610 235 V160"/>
+      <text x="120" y="140" text-anchor="middle" font-size="12">sunlight on panels</text>
+      <text x="385" y="325" text-anchor="middle" font-size="12">installed capacity (kWp) x sunlight received = ideal energy</text>
+      <text x="610" y="140" text-anchor="middle" font-size="12">delivered AC energy</text>
+      <text x="610" y="300" text-anchor="middle" font-size="12">PR = delivered / ideal</text>
+      <text x="385" y="120" text-anchor="middle" font-size="12">losses: heat, dust, shading,</text>
+      <text x="385" y="138" text-anchor="middle" font-size="12">cables, inverter, downtime</text>
+    </svg>
+    <p class="fig-caption">Performance ratio: delivered energy compared with the ideal from nameplate capacity and measured sunlight.</p>
+
+    <h2><span class="h2-dot"></span>The PR formula</h2>
+    <div class="formula-box">
+      <div class="formula-row"><b>PR = E<sub>actual</sub> ÷ (P<sub>peak</sub> × H<sub>POA</sub> ÷ G<sub>ref</sub>)</b></div>
+      <div class="formula-row">E<sub>actual</sub> = AC energy delivered in the period (kWh)</div>
+      <div class="formula-row">P<sub>peak</sub> = installed DC nameplate capacity (kWp)</div>
+      <div class="formula-row">H<sub>POA</sub> = sunlight energy in the plane of the modules in the same period (kWh/m²)</div>
+      <div class="formula-row">G<sub>ref</sub> = 1 kW/m², the reference irradiance at which Wp is rated</div>
+    </div>
+    <p class="formula-note">The denominator is the ideal energy: if 100 kWp receives 5.5 kWh/m² in a day, the ideal is 100 × 5.5 ÷ 1 = 550 kWh. Note that H must be measured <b>in the plane of the array</b> (tilted like the modules), not horizontal — using horizontal irradiation for a tilted array quietly distorts PR.</p>
+
+    <h2><span class="h2-dot"></span>Worked example: a 100 kWp plant</h2>
+    <div class="formula-box">
+      <div class="formula-row">Installed capacity: <b>100 kWp</b></div>
+      <div class="formula-row">Sunlight in plane of array today: <b>5.5 kWh/m²</b></div>
+      <div class="formula-row">Ideal energy = 100 × 5.5 ÷ 1 = <b>550 kWh</b></div>
+      <div class="formula-row">Metered AC energy today: <b>440 kWh</b></div>
+      <div class="formula-row"><b>PR = 440 ÷ 550 = 0.80 = 80%</b></div>
+      <div class="formula-row">Specific yield = 440 ÷ 100 = <b>4.4 kWh/kWp for the day</b></div>
+      <div class="formula-row">Capacity factor = 440 ÷ (100 × 24) = <b>18.3%</b></div>
+    </div>
+    <p>The same plant on a dull winter day might receive only 2.5 kWh/m² and deliver 210 kWh. Production has halved, but PR = 210 ÷ 250 = 84% — the plant actually performed <i>better</i>, because cold modules lose less to heat. That is exactly why PR, not raw kWh, is used to judge plant health and to write performance guarantees in solar contracts.</p>
+
+    <h2><span class="h2-dot"></span>PR vs specific yield vs capacity factor</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Metric</th><th>Formula</th><th>What it tells you</th><th>Main weakness</th></tr></thead>
+        <tbody>
+          <tr><td>Performance ratio (PR)</td><td>Actual ÷ ideal from measured sunlight</td><td>How well the plant itself performed</td><td>Needs a clean, correctly tilted irradiation sensor</td></tr>
+          <tr><td>Specific yield</td><td>Energy ÷ kWp (kWh/kWp)</td><td>Production per unit size; easy to compare offers</td><td>Mostly reflects how sunny the site is</td></tr>
+          <tr><td>Capacity factor</td><td>Energy ÷ (capacity × hours)</td><td>How fully the nameplate was used over time</td><td>Mixes weather and performance together</td></tr>
+          <tr><td>Module efficiency</td><td>Electrical out ÷ sunlight in, at the module</td><td>How much roof or land a given kWp needs</td><td>Says nothing about the installed system</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Use them together: specific yield estimates revenue, PR checks whether the plant is healthy, and capacity factor compares solar with other generation types. Sizing the plant in the first place is covered in <a href="solar-system-sizing-load-to-panel-count">solar system sizing</a>, and why nameplate wattage is never what you get in <a href="solar-panel-derating-factors-explained">solar panel derating</a>.</p>
+
+    <h2><span class="h2-dot"></span>Where the missing percent goes</h2>
+    <div class="tbl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Loss</th><th>Typical size</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Module temperature</td><td>Often 5–12% in hot climates</td><td>Usually the largest loss; cells run far above 25 °C in sun</td></tr>
+          <tr><td>Soiling (dust, dirt)</td><td>1–5%, worse if uncleaned</td><td>Desert sites need a cleaning plan; see shading and soiling losses</td></tr>
+          <tr><td>Inverter conversion</td><td>1.5–3%</td><td>Depends on loading; lightly loaded inverters run less efficiently</td></tr>
+          <tr><td>DC and AC cable losses</td><td>1–3%</td><td>Undersized DC cable shows up here every sunny hour</td></tr>
+          <tr><td>Shading and mismatch</td><td>0–5%+</td><td>One shaded string can cost more than its area suggests</td></tr>
+          <tr><td>Inverter clipping</td><td>0–3%</td><td>Deliberate with high DC/AC ratio; counts against PR</td></tr>
+          <tr><td>Availability and grid outages</td><td>0–2%+</td><td>Downtime during sunny hours is pure PR loss</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ranges are indicative, not guarantees — design, climate and maintenance decide the real split. Two related topics explain several rows in depth: <a href="solar-shading-soiling-losses-explained">shading and soiling losses</a> and <a href="dc-ac-ratio-inverter-clipping-explained">DC/AC ratio and inverter clipping</a>. Note the clipping subtlety: a plant deliberately oversized on the DC side may show a lower PR while producing more total energy per inverter — lower PR is not automatically a worse design.</p>
+
+    <h2><span class="h2-dot"></span>Temperature correction and fair comparisons</h2>
+    <p>Because heat loss dominates, raw PR falls in summer and rises in winter even on a perfectly healthy plant. For guarantees and season-to-season comparison, contracts often use <b>temperature-corrected PR</b>, which adjusts the ideal energy for the actual module temperature using the module's temperature coefficient. This removes most of the weather-driven swing and leaves the losses the operator can actually control: cleanliness, availability, and equipment faults.</p>
+    <p>When you compare PR between two plants, check four things first: both sensors measure in the plane of the array, both capacities are stated the same way (DC kWp, not AC kW), both periods match, and neither plant was curtailed or down for grid reasons. A PR quoted without those details is marketing, not engineering.</p>
+
+    <h2><span class="h2-dot"></span>Common mistakes</h2>
+    <ul class="checklist">
+      <li><span class="ck-mark">1</span><span><b>Using horizontal irradiation</b> for a tilted array. The modules see plane-of-array sunlight; the sensor must too.</span></li>
+      <li><span class="ck-mark">2</span><span><b>Dividing by AC capacity</b> instead of DC kWp, which inflates PR and makes weak plants look strong.</span></li>
+      <li><span class="ck-mark">3</span><span><b>Trusting a dirty sensor.</b> Dust on the reference sensor under-reads sunlight and overstates PR — clean it when you clean the modules.</span></li>
+      <li><span class="ck-mark">4</span><span><b>Comparing summer PR with winter PR</b> and declaring a fault. Check temperature-corrected PR, or compare with the same month last year.</span></li>
+      <li><span class="ck-mark">5</span><span><b>Chasing PR alone.</b> A design can trade a little PR for much more energy, as with DC oversizing; judge energy, cost and PR together.</span></li>
+    </ul>
+
+    <h2><span class="h2-dot"></span>Frequently asked questions</h2>
+    <details class="faq"><summary>What is solar performance ratio?</summary><p>Actual AC energy divided by the ideal energy from nameplate capacity and measured plane-of-array sunlight. 80% PR means 20% was lost to heat, inverter, cables, soiling, shading and downtime combined.</p></details>
+    <details class="faq"><summary>What is a good PR?</summary><p>Many healthy grid-connected plants sit roughly between 75% and 85%, with hot climates toward the lower end. Judge a plant against its design estimate and its own history, not a universal number.</p></details>
+    <details class="faq"><summary>PR or specific yield — which should I use?</summary><p>Specific yield (kWh/kWp) for expected production and revenue; PR for plant health, because it removes the effect of how sunny the period was.</p></details>
+    <details class="faq"><summary>Can PR exceed 100%?</summary><p>Not sustainably on a real plant. Readings above 100% almost always mean the irradiation sensor is shaded, dirty or tilted wrongly, or the capacity in the calculation is understated.</p></details>
+    <details class="faq"><summary>Why is summer PR lower when production is higher?</summary><p>More sunlight raises production, but hotter cells lose a larger share to temperature. Temperature-corrected PR removes that seasonal swing for fair comparison.</p></details>
+
+    <h2><span class="h2-dot"></span>Key takeaways</h2>
+    <ul class="takeaways">
+      <li><span class="tk-check">✓</span><span>PR = actual energy ÷ (kWp × plane-of-array sunlight ÷ 1 kW/m²).</span></li>
+      <li><span class="tk-check">✓</span><span>Specific yield measures the site; PR measures the plant.</span></li>
+      <li><span class="tk-check">✓</span><span>Temperature is usually the biggest loss, so hot-climate PR reads lower naturally.</span></li>
+      <li><span class="tk-check">✓</span><span>A clean, correctly tilted irradiation sensor is what makes PR trustworthy.</span></li>
+      <li><span class="tk-check">✓</span><span>Compare PR only with matching capacity definitions, periods and sensor setups.</span></li>
+    </ul>
+
+  </div>
+
+    <div class="post-share">
+    <div class="post-share-label">Found this useful? Share it —</div>
+    <div class="post-share-links">
+      <a href="https://twitter.com/intent/tweet?text=Solar%20Performance%20Ratio%20Explained%20%E2%80%94%20PR%2C%20specific%20yield%20and%20capacity%20factor.&url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsolar-performance-ratio-explained-pr-specific-yield" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsolar-performance-ratio-explained-pr-specific-yield" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.reddit.com/submit?selftext=true&title=Solar%20Performance%20Ratio%20Explained&text=PR%20formula%2C%20worked%20example%2C%20specific%20yield%20and%20capacity%20factor.%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsolar-performance-ratio-explained-pr-specific-yield" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:?subject=Solar%20Performance%20Ratio%20Explained&body=Thought%20you%20might%20find%20this%20useful%3A%0A%0ASolar%20Performance%20Ratio%20Explained%3A%20PR%2C%20Specific%20Yield%20and%20Capacity%20Factor%0A%0Ahttps%3A%2F%2Fwww.engineerzcorner.com%2Fposts%2Fsolar-performance-ratio-explained-pr-specific-yield">Email</a>
+    </div>
+  </div>
+
+  <div class="post-related">
+    <h2>Related</h2>
+    <p class="post-related-label">Related reading</p>
+    <ul><li><a href="../solar/solar-sizing-calculator">Solar Sizing Calculator</a></li><li><a href="solar-panel-derating-factors-explained">Solar Panel Derating: Why Nameplate Wattage Isn't What You Get</a></li><li><a href="solar-shading-soiling-losses-explained">Solar Shading and Soiling Losses</a></li><li><a href="dc-ac-ratio-inverter-clipping-explained">DC/AC Ratio &amp; Inverter Clipping Explained</a></li><li><a href="solar-system-sizing-load-to-panel-count">Solar System Sizing: From Daily Load to Panel Count</a></li></ul>
+  </div>
+
+  <div class="post-foot">
+    <a href="./">&larr; Back to all posts</a>
+    <a href="../solar/solar-sizing-calculator">Try: Solar Sizing Calculator &rarr;</a>
+  </div>
+</div>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference material, used at your own judgement; verify against applicable codes and a qualified professional's judgement.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
