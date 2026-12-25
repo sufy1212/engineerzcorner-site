@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Transformer — Buchholz, Tap Changer, Load &amp; Cooling Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D oil-filled transformer with cutaway core and windings, conservator, Buchholz relay, silica-gel breather, radiators and cooling fans. Change the load, move the tap and test Buchholz alarm and trip.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/transformer">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Transformer — Buchholz, Tap Changer, Load &amp; Cooling Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D transformer: core and windings, conservator, Buchholz relay, breather, radiators, fans, tap changer, load and temperature.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/transformer">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Transformer — Buchholz, Tap Changer, Load &amp; Cooling Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Interactive 3D transformer: Buchholz alarm/trip, tap steps, overload heating and cooling fans.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="transformer.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Transformer</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Electrical</div>
+<h1>Transformer in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Raise the load and watch oil temperature and cooling fans respond, try moving the tap while energised, then test the Buchholz relay — gas gives an alarm, an oil surge trips instantly.</p><div class="lab-hud-chips"><span>1000 kVA · 11 kV / 415 V</span><span>ONAN / ONAF · Dyn11</span><span>Protection lesson</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D transformer">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-act="power">De-energise</button><button data-act="load">Load: 60%</button>
+<button data-act="fans">Cooling fans: Auto</button><button data-act="tapdown">Tap −</button>
+<button data-act="tapup">Tap +</button><button data-act="buchholz">Buchholz: Normal</button></div>
+<div class="lab-parts"><button data-part="core">Core &amp; windings</button><button data-part="bushings">Bushings</button><button data-part="conservator">Conservator &amp; Buchholz</button><button data-part="breather">Breather</button><button data-part="radiators">Radiators &amp; fans</button><button data-part="tap">Tap changer</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not a switching, maintenance or protection instruction for a real transformer.</li>
+<li>A transformer is energised from both sides: LV back-feed, a second incomer or a generator can make an “isolated” unit live. Isolate, lock out, prove dead and earth on HV and LV before any work, under permit.</li>
+<li>Oil is flammable and a tank can rupture violently on an internal fault. Never stand over a unit that is gassing, bulging, leaking or making abnormal noise — keep clear and call the authorised person.</li>
+<li>An off-circuit tap changer must only be moved de-energised and earthed, exactly as the manufacturer directs. Moving it live can destroy the contacts and the transformer.</li>
+<li>Buchholz gas is a symptom, not a nuisance: collect and analyse the gas, check oil level and protection records, and do not re-energise after a surge trip until the cause is found by competent persons.</li>
+<li>Only trained, authorised persons may switch or work on real transformers. Follow manufacturer manuals, site procedure, protection settings and permit-to-work. If unsure, stop and ask.</li></ul></div>
+<h2>How an oil-filled transformer works</h2>
+<p>The HV winding magnetises the laminated steel core and the LV winding picks that flux up at a lower voltage — the turns ratio sets 11 kV down to 415 V. No electrical connection crosses between the windings. The losses become heat: iron loss in the core whenever it is energised, copper loss in the windings rising with the square of load current. Oil carries that heat to the tank walls and radiators, expands into the conservator as it warms, and breathes through silica gel as it cools.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>Core &amp; windings</td><td>Laminated core carries the flux; HV and LV copper windings set the ratio. Vector group Dyn11 here — delta HV, star LV with neutral brought out, 30° shift.</td></tr>
+<tr><td>Tank &amp; oil</td><td>Oil insulates and cools. It also ages: heat, moisture and oxygen attack oil and paper, which is why temperature and breathing matter.</td></tr>
+<tr><td>Conservator</td><td>Expansion vessel above the tank. Oil rises into it when hot, falls back when cold, keeping the main tank always full.</td></tr>
+<tr><td>Buchholz relay</td><td>In the pipe between tank and conservator. Slow gas collects and alarms; a violent oil surge from an internal fault trips the breaker instantly.</td></tr>
+<tr><td>Silica-gel breather</td><td>Air entering the conservator passes through blue silica gel that strips moisture. Pink gel is saturated and must be dried or replaced.</td></tr>
+<tr><td>Radiators &amp; fans</td><td>ONAN: oil and air circulate naturally. ONAF: fans force air over the radiators for a higher rating — if the fans fail, the rating falls back.</td></tr>
+<tr><td>Bushings</td><td>Insulated terminals through the lid — tall HV bushings, shorter LV bushings with the neutral. Cracked, dirty or oil-starved bushings flash over.</td></tr>
+<tr><td>Tap changer</td><td>Steps the ratio in small increments (2.5% here) to correct LV voltage. Off-circuit type on this unit: de-energise before moving. Large power transformers use on-load tap changers.</td></tr></table>
+<h2>Typical duty in this model</h2>
+<p class="lab-note">Example only — read the real nameplate, vector group, impedance, tap range and protection settings: 1000 kVA, 11 kV / 415 V, Dyn11, impedance about 5%, ONAN with ONAF fans, taps ±2 × 2.5%, ambient 40 °C. Your unit may differ.</p>
+<h2>The operating lessons</h2>
+<table class="lab-table"><tr><th>What you do in the model</th><th>What happens</th></tr>
+<tr><td>Raise load 60% → 90% → 110%</td><td>Copper loss rises with current squared, oil and winding temperatures climb, and LV voltage sags under load. Overload is a temperature-and-time limit, not a magic number.</td></tr>
+<tr><td>Let fans run on Auto, then set fans Failed at high load</td><td>Auto fans start on temperature and hold the rise down. Lose the fans and the same load overheats — cooling is part of the rating.</td></tr>
+<tr><td>Try Tap + while energised</td><td>Blocked. This is an off-circuit tap changer: de-energise, earth, move the tap, record the position, then re-energise.</td></tr>
+<tr><td>De-energise, tap up once, re-energise</td><td>LV voltage rises about 2.5% per step, compensating the sag at high load. Tap position is a setting, not a guess — it goes in the log.</td></tr>
+<tr><td>Press Buchholz once — gas</td><td>Alarm only. Slow gas means something inside is decomposing oil or paper. Sample the gas; do not just reset and forget.</td></tr>
+<tr><td>Press Buchholz again — surge</td><td>Instant trip and the unit locks out. A surge means a violent internal fault until proved otherwise; re-energising is blocked until inspection.</td></tr>
+<tr><td>De-energise at light load</td><td>Load current stops but remember iron loss and magnetising current exist whenever the HV side is live — and the LV side can back-feed.</td></tr></table>
+<h2>Example: load and temperature check</h2>
+<ol><li>Read load current on HV and LV, compare with nameplate full-load currents, and note tap position.</li><li>Read top-oil and winding temperature, ambient, oil level in the conservator and breather gel colour.</li><li>Confirm fans start on temperature (or test run), radiators are evenly warm, and there are no leaks, rust or abnormal sounds.</li><li>Check Buchholz relay for gas, protection flags and alarm history; record everything in the log.</li><li>Rising temperature at the same load, pink gel, falling oil level or repeated gas each point to a different fault — investigate, do not just reset.</li></ol>
+<p class="lab-note">Try it in the model: set Load 110%, watch the fans hold temperature, set fans Failed and see the rise, then try a tap change live — and finally test Buchholz gas, then surge.</p>
+<h2>Related reading</h2><p><a href="../posts/power-transformer-construction-working-principle">Power Transformer Construction</a> · <a href="../posts/tap-changer-distribution-transformer-explained">Tap Changer Explained</a> · <a href="../posts/transformer-vector-groups-explained">Vector Groups</a> · <a href="../electrical/transformer-generator-sizing">Transformer Sizing Calculator</a> · <a href="mv-vcb-panel">VCB 3D</a> · <a href="rmu">RMU 3D</a> · <a href="current-transformer">CT 3D</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={core:'<b>Core and windings.</b> Three laminated limbs, LV winding inside, HV outside on each limb. Dyn11: delta HV, star LV, neutral out. Losses heat the oil — iron loss always when energised, copper loss with load squared.',bushings:'<b>Bushings.</b> Tall HV bushings at the back, shorter LV bushings and neutral at the front. The sheds lengthen the creepage path; cracks, dirt and low oil invite flashover.',conservator:'<b>Conservator and Buchholz relay.</b> Hot oil expands up into the conservator, cold oil returns. The relay in the connecting pipe alarms on collected gas and trips on an oil surge from an internal fault.',breather:'<b>Silica-gel breather.</b> As oil cools and contracts, air is drawn in through blue gel that strips moisture. Pink gel is saturated — dry or replace it, and check the oil cup seal.',radiators:'<b>Radiators and fans.</b> Hot oil rises through the radiator fins, cools and sinks back. Fans (ONAF) raise the rating; failed fans at high load mean overheating at the same load.',tap:'<b>Tap changer.</b> Off-circuit type here, ±2 steps of 2.5%. It corrects LV voltage for load sag and supply variation — but only move it de-energised and earthed. Big units use on-load tap changers.'};
+var S={on:true,load:60,fans:'auto',tap:0,buch:0,spin:false,labels:true,part:'core'};
+var LOADS=[30,60,90,110,130];
+var MSG='Transformer energised at 60% load, fans on Auto, tap 0. Raise the load and watch temperature, fans and LV voltage.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,24,48);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.85));
+var key=new THREE.DirectionalLight(0xfff2d8,1.7);key.position.set(-4,11,7);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-7,6,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var tankMat=M(0x5b7a8c,.46,.55),tankDark=M(0x3d5566,.52,.5),steel=M(0x8fa5b8,.35,.8),dark=M(0x243447,.58,.45),black=M(0x141a20,.72,.2),copper=M(0xc47a3d,.3,.9),copperD=M(0x9a5a28,.38,.85),porcelain=M(0x7a4a3a,.32,.12),porcGrey=M(0x9aa7b4,.35,.15),red=M(0xc0392b,.48,.15),green=M(0x1e9e6a,.5,.15),concrete=M(0x5b6b7a,.92,.04),coreMat=M(0x4a5d75,.42,.72);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis,r2){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,24),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+function plate(p,w,h,x,y,z,draw,ry){var t=tex(512,Math.max(64,Math.round(512*h/w)),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.48,metalness:.12}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;p.add(m);return m;}
+function sign(p,text,x,y,z,w,bg){plate(p,w||1.15,.3,x,y,z,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#fff';c.font='bold 50px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});}
+function cable(points,mat,r){var curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,32,r||.045,10),mat);m.castShadow=true;scene.add(m);return m;}
+// ground, backdrop, rails, safety line
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(38,24),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var gridH=new THREE.GridHelper(30,60,0x155e75,0x0e2a3f);gridH.position.y=.01;scene.add(gridH);
+box(scene,24,11,.2,0,5.5,-4.2,M(0x0d2138,.82,.18));
+for(var i=-3;i<=3;i++)box(scene,.07,8,.05,i*3.1,4.4,-4.05,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
+box(scene,13,.012,.1,0,.015,3.4,new THREE.MeshBasicMaterial({color:0xfacc15}));
+box(scene,7.6,.22,3.6,0,.11,0,concrete);
+[-1.1,1.1].forEach(function(z){box(scene,6.4,.09,.14,0,.27,z,steel);});
+var gravel=M(0x46586a,.95,.02);for(var g=0;g<26;g++){var st=new THREE.Mesh(new THREE.SphereGeometry(.09+Math.random()*.08,8,6),gravel);st.position.set(-3.4+Math.random()*6.8,.24,-1.6+Math.random()*3.2);st.scale.y=.5;scene.add(st);}
+var tx=new THREE.Group();scene.add(tx);
+// wheels
+[[-1.5,-1.1],[1.5,-1.1],[-1.5,1.1],[1.5,1.1]].forEach(function(p){var w=cyl(tx,.3,.16,p[0],.55,p[1],dark,'z');cyl(tx,.1,.2,p[0],.55,p[1],steel,'z');});
+box(tx,3.9,.22,2.5,0,.82,0,tankDark);
+// tank shell: back, sides, bottom, lid, front frame + glass cutaway
+box(tx,3.7,2.7,.14,0,2.28,-1.02,tankMat);
+box(tx,.14,2.7,2.1,-1.82,2.28,0,tankMat);box(tx,.14,2.7,2.1,1.82,2.28,0,tankMat);
+box(tx,3.7,.16,2.1,0,.98,0,tankDark);
+box(tx,3.95,.18,2.35,0,3.72,0,tankDark);
+box(tx,3.7,.34,.12,0,3.45,1.04,tankMat);box(tx,3.7,.3,.12,0,1.12,1.04,tankMat);
+box(tx,.3,2.7,.12,-1.7,2.28,1.04,tankMat);box(tx,.3,2.7,.12,1.7,2.28,1.04,tankMat);
+var glass=box(tx,3.1,2.05,.03,0,2.28,1.05,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.08,metalness:.1,transparent:true,opacity:.13}));
+glass.castShadow=false;
+for(var bolt=0;bolt<9;bolt++)cyl(tx,.045,.08,-1.6+bolt*.4,3.45,1.12,steel,'z');
+// oil inside (translucent amber, level below lid)
+var oil=box(tx,3.45,2.25,1.85,0,2.14,0,new THREE.MeshStandardMaterial({color:0xd97706,roughness:.25,metalness:.05,transparent:true,opacity:.34}));
+oil.castShadow=false;
+// core: 3 limbs + yokes, windings LV inner / HV outer
+[-1.08,0,1.08].forEach(function(x){
+ box(tx,.52,2.15,.62,x,2.3,-.05,coreMat);
+ for(var lam=0;lam<7;lam++)box(tx,.54,.03,.64,x,1.42+lam*.3,-.05,M(0x2e415a,.5,.6));
+ cyl(tx,.42,1.55,x,2.28,-.05,copper);
+ cyl(tx,.56,1.62,x,2.28,-.05,copperD);
+ for(var band=0;band<5;band++){var tor=new THREE.Mesh(new THREE.TorusGeometry(.57,.028,8,28),M(0x6b4423,.5,.6));tor.rotation.x=Math.PI/2;tor.position.set(x,1.62+band*.33,-.05);tx.add(tor);}
+ cyl(tx,.3,.14,x,3.16,-.05,M(0xd8c9a3,.8,.05));
+});
+box(tx,2.75,.42,.62,0,3.32,-.05,coreMat);box(tx,2.75,.36,.62,0,1.24,-.05,coreMat);
+sign(tx,'CORE + WINDINGS',0,1.12,1.14,1.7,'#12314f');
+// radiators both sides: fin panels + headers
+var radMat=M(0x527488,.48,.55);
+[-1,1].forEach(function(side){
+ cyl(tx,.13,2.3,side*2.12,2.32,-.78,radMat);cyl(tx,.13,2.3,side*2.12,2.32,.78,radMat);
+ for(var f=0;f<8;f++)box(tx,.5,2.25,.09,side*2.12,2.32,-.68+f*.195,radMat);
+ box(tx,.55,.16,1.75,side*2.12,3.5,0,radMat);box(tx,.55,.16,1.75,side*2.12,1.14,0,radMat);
+});
+// cooling fans on right radiator (blades spin when running)
+var fanBlades=[];
+for(var fn=0;fn<3;fn++){
+ var fg=new THREE.Group();fg.position.set(2.48,1.55+fn*.82,0);fg.rotation.y=Math.PI/2;tx.add(fg);
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,10,32),dark);fg.add(ring);
+ var bl=new THREE.Group();fg.add(bl);fanBlades.push(bl);
+ for(var fb=0;fb<7;fb++){var hold=new THREE.Group();hold.rotation.z=fb/7*Math.PI*2;var bld=box(hold,.13,.3,.03,.09,.19,0,M(0x9fb2c4,.4,.6));bld.rotation.z=-.5;bl.add(hold);}
+ cyl(fg,.09,.1,0,0,.03,dark,'z');
+ box(tx,.3,.12,.12,2.35,1.55+fn*.82,0,dark);
+}
+sign(tx,'FANS ONAF',2.55,3.85,0,1.05,'#0c4a6e');
+// bushings: HV tall back row, LV + neutral front row
+function bushing(x,z,h,mat,label){
+ var bg=new THREE.Group();bg.position.set(x,3.8,z);tx.add(bg);
+ cyl(bg,.17,.14,0,.05,0,steel);
+ var sheds=Math.round(h*7);
+ for(var s=0;s<sheds;s++)cyl(bg,.15-(s*.006),.09,0,.18+s*(h/sheds),0,mat,'y',.09-(s*.004));
+ cyl(bg,.045,h+.3,0,h/2+.15,0,copper);
+ var lug=box(bg,.3,.07,.14,0,h+.34,0,copper);
+ if(label)sign(bg,label,0,-.28,.3,.62,'#7c2d12');
+ return bg;
+}
+bushing(-1.25,-.58,1.35,porcelain,'11 kV');bushing(0,-.58,1.35,porcelain,'');bushing(1.25,-.58,1.35,porcelain,'');
+bushing(-1.35,.58,.72,porcGrey,'415 V');bushing(-.45,.58,.72,porcGrey,'');bushing(.45,.58,.72,porcGrey,'');bushing(1.35,.58,.72,porcGrey,'N');
+// HV incoming lines + LV outgoing cables
+[-1.25,0,1.25].forEach(function(x){cable([[x,5.55,-.58],[x*1.7,6.6,-2.6],[x*2.4,7.3,-4.1]],black,.04);});
+[-1.35,-.45,.45,1.35].forEach(function(x,idx){cable([[x,4.85,.58],[x*1.5,3.4,2.1],[x*1.7,.35,3.0]],idx===3?M(0x1d6fb8,.45,.3):black,.05);});
+// conservator on supports, pipe + Buchholz relay, oil gauge
+var cons=new THREE.Group();cons.position.set(-1.55,5.05,-.25);tx.add(cons);
+var consBody=cyl(cons,.56,2.7,0,0,0,tankMat,'x');
+cyl(cons,.58,.1,-1.36,0,0,tankDark,'x');cyl(cons,.58,.1,1.36,0,0,tankDark,'x');
+box(tx,.14,1.0,.14,-2.35,4.25,-.25,tankDark);box(tx,.14,1.0,.14,-.75,4.25,-.25,tankDark);
+plate(cons,.5,.62,-1.44,0,0,function(c,w,h){c.fillStyle='#eef3f6';c.fillRect(0,0,w,h);c.fillStyle='#b45309';c.fillRect(40,h*.42,w-80,h*.5);c.strokeStyle='#12314f';c.lineWidth=8;c.strokeRect(40,30,w-80,h-60);c.fillStyle='#12314f';c.font='bold 44px sans-serif';c.textAlign='center';c.fillText('OIL',w/2,86);},-Math.PI/2);
+sign(tx,'CONSERVATOR',-1.55,5.95,.1,1.5,'#12314f');
+// pipe conservator -> Buchholz -> tank lid
+cable([[-1.55,4.55,-.25],[-1.55,4.28,-.25]],steel,.09);
+var buch=new THREE.Group();buch.position.set(-1.55,4.12,-.25);tx.add(buch);
+box(buch,.52,.34,.42,0,0,0,M(0x8fa5b8,.4,.65));
+var buchGlass=box(buch,.4,.22,.03,0,0,.22,new THREE.MeshStandardMaterial({color:0xfbbf24,roughness:.15,metalness:.05,transparent:true,opacity:.75}));
+buchGlass.castShadow=false;
+var gasBubble=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),new THREE.MeshBasicMaterial({color:0xfde68a,transparent:true,opacity:.9}));
+gasBubble.position.set(0,.02,.24);gasBubble.visible=false;buch.add(gasBubble);
+cyl(buch,.07,.22,0,-.26,0,steel);
+sign(tx,'BUCHHOLZ',-1.55,3.62,.35,1.0,'#7c2d12');
+// breather: pipe from conservator end down to silica gel pot
+cable([[-2.85,5.25,-.25],[-3.35,4.9,-.25],[-3.35,4.15,-.25]],steel,.05);
+var breath=new THREE.Group();breath.position.set(-3.35,3.55,-.25);tx.add(breath);
+cyl(breath,.3,.85,0,0,0,new THREE.MeshStandardMaterial({color:0xbfe3f5,roughness:.1,metalness:.05,transparent:true,opacity:.35}));
+cyl(breath,.26,.62,0,.02,0,M(0x2563eb,.85,.02));
+cyl(breath,.34,.12,0,.5,0,dark);cyl(breath,.3,.2,0,-.52,0,M(0xd97706,.4,.1));
+sign(tx,'BREATHER',-3.35,2.72,.1,1.0,'#1e3a8a');
+// tap changer wheel front-right + pointer
+var tapWheel=new THREE.Group();tapWheel.position.set(1.32,2.15,1.22);tx.add(tapWheel);
+var twRing=new THREE.Mesh(new THREE.TorusGeometry(.34,.05,10,36),red);tapWheel.add(twRing);
+for(var sp=0;sp<4;sp++){var spoke=box(tapWheel,.62,.07,.05,0,0,0,red);spoke.rotation.z=sp*Math.PI/4;}
+cyl(tapWheel,.09,.14,0,0,0,dark,'z');
+var tapPointer=box(tx,.06,.3,.04,1.32,2.62,1.16,new THREE.MeshBasicMaterial({color:0xfacc15}));
+sign(tx,'TAP CHANGER',1.32,1.55,1.16,1.15,'#7c2d12');
+// thermometer dial, rating plate, earth, valves
+plate(tx,.62,.62,-1.32,2.95,1.12,function(c,w,h){c.fillStyle='#eef3f6';c.beginPath();c.arc(w/2,h/2,w/2-8,0,7);c.fill();c.strokeStyle='#12314f';c.lineWidth=10;c.stroke();
+ c.strokeStyle='#c0392b';c.lineWidth=16;c.beginPath();c.arc(w/2,h/2,w/2-34,-.5,.7);c.stroke();
+ c.fillStyle='#12314f';c.font='bold 52px sans-serif';c.textAlign='center';c.fillText('°C OIL',w/2,h*.72);});
+plate(tx,1.25,.62,-.15,3.45,1.12,function(c,w,h){c.fillStyle='#dfe7ee';c.fillRect(0,0,w,h);c.fillStyle='#12314f';c.font='bold 54px sans-serif';c.textAlign='center';c.fillText('1000 kVA  Dyn11',w/2,74);c.font='40px monospace';c.fillText('11 kV / 415 V · ONAN/ONAF',w/2,140);});
+cyl(tx,.07,.3,1.95,1.05,1.0,copper);sign(tx,'EARTH',1.95,.68,1.15,.72,'#14532d');
+cyl(tx,.09,.34,-1.95,1.25,.7,red,'x');
+// energy particles: cyan HV in, yellow LV out
+var hvParts=[],lvParts=[];
+for(var p=0;p<36;p++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0x38bdf8}));scene.add(sm);hvParts.push({m:sm,t:Math.random(),x:[-1.25,0,1.25][p%3]});}
+for(var p2=0;p2<42;p2++){var sm2=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0xfacc15}));scene.add(sm2);lvParts.push({m:sm2,t:Math.random(),x:[-1.35,-.45,.45][p2%3]});}
+function calc(){
+ var pct=S.load/100,kva=1000*pct;
+ var hvA=S.on?kva*1000/(Math.sqrt(3)*11000):0;
+ var lvA=S.on?kva*1000/(Math.sqrt(3)*415):0;
+ var loss=S.on?1.4+9*pct*pct:0;
+ var rawRise=48*Math.pow(pct,1.6);
+ var fanRun=S.on&&(S.fans==='on'||(S.fans==='auto'&&(40+rawRise)>72));
+ var oilT=S.on?40+rawRise*(fanRun?.78:1):40;
+ var windT=S.on?oilT+14*pct*pct:40;
+ var lvV=S.on?415*(1+S.tap*.025)*(1-.035*pct):0;
+ return{pct:pct,kva:kva,hvA:hvA,lvA:lvA,loss:loss,fanRun:fanRun,oilT:oilT,windT:windT,lvV:lvV,
+  overload:S.on&&S.load>100,hot:S.on&&oilT>=90,tripTemp:S.on&&oilT>=105};
+}
+var labelDefs=[['BUSHINGS 11 kV',0,6.15,-.6],['CONSERVATOR',-1.9,5.6,0],['RADIATORS + FANS',2.6,3.3,0],['TAP CHANGER',1.5,1.15,1.2]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+var az=.42,pol=1.1,dist=13.4,target=new THREE.Vector3(-.2,2.9,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.5,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(6,Math.min(19,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(6,Math.min(19,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},200);}}
+function thermalCheck(){
+ var c=calc();
+ if(c.tripTemp){S.on=false;flash();
+  MSG='⛔ Temperature trip: top oil '+Math.round(c.oilT)+' °C. Overload without cooling destroys insulation — reduce load, restore fans, investigate before re-energising.';return true;}
+ return false;
+}
+function render(){
+ var c=calc();
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Transformer: '+(S.on?'ENERGISED':'DE-ENERGISED')+' · Load '+S.load+'% ('+Math.round(c.kva)+' kVA) · Tap '+(S.tap>0?'+':'')+S.tap+' · Fans '+(c.fanRun?'RUNNING':S.fans==='off'?'FAILED':'STANDBY')+' · Buchholz '+(S.buch===0?'NORMAL':S.buch===1?'GAS ALARM':'SURGE TRIP');
+ document.getElementById('seq').innerHTML=S.buch===2?'⛔ BUCHHOLZ SURGE TRIP — locked out, do not re-energise until inspected':S.buch===1?'⚠ BUCHHOLZ GAS ALARM — sample the gas, find the cause, do not just reset':!S.on?'⏸ De-energised — tap can be moved now; beware LV back-feed in real life':c.hot?'🌡 HOT — top oil '+Math.round(c.oilT)+' °C, winding '+Math.round(c.windT)+' °C: reduce load / restore cooling':c.overload?'⚠ OVERLOAD '+S.load+'% — temperature and time decide how long this can run':'⚡ Energised '+Math.round(c.kva)+' kVA · LV '+Math.round(c.lvV)+' V · top oil '+Math.round(c.oilT)+' °C'+(c.fanRun?' · fans running':'');
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');if(feed)feed.innerHTML='Load&nbsp;&nbsp; '+Math.round(c.kva)+' kVA ('+S.load+'%) · loss '+c.loss.toFixed(1)+' kW<br>HV&nbsp;&nbsp;&nbsp;&nbsp; '+c.hvA.toFixed(1)+' A · LV '+Math.round(c.lvA)+' A · '+Math.round(c.lvV)+' V<br>Temp&nbsp;&nbsp; oil '+Math.round(c.oilT)+' °C · winding '+Math.round(c.windT)+' °C';
+ var lock=document.getElementById('twin-lock');if(lock)lock.innerHTML='<b>PROTECTION / COOLING</b><br>'+(S.buch===2?'<span style="color:#f87171">BUCHHOLZ SURGE TRIP 🔴</span>':S.buch===1?'<span style="color:#fbbf24">BUCHHOLZ GAS ALARM ⚠</span>':'<span style="color:#4ade80">BUCHHOLZ NORMAL ✓</span>')+'<br>Fans '+(c.fanRun?'RUNNING 🌀':S.fans==='off'?'<span style="color:#f87171">FAILED 🔴</span>':'auto standby')+'<br>'+(c.hot?'<span style="color:#fbbf24">HIGH TEMPERATURE ⚠</span>':c.overload?'<span style="color:#fde68a">OVERLOAD — watch temp</span>':'<span style="color:#4ade80">HEALTHY ✓</span>');
+ gasBubble.visible=S.buch>0;
+ gasBubble.scale.setScalar(S.buch===2?1.5:1);
+ buchGlass.material.color=new THREE.Color(S.buch===2?0xef4444:S.buch===1?0xf59e0b:0xfbbf24);
+ radMat.emissive=new THREE.Color(c.hot?0x5c1a0c:c.oilT>75?0x2e1408:0x000000);
+ oil.material.opacity=S.on?.34:.22;
+ tapWheel.rotation.z=-S.tap*.45;
+ tapPointer.rotation.z=-S.tap*.45;
+ document.querySelectorAll('[data-act="power"]').forEach(function(b){b.textContent=S.on?'De-energise':'Energise';});
+ document.querySelectorAll('[data-act="load"]').forEach(function(b){b.textContent='Load: '+S.load+'%';});
+ document.querySelectorAll('[data-act="fans"]').forEach(function(b){b.textContent='Cooling fans: '+(S.fans==='auto'?'Auto':S.fans==='on'?'Forced ON':'Failed');});
+ document.querySelectorAll('[data-act="buchholz"]').forEach(function(b){b.textContent='Buchholz: '+(S.buch===0?'Normal':S.buch===1?'Gas alarm':'Surge trip');});
+}
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');
+ if(a==='power'){
+  if(!S.on&&S.buch===2){MSG='⛔ Energise blocked: Buchholz surge trip is latched. A surge means a violent internal fault until proved otherwise — inspect, test, then reset.';flash();}
+  else if(!S.on&&S.buch===1){MSG='⛔ Energise blocked: Buchholz gas alarm is standing. Sample and analyse the gas and find the cause first, then reset.';flash();}
+  else{S.on=!S.on;MSG=S.on?'Energised. Watch the inrush settle, then load current, temperatures, oil level and sound. Tap position '+(S.tap>0?'+':'')+S.tap+' recorded.':'De-energised. Now the off-circuit tap can be moved. In real life: isolate HV and LV, lock out, prove dead, earth.';}}
+ if(a==='load'){var idx=LOADS.indexOf(S.load);S.load=LOADS[(idx+1)%LOADS.length];
+  MSG='Load '+S.load+'% ('+Math.round(1000*S.load/100)+' kVA). '+(S.load>100?'Overload: copper loss rises with current squared — temperature decides how long this is allowed.':S.load===90?'Near full load: fans should start on Auto and LV voltage sags under load.':'Comfortable load. Note LV voltage and oil temperature.');}
+ if(a==='fans'){S.fans=S.fans==='auto'?'on':S.fans==='on'?'off':'auto';
+  MSG=S.fans==='on'?'Fans forced ON (ONAF): radiator airflow up, temperature rise held down, rating higher.':S.fans==='off'?'⚠ Fans FAILED. At high load the same transformer now overheats — cooling is part of the rating.':'Fans back on Auto: they start on top-oil temperature.';}
+ if(a==='tapdown'||a==='tapup'){
+  var dir=a==='tapup'?1:-1;
+  if(S.on){MSG='⛔ Tap blocked while energised: this is an off-circuit tap changer. De-energise and earth first — moving it live destroys the contacts.';flash();}
+  else if(S.tap+dir>2||S.tap+dir<-2){MSG='Tap is already at the end of its range ('+(S.tap>0?'+':'')+S.tap+'). No more steps in that direction.';}
+  else{S.tap+=dir;MSG='Tap moved to '+(S.tap>0?'+':'')+S.tap+' ('+(S.tap*2.5>0?'+':'')+(S.tap*2.5)+'%). Record the position, then re-energise and check LV voltage.';}}
+ if(a==='buchholz'){
+  if(S.buch===0){S.buch=1;MSG='⚠ Buchholz GAS ALARM: slow gas has collected in the relay — something inside is decomposing oil or paper. Alarm only, no trip. Sample the gas and investigate.';}
+  else if(S.buch===1&&S.on){S.buch=2;S.on=false;flash();MSG='⛔ Buchholz SURGE TRIP: an oil surge from a violent internal fault tripped the breaker instantly. Locked out — do not re-energise until inspected and tested.';}
+  else if(S.buch===1){S.buch=0;MSG='Gas sampled, cause checked, relay reset while de-energised. Record the gas result in the log before re-energising.';}
+  else if(S.buch===2&&!S.on){S.buch=0;MSG='Inspection and tests complete in the model, Buchholz reset. In real life this needs competent persons, oil/gas analysis and protection checks.';}}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ thermalCheck();
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+resize();render();
+var clock=new THREE.Clock(),fanAngle=0;
+function animate(){requestAnimationFrame(animate);var c=calc();
+ if(fly<1){fly=Math.min(1,fly+.008);dist=18.5-(18.5-13.4)*fly;az=.95-(.95-.42)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ if(c.fanRun)fanAngle+=.6;
+ fanBlades.forEach(function(bl){bl.rotation.z=-fanAngle;});
+ hvParts.forEach(function(p){p.t+=.0015+c.pct*.0022;if(p.t>1)p.t=0;p.m.visible=S.on;
+  p.m.position.set(p.x*(1+p.t*.7),5.55+p.t*1.5,-.58-p.t*2.2);});
+ lvParts.forEach(function(p){p.t+=.0015+c.pct*.0022;if(p.t>1)p.t=0;p.m.visible=S.on;
+  p.m.position.set(p.x*(1+p.t*.55),4.85-p.t*4.4,.58+p.t*2.3);});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(74,Math.min(W-74,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ renderer.render(scene,camera);
+}
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){az+=d;},zoom:function(d){dist=Math.max(5,Math.min(19,dist+d));}};
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/lab-character.js" defer></script>
+<script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
