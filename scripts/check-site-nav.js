@@ -39,6 +39,7 @@ const CANONICAL_LINKS = [
   ["calculators", "Calculators"],
   ["formulas", "Formulas"],
   ["my-tools", "My Tools"],
+  ["learning-paths", "Learning Paths"],
   ["3d-lab/", "3D Lab"],
 ];
 
@@ -74,6 +75,7 @@ function currentSlugFor(relPath) {
   if (relPath === "calculators.html") return "calculators";
   if (relPath === "formulas.html") return "formulas";
   if (relPath === "my-tools.html") return "my-tools";
+  if (relPath === "learning-paths.html") return "learning-paths";
   const top = relPath.split("/")[0];
   const match = CANONICAL_LINKS.find(([slug]) => slug === top + "/");
   return match ? match[0] : null; // null = none should be marked current
