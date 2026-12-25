@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gear Ratio, Speed &amp; Torque Calculator — Engineerz CorneR</title>
+<meta name="description" content="Gear ratio calculator: output speed and torque from pinion and gear teeth, input rpm and power, plus pitch diameters, centre distance and pitch-line velocity from module.">
+<link rel="canonical" href="https://www.engineerzcorner.com/mechanical/gear-ratio-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Gear Ratio, Speed &amp; Torque Calculator — Engineerz CorneR">
+<meta property="og:description" content="Output rpm and torque from gear teeth, input speed and power, with pitch diameters and centre distance.">
+<meta property="og:url" content="https://www.engineerzcorner.com/mechanical/gear-ratio-calculator">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-mechanical.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gear Ratio, Speed &amp; Torque Calculator — Engineerz CorneR">
+<meta name="twitter:description" content="Output rpm and torque from gear teeth, input speed and power, with pitch diameters and centre distance.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-mechanical.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231E2226'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23D68A4C' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23D68A4C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.engineerzcorner.com/"},{"@type":"ListItem","position":2,"name":"Mechanical","item":"https://www.engineerzcorner.com/mechanical/"},{"@type":"ListItem","position":3,"name":"Gear Ratio Calculator","item":"https://www.engineerzcorner.com/mechanical/gear-ratio-calculator"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gear Ratio, Speed and Torque Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in browser)","description":"Output speed and torque from pinion and gear teeth, input rpm and power, plus pitch diameters, centre distance and pitch-line velocity.","url":"https://www.engineerzcorner.com/mechanical/gear-ratio-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Mechanical</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Gear Ratio Calculator</span></div></nav>
+<a class="skip-link" href="#mainContent">Skip to sheet content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner">
+<a href="../">Home</a><a href="../electrical/">Electrical</a><a href="./" class="current">Mechanical</a><a href="../hvac/">HVAC</a><a href="../civil/">Civil</a><a href="../automation/">Automation</a><a href="../process/">Process</a><a href="../solar/">Solar</a><a href="../pm/">Project Management</a><a href="../general/">General Tools</a><a href="../study-abroad/">Study Abroad</a><a href="../interview/">Interview Prep</a><a href="../calculators">Calculators</a><a href="../formulas">Formulas</a><a href="../my-tools">My Tools</a><a href="../3d-lab/">3D Lab</a>
+</div></nav>
+<main id="mainContent">
+<div class="wrap page active" id="page-mech-gear">
+<div class="pagehero">
+<div class="hero-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="4"></circle><circle cx="16.5" cy="16.5" r="5.5"></circle><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"></circle><circle cx="16.5" cy="16.5" r="1" fill="currentColor" stroke="none"></circle></svg></div>
+<div><h1>Gear Ratio, Speed &amp; Torque</h1><div class="hero-sub">MH.18 — one external gear pair: output rpm, torque, pitch size and centre distance</div></div>
+</div>
+<div class="mech-tabs">
+<a href="./">Mechanical Index</a>
+<a href="belt-drive-calculator">MH.05 Belt Drive</a>
+<a href="bolt-torque-calculator">MH.10 Fastener Torque</a>
+<a href="bearing-life-calculator">MH.14 Bearing Life</a>
+<a href="shaft-diameter-calculator">MH.15 Shaft Diameter</a>
+<a href="gear-ratio-calculator" class="current">MH.18 Gear Ratio</a>
+<a href="notes">MH.17 Notes</a>
+</div>
+<div class="intro">Enter the teeth on the driving pinion and the driven gear. You get the ratio, output speed and torque, and — from the module — pitch diameters, centre distance and pitch-line velocity. One external pair only; for a gearbox, multiply the ratio of each stage.</div>
+<div class="step">
+<div class="step-head"><span class="step-num">1</span><h2>Gears &amp; Input</h2></div>
+<div class="row2">
+<div class="field"><label for="grZ1">Pinion teeth, z1 (driver)</label><input type="number" id="grZ1" value="20" step="1" min="1"></div>
+<div class="field"><label for="grZ2">Gear teeth, z2 (driven)</label><input type="number" id="grZ2" value="60" step="1" min="1"></div>
+<div class="field"><label for="grN1">Input speed, N1 <span class="unit">rpm</span></label><input type="number" id="grN1" value="1450" step="10" min="0.01"></div>
+<div class="field"><label for="grP">Input power, P <span class="unit">kW</span></label><input type="number" id="grP" value="5.5" step="0.1" min="0"></div>
+<div class="field"><label for="grM">Module, m <span class="unit">mm</span></label><input type="number" id="grM" value="3" step="0.25" min="0.01"><div class="hint">Module = pitch diameter ÷ teeth. Both gears must share the same module to mesh.</div></div>
+<div class="field"><label for="grEff">Mesh efficiency <span class="unit">%</span></label><input type="number" id="grEff" value="98" step="0.5" min="1" max="100"><div class="hint">One enclosed spur/helical mesh is typically about 98–99%.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">✓</span><h2>Results</h2></div>
+<div class="result-line"><span class="rlabel">Output speed, N2</span><span class="rval" id="grN2">—</span></div>
+<div class="stat-grid" style="margin:0 16px 16px;">
+<div class="stat"><div class="slabel">Gear ratio (z2 : z1)</div><div class="sval" id="grRatio">—</div></div>
+<div class="stat"><div class="slabel">Output torque, T2</div><div class="sval amber" id="grT2">—</div></div>
+<div class="stat"><div class="slabel">Input torque, T1</div><div class="sval" id="grT1">—</div></div>
+<div class="stat"><div class="slabel">Output power</div><div class="sval" id="grPout">—</div></div>
+<div class="stat"><div class="slabel">Pitch diameters d1 / d2</div><div class="sval" id="grDia">—</div></div>
+<div class="stat"><div class="slabel">Centre distance</div><div class="sval" id="grCentre">—</div></div>
+<div class="stat"><div class="slabel">Pitch-line velocity</div><div class="sval" id="grVel">—</div></div>
+<div class="stat"><div class="slabel">Direction</div><div class="sval">Reversed</div></div>
+</div>
+<div class="hint" style="margin:0 16px 16px;" id="grNote"></div>
+<details><summary>How this is calculated</summary><div class="formula-note">Ratio i = z2/z1 · N2 = N1/i · T1 = 9550·P/N1 · T2 = T1·i·η · d = m·z · Centre distance = m(z1+z2)/2 · v = π·d1·N1/60</div>
+<div class="hint" style="margin-top:8px;">Speed and ratio are exact for meshing teeth — gears do not slip like a belt. This does not check tooth bending or contact (pitting) strength, face width, material, lubrication or backlash; those decide whether the pair can actually carry the torque.</div></details>
+</div>
+<footer>Ratio, speed and torque estimate for one gear pair — confirm tooth strength and rating with the gear manufacturer or a recognised gear standard before finalising.</footer>
+<div class="reftable-section">
+<h2>About the Gear Ratio Calculator</h2>
+<p class="reftable-note">A gear pair trades speed for torque. The ratio is simply driven teeth divided by driver teeth: a 20-tooth pinion driving a 60-tooth gear is a 3:1 reduction, so 1,450 rpm in becomes about 483 rpm out, and the output torque is roughly three times the input torque, less mesh losses. Swap the sizes and the same pair becomes a speed increaser — output faster, torque lower. An external pair also reverses the direction of rotation; an idler gear between them restores the original direction without changing the ratio.</p>
+<p class="reftable-note">Module ties teeth to physical size: pitch diameter equals module times teeth, and centre distance is half the sum of the two pitch diameters. Pitch-line velocity tells you how fast the teeth pass through mesh, which guides lubrication and noise expectations. Watch small pinions: a standard 20° full-depth tooth starts to undercut below about 17 teeth, weakening the root, so very small pinions usually need profile shift. Related tools: <a href="belt-drive-calculator">belt / pulley drive</a> for the belt equivalent, <a href="shaft-diameter-calculator">shaft diameter sizing</a> for the shaft carrying this torque, and <a href="bearing-life-calculator">bearing L10 life</a>.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+function num(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calc(){
+var z1=num('grZ1'),z2=num('grZ2'),N1=num('grN1'),P=num('grP'),m=num('grM'),eff=num('grEff');
+var ids=['grN2','grRatio','grT2','grT1','grPout','grDia','grCentre','grVel'];
+if([z1,z2,N1,P,m,eff].some(function(v){return isNaN(v);})||z1<1||z2<1||N1<=0||P<0||m<=0||eff<=0||eff>100){
+ids.forEach(function(id){setText(id,'—');});
+setText('grNote','Enter positive teeth, speed and module, with efficiency between 1 and 100%.');
+return;
+}
+var i=z2/z1,N2=N1/i,T1=9550*P/N1,T2=T1*i*eff/100;
+var d1=m*z1,d2=m*z2,centre=m*(z1+z2)/2,v=Math.PI*(d1/1000)*N1/60;
+setText('grN2',fmt(N2,1)+' <small>rpm</small>');
+setText('grRatio',fmt(i,3)+' : 1');
+setText('grT2',fmt(T2,1)+' N·m');
+setText('grT1',fmt(T1,1)+' N·m');
+setText('grPout',fmt(P*eff/100,2)+' kW');
+setText('grDia',fmt(d1,1)+' / '+fmt(d2,1)+' mm');
+setText('grCentre',fmt(centre,1)+' mm');
+setText('grVel',fmt(v,2)+' m/s');
+var note=(i>1?'Reduction: output is slower with more torque.':(i<1?'Speed increaser: output is faster with less torque.':'1:1 pair: same speed, direction reversed.'));
+if(z1<17)note+=' Pinion under 17 teeth: a standard 20° tooth may undercut — consider profile shift.';
+if(v>25)note+=' Pitch-line velocity is high — check lubrication, accuracy grade and noise.';
+setText('grNote',note);
+}
+['grZ1','grZ2','grN1','grP','grM','grEff'].forEach(function(id){
+var e=document.getElementById(id);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}
+});
+calc();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
