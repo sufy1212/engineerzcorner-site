@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Induction Motor — DOL, Star-Delta, VFD Starting &amp; Overload Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D TEFC induction motor with starter panel. Start it DOL, star-delta or on a VFD, compare starting current and torque, overload it, lose a phase and watch the thermal overload relay trip.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/induction-motor">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D Induction Motor — DOL, Star-Delta, VFD Starting &amp; Overload Simulator | Engineerz CorneR">
+<meta property="og:description" content="Interactive 3D induction motor: DOL vs star-delta vs VFD starting current and torque, overload heating, phase loss and thermal trip.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/induction-motor">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Induction Motor — DOL, Star-Delta, VFD Starting &amp; Overload Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Start a 15 kW motor three ways in 3D and see why starting method, load and overload protection must match.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="induction-motor.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Induction Motor</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="../">Home</a>
+  <a href="../electrical/">Electrical</a>
+  <a href="../mechanical/">Mechanical</a>
+  <a href="../hvac/">HVAC</a>
+  <a href="../civil/">Civil</a>
+  <a href="../automation/">Automation</a>
+  <a href="../process/">Process</a>
+  <a href="../solar/">Solar</a>
+  <a href="../pm/">Project Management</a>
+  <a href="../general/">General Tools</a>
+  <a href="../study-abroad/">Study Abroad</a>
+  <a href="../interview/">Interview Prep</a>
+  <a href="../calculators">Calculators</a>
+  <a href="../formulas">Formulas</a>
+  <a href="../my-tools">My Tools</a>
+  <a href="./" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Electrical</div>
+<h1>Induction Motor in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. Start the same 15 kW motor three ways — DOL, star-delta and VFD — and compare starting current, torque and voltage dip. Then overload it, lose a phase, or jam the load and watch the protection save the windings.</p><div class="lab-hud-chips"><span>15 kW · 415 V · 28 A</span><span>4-pole · 1455 rpm</span><span>DOL / Star-Delta / VFD</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D induction motor">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-act="start">▶ Start motor</button><button data-act="stop">■ Stop</button>
+<button data-act="starter">Starter: DOL</button><button data-act="load">Load: 85%</button>
+<button data-act="freq">VFD speed: 50 Hz</button><button data-act="fault">Fault: None</button>
+<button data-act="reset">Reset overload</button></div>
+<div class="lab-parts"><button data-part="stator">Stator &amp; windings</button><button data-part="rotor">Rotor &amp; slip</button><button data-part="fan">Fan &amp; cooling</button><button data-part="terminal">Terminal box</button><button data-part="starter">Starter panel</button><button data-part="overload">Overload relay</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model with accelerated thermal time, not a starting, protection-setting or maintenance instruction for a real motor.</li>
+<li>A motor can start without warning: auto-restart after a voltage dip, a remote or PLC start command, or a contactor welded shut. Isolate, lock out, prove dead and prevent rotation before any work, under permit.</li>
+<li>Never reach past a coupling guard, and never run with the guard removed. Rotating shafts grab clothing, gloves and hair faster than anyone can react.</li>
+<li>An overload trip is a symptom, not a nuisance. Repeated resetting and restarting cooks the insulation a little more each time — find the cause: load, voltage, phase loss, cooling, bearings or driven equipment.</li>
+<li>Star-delta only works on a motor whose nameplate allows delta running at your supply voltage (for example 415 V Δ / 690 V Y on a 415 V supply). Wrong connection or wrong timer setting destroys motors and contactors.</li>
+<li>VFD output is not sine-wave mains: use the drive and motor manufacturers' rules for cable type and length, earthing, bearing currents, minimum speed cooling and parameter settings. Never switch the drive output under load unless the manufacturer allows it.</li>
+<li>Only trained, authorised persons may work on real motor circuits. Follow manufacturer manuals, site procedure, protection settings and permit-to-work. If unsure, stop and ask.</li></ul></div>
+<h2>How an induction motor works</h2>
+<p>The stator windings make a magnetic field that rotates at synchronous speed — 1500 rpm for a 4-pole motor on 50 Hz. That field induces current in the squirrel-cage rotor bars, and the rotor chases the field but can never quite catch it: the small difference is slip. At full load this motor turns at about 1455 rpm, roughly 3% slip. More load means more slip, more rotor current, more stator current and more heat. At standstill slip is 100%, which is why starting current is so high — the rotor looks almost like a shorted transformer secondary until it gets moving.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>Stator &amp; windings</td><td>Laminated core with three-phase copper windings in slots. Connection (star or delta) and insulation class decide voltage and temperature limits.</td></tr>
+<tr><td>Squirrel-cage rotor</td><td>Aluminium or copper bars shorted by end rings. No brushes, no supply connection — current is induced. Broken bars cause vibration, current pulsation and weak starting.</td></tr>
+<tr><td>Fan &amp; fins (TEFC)</td><td>Shaft-mounted fan blows air over the finned frame. Cooling falls with speed, so a motor on a VFD at low speed and full torque can overheat without separate cooling.</td></tr>
+<tr><td>Terminal box</td><td>Six winding ends (U1/U2, V1/V2, W1/W2) allow star or delta links. Loose, wrongly linked or moisture-filled terminals are a classic failure.</td></tr>
+<tr><td>Starter panel</td><td>Isolator, short-circuit protection, contactor(s) and overload relay — or a VFD. The starter decides starting current, torque and how gently the driven load is treated.</td></tr>
+<tr><td>Overload relay</td><td>Thermal image of the motor: it trips on sustained overcurrent (overload, phase loss, locked rotor) with a time delay matched to the motor, class 10 here. It does not replace short-circuit protection.</td></tr>
+<tr><td>Coupling &amp; guard</td><td>Transmits torque to the driven load. Misalignment eats bearings and seals; the guard keeps people away from the rotating shaft.</td></tr></table>
+<h2>Typical duty in this model</h2>
+<p class="lab-note">Example only — read the real nameplate: 15 kW shaft output, 415 V, 50 Hz, 28 A full-load current, 4-pole 1455 rpm, efficiency about 91%, power factor about 0.85, TEFC, insulation class F, star-delta capable (415 V Δ). Starting values in the model are typical teaching figures; your motor, supply impedance and load inertia will differ.</p>
+<h2>The starting lessons</h2>
+<table class="lab-table"><tr><th>What you do in the model</th><th>What happens</th></tr>
+<tr><td>Start DOL</td><td>Full voltage at once: about 6.5 × full-load current (≈182 A), strong starting torque, biggest voltage dip and mechanical shock on coupling and load.</td></tr>
+<tr><td>Stop, select Star-Delta, start again</td><td>Star connection puts 1/√3 voltage on each winding: line current and torque both fall to about one-third (≈62 A). After the timer, delta transition gives a current bump, then normal running.</td></tr>
+<tr><td>Try star-delta at 115% load</td><td>Star torque is too weak for the heavy load — the motor hangs at low speed drawing heavy current until the overload trips. Reduced-voltage starting only suits loads that can accelerate on reduced torque.</td></tr>
+<tr><td>Select VFD and start</td><td>The drive ramps frequency and voltage together: current limited near 1.2 × full load, full torque available, almost no dip, gentle on the load — and speed control afterwards.</td></tr>
+<tr><td>Run on VFD, lower speed to 25 Hz</td><td>Speed halves. With a fan/pump load power falls steeply, but with constant-torque load current stays high while shaft-fan cooling falls — watch motor temperature.</td></tr>
+<tr><td>Raise load to 115%, then 130%</td><td>Current and slip rise, heat builds in the thermal image, and the overload relay trips after a delay — faster at higher overload. That inverse-time behaviour is the whole point of the relay.</td></tr>
+<tr><td>Lose a phase while running</td><td>The motor keeps turning on two phases, current in the healthy lines jumps, vibration rises and the overload trips. Single-phasing burns motors that have no proper protection.</td></tr>
+<tr><td>Jam the load and start</td><td>Locked rotor: starting current never falls, heat races up and protection trips. Repeated locked-rotor starts are among the fastest ways to destroy a winding.</td></tr>
+<tr><td>Try to reset and restart immediately after a trip</td><td>Blocked until the thermal image cools. In real life: find the cause first, check the motor and load, then reset — never just keep pressing start.</td></tr></table>
+<h2>Example: choosing a starter</h2>
+<ol><li>Read the nameplate: kW, voltage, full-load current, rpm, connection, duty and insulation class.</li><li>Ask what the load needs to break away and accelerate: fan, pump, compressor, conveyor and crusher all behave differently.</li><li>Check what the supply can tolerate: starting kVA and voltage dip affect everything else on the bus.</li><li>Pick the method that gives enough torque with acceptable current — DOL if the supply allows, star-delta or soft starter for gentle loads, VFD when speed control or tight current limits matter.</li><li>Set and test protection: overload relay to nameplate current and correct trip class, short-circuit device coordinated, phase-loss protection where the risk justifies it.</li><li>Record starting current, run current, voltage and temperature at commissioning so future changes are visible.</li></ol>
+<p class="lab-note">Try it in the model: start DOL and note the current, repeat star-delta and VFD, then set Load 130% and time the overload trip — finally try a star-delta start at 115% load.</p>
+<h2>Related reading</h2><p><a href="../posts/motor-starting-methods-dol-star-delta-vfd-compared">DOL vs Star-Delta vs VFD</a> · <a href="../posts/motor-overload-protection-trip-classes-explained">Overload Trip Classes</a> · <a href="../posts/star-delta-connection-explained">Star-Delta Connection</a> · <a href="../electrical/motor-flc-starting-current">Motor FLC &amp; Starting Current Calculator</a> · <a href="../electrical/motor-starting-simulator">Motor Starting Simulator</a> · <a href="centrifugal-pump">Pump 3D</a> · <a href="transformer">Transformer 3D</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={stator:'<b>Stator and windings.</b> Three-phase copper windings in a laminated core make the rotating field. 4 poles on 50 Hz = 1500 rpm synchronous. Insulation class and temperature rise decide how much overload, and for how long, the winding survives.',rotor:'<b>Rotor and slip.</b> Squirrel-cage bars with end rings; current is induced, nothing is connected to the rotor. Full load here is about 1455 rpm — 3% slip. Locked rotor means 100% slip and starting current that never falls.',fan:'<b>Fan and cooling.</b> TEFC: the shaft fan blows air over the frame fins. Blocked fins, a broken fan or long low-speed VFD running at full torque all remove cooling while losses stay — temperature climbs.',terminal:'<b>Terminal box.</b> Six winding ends allow star or delta links. Star-delta starting needs all six ends brought out and a motor rated for delta at supply voltage. Check links, tightness and sealing.',starter:'<b>Starter panel.</b> DOL: one contactor, full voltage. Star-delta: main, star and delta contactors with a timer. VFD: rectifier, DC bus and inverter ramp frequency and voltage together, limiting current and controlling speed.',overload:'<b>Overload relay.</b> A thermal image of the windings with inverse-time tripping, class 10 in this model. It protects against overload, phase loss and locked rotor — short circuits are the fuse or MCCB job.'};
+var FLC=28,START={dol:{x:6.5,torque:180,dip:12,label:'DOL'},star:{x:2.2,torque:60,dip:4,label:'Star-Delta'},vfd:{x:1.2,torque:150,dip:1,label:'VFD'}};
+var LOADS=[50,85,100,115,130],FREQS=[50,40,35,25];
+var S={starter:'dol',state:'stopped',load:85,freq:50,fault:'none',heat:0,rpm:0,amps:0,hz:0,phaseT:0,starts:0,spin:false,labels:true,part:'stator'};
+var MSG='Motor stopped, DOL starter selected, load 85%. Press Start and watch starting current, speed and heat.';
+function steadyAmps(loadPct){var r=loadPct/100;return FLC*Math.sqrt(.1225+.8836*r*r);}
+function thermalRate(ratio){if(ratio<=1.05)return 0;return Math.min(12,(ratio*ratio-1)*6);}
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x081426,26,52);
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x1a2430,.85));
+var key=new THREE.DirectionalLight(0xfff2d8,1.7);key.position.set(-4,11,7);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);scene.add(key);
+var rim=new THREE.DirectionalLight(0x38bdf8,.8);rim.position.set(-7,6,-6);scene.add(rim);
+function M(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+var motorBlue=M(0x1d5fa8,.42,.45),motorDark=M(0x174a82,.5,.45),steel=M(0x8fa5b8,.35,.8),dark=M(0x243447,.58,.45),black=M(0x141a20,.72,.2),copper=M(0xc47a3d,.3,.9),orange=M(0xe07b1f,.5,.2),red=M(0xc0392b,.48,.15),green=M(0x1e9e6a,.5,.15),concrete=M(0x5b6b7a,.92,.04),cabinet=M(0x9db3c4,.45,.55),teal=M(0x0e7c86,.45,.4);
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis,r2){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,28),mat);if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+function plate(p,w,h,x,y,z,draw,ry){var t=tex(512,Math.max(64,Math.round(512*h/w)),draw);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.48,metalness:.12}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;p.add(m);return m;}
+function sign(p,text,x,y,z,w,bg){plate(p,w||1.15,.3,x,y,z,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#fff';c.font='bold 50px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});}
+function cable(points,mat,r){var curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,40,r||.05,10),mat);m.castShadow=true;scene.add(m);return m;}
+// ground, backdrop, safety line, plinth
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(40,26),M(0x0a1626,.35,.4));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var gridH=new THREE.GridHelper(32,64,0x155e75,0x0e2a3f);gridH.position.y=.01;scene.add(gridH);
+box(scene,26,12,.2,0,6,-4.6,M(0x0d2138,.82,.18));
+for(var i=-3;i<=3;i++)box(scene,.07,9,.05,i*3.4,4.8,-4.45,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
+box(scene,14,.012,.1,0,.015,3.6,new THREE.MeshBasicMaterial({color:0xfacc15}));
+box(scene,9.4,.24,3.8,.2,.12,.2,concrete);
+box(scene,8.8,.16,3.0,.2,.32,.2,dark);
+// ---------- starter panel (back left) ----------
+var panel=new THREE.Group();panel.position.set(-3.9,0,-2.1);scene.add(panel);
+box(panel,2.3,4.9,1.0,0,2.69,0,cabinet);
+box(panel,2.42,.16,1.12,0,5.2,0,dark);
+var doorGlass=box(panel,1.9,3.3,.04,0,3.35,.52,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.08,metalness:.1,transparent:true,opacity:.16}));
+doorGlass.castShadow=false;
+box(panel,2.3,.9,.06,0,1.05,.52,M(0x7e97ab,.5,.55));
+sign(panel,'MCC STARTER',0,5.55,.2,1.7,'#12314f');
+// contactors inside: main, star, delta
+var contactors={};
+[['main',-.62,'K1 MAIN'],['star',0,'K2 STAR'],['delta',.62,'K3 DELTA']].forEach(function(d){
+ var g=new THREE.Group();g.position.set(d[1],4.35,.28);panel.add(g);
+ box(g,.52,.78,.42,0,0,0,M(0x2b3a4a,.55,.3));
+ box(g,.44,.2,.05,0,.18,.23,M(0xf59e0b,.5,.2));
+ var lamp=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),new THREE.MeshBasicMaterial({color:0x334155}));
+ lamp.position.set(0,-.18,.24);g.add(lamp);contactors[d[0]]=lamp;
+ sign(g,d[2],0,-.58,.24,.62,'#0c4a6e');
+});
+// VFD unit inside panel with live display
+box(panel,1.25,1.35,.5,-.42,2.85,.25,M(0x1f2d3d,.5,.4));
+for(var vf=0;vf<6;vf++)box(panel,.09,1.15,.06,-.9+vf*.19,2.85,.53,dark);
+var vfdCanvas=document.createElement('canvas');vfdCanvas.width=512;vfdCanvas.height=256;
+var vfdTex=new THREE.CanvasTexture(vfdCanvas);vfdTex.encoding=THREE.sRGBEncoding;
+var vfdScreen=new THREE.Mesh(new THREE.PlaneGeometry(.86,.43),new THREE.MeshBasicMaterial({map:vfdTex}));
+vfdScreen.position.set(-.42,3.22,.56);panel.add(vfdScreen);
+sign(panel,'VFD',-.42,2.62,.56,.6,'#14532d');
+// overload relay + trip flag
+box(panel,.62,.85,.45,.68,2.9,.28,M(0x37475a,.55,.3));
+cyl(panel,.16,.08,.68,3.08,.53,steel,'z');
+var tripFlag=box(panel,.34,.2,.04,.68,2.68,.53,new THREE.MeshBasicMaterial({color:0xef4444}));
+tripFlag.visible=false;
+sign(panel,'OVERLOAD',.68,2.32,.56,.85,'#7c2d12');
+// pushbuttons + lamps on lower door
+var btnGreen=cyl(panel,.13,.1,-.55,1.15,.58,green,'z');
+var btnRed=cyl(panel,.13,.1,-.1,1.15,.58,red,'z');
+var lampRun=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),new THREE.MeshBasicMaterial({color:0x334155}));
+lampRun.position.set(.4,1.15,.58);panel.add(lampRun);
+var lampTrip=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),new THREE.MeshBasicMaterial({color:0x334155}));
+lampTrip.position.set(.75,1.15,.58);panel.add(lampTrip);
+sign(panel,'START  STOP',-.32,.82,.56,1.15,'#12314f');
+// ---------- motor ----------
+var motor=new THREE.Group();scene.add(motor);
+var MY=2.05,MZ=.35;
+// feet + lifting eye
+[-2.25,-.25].forEach(function(x){box(motor,.55,.85,1.7,x,.82,MZ,motorDark);box(motor,.75,.14,1.95,x,.45,MZ,motorDark);});
+var eye=new THREE.Mesh(new THREE.TorusGeometry(.2,.055,10,24),steel);eye.position.set(-1.25,3.62,MZ);motor.add(eye);
+// stator body + cooling fins
+var body=cyl(motor,1.05,3.1,-1.25,MY,MZ,motorBlue,'x');
+for(var fn2=0;fn2<28;fn2++){var ang=fn2/28*Math.PI*2;
+ var fin=box(motor,2.95,.2,.06,-1.25,MY+Math.sin(ang)*1.13,MZ+Math.cos(ang)*1.13,motorBlue);
+ fin.rotation.x=-ang;}
+// winding hint: copper rings visible at DE end behind glass endshield
+cyl(motor,.88,.3,.42,MY,MZ,copper,'x');
+for(var slot=0;slot<18;slot++){var sa=slot/18*Math.PI*2;
+ box(motor,.34,.13,.13,.42,MY+Math.sin(sa)*.88,MZ+Math.cos(sa)*.88,M(0x8a5225,.45,.8));}
+// DE endshield with glass inspection disc + rotating rotor end
+cyl(motor,1.13,.34,.62,MY,MZ,motorDark,'x');
+var deGlass=cyl(motor,.8,.05,.82,MY,MZ,new THREE.MeshStandardMaterial({color:0x9fd8ef,roughness:.08,metalness:.1,transparent:true,opacity:.18}),'x');
+deGlass.castShadow=false;
+var rotorVis=new THREE.Group();rotorVis.position.set(.72,MY,MZ);motor.add(rotorVis);
+var endRing=new THREE.Mesh(new THREE.TorusGeometry(.58,.09,12,36),M(0xd8b25a,.35,.85));
+endRing.rotation.y=Math.PI/2;rotorVis.add(endRing);
+for(var bar=0;bar<14;bar++){var ba=bar/14*Math.PI*2;
+ var b=cyl(rotorVis,.055,.16,0,Math.sin(ba)*.58,Math.cos(ba)*.58,M(0xe5c877,.35,.85),'x');}
+cyl(rotorVis,.3,.2,0,0,0,steel,'x');
+box(rotorVis,.06,.5,.12,0,.34,0,red);
+// NDE endshield + fan cowl with grille + spinning fan
+cyl(motor,1.13,.3,-2.92,MY,MZ,motorDark,'x');
+cyl(motor,1.16,.72,-3.42,MY,MZ,motorBlue,'x');
+var fanVis=new THREE.Group();fanVis.position.set(-3.82,MY,MZ);motor.add(fanVis);
+for(var fb=0;fb<9;fb++){var hold=new THREE.Group();hold.rotation.x=fb/9*Math.PI*2;
+ var blade=box(hold,.04,.78,.3,0,.5,0,M(0x9fb2c4,.4,.6));blade.rotation.x=.55;fanVis.add(hold);}
+cyl(fanVis,.2,.12,0,0,0,dark,'x');
+[.35,.62,.9,1.12].forEach(function(r){var gr=new THREE.Mesh(new THREE.TorusGeometry(r,.022,8,40),steel);
+ gr.rotation.y=Math.PI/2;gr.position.set(-3.8,MY,MZ);motor.add(gr);});
+for(var gs=0;gs<8;gs++){var ga=gs/8*Math.PI*2;
+ var spoke=box(motor,.03,2.2,.035,-3.8,MY,MZ,steel);spoke.rotation.x=ga;}
+// terminal box + lid + glands + rating plate
+box(motor,1.25,.72,1.05,-1.25,3.42,MZ,motorDark);
+box(motor,1.38,.12,1.18,-1.25,3.84,MZ,dark);
+[[-1.8,-.15],[-.7,-.15],[-1.8,.85],[-.7,.85]].forEach(function(p){cyl(motor,.05,.09,p[0],3.92,p[1],steel);});
+cyl(motor,.13,.3,-1.95,3.42,MZ,black,'x');
+plate(motor,1.35,.66,-1.25,2.0,MZ+1.24,function(c,w,h){c.fillStyle='#dfe7ee';c.fillRect(0,0,w,h);c.fillStyle='#12314f';c.font='bold 56px sans-serif';c.textAlign='center';c.fillText('15 kW  415 V  28 A',w/2,78);c.font='42px monospace';c.fillText('1455 rpm · IE3 · IP55',w/2,146);});
+sign(motor,'MOTOR 15 kW',-1.25,1.28,MZ+1.05,1.5,'#12314f');
+cyl(motor,.06,.26,-.15,1.05,MZ+.95,copper);sign(motor,'EARTH',-.15,.72,MZ+1.1,.7,'#14532d');
+// shaft, coupling, guard, driven pump load
+var shaft=cyl(motor,.16,1.7,1.55,MY,MZ,steel,'x');
+var coupling=new THREE.Group();coupling.position.set(1.7,MY,MZ);motor.add(coupling);
+cyl(coupling,.42,.5,0,0,0,orange,'x');
+box(coupling,.54,.16,.16,0,.42,0,red);
+var guard=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,1.05,24,1,true,0,Math.PI),
+ new THREE.MeshStandardMaterial({color:0xf59e0b,roughness:.5,metalness:.25,side:THREE.DoubleSide}));
+guard.rotation.z=Math.PI/2;guard.rotation.y=Math.PI/2;guard.position.set(1.7,MY,MZ);guard.castShadow=true;motor.add(guard);
+box(motor,.12,.95,.12,1.25,1.0,MZ+.55,orange);box(motor,.12,.95,.12,2.15,1.0,MZ+.55,orange);
+sign(motor,'GUARD',1.7,2.95,MZ+.45,.85,'#7c2d12');
+// driven load: pump volute + outlet + feet
+var loadG=new THREE.Group();loadG.position.set(3.15,MY,MZ);scene.add(loadG);
+cyl(loadG,.92,.85,0,0,0,teal,'x');
+cyl(loadG,.55,.95,0,0,0,M(0x0a5c64,.5,.4),'x');
+cyl(loadG,.3,1.15,0,1.25,0,teal);
+cyl(loadG,.42,.14,0,1.88,0,steel);
+cyl(loadG,.34,1.0,.85,0,0,teal,'x');
+box(loadG,.8,1.15,1.2,-.1,-1.05,0,M(0x0a5c64,.55,.4));
+sign(loadG,'LOAD',0,-1.85,.75,.8,'#0c4a6e');
+// supply cable panel -> terminal box + earth lead
+cable([[-3.9,5.28,-2.1],[-3.3,5.9,-1.2],[-2.4,4.6,-.2],[-2.08,3.45,MZ]],black,.075);
+cable([[-.15,.95,MZ+.95],[-.15,.42,MZ+1.35],[.6,.4,MZ+1.35]],M(0x1e9e6a,.5,.2),.04);
+// current particles along supply cable path (approx straight segments)
+var parts=[];
+for(var p=0;p<34;p++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),new THREE.MeshBasicMaterial({color:0xfacc15}));
+ scene.add(sm);parts.push({m:sm,t:Math.random()});}
+var pathPts=[new THREE.Vector3(-3.9,5.3,-2.1),new THREE.Vector3(-3.3,5.9,-1.2),new THREE.Vector3(-2.4,4.6,-.2),new THREE.Vector3(-2.05,3.45,MZ)];
+function pathPos(t){var seg=Math.min(2,Math.floor(t*3)),f=t*3-seg;
+ return pathPts[seg].clone().lerp(pathPts[seg+1],f);}
+// heat smoke wisps
+var smoke=[];
+for(var sk=0;sk<14;sk++){var sw=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),
+ new THREE.MeshBasicMaterial({color:0x94a3b8,transparent:true,opacity:0}));
+ sw.position.set(-1.25,3.4,MZ);scene.add(sw);smoke.push({m:sw,t:Math.random()});}
+function drawVfd(){
+ var c=vfdCanvas.getContext('2d');
+ c.fillStyle='#04101f';c.fillRect(0,0,512,256);
+ c.fillStyle='#22d3ee';c.font='bold 44px monospace';c.textAlign='left';
+ c.fillText(S.starter==='vfd'?'VFD READY':'VFD STANDBY',28,58);
+ c.fillStyle='#facc15';c.font='bold 96px monospace';
+ c.fillText((S.starter==='vfd'?S.hz:0).toFixed(1)+' Hz',28,168);
+ c.fillStyle='#7dd3fc';c.font='bold 44px monospace';
+ c.fillText(Math.round(S.rpm)+' rpm  '+S.amps.toFixed(0)+' A',28,228);
+ vfdTex.needsUpdate=true;
+}
+function targetRpm(){
+ var sync=S.starter==='vfd'?30*S.hz:1500;
+ var r=sync-45*(S.load/100)*(S.starter==='vfd'?S.hz/50:1);
+ if(S.fault==='phase')r*=.92;
+ return Math.max(0,r);
+}
+var labelDefs=[['STARTER PANEL',-3.9,5.95,-2.1],['FAN COWL',-3.55,3.55,MZ],['MOTOR 15 kW',-1.25,4.35,MZ],['ROTOR',.75,3.45,MZ],['COUPLING + LOAD',2.7,3.6,MZ]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+var az=.4,pol=1.08,dist=13.6,target=new THREE.Vector3(-.3,2.6,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;pol=Math.max(.5,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(6,Math.min(20,dist+e.deltaY*.01));fly=1;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(6,Math.min(20,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},200);}}
+function trip(reason){
+ S.state='tripped';S.hz=0;flash();MSG=reason;
+}
+function stateText(){
+ return S.state==='stopped'?'STOPPED':S.state==='starting'?'STARTING':S.state==='star'?'STAR (timer running)':
+ S.state==='delta-bump'?'DELTA TRANSITION':S.state==='running'?'RUNNING':'OVERLOAD TRIPPED';
+}
+function render(){
+ var ratio=S.amps/FLC;
+ var temp=Math.round(45+50*Math.pow(S.load/100,2)+S.heat*.45);
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Motor: '+stateText()+' · Starter '+START[S.starter].label+' · Load '+S.load+'% · Fault '+(S.fault==='none'?'none':S.fault==='phase'?'phase loss':'jammed load')+' · Starts '+S.starts;
+ document.getElementById('seq').innerHTML=S.state==='tripped'?'⛔ OVERLOAD TRIPPED — find the cause, let it cool, then reset':
+  S.state==='star'?'⭐ STAR connection — current and torque about one-third, waiting for delta timer':
+  S.state==='starting'&&S.starter==='vfd'?'🌀 VFD ramping frequency — current limited, torque controlled':
+  S.state==='starting'?'⚡ STARTING — current high until speed builds and slip falls':
+  S.state==='running'&&S.fault==='phase'?'⚠ SINGLE-PHASING — vibration and line current up, protection timing':
+  S.state==='running'&&ratio>1.05?'🌡 OVERLOAD — thermal image '+Math.round(S.heat)+'% and rising':
+  S.state==='running'?'✅ Running '+Math.round(S.rpm)+' rpm · '+S.amps.toFixed(0)+' A ('+ratio.toFixed(2)+' × FLC) · winding ≈'+temp+' °C':
+  '⏸ Stopped — choose starter and load, then Start. Thermal image '+Math.round(S.heat)+'%';
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');
+ if(feed)feed.innerHTML='Speed&nbsp;&nbsp; '+Math.round(S.rpm)+' rpm · '+(S.starter==='vfd'?S.hz.toFixed(1)+' Hz':'50 Hz')+'<br>Current '+S.amps.toFixed(0)+' A ('+ratio.toFixed(2)+' × FLC 28 A)<br>Load&nbsp;&nbsp;&nbsp; '+S.load+'% · '+(15*S.load/100*(S.starter==='vfd'?S.hz/50:1)).toFixed(1)+' kW shaft · winding ≈'+temp+' °C';
+ var lock=document.getElementById('twin-lock');
+ if(lock)lock.innerHTML='<b>PROTECTION / STARTER</b><br>'+(S.state==='tripped'?'<span style="color:#f87171">OVERLOAD TRIPPED 🔴</span>':S.heat>70?'<span style="color:#fbbf24">THERMAL IMAGE '+Math.round(S.heat)+'% ⚠</span>':'<span style="color:#4ade80">OVERLOAD HEALTHY ✓</span>')+'<br>Thermal image '+Math.round(S.heat)+'% · class 10<br>Start: '+START[S.starter].x+' × FLC · torque '+START[S.starter].torque+'% · dip ≈'+START[S.starter].dip+'%';
+ tripFlag.visible=S.state==='tripped';
+ lampRun.material.color=new THREE.Color(S.state==='running'||S.state==='starting'||S.state==='star'||S.state==='delta-bump'?0x22c55e:0x334155);
+ lampTrip.material.color=new THREE.Color(S.state==='tripped'?0xef4444:0x334155);
+ var energised=S.state!=='stopped'&&S.state!=='tripped';
+ contactors.main.material.color=new THREE.Color(energised&&S.starter!=='vfd'?0x22c55e:0x334155);
+ contactors.star.material.color=new THREE.Color(S.state==='star'?0xfacc15:0x334155);
+ contactors.delta.material.color=new THREE.Color(energised&&S.starter==='star'&&S.state!=='star'?0x22c55e:0x334155);
+ motorBlue.emissive=new THREE.Color(S.heat>80?0x4a1408:S.heat>55?0x241008:0x000000);
+ drawVfd();
+ document.querySelectorAll('[data-act="starter"]').forEach(function(b){b.textContent='Starter: '+START[S.starter].label;});
+ document.querySelectorAll('[data-act="load"]').forEach(function(b){b.textContent='Load: '+S.load+'%';});
+ document.querySelectorAll('[data-act="freq"]').forEach(function(b){b.textContent='VFD speed: '+S.freq+' Hz';});
+ document.querySelectorAll('[data-act="fault"]').forEach(function(b){b.textContent='Fault: '+(S.fault==='none'?'None':S.fault==='phase'?'Phase loss':'Jammed load');});
+}
+function busy(){return S.state==='starting'||S.state==='star'||S.state==='delta-bump'||S.state==='running';}
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act');
+ if(a==='start'){
+  if(S.state==='tripped'){MSG='⛔ Start blocked: overload is tripped. Find the cause, let the thermal image cool below 60%, then Reset overload.';flash();}
+  else if(busy()){MSG='Motor is already '+(S.state==='running'?'running':'starting')+'. Stop it first if you want to change starter or repeat the start.';}
+  else if(S.heat>85){MSG='⛔ Start blocked: thermal image is '+Math.round(S.heat)+'%. Repeated starts heat the winding — let it cool before starting again.';flash();}
+  else{S.starts++;S.phaseT=0;
+   if(S.starter==='star'){S.state='star';MSG='⭐ Star start: line current about '+Math.round(START.star.x*FLC)+' A (2.2 × FLC) and torque about one-third. Timer running — delta transition coming.';}
+   else if(S.starter==='vfd'){S.state='starting';S.hz=0;MSG='🌀 VFD start: frequency ramping from 0, current limited near '+Math.round(START.vfd.x*FLC)+' A, full torque available, almost no voltage dip.';}
+   else{S.state='starting';MSG='⚡ DOL start: full voltage at once — about '+Math.round(START.dol.x*FLC)+' A (6.5 × FLC), strong torque, biggest voltage dip (≈12% in this example).';}
+   if(S.fault==='jam')MSG+=' ⚠ Load is jammed: rotor cannot turn, current will not fall.';
+   if(S.fault==='phase')MSG+=' ⚠ One phase is missing: starting torque is weak and protection will trip.';
+  }}
+ if(a==='stop'){
+  if(S.state==='tripped'){MSG='Motor is already stopped by the overload trip. Reset only after finding the cause and cooling.';}
+  else if(S.state==='stopped'){MSG='Motor is already stopped.';}
+  else{S.state='stopped';S.hz=0;MSG='Stopped. Speed coasts down, thermal image cools slowly. Now starter, load and fault can be changed for the next start.';}}
+ if(a==='starter'){
+  if(busy()){MSG='⛔ Starter change blocked while the motor is '+(S.state==='running'?'running':'starting')+'. Stop first — starter type is a design choice, not a running control.';flash();}
+  else{S.starter=S.starter==='dol'?'star':S.starter==='star'?'vfd':'dol';
+   MSG='Starter selected: '+START[S.starter].label+'. Expected start ≈'+START[S.starter].x+' × FLC ('+Math.round(START[S.starter].x*FLC)+' A), torque ≈'+START[S.starter].torque+'%, voltage dip ≈'+START[S.starter].dip+'%. Press Start to compare.';}}
+ if(a==='load'){
+  var idx=LOADS.indexOf(S.load);S.load=LOADS[(idx+1)%LOADS.length];
+  MSG='Load '+S.load+'% ('+(15*S.load/100).toFixed(1)+' kW shaft). '+(S.load>100?'Overload: current and slip rise, thermal image climbs toward trip.':S.load===100?'Full load: about 28 A, 1455 rpm, 3% slip.':'Comfortable load. Note current does not fall to zero at light load — magnetising current remains.');}
+ if(a==='freq'){
+  if(S.starter!=='vfd'){MSG='VFD speed only applies with the VFD starter selected. DOL and star-delta run at fixed 50 Hz speed.';}
+  else{var fi=FREQS.indexOf(S.freq);S.freq=FREQS[(fi+1)%FREQS.length];
+   MSG='VFD speed set to '+S.freq+' Hz'+(S.state==='running'?' — watch speed, current and cooling. Low speed with constant torque means high current and weak shaft-fan cooling.':'. Press Start and the drive will ramp to it.');}}
+ if(a==='fault'){
+  S.fault=S.fault==='none'?'phase':S.fault==='phase'?'jam':'none';
+  MSG=S.fault==='phase'?'⚠ Fault set: one supply phase lost. '+(S.state==='running'?'Motor keeps turning single-phased — line current and vibration jump, overload timing.':'Starting torque will be weak; protection should trip.'):
+   S.fault==='jam'?'⚠ Fault set: driven load jammed. '+(busy()?'Speed collapses toward locked rotor and current races up.':'Next start will be a locked-rotor start — current never falls.'):
+   'Fault cleared. Normal three-phase supply and free load.';}
+ if(a==='reset'){
+  if(S.state!=='tripped'){MSG='Nothing to reset — overload has not tripped. Thermal image is '+Math.round(S.heat)+'%.';}
+  else if(S.heat>60){MSG='⛔ Reset blocked: thermal image still '+Math.round(S.heat)+'%. Let the motor cool below 60% and find the trip cause first.';flash();}
+  else{S.state='stopped';MSG='Overload reset after cooling. In real life this is only after checking load, phases, cooling, bearings and driven equipment — then record the trip.';}}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){S.part=btn.getAttribute('data-part');fly=1;render();});});
+resize();render();
+var clock=new THREE.Clock(),uiT=0;
+function tick(dt){
+ var energised=busy();
+ // speed + current behaviour per state
+ if(S.state==='starting'&&S.starter==='dol'){
+  S.phaseT+=dt;var k=Math.min(1,S.phaseT/1.7);
+  S.rpm=(S.fault==='jam'?0:targetRpm()*(1-Math.pow(1-k,2.2)));
+  S.amps=S.fault==='jam'?START.dol.x*FLC:FLC*(6.5-(6.5-steadyAmps(S.load)/FLC)*k*k);
+  if(S.fault==='phase')S.amps*=0.85;
+  if(k>=1&&S.fault!=='jam'){S.state='running';MSG='✅ DOL start complete: running '+Math.round(S.rpm)+' rpm at '+S.amps.toFixed(0)+' A. Compare that start current with star-delta and VFD.';render();}
+ }
+ else if(S.state==='star'){
+  S.phaseT+=dt;
+  var starTarget=S.fault==='jam'?0:(S.load>100?640:1280);
+  S.rpm+=(starTarget-S.rpm)*Math.min(1,dt*1.1);
+  S.amps=S.fault==='jam'?START.star.x*FLC:FLC*(2.2-0.9*Math.min(1,S.rpm/1280));
+  if(S.phaseT>3.6){
+   if(S.load>100&&S.fault!=='jam'){/* hangs in star, overload will trip */}
+   else{S.state='delta-bump';S.phaseT=0;MSG='🔁 Delta transition: contactors change over, current bumps, then full delta torque pulls the motor to running speed.';render();}
+  }
+ }
+ else if(S.state==='delta-bump'){
+  S.phaseT+=dt;var dk=Math.min(1,S.phaseT/.9);
+  S.rpm+=(targetRpm()-S.rpm)*Math.min(1,dt*3.2);
+  S.amps=FLC*(3.5-(3.5-steadyAmps(S.load)/FLC)*dk);
+  if(dk>=1){S.state='running';MSG='✅ Star-delta start complete: running in delta at '+Math.round(S.rpm)+' rpm, '+S.amps.toFixed(0)+' A. Star current was about one-third of DOL.';render();}
+ }
+ else if(S.state==='starting'&&S.starter==='vfd'){
+  S.hz=Math.min(S.freq,S.hz+dt*11);
+  S.rpm=S.fault==='jam'?0:targetRpm();
+  S.amps=S.fault==='jam'?1.5*FLC:Math.min(1.2*FLC,steadyAmps(S.load)*1.08);
+  if(S.hz>=S.freq&&S.fault!=='jam'){S.state='running';MSG='✅ VFD ramp complete at '+S.freq+' Hz: '+Math.round(S.rpm)+' rpm, current stayed near '+S.amps.toFixed(0)+' A the whole start.';render();}
+ }
+ else if(S.state==='running'){
+  if(S.starter==='vfd'){S.hz+=(S.freq-S.hz)*Math.min(1,dt*2.2);}
+  if(S.fault==='jam'){S.rpm+=(0-S.rpm)*Math.min(1,dt*2.6);
+   S.amps=S.starter==='vfd'?1.5*FLC:START.dol.x*FLC;}
+  else{S.rpm+=(targetRpm()-S.rpm)*Math.min(1,dt*2.2);
+   S.amps=steadyAmps(S.load);
+   if(S.starter==='vfd'&&S.freq<50)S.amps*=0.92;
+   if(S.fault==='phase')S.amps*=1.73;}
+ }
+ else{ // stopped / tripped: coast down, no current
+  S.rpm+=(0-S.rpm)*Math.min(1,dt*.55);if(S.rpm<2)S.rpm=0;
+  S.amps=0;if(S.starter!=='vfd')S.hz=0;else if(S.state!=='running')S.hz=Math.max(0,S.hz-dt*22);
+ }
+ // thermal image (accelerated teaching time)
+ var ratio=S.amps/FLC;
+ if(energised&&ratio>1.05)S.heat=Math.min(100,S.heat+thermalRate(ratio)*dt);
+ else S.heat=Math.max(0,S.heat-dt*(S.state==='running'?1.1:2.0));
+ if(energised&&S.heat>=100){
+  trip(S.fault==='jam'?'⛔ OVERLOAD TRIP — locked rotor. Starting current never fell, so the thermal relay tripped to save the winding. Clear the jam, let it cool, then reset.':
+   S.fault==='phase'?'⛔ OVERLOAD TRIP — single-phasing. Two lines carried the load, current and vibration rose, and protection tripped. Restore all three phases before resetting.':
+   S.state==='star'?'⛔ OVERLOAD TRIP — motor hung in star. Star torque (about one-third) could not accelerate this load, current stayed high and the relay tripped. This load needs DOL, a soft starter set correctly, or a VFD.':
+   '⛔ OVERLOAD TRIP at '+S.load+'% load. Inverse-time protection did its job — reduce load or fix the cause, let the thermal image cool below 60%, then reset.');
+  render();
+ }
+ // vibration on phase loss / jam
+ var vib=(S.state==='running'&&S.fault==='phase')||(energised&&S.fault==='jam');
+ motor.position.y=vib?Math.sin(performance.now()*.09)*.022:0;
+ motor.position.x=vib?Math.cos(performance.now()*.11)*.016:0;
+}
+function animate(){requestAnimationFrame(animate);
+ var dt=Math.min(.05,clock.getDelta());
+ tick(dt);
+ if(fly<1){fly=Math.min(1,fly+.008);dist=19-(19-13.6)*fly;az=.95-(.95-.4)*fly;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ var w=S.rpm/60*Math.PI*2*dt*.55; // visually scaled rotation
+ rotorVis.rotation.x-=w;fanVis.rotation.x-=w;coupling.rotation.x-=w;shaft.rotation.x-=w;
+ parts.forEach(function(p){p.t+=dt*(.03+S.amps/FLC*.16);if(p.t>1)p.t=0;
+  p.m.visible=S.amps>1;p.m.position.copy(pathPos(p.t));
+  p.m.material.color=new THREE.Color(S.amps/FLC>2.5?0xef4444:S.amps/FLC>1.05?0xf59e0b:0xfacc15);});
+ smoke.forEach(function(s){s.t+=dt*.28;if(s.t>1)s.t=0;
+  s.m.position.set(-1.25+Math.sin(s.t*9)*.35,3.55+s.t*1.7,MZ+Math.cos(s.t*7)*.25);
+  var sc=.6+s.t*1.7;s.m.scale.set(sc,sc,sc);
+  s.m.material.opacity=S.heat>72?.26*(1-s.t):0;});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(74,Math.min(W-74,(v.x*.5+.5)*W))+'px';l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ uiT+=dt;if(uiT>.18){uiT=0;render();}
+ renderer.render(scene,camera);
+}
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,rotate:function(d){az+=d;},zoom:function(d){dist=Math.max(5,Math.min(20,dist+d));}};
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/lab-character.js" defer></script>
+<script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
