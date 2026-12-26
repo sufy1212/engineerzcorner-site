@@ -39,10 +39,12 @@
       if (touch) touch.setAttribute("href", "/apple-touch-icon.png");
       else document.head.appendChild(el("link", { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }));
     } catch (e) {}
-    // 0) Top home bar on every page: Home button + site name, both go home.
+    // 0) Top home bar on inner pages only. The homepage already has its
+    // own clean branding header, so adding this bar there duplicates
+    // the logo and site name (seen in sir's mobile screenshot).
     // In normal page flow (not fixed), so it pushes content down and
     // can never overlap menus, headings or floating buttons.
-    if (!document.querySelector(".ec-topbar")) {
+    if (!isHome && !document.querySelector(".ec-topbar")) {
       var topbar = el("div", { class: "ec-topbar" },
         '<a class="ec-topbar-home" href="/" aria-label="Go to homepage">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' +
