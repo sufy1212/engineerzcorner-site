@@ -49,7 +49,7 @@
         '<a class="ec-topbar-home" href="/" aria-label="Go to homepage">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' +
         '<span>Home</span></a>' +
-        '<a class="ec-topbar-name" href="/" aria-label="Engineerz CorneR — home"><img class="ec-logo" src="/assets/logo-ec.webp" alt="" width="34" height="34">Engineerz<span>CorneR</span></a>');
+        '<a class="ec-topbar-name" href="/" aria-label="Engineerz CorneR — home"><img class="ec-logo ec-logo-ring" src="/assets/logo-ec.webp" alt="" width="34" height="34">Engineerz<span>CorneR</span></a>');
       document.body.insertBefore(topbar, document.body.firstChild);
     }
     // Existing site-name words in page headers also go home when pressed.
@@ -143,6 +143,7 @@
       ".ec-topbar-home:hover{background:#1b5273;color:#fff}" +
       ".ec-topbar-home:focus-visible,.ec-topbar-name:focus-visible,.ec-name-home:focus-visible{outline:2px solid #3fe8e8;outline-offset:2px}" +
       ".ec-logo{border-radius:8px;vertical-align:middle;object-fit:cover;flex:none}.ec-logo-sm{border-radius:5px}.ec-topbar-name{display:inline-flex;align-items:center;gap:9px;color:#fff;font:800 1.02rem/1.2 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".ec-logo-ring{animation:ecLogoRing 2.4s ease-in-out infinite}@keyframes ecLogoRing{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}50%{box-shadow:0 0 0 4px rgba(34,211,238,.18),0 0 16px rgba(34,211,238,.55)}}@media(prefers-reduced-motion:reduce){.ec-logo-ring{animation:none}}" +
       ".ec-topbar-name span{color:#3fe8e8}" +
       ".ec-topbar-name:hover{color:#fff;text-decoration:underline}" +
       ".ec-name-home{color:inherit;text-decoration:none;cursor:pointer}" +
