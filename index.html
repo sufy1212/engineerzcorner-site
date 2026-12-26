@@ -296,19 +296,6 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
 .cnav-icons{gap:10px;flex:none}
 @media(max-width:560px){.cnav-inner{gap:8px;padding:10px 12px}.cnav-word{gap:8px;font-size:16px}.cnav-word img{width:34px;height:34px;border-radius:9px}.cnav-icons{gap:8px}.cnav-posts-pill{padding:5px 8px;font-size:11px}}
 @media(max-width:360px){.cnav-word{font-size:15px}.cnav-word img{width:32px;height:32px}.cnav-posts-pill{display:none}}
-/* EC mascots guide (homepage hero) */
-.ec-guide{display:flex;align-items:center;gap:16px;max-width:620px;margin-top:26px;padding:14px 16px;background:rgba(2,20,24,.55);border:1px solid rgba(63,232,232,.4);border-radius:18px;backdrop-filter:blur(3px)}
-.ec-guide img{width:104px;height:auto;flex:none;border-radius:14px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.ec-guide-body{min-width:0}
-.ec-guide-name{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#3fe8e8;font-weight:800;margin-bottom:6px}
-.ec-guide-bubble{position:relative;background:#fff;color:#003d4c;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.5;font-weight:600}
-.ec-guide-bubble:before{content:"";position:absolute;left:-7px;top:24px;border:7px solid transparent;border-right-color:#fff;border-left:0}
-.ec-guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
-.ec-guide-links a,.ec-guide-next{display:inline-flex;align-items:center;min-height:36px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;border:1px solid rgba(63,232,232,.55);color:#dffafa;background:rgba(63,232,232,.12);cursor:pointer;font-family:inherit}
-.ec-guide-links a:hover,.ec-guide-next:hover{background:#3fe8e8;color:#003d4c}
-@media(max-width:560px){.ec-guide{gap:12px;padding:12px}.ec-guide img{width:82px}.ec-guide-bubble{font-size:13px;padding:10px 11px}}
-@media(max-width:360px){.ec-guide img{width:70px}.ec-guide-links a,.ec-guide-next{padding:7px 10px;font-size:12px}}
-
 </style>
 </head>
 <body>
@@ -367,19 +354,6 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
       <a href="https://www.linkedin.com/in/syed-sufyanuddin-b106a762" target="_blank" rel="noopener" aria-label="Syed Sufyanuddin on LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:8px;border-radius:50%;background:#ffffff14;border:1px solid rgba(63,232,232,.45);color:#3fe8e8;vertical-align:middle;transition:background .15s ease,transform .15s ease;">
         <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21h-4V9Z"/></svg>
       </a>
-    </div>
-    <div class="ec-guide">
-      <img src="/assets/ec-mascots.webp" alt="EC mascots — boy and girl engineers in hard hats and hi-vis vests" width="520" height="594" loading="lazy" decoding="async">
-      <div class="ec-guide-body">
-        <div class="ec-guide-name">Meet your EC guides</div>
-        <div class="ec-guide-bubble" id="ecGuideTip" aria-live="polite">Welcome! We will help you find calculators, formulas and 3D models.</div>
-        <div class="ec-guide-links">
-          <a href="calculators">Calculators</a>
-          <a href="3d-lab/">3D Lab</a>
-          <a href="quiz">Daily Quiz</a>
-          <button type="button" class="ec-guide-next" id="ecGuideNext">Next tip</button>
-        </div>
-      </div>
     </div>
   </div>
 </div>
@@ -1164,8 +1138,5 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
   <div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
   <div><a href="about">About</a> &nbsp;·&nbsp; <a href="contact">Contact</a> &nbsp;·&nbsp; <a href="privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms">Terms &amp; Disclaimer</a></div>
 </footer>
-<script>
-(function(){var tips=["Welcome! We will help you find calculators, formulas and 3D models.","Try the 3D Lab — operate an MCC panel, transformer and more, safely.","Daily Quiz: 5 questions every day to keep your streak.","Formula Finder has the common formulas in one place.","Learning Paths take you step by step, read then calculate then test."],i=0,el=document.getElementById("ecGuideTip"),btn=document.getElementById("ecGuideNext");if(!el||!btn)return;btn.addEventListener("click",function(){i=(i+1)%tips.length;el.textContent=tips[i];});})();
-</script>
 </body>
 </html>
