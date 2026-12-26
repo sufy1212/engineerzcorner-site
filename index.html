@@ -289,7 +289,9 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
 /* One clean homepage branding header: logo left, name beside it, one line. */
 .cnav-inner{gap:12px;padding:12px 16px}
 .cnav-word{display:flex;align-items:center;gap:10px;flex:1;min-width:0;white-space:nowrap;text-decoration:none;font-size:19px;line-height:1}
-.cnav-word img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.cnav-word img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.28);animation:ecLogoRing 2.4s ease-in-out infinite}
+@keyframes ecLogoRing{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.0),0 2px 10px rgba(0,0,0,.28)}50%{box-shadow:0 0 0 5px rgba(34,211,238,.18),0 0 18px rgba(34,211,238,.55)}}
+@media(prefers-reduced-motion:reduce){.cnav-word img{animation:none}}
 .cnav-word>.cnav-name{color:#fff}
 .cnav-icons{gap:10px;flex:none}
 @media(max-width:560px){.cnav-inner{gap:8px;padding:10px 12px}.cnav-word{gap:8px;font-size:16px}.cnav-word img{width:34px;height:34px;border-radius:9px}.cnav-icons{gap:8px}.cnav-posts-pill{padding:5px 8px;font-size:11px}}
