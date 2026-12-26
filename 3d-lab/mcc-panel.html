@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A1930'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%235FD3E3'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D MCC Panel — Incomer, Feeders, Rack-Out &amp; Interlock Simulator | Engineerz CorneR</title>
+<meta name="description" content="Interactive 3D motor control centre: 415 V incomer ACB, busbar and four withdrawable feeder buckets. Rack feeders in, test and out, start motors and test door, earth and incomer interlocks.">
+<link rel="canonical" href="https://www.engineerzcorner.com/3d-lab/mcc-panel">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="3D MCC Panel — Incomer, Feeders, Rack-Out &amp; Interlock Simulator | Engineerz CorneR">
+<meta property="og:description" content="Operate a 415 V MCC in 3D: incomer ACB, busbar, withdrawable motor feeders, test position, earthing and interlocks that block unsafe steps.">
+<meta property="og:url" content="https://www.engineerzcorner.com/3d-lab/mcc-panel">
+<meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D MCC Panel — Incomer, Feeders, Rack-Out &amp; Interlock Simulator | Engineerz CorneR">
+<meta name="twitter:description" content="Rack MCC feeders in, test and out in 3D and learn why door, earth and incomer interlocks exist.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<link rel="stylesheet" href="mcc-panel.inline.css">
+<link rel="stylesheet" href="../assets/sidebars.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D MCC Panel — Incomer, Feeders, Rack-Out & Interlock Simulator | Engineerz CorneR", "description": "Interactive 3D motor control centre: 415 V incomer ACB, busbar and four withdrawable feeder buckets. Rack feeders in, test and out, start motors and test door, earth and incomer interlocks.", "url": "https://www.engineerzcorner.com/3d-lab/mcc-panel", "isPartOf": {"@type": "WebSite", "name": "Engineerz CorneR", "url": "https://www.engineerzcorner.com/"}}</script>
+</head>
+<body>
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">3D Lab</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">MCC Panel</span></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="/">Home</a>
+  <a href="/electrical/">Electrical</a>
+  <a href="/mechanical/">Mechanical</a>
+  <a href="/hvac/">HVAC</a>
+  <a href="/civil/">Civil</a>
+  <a href="/automation/">Automation</a>
+  <a href="/process/">Process</a>
+  <a href="/solar/">Solar</a>
+  <a href="/pm/">Project Management</a>
+  <a href="/general/">General Tools</a>
+  <a href="/study-abroad/">Study Abroad</a>
+  <a href="/interview/">Interview Prep</a>
+  <a href="/calculators">Calculators</a>
+  <a href="/formulas">Formulas</a>
+  <a href="/my-tools">My Tools</a>
+  <a href="/learning-paths">Learning Paths</a>
+  <a href="/3d-lab/" class="current">3D Lab</a>
+</div>
+</nav>
+
+<main class="lab-wrap"><section class="lab-hero"><div class="lab-eyebrow">Digital Twin · Electrical</div>
+<h1>MCC Panel in 3D</h1><p>Drag to rotate, pinch or scroll to zoom. This is a 415 V motor control centre: one incomer ACB feeding a busbar, and four withdrawable feeder buckets for motors. Start the motors, rack a feeder to TEST or OUT, open its door, earth the busbar — and try the unsafe steps to see which interlock blocks you, and why.</p><div class="lab-hud-chips"><span>415 V · 160 A incomer</span><span>4 withdrawable feeders</span><span>Rack IN / TEST / OUT</span></div></section>
+<section class="lab-sim" aria-label="Interactive 3D MCC panel">
+<div class="lab-hud-bar"><span class="lab-live">● LIVE TWIN</span><span>Drag rotate · pinch zoom</span></div>
+<div id="stage"><div id="labels"></div>
+<div class="twin-scan" aria-hidden="true"></div><i class="twin-corner tl"></i><i class="twin-corner tr"></i><i class="twin-corner bl"></i><i class="twin-corner br"></i>
+<div id="fault-flash" aria-hidden="true"></div></div>
+<div class="twin-row"><div class="twin-card twin-feed" aria-hidden="true"><b>LIVE FEED</b><div id="twin-feed"></div></div><div class="twin-card twin-lock" id="twin-lock" aria-hidden="true"></div></div>
+<div id="status"></div><div id="seq"></div><div id="info"></div>
+<div class="lab-actions">
+<button data-act="incomer">Incomer ACB: CLOSED</button><button data-act="earth">Earth switch: OFF</button>
+<button data-act="feeder">Feeder: PUMP P-101</button><button data-act="rack">Rack feeder</button>
+<button data-act="door">Bucket door</button><button data-act="start">▶ Start motor</button>
+<button data-act="stop">■ Stop motor</button><button data-act="fault">Fault: None</button>
+<button data-act="reset">Reset trip</button></div>
+<div class="lab-parts"><button data-part="incomer">Incomer ACB</button><button data-part="busbar">Busbar</button><button data-part="bucket">Feeder bucket</button><button data-part="starter">Starter inside</button><button data-part="earth">Earth switch</button><button data-part="cable">Cable compartment</button><button data-act="spin">Rotate</button><button data-act="labels">Labels</button></div>
+</section>
+<div class="lab-warn" role="note"><b>⚠ WARNING — Learning model only. Do not use in real life.</b><ul>
+<li>This is a simplified 3D teaching model, not a switching, racking, earthing or maintenance instruction for a real MCC. Real designs differ by manufacturer and form of separation.</li>
+<li>An MCC busbar can deliver very high fault current. Arc flash from a dropped tool, a racking error or a failed bucket can cause fatal burns — arc-rated PPE, boundaries and procedures are decided by a site risk assessment, never by this model.</li>
+<li>Never rack a feeder, open a bucket door or defeat a door/earth interlock on live equipment unless the manufacturer design and your site procedure explicitly allow that exact operation by an authorised person.</li>
+<li>TEST position is not isolation. Control circuits may still be live in test, and the cable side of a feeder can be back-fed or hold charge. Isolate, lock out, prove dead on all conductors and earth where required, under permit.</li>
+<li>Motors can start without warning: auto-restart, PLC or remote start, level/pressure switches and welded contactors. Prevent rotation and isolate every control source before working on a motor or its driven equipment.</li>
+<li>Only trained, authorised persons may operate or work on a real MCC. Follow manufacturer manuals, approved switching programmes, protection settings and permit-to-work. If unsure, stop and ask.</li></ul></div>
+<h2>How an MCC works</h2>
+<p>A motor control centre is a lineup of sections sharing one horizontal busbar. The incomer — here an air circuit breaker (ACB) — feeds the busbar and protects the whole lineup. Each motor gets its own feeder bucket: a withdrawable unit holding its short-circuit protection, contactor or drive, overload relay and control gear. Because buckets withdraw, a faulty feeder can be racked out and replaced while the rest of the lineup stays in service — that maintainability is the whole point of an MCC, and also why its interlocks matter: you are moving live connections by hand.</p>
+<table class="lab-table"><tr><th>Part</th><th>Job</th></tr>
+<tr><td>Incomer ACB</td><td>Feeds and protects the busbar: overload (long-time), short-time and instantaneous trip, earth-fault on many units. Its rating and settings must coordinate with feeder devices so a feeder fault trips the feeder, not the whole MCC.</td></tr>
+<tr><td>Busbar</td><td>Copper bars running the length of the lineup, rated for load current and for short-circuit withstand (kA for a stated time). Joints must be torqued and inspected — a hot joint fails under load.</td></tr>
+<tr><td>Feeder bucket</td><td>Withdrawable unit with stab contacts to the busbar. Positions: CONNECTED (in), TEST (control live, power stabs disconnected) and DISCONNECTED/OUT. Position indication and shutters protect against touching live stabs.</td></tr>
+<tr><td>Starter inside</td><td>DOL contactor, star-delta set or VFD, plus overload relay set to motor full-load current. Short-circuit device (MCCB/fuses) protects the cable and starter against faults.</td></tr>
+<tr><td>Earth switch</td><td>Connects the busbar to earth for safe work after isolation and proving dead. Interlocked so it cannot close on a live busbar, and the incomer cannot close onto an earth.</td></tr>
+<tr><td>Cable compartment</td><td>Where outgoing motor cables land, separated from the busbar by form of separation. Cable side must be proved dead separately — it is not made safe by racking the bucket out alone.</td></tr>
+<tr><td>Door interlock</td><td>Prevents opening a bucket door in the connected position and prevents racking with the door open, so hands stay away from live stabs and moving mechanisms.</td></tr></table>
+<h2>Typical duty in this model</h2>
+<p class="lab-note">Example only — read the real rating plate and drawings: 415 V, 50 Hz, 160 A incomer ACB, busbar fault rating example 36 kA / 1 s, four feeders — Pump 15 kW DOL (28 A), Fan 11 kW VFD (21 A), Compressor 22 kW star-delta (40 A), Spare/utility 7.5 kW DOL (14 A). Currents are nameplate-style teaching values; your motors, settings and fault levels will differ.</p>
+<h2>The interlock lessons</h2>
+<table class="lab-table"><tr><th>What you try in the model</th><th>What happens</th></tr>
+<tr><td>Start a motor, then rack its feeder</td><td>Blocked. Racking a running feeder would draw an arc at the stab contacts. Stop the motor first — and even then, racking is an authorised operation with the door closed.</td></tr>
+<tr><td>Open a bucket door while racked IN</td><td>Blocked by the door interlock. Rack to TEST or OUT first; in TEST the control circuit can be proved without power to the motor.</td></tr>
+<tr><td>Start a motor in TEST position</td><td>Contactor can pick up for control checks, but the motor does not run — power stabs are disconnected. TEST is for proving controls, not for running plant, and it is not isolation.</td></tr>
+<tr><td>Close the earth switch with incomer CLOSED</td><td>Blocked. Earthing a live busbar is a bolted short circuit. Open the incomer, prove dead, then earth.</td></tr>
+<tr><td>Close the incomer with earth ON</td><td>Blocked the other way. The earth must come off, and be proved off, before the busbar can be made live again.</td></tr>
+<tr><td>Open the incomer with motors running</td><td>All feeders lose supply and contactors drop out. On restoration, motors must not all restart together unless the design allows it — staggered/auto-restart settings matter.</td></tr>
+<tr><td>Overload fault on one feeder</td><td>Only that feeder trips; the rest of the MCC keeps running. That selectivity is what protection coordination is for.</td></tr>
+<tr><td>Busbar fault</td><td>The incomer ACB trips instantly and the whole lineup is dead and locked out. Reset only after inspection — a busbar fault is never a “reset and try again” event.</td></tr>
+<tr><td>Rack a feeder IN while busbar earthed</td><td>Blocked in this model: work state stays work state until the earth is removed under the switching programme.</td></tr></table>
+<h2>Example: isolating one feeder for work</h2>
+<ol><li>Stop the motor and prevent auto/remote restart (control selector, PLC inhibit as per site procedure).</li><li>Rack the bucket from CONNECTED to TEST, then to DISCONNECTED/OUT with the door closed, watching position indication.</li><li>Lock the bucket/racking mechanism and apply your personal lock and tag.</li><li>Prove dead at the work point — motor terminals and cable side — with a tester proved before and after.</li><li>Earth where the procedure requires it; check for back-feeds, control supplies and stored charge (VFD DC bus).</li><li>Work under permit. To restore: remove tools and earths in programme order, rack in with door closed, then restart and record currents.</li></ol>
+<p class="lab-note">Try it in the model: start all four motors and read total current, stop the pump, rack it to TEST and try to start it, rack OUT and open the door, then open the incomer, earth the busbar and try to close the incomer.</p>
+<h2>Related reading</h2><p><a href="../posts/acb-protection-settings-explained">ACB Protection Settings</a> · <a href="../posts/busbar-sizing-thermal-electrodynamic-withstand">Busbar Sizing</a> · <a href="../posts/motor-starting-methods-dol-star-delta-vfd-compared">DOL vs Star-Delta vs VFD</a> · <a href="../electrical/short-circuit-calculator">Short Circuit Calculator</a> · <a href="../electrical/motor-flc-starting-current">Motor FLC Calculator</a> · <a href="induction-motor">Induction Motor 3D</a> · <a href="mv-vcb-panel">MV VCB Panel 3D</a></p>
+</main><aside class="ec-side" hidden aria-hidden="true"></aside>
+<script src="../assets/three.min.js"></script>
+<script>
+(function(){
+var INFO={incomer:'<b>Incomer ACB.</b> Air circuit breaker feeding the whole busbar, with electronic trip unit: long-time overload, short-time and instantaneous fault trip. Settings must coordinate with feeder devices so one feeder fault does not black out the MCC.',busbar:'<b>Busbar.</b> Copper bars along the top of the lineup carry load current to every bucket stab. Rated for continuous current and short-circuit withstand — joints torqued, supports braced for fault forces, shutters over live stabs.',bucket:'<b>Feeder bucket.</b> Withdrawable unit: CONNECTED, TEST (control only) and OUT. Rack with door closed, never while the motor runs. Position indication must be believed only after checking it agrees with the mechanism.',starter:'<b>Starter inside.</b> Contactor or VFD plus overload relay set to motor FLC, and an MCCB or fuses for short-circuit protection. DOL, star-delta and VFD feeders sit side by side in the same lineup.',earth:'<b>Earth switch.</b> Earths the busbar for work after isolation and proving dead. Interlocked both ways: no earth on a live bus, no incomer close onto an earth.',cable:'<b>Cable compartment.</b> Outgoing motor cables land here, separated from the busbar. Racking the bucket out does not prove the cable dead — back-feeds and VFD charge must be checked at the work point.'};
+var FEED=[
+ {name:'PUMP P-101',kw:15,amps:28,starter:'DOL',x:-2.05,color:0x1d5fa8},
+ {name:'FAN F-201',kw:11,amps:21,starter:'VFD',x:0.05,color:0x0e7c86},
+ {name:'COMP C-301',kw:22,amps:40,starter:'Star-Delta',x:2.15,color:0x7c3aed},
+ {name:'SPARE U-401',kw:7.5,amps:14,starter:'DOL',x:4.25,color:0xb45309}];
+FEED.forEach(function(f){f.pos='in';f.door=false;f.running=false;f.tripped=false;f.control=false;});
+var S={incomer:true,earth:false,sel:0,fault:'none',busTrip:false,spin:false,labels:true,part:'bucket'};
+var MSG='MCC live: incomer closed, busbar 415 V, all feeders racked IN. Select a feeder and Start its motor — or try an unsafe step and read the interlock message.';
+var stage=document.getElementById('stage');
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+stage.insertBefore(renderer.domElement,document.getElementById('labels'));
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab';
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x060f1e,30,58);
+var camera=new THREE.PerspectiveCamera(38,1,.1,120);
+/* ---------- premium lighting ---------- */
+scene.add(new THREE.HemisphereLight(0xdcebf8,0x14202f,.75));
+var key=new THREE.SpotLight(0xfff1d6,1.9,60,.62,.45,1);key.position.set(-7,15,11);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0004;scene.add(key);
+var fill=new THREE.DirectionalLight(0xbfdcff,.55);fill.position.set(9,7,9);scene.add(fill);
+var rim=new THREE.DirectionalLight(0x38bdf8,1.0);rim.position.set(-9,6,-8);scene.add(rim);
+var glow=new THREE.PointLight(0x22d3ee,.85,22);glow.position.set(0,6.4,3.4);scene.add(glow);
+var warm=new THREE.PointLight(0xf59e0b,.5,16);warm.position.set(6,3.4,4.5);scene.add(warm);
+/* ---------- procedural premium textures ---------- */
+function makeTex(w,h,fn,rx,ry){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.repeat.set(rx||1,ry||1);t.anisotropy=8;return t;}
+var brushedTex=makeTex(512,512,function(c,w,h){c.fillStyle='#aebfcf';c.fillRect(0,0,w,h);
+ for(var i=0;i<2600;i++){var y=Math.random()*h;c.strokeStyle='rgba('+(Math.random()<.5?'255,255,255':'70,90,110')+','+(0.05+Math.random()*.12)+')';
+  c.beginPath();c.moveTo(0,y);c.lineTo(w,y+(Math.random()-.5)*3);c.stroke();}
+ for(var j=0;j<40;j++){c.fillStyle='rgba(40,60,80,'+(Math.random()*.06)+')';c.fillRect(Math.random()*w,0,2+Math.random()*8,h);}},2,2);
+var perfTex=makeTex(256,256,function(c,w,h){c.fillStyle='#8fa5b8';c.fillRect(0,0,w,h);
+ for(var y=14;y<h;y+=28)for(var x=14;x<w;x+=28){var g=c.createRadialGradient(x-3,y-3,1,x,y,9);
+  g.addColorStop(0,'#d7e5f0');g.addColorStop(.55,'#54687c');g.addColorStop(1,'#1c2a38');
+  c.fillStyle=g;c.beginPath();c.arc(x,y,8,0,7);c.fill();}},3,2);
+var floorTex=makeTex(512,512,function(c,w,h){c.fillStyle='#0b1a2c';c.fillRect(0,0,w,h);
+ for(var i=0;i<9000;i++){c.fillStyle='rgba(160,200,230,'+(Math.random()*.09)+')';c.fillRect(Math.random()*w,Math.random()*h,2,2);}
+ c.strokeStyle='rgba(56,189,248,.34)';c.lineWidth=3;c.strokeRect(2,2,w-4,h-4);
+ c.strokeStyle='rgba(56,189,248,.14)';c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();},7,5);
+var hazardTex=makeTex(256,64,function(c,w,h){c.fillStyle='#facc15';c.fillRect(0,0,w,h);c.fillStyle='#111827';
+ for(var x=-h;x<w+h;x+=56){c.beginPath();c.moveTo(x,h);c.lineTo(x+28,h);c.lineTo(x+28+h,0);c.lineTo(x+h,0);c.fill();}},6,1);
+function M(c,r,m,extra){var o={color:c,roughness:r,metalness:m};if(extra)for(var k in extra)o[k]=extra[k];return new THREE.MeshStandardMaterial(o);}
+var cabinet=M(0xffffff,.38,.62,{map:brushedTex});
+var cabinetDark=M(0x5f7488,.48,.6,{map:brushedTex});
+var perf=M(0xffffff,.55,.55,{map:perfTex});
+var steel=M(0xaebfcf,.28,.9),dark=M(0x243447,.55,.5),black=M(0x12181f,.7,.25),
+copper=M(0xd98a4a,.24,.95),copperHot=M(0xf0a35e,.2,.95,{emissive:0x2a1200}),
+orange=M(0xe07b1f,.45,.25),red=M(0xc0392b,.42,.2),green=M(0x1e9e6a,.45,.2),
+concrete=M(0x66788a,.92,.04),yellow=M(0xfacc15,.5,.15);
+var glass=new THREE.MeshPhysicalMaterial({color:0x9fd8ef,roughness:.06,metalness:.1,transparent:true,opacity:.16,clearcoat:1,clearcoatRoughness:.08});
+function box(p,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(p,r,h,x,y,z,mat,axis,r2){var m=new THREE.Mesh(new THREE.CylinderGeometry(r2===undefined?r:r2,r,h,28),mat);
+ if(axis==='z')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m;}
+function plate(p,w,h,x,y,z,draw){var t=makeTex(512,Math.max(64,Math.round(512*h/w)),draw);
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.42,metalness:.18}));
+ m.position.set(x,y,z);p.add(m);return m;}
+function sign(p,text,x,y,z,w,bg,fg){plate(p,w||1.3,.32,x,y,z,function(c,cw,ch){c.fillStyle=bg||'#12314f';c.fillRect(0,0,cw,ch);
+ c.strokeStyle='#7dd3fc';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle=fg||'#fff';
+ c.font='bold 52px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2);});}
+function cable(points,mat,r){var curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,44,r||.055,10),mat);m.castShadow=true;scene.add(m);return m;}
+/* ---------- hall, reflective floor, backdrop ---------- */
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(44,28),
+ new THREE.MeshPhysicalMaterial({map:floorTex,color:0xbfd9ee,roughness:.16,metalness:.55,clearcoat:.85,clearcoatRoughness:.22}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+box(scene,30,13,.25,0,6.5,-4.9,M(0x0d2138,.8,.25));
+for(var i=-4;i<=4;i++)box(scene,.07,10,.05,i*3.3,5.2,-4.74,new THREE.MeshBasicMaterial({color:0x1e7fa8}));
+for(var j=0;j<5;j++){var strip=box(scene,26,.06,.06,0,1.6+j*2.5,-4.74,new THREE.MeshBasicMaterial({color:0x123c5c}));strip.castShadow=false;}
+box(scene,15,.014,.12,.1,.016,4.15,new THREE.MeshBasicMaterial({color:0xfacc15}));
+var hazard=new THREE.Mesh(new THREE.PlaneGeometry(12.6,.42),new THREE.MeshStandardMaterial({map:hazardTex,roughness:.6,metalness:.1}));
+hazard.rotation.x=-Math.PI/2;hazard.position.set(.1,.02,3.55);hazard.receiveShadow=true;scene.add(hazard);
+box(scene,12.4,.26,3.9,.1,.13,-.4,concrete);
+box(scene,12.0,.1,3.5,.1,.3,-.4,dark);
+/* ---------- busbar chamber (glass front, copper bars) ---------- */
+var busGroup=new THREE.Group();scene.add(busGroup);
+box(busGroup,11.6,1.05,1.9,.1,5.62,-.55,cabinetDark);
+var busGlass=box(busGroup,11.2,.78,.05,.1,5.62,.44,glass);busGlass.castShadow=false;
+var busBars=[];
+[0xd98a4a,0xe5c877,0x9db3c4].forEach(function(col,idx){
+ var bar=box(busGroup,11.0,.17,.09,.1,5.86-idx*.25,.18,M(col,.22,.95,{emissive:0x1a0d00}));busBars.push(bar);
+ for(var s=0;s<7;s++)cyl(busGroup,.045,.14,-4.6+s*1.55,5.86-idx*.25,.26,steel,'z');});
+sign(busGroup,'BUSBAR 415 V · 160 A',.1,6.42,.2,3.2,'#12314f');
+/* earth bar + earth switch blade (left end) */
+box(busGroup,11.0,.12,.08,.1,5.02,.2,green);
+var earthBlade=new THREE.Group();earthBlade.position.set(-4.95,5.02,.28);scene.add(earthBlade);
+box(earthBlade,.1,.78,.06,0,.36,0,copper);
+cyl(earthBlade,.11,.12,0,0,0,steel,'z');
+sign(scene,'EARTH',-4.95,4.55,.45,.95,'#14532d');
+cable([[-4.95,5.0,.2],[-5.35,3.4,.3],[-5.35,.5,.6]],green,.05);
+/* ---------- incomer section ---------- */
+var inc=new THREE.Group();inc.position.set(-4.25,0,-.55);scene.add(inc);
+box(inc,2.0,4.75,1.9,0,2.72,0,cabinet);
+box(inc,2.1,.16,2.0,0,5.16,0,dark);
+box(inc,1.7,1.15,.06,0,1.05,.97,perf);
+sign(inc,'INCOMER',0,4.82,1.0,1.55,'#12314f');
+/* ACB body behind glass */
+box(inc,1.35,1.9,.75,0,3.45,.45,M(0x1f2d3d,.45,.45));
+var incGlass=box(inc,1.55,2.1,.05,0,3.45,.9,glass);incGlass.castShadow=false;
+var acbCanvas=document.createElement('canvas');acbCanvas.width=512;acbCanvas.height=300;
+var acbTex=new THREE.CanvasTexture(acbCanvas);acbTex.encoding=THREE.sRGBEncoding;
+var acbScreen=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.62),new THREE.MeshBasicMaterial({map:acbTex}));
+acbScreen.position.set(0,4.02,.86);inc.add(acbScreen);
+var acbHandle=box(inc,.16,.78,.14,0,3.05,.88,red);
+var lampInc=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),new THREE.MeshBasicMaterial({color:0x22c55e}));
+lampInc.position.set(-.52,2.42,.98);inc.add(lampInc);
+var lampIncTrip=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),new THREE.MeshBasicMaterial({color:0x334155}));
+lampIncTrip.position.set(.52,2.42,.98);inc.add(lampIncTrip);
+sign(inc,'ACB 160 A',0,2.08,1.0,1.3,'#7c2d12');
+plate(inc,1.45,.6,0,1.62,.99,function(c,w,h){c.fillStyle='#dfe7ee';c.fillRect(0,0,w,h);c.fillStyle='#12314f';
+ c.font='bold 54px sans-serif';c.textAlign='center';c.fillText('415 V · 50 Hz',w/2,72);
+ c.font='40px monospace';c.fillText('36 kA / 1 s · Form 3b',w/2,140);});
+/* incoming cable from below */
+cable([[-4.7,.35,1.9],[-4.55,1.0,.9],[-4.35,1.9,.2]],black,.11);
+cable([[-3.85,.35,1.9],[-3.95,1.0,.9],[-4.1,1.9,.2]],black,.11);
+/* ---------- feeder sections + buckets + motors ---------- */
+var feederVis=[];
+FEED.forEach(function(f,idx){
+ var sec=new THREE.Group();sec.position.set(f.x,0,-.55);scene.add(sec);
+ box(sec,1.95,4.75,1.9,0,2.72,0,cabinet);
+ box(sec,2.05,.16,2.0,0,5.16,0,dark);
+ /* empty cubicle interior + stab shutters (seen when bucket out) */
+ box(sec,1.55,2.5,.08,0,3.35,-.55,M(0x16222f,.7,.3));
+ [-.42,0,.42].forEach(function(dx){box(sec,.2,.5,.18,dx,4.25,-.38,copper);box(sec,.3,.62,.05,dx,4.25,-.26,yellow);});
+ box(sec,1.7,1.0,.06,0,.95,.97,perf);
+ sign(sec,'CABLES',0,.62,1.01,1.0,'#12314f');
+ /* bucket group slides in z for rack positions */
+ var bucket=new THREE.Group();bucket.position.set(0,0,0);sec.add(bucket);
+ box(bucket,1.62,2.55,1.25,0,3.32,.18,M(f.color,.42,.5));
+ /* starter gear visible through door window */
+ box(bucket,.62,.8,.4,-.38,3.85,.72,M(0x2b3a4a,.5,.35));
+ box(bucket,.5,.18,.05,-.38,4.05,.94,orange);
+ cyl(bucket,.14,.08,.42,3.9,.9,steel,'z');
+ box(bucket,.55,.7,.38,.42,3.25,.72,M(0x37475a,.5,.35));
+ [-.45,0,.45].forEach(function(dx){cyl(bucket,.07,.5,dx,2.45,.55,copper,'z');});
+ /* door on hinge pivot */
+ var hinge=new THREE.Group();hinge.position.set(-.84,3.32,.86);bucket.add(hinge);
+ var door=box(hinge,1.68,2.62,.09,.84,0,0,cabinet);
+ var win=box(hinge,.95,1.25,.04,.84,.42,.06,glass);win.castShadow=false;
+ box(hinge,.09,.7,.12,1.52,-.35,.1,dark);
+ cyl(hinge,.07,.16,1.52,.28,.1,steel,'z');
+ sign(hinge,f.name,.84,1.08,.07,1.45,'#12314f');
+ sign(hinge,f.starter+' · '+f.kw+' kW',.84,-1.08,.07,1.35,'#0c4a6e');
+ var lampRun=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0x334155}));
+ lampRun.position.set(.45,-.62,.09);hinge.add(lampRun);
+ var lampTrip=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0x334155}));
+ lampTrip.position.set(.82,-.62,.09);hinge.add(lampTrip);
+ var lampPos=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0x22c55e}));
+ lampPos.position.set(1.19,-.62,.09);hinge.add(lampPos);
+ /* racking screw + position flag */
+ cyl(bucket,.09,.3,0,1.86,.86,steel,'z');
+ var posFlag=box(bucket,.5,.2,.04,0,1.62,.9,new THREE.MeshBasicMaterial({color:0x22c55e}));
+ /* motor load in front on plinth */
+ var mot=new THREE.Group();mot.position.set(f.x,0,2.35);scene.add(mot);
+ box(mot,1.5,.22,1.1,0,.11,0,concrete);
+ var mBody=cyl(mot,.46,1.05,0,.72,0,M(f.color,.4,.55),'x');
+ for(var fn=0;fn<14;fn++){var ang=fn/14*Math.PI*2;
+  var fin=box(mot,.95,.1,.045,0,.72+Math.sin(ang)*.5,Math.cos(ang)*.5,M(f.color,.45,.5));fin.rotation.x=-ang;}
+ cyl(mot,.5,.3,-.68,.72,0,dark,'x');
+ var fan=new THREE.Group();fan.position.set(.62,.72,0);mot.add(fan);
+ cyl(fan,.3,.22,0,0,0,orange,'x');box(fan,.24,.12,.12,0,.3,0,red);
+ box(mot,.5,.34,.44,0,1.32,0,dark);
+ sign(mot,f.name.split(' ')[0],0,.34,.58,1.0,'#12314f');
+ cable([[f.x,.75,1.55],[f.x,.45,.75],[f.x,.95,.42]],black,.06);
+ feederVis.push({sec:sec,bucket:bucket,hinge:hinge,lampRun:lampRun,lampTrip:lampTrip,lampPos:lampPos,posFlag:posFlag,fan:fan,doorAngle:0,rackZ:0});
+});
+/* selection highlight frame */
+var selFrame=new THREE.Mesh(new THREE.BoxGeometry(2.08,4.9,2.05),
+ new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.5}));
+selFrame.position.set(FEED[0].x,2.72,-.55);scene.add(selFrame);
+/* energy particles: incomer -> busbar -> running feeders */
+var parts=[];
+for(var p=0;p<64;p++){var sm=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),new THREE.MeshBasicMaterial({color:0xfacc15}));
+ scene.add(sm);parts.push({m:sm,t:Math.random(),lane:p%4});}
+function drawAcb(){
+ var c=acbCanvas.getContext('2d');var amps=totalAmps();
+ c.fillStyle='#04101f';c.fillRect(0,0,512,300);
+ c.fillStyle=S.busTrip?'#f87171':S.incomer?'#22d3ee':'#94a3b8';c.font='bold 46px monospace';c.textAlign='left';
+ c.fillText(S.busTrip?'ACB TRIPPED':S.incomer?'ACB CLOSED':'ACB OPEN',26,60);
+ c.fillStyle='#facc15';c.font='bold 104px monospace';
+ c.fillText((S.incomer&&!S.earth?415:0)+' V',26,178);
+ c.fillStyle='#7dd3fc';c.font='bold 50px monospace';
+ c.fillText(amps.toFixed(0)+' A / 160 A',26,258);
+ acbTex.needsUpdate=true;
+}
+function totalAmps(){return FEED.reduce(function(s,f){return s+(f.running?f.amps:0);},0);}
+function runningCount(){return FEED.filter(function(f){return f.running;}).length;}
+var labelDefs=[['INCOMER ACB',-4.25,6.0,-.2],['BUSBAR',.1,6.85,-.2],['FEEDER BUCKETS',1.1,5.05,.5],['EARTH SWITCH',-4.95,4.15,.5],['MOTORS',2.2,1.95,2.4]];
+var labelEls=labelDefs.map(function(d){var e=document.createElement('div');e.className='lab-label';e.textContent=d[0];
+ document.getElementById('labels').appendChild(e);return{e:e,v:new THREE.Vector3(d[1],d[2],d[3])};});
+/* ---------- camera: fly-in + premium close-ups on action ---------- */
+var az=.32,pol=1.07,dist=15.5,target=new THREE.Vector3(.1,2.9,0),fly=0,dragging=false,lx=0,ly=0,pinch=0;
+var camGoal=null;
+function focus(x,y,z,d){camGoal={x:x,y:y,z:z,d:d||9.5};fly=1;}
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;fly=1;camGoal=null;});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-lx)*.006;
+ pol=Math.max(.45,Math.min(1.45,pol-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY;});
+el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(5,Math.min(22,dist+e.deltaY*.01));fly=1;camGoal=null;},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){
+ var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ if(pinch)dist=Math.max(5,Math.min(22,dist-(d-pinch)*.02));pinch=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinch=0;});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function flash(){var f=document.getElementById('fault-flash');if(f){f.style.opacity=.7;setTimeout(function(){f.style.opacity=0;},220);}}
+function posLabel(f){return f.pos==='in'?'CONNECTED (IN)':f.pos==='test'?'TEST':'OUT';}
+function render(){
+ var f=FEED[S.sel],amps=totalAmps();
+ document.getElementById('status').innerHTML='<b>'+MSG+'</b><br>Selected: '+f.name+' · '+f.starter+' · '+f.kw+' kW · '+f.amps+' A · '+posLabel(f)+' · door '+(f.door?'OPEN':'closed')+' · '+(f.tripped?'TRIPPED':f.running?'RUNNING':f.control?'control ON (test)':'stopped');
+ document.getElementById('seq').innerHTML=S.busTrip?'⛔ INCOMER TRIPPED ON BUS FAULT — inspect before any reset':
+  S.earth?'🟢 BUSBAR EARTHED — safe-work state, incomer cannot close':
+  !S.incomer?'⏸ INCOMER OPEN — busbar dead, feeders cannot run':
+  runningCount()?'✅ '+runningCount()+' motor(s) running · total '+amps.toFixed(0)+' A of 160 A incomer':
+  '⚡ Busbar live 415 V — select a feeder and Start, or test an interlock';
+ document.getElementById('info').innerHTML=INFO[S.part]||'';
+ var feed=document.getElementById('twin-feed');
+ if(feed)feed.innerHTML='Busbar&nbsp;&nbsp; '+(S.incomer&&!S.earth?'415 V':'0 V')+' · incomer '+(S.busTrip?'TRIPPED':S.incomer?'CLOSED':'OPEN')+(S.earth?' · EARTHED':'')+
+  '<br>Load&nbsp;&nbsp;&nbsp;&nbsp; '+amps.toFixed(0)+' A / 160 A · '+FEED.reduce(function(s,x){return s+(x.running?x.kw:0);},0).toFixed(1)+' kW running'+
+  '<br>Feeders&nbsp; '+FEED.map(function(x){return x.name.split(' ')[0]+' '+(x.tripped?'TRIP':x.running?'RUN':x.pos.toUpperCase());}).join(' · ');
+ var lock=document.getElementById('twin-lock');
+ if(lock)lock.innerHTML='<b>INTERLOCKS</b><br>'+
+  (S.earth?'<span style="color:#4ade80">EARTH ON — incomer close blocked ✓</span>':
+   S.incomer?'<span style="color:#fbbf24">BUS LIVE — earth + door-open-in blocked</span>':
+   '<span style="color:#7dd3fc">BUS DEAD — prove dead before earthing</span>')+
+  '<br>'+f.name+': rack '+(f.running?'blocked (running)':'free')+' · door '+(f.pos==='in'?'blocked (IN)':'free')+
+  '<br>Start needs: incomer closed + IN + door closed + no trip';
+ lampInc.material.color=new THREE.Color(S.incomer?0x22c55e:0x334155);
+ lampIncTrip.material.color=new THREE.Color(S.busTrip?0xef4444:0x334155);
+ acbHandle.rotation.z=S.incomer?-.5:.5;
+ acbHandle.material=S.busTrip?red:S.incomer?green:red;
+ busBars.forEach(function(b){b.material.emissive=new THREE.Color(S.incomer&&!S.earth?0x3a1c00:0x000000);});
+ glow.intensity=S.incomer&&!S.earth?.95:.25;
+ selFrame.position.x=f.x;
+ FEED.forEach(function(x,idx){var v=feederVis[idx];
+  v.lampRun.material.color=new THREE.Color(x.running?0x22c55e:x.control?0xfacc15:0x334155);
+  v.lampTrip.material.color=new THREE.Color(x.tripped?0xef4444:0x334155);
+  v.lampPos.material.color=new THREE.Color(x.pos==='in'?0x22c55e:x.pos==='test'?0xfacc15:0x38bdf8);
+  v.posFlag.material.color=new THREE.Color(x.pos==='in'?0x22c55e:x.pos==='test'?0xfacc15:0x38bdf8);});
+ drawAcb();
+ document.querySelectorAll('[data-act="incomer"]').forEach(function(b){b.textContent='Incomer ACB: '+(S.busTrip?'TRIPPED':S.incomer?'CLOSED':'OPEN');});
+ document.querySelectorAll('[data-act="earth"]').forEach(function(b){b.textContent='Earth switch: '+(S.earth?'ON':'OFF');});
+ document.querySelectorAll('[data-act="feeder"]').forEach(function(b){b.textContent='Feeder: '+f.name;});
+ document.querySelectorAll('[data-act="fault"]').forEach(function(b){b.textContent='Fault: '+(S.fault==='none'?'None':S.fault==='overload'?'Feeder overload':'Busbar fault');});
+}
+function blocked(msg){MSG=msg;flash();}
+document.querySelectorAll('[data-act]').forEach(function(btn){btn.addEventListener('click',function(){
+ var a=btn.getAttribute('data-act'),f=FEED[S.sel];
+ if(a==='incomer'){focus(-4.25,3.6,0,9);
+  if(S.busTrip)blocked('⛔ Incomer blocked: ACB tripped on busbar fault and is locked out. Inspect the lineup, then Reset trip with the incomer open — never just reclose.');
+  else if(!S.incomer&&S.earth)blocked('⛔ Incomer close blocked: earth switch is ON. Closing onto an earth is a bolted short circuit. Remove the earth under the switching programme first.');
+  else if(S.incomer){S.incomer=false;FEED.forEach(function(x){x.running=false;x.control=false;});
+   MSG='Incomer ACB OPEN. Busbar dead, all contactors dropped out. Prove dead before earthing or work — and plan restart order so motors do not all start together on restoration.';}
+  else{S.incomer=true;MSG='Incomer ACB CLOSED. Busbar live at 415 V. Feeders racked IN can now start; check each motor before starting.';}}
+ if(a==='earth'){focus(-4.9,5.1,0,9);
+  if(!S.earth&&S.incomer)blocked('⛔ Earth blocked: incomer is CLOSED and the busbar is live. Earthing a live busbar is a short circuit. Open the incomer and prove dead first.');
+  else if(!S.earth&&runningCount())blocked('⛔ Earth blocked: motors are still running. Stop plant and open the incomer first.');
+  else{S.earth=!S.earth;MSG=S.earth?'🟢 Earth switch ON. Busbar earthed for safe work (after proving dead, under permit). Incomer closing is now interlocked.':
+   'Earth switch OFF. Earth removed — only now can the incomer be closed, under the switching programme.';}}
+ if(a==='feeder'){S.sel=(S.sel+1)%FEED.length;f=FEED[S.sel];focus(f.x,3.3,0,10);
+  MSG='Selected '+f.name+' — '+f.starter+' starter, '+f.kw+' kW, '+f.amps+' A, position '+posLabel(f)+', door '+(f.door?'open':'closed')+', '+(f.tripped?'tripped':f.running?'running':'stopped')+'.';}
+ if(a==='rack'){focus(f.x,3.3,.4,8.5);
+  if(f.running)blocked('⛔ Racking blocked: '+f.name+' motor is RUNNING. Withdrawing live stabs under load draws an arc. Stop the motor first.');
+  else if(f.door)blocked('⛔ Racking blocked: bucket door is OPEN. Door interlock — close the door before racking, so hands stay clear of the mechanism and stabs.');
+  else if(f.pos==='out'&&S.earth)blocked('⛔ Rack-in blocked: busbar is EARTHED for work. The work state stays until the earth is removed under the switching programme.');
+  else if(f.pos==='in'){f.pos='test';f.control=false;
+   MSG='Racked '+f.name+' to TEST. Power stabs disconnected, control circuit still available — controls can be proved, motor cannot run. TEST is not isolation.';}
+  else if(f.pos==='test'){f.pos='out';f.control=false;
+   MSG='Racked '+f.name+' OUT. Bucket withdrawn, shutters cover the live busbar stabs. Door can now open; cable side still needs proving dead separately.';}
+  else{f.pos='in';MSG='Racked '+f.name+' IN (CONNECTED). Stabs engaged with the busbar — door is now interlocked shut while connected.';}}
+ if(a==='door'){focus(f.x,3.3,.6,8.5);
+  if(!f.door&&f.pos==='in')blocked('⛔ Door blocked: '+f.name+' is racked IN (connected). Door interlock keeps hands away from live stabs. Stop, rack to TEST or OUT, then open.');
+  else{f.door=!f.door;MSG=f.door?'Bucket door OPEN on '+f.name+' ('+posLabel(f)+'). Starter gear visible — still prove dead before touching anything; control and cable side may be live.':
+   'Bucket door closed on '+f.name+'. Racking is possible again (motor stopped).';}}
+ if(a==='start'){focus(f.x,2.6,1.2,9.5);
+  if(f.tripped)blocked('⛔ Start blocked: '+f.name+' overload is TRIPPED. Find the cause, let it cool, then Reset trip.');
+  else if(S.earth)blocked('⛔ Start blocked: busbar is EARTHED for work. No motor can start until the earth is removed and the incomer closed under programme.');
+  else if(!S.incomer)blocked('⛔ Start blocked: incomer ACB is OPEN — busbar is dead. Close the incomer first (earth must be OFF).');
+  else if(f.pos==='out')blocked('⛔ Start blocked: '+f.name+' bucket is OUT. No power or control connection. Rack IN with door closed first.');
+  else if(f.door)blocked('⛔ Start blocked: bucket door is OPEN. Close the door — starting with exposed starter gear is not allowed.');
+  else if(f.running)MSG=f.name+' motor is already running at '+f.amps+' A.';
+  else if(f.pos==='test'){f.control=true;
+   MSG='TEST position: '+f.name+' contactor picked up for control proving, but the motor does NOT run — power stabs are disconnected. Rack IN to run.';}
+  else{f.running=true;f.control=false;
+   MSG='▶ '+f.name+' motor RUNNING ('+f.starter+'), '+f.amps+' A. Total MCC load now '+totalAmps().toFixed(0)+' A of 160 A incomer.';}}
+ if(a==='stop'){focus(f.x,2.2,1.4,9.5);
+  if(f.running){f.running=false;MSG='■ '+f.name+' motor stopped. Contactor dropped out; feeder can now be racked (door closed). Prevent auto/remote restart before work.';}
+  else if(f.control){f.control=false;MSG=f.name+' control switched off in TEST position.';}
+  else MSG=f.name+' motor is already stopped.';}
+ if(a==='fault'){S.fault=S.fault==='none'?'overload':S.fault==='overload'?'bus':'none';
+  if(S.fault==='overload'){
+   if(f.running){f.running=false;f.tripped=true;flash();focus(f.x,3.3,.4,8.5);
+    MSG='⛔ OVERLOAD TRIP on '+f.name+' only — the rest of the MCC keeps running. That selectivity is protection coordination. Find the cause before resetting.';}
+   else MSG='Fault armed: feeder overload. Start '+f.name+' and it will trip on overload — or select a running feeder and press Fault again after clearing.';}
+  else if(S.fault==='bus'){
+   if(S.incomer){S.busTrip=true;S.incomer=false;FEED.forEach(function(x){x.running=false;x.control=false;});flash();focus(-4.25,3.8,0,9);
+    MSG='⛔ BUSBAR FAULT — incomer ACB tripped instantly, whole MCC dead and locked out. Inspect the lineup; reset only after the fault is found and cleared.';}
+   else MSG='Fault armed: busbar fault. It will trip the incomer the moment the busbar is live.';}
+  else MSG='Fault cleared. Normal MCC state — trips already latched still need Reset after inspection.';}
+ if(a==='reset'){
+  if(S.busTrip&&S.incomer)blocked('⛔ Reset blocked: incomer must stay open until the bus fault is inspected and cleared.');
+  else if(S.busTrip){S.busTrip=false;S.fault='none';MSG='Incomer trip reset after inspection. Close the incomer only under the switching programme, earth OFF, feeders checked.';}
+  else if(f.tripped){f.tripped=false;if(S.fault==='overload')S.fault='none';
+   MSG=f.name+' overload reset after cooling and cause check. Record the trip; repeated resets cook the motor.';}
+  else MSG='Nothing to reset — no trip latched on '+f.name+' or the incomer.';}
+ if(a==='spin')S.spin=!S.spin;
+ if(a==='labels')S.labels=!S.labels;
+ render();
+});});
+document.querySelectorAll('[data-part]').forEach(function(btn){btn.addEventListener('click',function(){
+ S.part=btn.getAttribute('data-part');
+ var spots={incomer:[-4.25,3.6,0],busbar:[.1,5.7,0],bucket:[FEED[S.sel].x,3.3,.4],starter:[FEED[S.sel].x,3.6,.5],earth:[-4.9,5.1,0],cable:[FEED[S.sel].x,1.0,.6]};
+ var s=spots[S.part]||spots.bucket;focus(s[0],s[1],s[2],8.5);render();});});
+resize();render();
+var clock=new THREE.Clock(),uiT=0;
+function animate(){requestAnimationFrame(animate);
+ var dt=Math.min(.05,clock.getDelta()),now=performance.now();
+ /* armed faults act as soon as conditions allow */
+ if(S.fault==='overload'&&FEED[S.sel].running){var ff=FEED[S.sel];ff.running=false;ff.tripped=true;flash();
+  MSG='⛔ OVERLOAD TRIP on '+ff.name+' only — rest of MCC unaffected. Find the cause, cool, then Reset.';render();}
+ if(S.fault==='bus'&&S.incomer&&!S.busTrip){S.busTrip=true;S.incomer=false;
+  FEED.forEach(function(x){x.running=false;x.control=false;});flash();
+  MSG='⛔ BUSBAR FAULT — incomer ACB tripped, whole MCC dead and locked out. Inspect before reset.';render();}
+ if(fly<1){fly=Math.min(1,fly+.008);dist=21-(21-15.5)*fly;az=.85-(.85-.32)*fly;}
+ if(camGoal){var k=Math.min(1,dt*2.6);
+  target.x+=(camGoal.x-target.x)*k;target.y+=(camGoal.y-target.y)*k;target.z+=(camGoal.z-target.z)*k;
+  dist+=(camGoal.d-dist)*k;az+=(.3-az)*k*.6;pol+=(1.05-pol)*k*.6;
+  if(Math.abs(dist-camGoal.d)<.05&&Math.abs(target.x-camGoal.x)<.05)camGoal=null;}
+ if(S.spin)az+=.004;
+ camera.position.set(target.x+dist*Math.sin(pol)*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*Math.sin(pol)*Math.cos(az));
+ camera.lookAt(target);
+ /* animated mechanisms */
+ earthBlade.rotation.z+=(((S.earth?0:-1.85))-earthBlade.rotation.z)*Math.min(1,dt*4);
+ FEED.forEach(function(f,idx){var v=feederVis[idx];
+  var tz=f.pos==='in'?0:f.pos==='test'?.55:1.35;
+  v.rackZ+=(tz-v.rackZ)*Math.min(1,dt*3.2);v.bucket.position.z=v.rackZ;
+  var ta=f.door?-1.85:0;v.doorAngle+=(ta-v.doorAngle)*Math.min(1,dt*4);v.hinge.rotation.y=v.doorAngle;
+  if(f.running)v.fan.rotation.x-=dt*16;
+  var pulse=f.running?1+Math.sin(now*.012+idx)*.12:1;
+  v.lampRun.scale.set(pulse,pulse,pulse);});
+ glow.position.x=Math.sin(now*.0006)*3.5;
+ parts.forEach(function(p){var f=FEED[p.lane];
+  p.t+=dt*(f.running?.34:.05);if(p.t>1)p.t=0;
+  var live=S.incomer&&!S.earth;
+  p.m.visible=live&&(f.running||p.t<.45);
+  var x,y,z;
+  if(p.t<.45){var u=p.t/.45;x=-4.25+(f.x+4.25)*u;y=5.72;z=.22;}
+  else{var u2=(p.t-.45)/.55;x=f.x;y=5.72-2.3*u2;z=.22+.5*u2;}
+  p.m.position.set(x,y,z);
+  p.m.material.color=new THREE.Color(f.running?0xfacc15:0x38bdf8);});
+ labelEls.forEach(function(l){var v=l.v.clone().project(camera);var W=stage.clientWidth,H=stage.clientHeight;
+  l.e.style.left=Math.max(74,Math.min(W-74,(v.x*.5+.5)*W))+'px';
+  l.e.style.top=Math.max(36,Math.min(H-14,(-v.y*.5+.5)*H))+'px';
+  l.e.style.display=(S.labels&&v.z<1)?'block':'none';});
+ uiT+=dt;if(uiT>.25){uiT=0;drawAcb();}
+ renderer.render(scene,camera);
+}
+window.__lab3d={scene:scene,camera:camera,renderer:renderer,stage:stage,target:target,
+ rotate:function(d){az+=d;camGoal=null;},zoom:function(d){dist=Math.max(5,Math.min(22,dist+d));camGoal=null;}};
+animate();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/lab-character.js" defer></script>
+<script src="../assets/sidebars.js" defer></script>
+<script src="../assets/lab-comments.js" defer></script>
+<footer class="site-footer"><div>Engineerz CorneR — interactive 3D learning models, for education only; always follow site procedures and manufacturer instructions.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../contact">Contact</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div></footer>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body></html>
