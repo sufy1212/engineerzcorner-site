@@ -176,3 +176,38 @@
     document.head.appendChild(cs);
   }
 })();
+
+/* Cookie consent banner (AdSense/GA): accept or reject, choice remembered. */
+(function () {
+  try {
+    if (localStorage.getItem("ec-cookie-consent")) return;
+  } catch (e) { return; }
+  function show() {
+    if (document.getElementById("ec-cookie-bar")) return;
+    var bar = document.createElement("div");
+    bar.id = "ec-cookie-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Cookie consent");
+    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99990;max-width:640px;margin:0 auto;background:#0b2e3d;color:#eaf6f8;border:1px solid #1b6f82;border-radius:14px;padding:14px 16px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)";
+    bar.innerHTML = '<p style="margin:0 0 10px">We use cookies for analytics and ads. Accept or reject non-essential cookies. See our <a href="/privacy-policy" style="color:#5eead4;text-decoration:underline">Privacy Policy</a>.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button id="ec-cookie-accept" style="flex:1;min-height:44px;border:0;border-radius:10px;background:#14b8a6;color:#04202b;font-weight:700;cursor:pointer">Accept</button>' +
+      '<button id="ec-cookie-reject" style="flex:1;min-height:44px;border:1px solid #5eead4;border-radius:10px;background:transparent;color:#eaf6f8;font-weight:700;cursor:pointer">Reject</button></div>';
+    document.body.appendChild(bar);
+    function choose(v) {
+      try { localStorage.setItem("ec-cookie-consent", v); } catch (e) {}
+      if (typeof gtag === "function") gtag("consent", "update", {
+        ad_storage: v === "accepted" ? "granted" : "denied",
+        ad_user_data: v === "accepted" ? "granted" : "denied",
+        ad_personalization: v === "accepted" ? "granted" : "denied",
+        analytics_storage: v === "accepted" ? "granted" : "denied"
+      });
+      if (v === "rejected") window["ga-disable-G-XD2HFL7ZME"] = true;
+      bar.remove();
+    }
+    document.getElementById("ec-cookie-accept").onclick = function () { choose("accepted"); };
+    document.getElementById("ec-cookie-reject").onclick = function () { choose("rejected"); };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show);
+  else show();
+})();
