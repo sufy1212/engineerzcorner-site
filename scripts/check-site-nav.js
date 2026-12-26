@@ -90,7 +90,7 @@ function buildNav(relPath) {
     // The current section always self-references with "./" regardless of
     // depth (matches the site's existing hand-written convention) — every
     // other link uses the normal depth-prefixed path.
-    const href = (isCurrent && (slug === "" || slug.endsWith("/"))) ? "./" : (slug === "" ? (prefix || "./") : prefix + slug);
+    const href = "/" + slug;
     const cls = isCurrent ? ` class="current"` : "";
     return `  <a href="${href}"${cls}>${label}</a>`;
   });
