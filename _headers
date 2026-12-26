@@ -5,7 +5,8 @@
 #
 # 2) SECURITY — clickjacking protection, MIME-sniffing protection, and a
 #    Content-Security-Policy that allows Google Fonts, Google Tag Manager,
-#    and the Adcash (aclib) ad network, while still blocking random
+#    Google AdSense (future ads) and the Adcash (aclib) ad network,
+#    while still blocking random
 #    third-party domains.
 #
 #    NOTE ON ADS: ad networks like Adcash serve creatives from many
@@ -23,8 +24,9 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://sibforms.com https://acscdn.com https://*.acscdn.com https://adcash.com https://*.adcash.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://sibforms.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://api.frankfurter.dev https://api.frankfurter.app https://open.er-api.com https://api.api-ninjas.com https://sibforms.com https://*.sibforms.com https:; frame-src https://sibforms.com https://*.sibforms.com https:; base-uri 'self'; form-action 'self' https://*.sibforms.com
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), serial=(), bluetooth=(), midi=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://fundingchoicesmessages.google.com https://sibforms.com https://acscdn.com https://*.acscdn.com https://adcash.com https://*.adcash.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.googlesyndication.com https://sibforms.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://api.frankfurter.dev https://api.frankfurter.app https://open.er-api.com https://api.api-ninjas.com https://sibforms.com https://*.sibforms.com https:; frame-src https://sibforms.com https://*.sibforms.com https:; object-src 'none'; media-src 'self' https: data: blob:; worker-src 'self' blob:; base-uri 'self'; form-action 'self' https://*.sibforms.com; upgrade-insecure-requests
 
 # Shared CSS/JS/JSON in /assets are NOT content-hashed and pages reference them
 # without a ?v= query, so they must revalidate (cheap 304s) or fixes never reach
