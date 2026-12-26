@@ -30,6 +30,15 @@
   var sameAs = [CREATOR.linkedin, CREATOR.github, CREATOR.youtube].concat(CREATOR.extraProfiles).filter(Boolean);
 
   function init() {
+    // 0a) EC logo favicon on every page (replaces old bolt icon)
+    try {
+      var icons = document.querySelectorAll('link[rel~="icon"]');
+      if (icons.length) Array.prototype.forEach.call(icons, function (l) { l.setAttribute("type", "image/png"); l.setAttribute("href", "/assets/favicon-32.png"); });
+      else document.head.appendChild(el("link", { rel: "icon", type: "image/png", sizes: "32x32", href: "/assets/favicon-32.png" }));
+      var touch = document.querySelector('link[rel="apple-touch-icon"]');
+      if (touch) touch.setAttribute("href", "/apple-touch-icon.png");
+      else document.head.appendChild(el("link", { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }));
+    } catch (e) {}
     // 0) Top home bar on every page: Home button + site name, both go home.
     // In normal page flow (not fixed), so it pushes content down and
     // can never overlap menus, headings or floating buttons.
@@ -38,7 +47,7 @@
         '<a class="ec-topbar-home" href="/" aria-label="Go to homepage">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' +
         '<span>Home</span></a>' +
-        '<a class="ec-topbar-name" href="/" aria-label="Engineerz CorneR — home">Engineerz<span>CorneR</span></a>');
+        '<a class="ec-topbar-name" href="/" aria-label="Engineerz CorneR — home"><img class="ec-logo" src="/assets/logo-ec.webp" alt="" width="34" height="34">Engineerz<span>CorneR</span></a>');
       document.body.insertBefore(topbar, document.body.firstChild);
     }
     // Existing site-name words in page headers also go home when pressed.
@@ -65,7 +74,7 @@
     if (CREATOR.linkedin) links.push('<a href="' + esc(CREATOR.linkedin) + '" rel="me noopener" target="_blank">LinkedIn</a>');
     if (CREATOR.github) links.push('<a href="' + esc(CREATOR.github) + '" rel="me noopener" target="_blank">GitHub</a>');
     var credit = el("div", { class: "ec-creator-credit" },
-      'Built by <a href="' + aboutUrl + '" rel="author">' + esc(CREATOR.name) + '</a>' +
+      '<img class="ec-logo ec-logo-sm" src="/assets/logo-ec.webp" alt="Engineerz Corner logo" width="22" height="22"> Built by <a href="' + aboutUrl + '" rel="author">' + esc(CREATOR.name) + '</a>' +
       (links.length ? ' &middot; ' + links.join(' &middot; ') : ''));
     var footer = document.querySelector("footer.site-footer") || document.querySelector("footer");
     if (footer) footer.appendChild(credit); else document.body.appendChild(credit);
@@ -73,7 +82,7 @@
     // 2b) Owner card before footer (not homepage/about): clear ownership + safe disclaimer
     if (!isHome && !/^\/about\/?$|^\/about\.html$/.test(location.pathname) && !document.querySelector(".ec-owner-card")) {
       var card = el("section", { class: "ec-owner-card", "aria-label": "Website owner" },
-        '<div class="ec-owner-eyebrow">Engineerz CorneR</div>' +
+        '<div class="ec-owner-eyebrow"><img class="ec-logo" src="/assets/logo-ec.webp" alt="" width="40" height="40"> Engineerz CorneR</div>' +
         '<h2>Created and maintained by ' + esc(CREATOR.name) + '</h2>' +
         '<p class="ec-owner-role">Electrical Engineer</p>' +
         '<p>This website is for learning and quick reference only. Content is collected from general engineering practice and may contain errors. Always verify calculations and designs with official standards, manufacturer data and a qualified engineer before using on real projects. The owner is not responsible for any loss from using this information.</p>' +
@@ -131,7 +140,7 @@
       ".ec-topbar-home{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:34px;padding:6px 14px;border-radius:999px;background:#123f5c;border:1px solid rgba(143,216,232,.55);color:#fff;font:700 .86rem/1 system-ui,sans-serif;text-decoration:none}" +
       ".ec-topbar-home:hover{background:#1b5273;color:#fff}" +
       ".ec-topbar-home:focus-visible,.ec-topbar-name:focus-visible,.ec-name-home:focus-visible{outline:2px solid #3fe8e8;outline-offset:2px}" +
-      ".ec-topbar-name{color:#fff;font:800 1.02rem/1.2 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".ec-logo{border-radius:8px;vertical-align:middle;object-fit:cover;flex:none}.ec-logo-sm{border-radius:5px}.ec-topbar-name{display:inline-flex;align-items:center;gap:9px;color:#fff;font:800 1.02rem/1.2 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".ec-topbar-name span{color:#3fe8e8}" +
       ".ec-topbar-name:hover{color:#fff;text-decoration:underline}" +
       ".ec-name-home{color:inherit;text-decoration:none;cursor:pointer}" +
@@ -145,7 +154,7 @@
       ".ec-about-creator{display:flex;gap:18px;align-items:flex-start;margin:20px 0;padding:18px;border:1px solid var(--line,#ccc);border-radius:12px}.ec-about-creator img{border-radius:50%;object-fit:cover;flex:none}.ec-about-creator h2{margin:0 0 6px}.ec-about-creator p{margin:4px 0}" +
       ".ec-creator-credit{margin-top:8px;font-size:.85rem;color:var(--ink-dim,#666);text-align:center}" +
       ".ec-owner-card{box-sizing:border-box;max-width:880px;margin:28px auto;padding:22px;border-radius:16px;background:#0d2f45;color:#eef6fb;border:1px solid rgba(63,232,232,.35);box-shadow:0 8px 24px rgba(0,0,0,.18)}" +
-      ".ec-owner-card *{box-sizing:border-box}.ec-owner-eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8fd8e8;font-weight:700}" +
+      ".ec-owner-card *{box-sizing:border-box}.ec-owner-eyebrow{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8fd8e8;font-weight:700}" +
       ".ec-owner-card h2{margin:6px 0 2px;font-size:1.35rem;line-height:1.25;color:#fff}.ec-owner-role{margin:0 0 10px;color:#b9d4e4;font-weight:600}" +
       ".ec-owner-card p{line-height:1.55;color:#d7e7f0}.ec-owner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}" +
       ".ec-owner-actions a{display:inline-block;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}" +
