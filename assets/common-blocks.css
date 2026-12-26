@@ -274,3 +274,11 @@ body .ec-snow-toggle[aria-pressed="false"]{opacity:.5;filter:grayscale(.7)}
 .ec-save-link{font-size:14px;font-weight:700;color:var(--cyan-dim,var(--ink,#181b2e));text-decoration:none}
 .ec-save-link:hover{text-decoration:underline}
 @media print{.ec-save-row{display:none!important}}
+
+/* Back-link base style. This lived only in assets/style.css, so the 57 pages
+   that load common-blocks.css but not style.css (most electrical/HVAC tools,
+   hvac/symbols) showed a plain default blue underlined back link in light
+   mode. Identical to style.css so pages loading both are unchanged; the
+   dark-mode colour override above still wins in night mode. */
+.back-link{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--amber-deep);text-decoration:none}
+.back-link:hover{text-decoration:underline}
