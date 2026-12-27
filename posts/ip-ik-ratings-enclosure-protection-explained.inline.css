@@ -1,0 +1,70 @@
+/* IP/IK ratings post visuals. Recreated 2026-12-27: the page linked this
+   file but it was missing, leaving every ip-* class (including the decoder
+   controls) unstyled. Follows the wd-/ev- post pattern: explicit white
+   cards with dark text so they stay readable in night mode too. */
+.ip-card{background:#fff;color:#1A1F26;border:1px solid #E3E6E9;border-radius:16px;padding:18px 16px;margin:22px 0;box-shadow:0 6px 24px rgba(24,27,46,.07)}
+.ip-card h3{font-family:var(--font-display,"Space Grotesk",sans-serif);font-size:15px;margin:0 0 4px;color:#181B2E}
+.ip-sub{font-family:var(--font-mono,monospace);font-size:11px;color:#6B7280;margin:0 0 14px;line-height:1.5}
+.ip-note{font-family:var(--font-mono,monospace);font-size:10.5px;color:#6B7280;line-height:1.55;margin:12px 0 0}
+/* the IP code itself, and the live decoder readout (same markup) */
+.ip-code{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,6vw,44px);padding:6px 0 2px}
+.ip-code .c{text-align:center}
+.ip-code .c b{display:block;font-family:var(--font-display,sans-serif);font-weight:800;font-size:clamp(42px,11vw,64px);line-height:1.05;min-width:1.1em}
+.ip-code .c b.ip{color:#181B2E}
+.ip-code .c b.d1{color:#D97706}
+.ip-code .c b.d2{color:#2563EB}
+.ip-code .c small{display:block;font-family:var(--font-mono,monospace);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:#6B7280;margin-top:5px;line-height:1.4}
+.ip-tip{margin-top:14px;border-radius:12px;padding:11px 13px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:13.5px;line-height:1.55;color:#1A1F26}
+/* decoder controls and result */
+.ip-sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ip-sel label{display:block;font-family:var(--font-mono,monospace);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#4B5563;margin-bottom:6px}
+.ip-sel select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#1A1F26;font-size:16px;font-family:inherit}
+.ip-sel select:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.ip-res{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.ip-res .r{border-radius:12px;padding:11px 12px;border:1px solid;font-size:13.5px;line-height:1.5;color:#1A1F26}
+.ip-res .r b{display:block;font-family:var(--font-display,sans-serif);font-size:13px;margin-bottom:3px}
+.ip-res .r.s{background:#FFFBEB;border-color:#FDE68A}
+.ip-res .r.w{background:#EFF6FF;border-color:#BFDBFE}
+/* first-digit test probes, drawn to relative size by inline width/height */
+.ip-probes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.ip-probes .p{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:12px;line-height:1.4;color:#374151}
+.ip-probes .p i{display:block;border-radius:50%;background:#DBEAFE;border:2px solid #2563EB;box-sizing:border-box}
+.ip-probes .p b{display:block;font-family:var(--font-display,sans-serif);font-size:17px;color:#181B2E;margin-top:9px}
+/* second-digit water ladder, badge deepens as the test gets harsher */
+.ip-ladder{display:flex;flex-direction:column}
+.ip-l{display:grid;grid-template-columns:46px 1fr;gap:11px;align-items:center;padding:8px 0;border-bottom:1px dashed #E5E7EB}
+.ip-l:last-child{border-bottom:0}
+.ip-l .n{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display,sans-serif);font-weight:800;font-size:14px;color:#fff;background:#93C5FD}
+.ip-l:nth-child(2) .n{background:#60A5FA}
+.ip-l:nth-child(3) .n{background:#3B82F6}
+.ip-l:nth-child(4) .n{background:#2563EB}
+.ip-l:nth-child(5) .n{background:#1D4ED8}
+.ip-l:nth-child(6) .n{background:#1E40AF}
+.ip-l:nth-child(7) .n{background:#155E75}
+.ip-l:nth-child(8) .n{background:#164E63}
+.ip-l:nth-child(9) .n{background:#B91C1C}
+.ip-l b{display:block;font-family:var(--font-display,sans-serif);font-size:13.5px;color:#181B2E}
+.ip-l small{display:block;font-size:12px;color:#6B7280;line-height:1.4;margin-top:1px}
+/* IK impact bars: --w is the log-scale width, --bs keeps one shared
+   green-to-red gradient across all bars (same trick as wd-e/ev-a) */
+.ip-ik{display:flex;flex-direction:column;gap:7px}
+.ip-k{display:grid;grid-template-columns:48px 1fr 52px;gap:9px;align-items:center}
+.ip-k .n{font-family:var(--font-mono,monospace);font-size:11px;font-weight:700;color:#181B2E}
+.ip-k .t{height:24px;border-radius:7px;background:#F3F4FA;position:relative;overflow:hidden}
+.ip-k .t i{position:absolute;left:0;top:0;bottom:0;width:var(--w);min-width:3px;border-radius:7px;background:linear-gradient(90deg,#34D399,#FBBF24 60%,#EF4444);background-size:var(--bs) 100%}
+.ip-k .v{font-family:var(--font-mono,monospace);font-size:11px;font-weight:700;color:#181B2E;text-align:right;white-space:nowrap}
+/* mistakes callouts (outside a card: light tint, dark text, both themes) */
+.ip-call{display:grid;grid-template-columns:1fr;gap:8px;margin:18px 0}
+.ip-call .k{display:flex;gap:11px;align-items:flex-start;border-radius:12px;padding:11px 12px;background:#FEF2F2;border:1px solid #FECACA;font-size:13.5px;line-height:1.5;color:#1A1F26}
+.ip-call .k.blue{background:#EFF6FF;border-color:#BFDBFE}
+.ip-call .ic{flex:none;width:26px;height:26px;border-radius:50%;background:#DC2626;color:#fff;font-family:var(--font-display,sans-serif);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ip-call .k.blue .ic{background:#2563EB}
+.ip-call .k b{font-family:var(--font-display,sans-serif)}
+@media (min-width:640px){
+  .ip-res{grid-template-columns:1fr 1fr}
+  .ip-call{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .ip-sel{grid-template-columns:1fr}
+  .ip-k{grid-template-columns:42px 1fr 46px}
+}

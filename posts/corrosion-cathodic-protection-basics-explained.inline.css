@@ -1,0 +1,82 @@
+/* Corrosion post visuals. Recreated 2026-12-27: the page linked this file
+   but it was missing, leaving every cor-* class unstyled. Follows the
+   wd-/ev- post pattern: explicit white cards with dark text so the light
+   SVG diagrams stay readable in night mode too. */
+.cor-card{background:#fff;color:#1A1F26;border:1px solid #E3E6E9;border-radius:16px;padding:18px 16px;margin:22px 0;box-shadow:0 6px 24px rgba(24,27,46,.07)}
+.cor-card h3{font-family:var(--font-display,"Space Grotesk",sans-serif);font-size:15px;margin:0 0 4px;color:#181B2E}
+.cor-sub{font-family:var(--font-mono,monospace);font-size:11px;color:#6B7280;margin:0 0 14px;line-height:1.5}
+.cor-note{font-family:var(--font-mono,monospace);font-size:10.5px;color:#6B7280;line-height:1.55;margin:12px 0 0}
+.cor-svg{display:block;width:100%;height:auto}
+.cor-svg text{font-family:Inter,Helvetica,Arial,sans-serif}
+/* four ingredients of the corrosion cell */
+.cor-need{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+.cor-need>div{border-radius:12px;padding:9px 11px;border:1px solid;font-size:13px;line-height:1.45;color:#1A1F26}
+.cor-need b{display:block;font-family:var(--font-display,sans-serif);font-size:13.5px;margin-bottom:2px}
+.cor-need .a{background:#FEF2F2;border-color:#FECACA}
+.cor-need .c{background:#EFF6FF;border-color:#BFDBFE}
+.cor-need .e{background:#ECFEFF;border-color:#A5F3FC}
+.cor-need .m{background:#FFFBEB;border-color:#FDE68A}
+.cor-tip{margin-top:12px;border-radius:12px;padding:11px 13px;background:#FFFBEB;border:1px solid #FDE68A;font-size:13.5px;line-height:1.55;color:#1A1F26}
+/* forms of corrosion chips (outside a card: light tint, dark text, both themes) */
+.cor-forms{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.cor-forms span{font-family:var(--font-mono,monospace);font-weight:600;font-size:11.5px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid #CBD5E1;background:#F1F5F9;color:#0F172A}
+/* corrosion-rate bands; marker sits in the moderate band (4.6 of 1-5 mpy,
+   bands are equal quarters, so 25% + 0.9 x 25% = 47.5%) */
+.cor-rate{position:relative;padding-top:26px}
+.cor-mark{position:absolute;top:0;left:47.5%;transform:translateX(-50%);font-family:var(--font-mono,monospace);font-size:10.5px;font-weight:700;color:#181B2E;background:#FDE68A;border:1px solid #F59E0B;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.cor-mark:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#F59E0B}
+.cor-bands{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.cor-bands>div{text-align:center;font-family:var(--font-display,sans-serif);font-weight:800;font-size:11px;letter-spacing:.03em;line-height:1.2;padding:10px 2px}
+.cor-bands .b1{background:#16A34A;color:#fff;border-radius:8px 0 0 8px}
+.cor-bands .b2{background:#FACC15;color:#713F12}
+.cor-bands .b3{background:#EA580C;color:#fff}
+.cor-bands .b4{background:#DC2626;color:#fff;border-radius:0 8px 8px 0}
+.cor-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:5px;font-family:var(--font-mono,monospace);font-size:10px;color:#6B7280;text-align:center}
+/* galvanic potentials: --l/--w place each metal on the -0.4..-1.8 V axis;
+   --p (32.1%) is the -0.85 V protection criterion line */
+.cor-pot{--cor-label:168px;position:relative;padding-top:24px;display:flex;flex-direction:column;gap:6px}
+.cor-pl{position:absolute;top:0;bottom:0;left:calc(var(--cor-label) + 10px + (100% - var(--cor-label) - 10px)*0.321);border-left:2px dashed #DC2626;pointer-events:none}
+.cor-pl span{position:absolute;top:0;left:6px;font-family:var(--font-mono,monospace);font-size:10px;font-weight:700;color:#B91C1C;background:#fff;padding:1px 4px;white-space:nowrap}
+.cor-pr{display:grid;grid-template-columns:var(--cor-label) 1fr;gap:10px;align-items:center}
+.cor-pr .n{font-size:12px;line-height:1.25;color:#1A1F26}
+.cor-pr .t{height:22px;border-radius:6px;position:relative;background:linear-gradient(to right,#D7DAE3 1px,transparent 1px) 0 0/14.285% 100%,#F3F4FA}
+.cor-pr .d{position:absolute;top:50%;transform:translateY(-50%);left:var(--l);width:var(--w);min-width:5px;height:11px;border-radius:999px}
+.cor-pr .d.steel{background:#64748B}
+.cor-pr .d.al{background:#0EA5E9}
+.cor-pr .d.zn{background:#F59E0B}
+.cor-pr .d.mg{background:#DC2626}
+.cor-ax{display:grid;grid-template-columns:168px 1fr;gap:10px;margin-top:5px;font-family:var(--font-mono,monospace);font-size:9.5px;color:#6B7280}
+.cor-ax>div{position:relative;height:14px}
+.cor-ax>div span{position:absolute;transform:translateX(-50%)}
+.cor-ax>div span:nth-child(1){left:0;transform:none}
+.cor-ax>div span:nth-child(2){left:14.285%}
+.cor-ax>div span:nth-child(3){left:28.571%}
+.cor-ax>div span:nth-child(4){left:42.857%}
+.cor-ax>div span:nth-child(5){left:57.142%}
+.cor-ax>div span:nth-child(6){left:71.428%}
+.cor-ax>div span:nth-child(7){left:85.714%}
+.cor-ax>div span:nth-child(8){left:100%;transform:translateX(-100%)}
+/* sacrificial vs impressed current */
+.cor-two{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0}
+.cor-m{border-radius:14px;border:1px solid;padding:12px 12px 10px;color:#1A1F26;background:#fff}
+.cor-m h3{font-family:var(--font-display,sans-serif);font-size:15px;margin:0 0 8px;color:#181B2E}
+.cor-m p{margin:10px 0 0;font-size:13.5px;line-height:1.5}
+.cor-m ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+.cor-m.g{background:#F0FDF4;border-color:#86EFAC}
+.cor-m.i{background:#FFF7ED;border-color:#FDBA74}
+/* toolbox */
+.cor-tool{display:grid;grid-template-columns:1fr;gap:8px;margin:18px 0}
+.cor-tool .k{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 12px;background:#F7F8FC;border:1px solid #ECEEF7;font-size:13.5px;line-height:1.5;color:#1A1F26}
+.cor-tool .k i{font-style:normal;font-size:20px;line-height:1.3;flex:none}
+.cor-tool .k b{font-family:var(--font-display,sans-serif)}
+@media (min-width:640px){
+  .cor-need{grid-template-columns:1fr 1fr}
+  .cor-two{grid-template-columns:1fr 1fr}
+  .cor-tool{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .cor-pot{--cor-label:112px}
+  .cor-ax{grid-template-columns:112px 1fr}
+  .cor-pr .n{font-size:11px}
+  .cor-bands>div{font-size:9.5px}
+}
