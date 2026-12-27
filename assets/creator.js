@@ -121,10 +121,14 @@
 
     // 5) "About the creator" section on the About page
     if (/^\/about\/?$|^\/about\.html$/.test(location.pathname) && CREATOR.bio && !document.querySelector(".ec-about-creator")) {
-      var sec = el("section", { class: "ec-about-creator" },
-        (CREATOR.photo ? '<img src="' + esc(CREATOR.photo) + '" alt="' + esc(CREATOR.name) + '" width="96" height="96">' : '') +
-        '<div><h2>About the creator</h2><p><strong>' + esc(CREATOR.name) + '</strong>' + (CREATOR.jobTitle ? ' &mdash; ' + esc(CREATOR.jobTitle) : '') + '</p><p>' + esc(CREATOR.bio) + '</p>' +
-        (links.length ? '<p>' + links.join(' &middot; ') + '</p>' : '') + '</div>');
+      var sec = el("section", { class: "ec-about-creator", "aria-label": "About the creator" },
+        '<div class="ec-creator-badge"><img class="ec-logo ec-logo-ring" src="/assets/logo-ec.webp" alt="Engineerz CorneR logo" width="84" height="84"><span>Engineerz<span>CorneR</span></span></div>' +
+        '<div class="ec-creator-body"><p class="ec-creator-eyebrow">About the creator</p><h2>' + esc(CREATOR.name) + '</h2>' +
+        (CREATOR.jobTitle ? '<p class="ec-creator-role">' + esc(CREATOR.jobTitle) + '</p>' : '') +
+        '<p class="ec-creator-bio">' + esc(CREATOR.bio) + '</p>' +
+        '<div class="ec-creator-actions">' +
+        (CREATOR.linkedin ? '<a class="ec-creator-linkedin" href="' + esc(CREATOR.linkedin) + '" rel="me noopener" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.41 0-2.78 1.88-2.78 3.82V23H8.34z"/></svg>Connect on LinkedIn</a>' : '') +
+        '<a class="ec-creator-contact" href="/contact">Contact</a></div></div>');
       var h2 = document.querySelector("main h2, article h2, h2");
       // Insert before the whole first section, not inside its flex
       // .step-head header row (that squeezed the card beside the heading).
@@ -154,9 +158,13 @@
       ".ec-byline a:hover,.ec-creator-credit a:hover{text-decoration:underline}" +
       ".ec-share{font:inherit;font-size:.82rem;cursor:pointer;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ccc);background:#123a52;color:#fff;border-color:rgba(255,255,255,.35)}" +
       ".ec-share:hover{background:#1b5273;color:#fff}" +
-      ".ec-about-creator{display:flex;gap:18px;align-items:flex-start;margin:20px 0;padding:18px;border:1px solid var(--line,#ccc);border-radius:12px}.ec-about-creator img{border-radius:50%;object-fit:cover;flex:none}.ec-about-creator h2{margin:0 0 6px}.ec-about-creator p{margin:4px 0}" +
+      ".ec-about-creator{box-sizing:border-box;position:relative;overflow:hidden;display:flex;gap:22px;align-items:center;margin:24px 0;padding:28px;border-radius:20px;color:#eef6fb;background:radial-gradient(420px 220px at 8% 0%,rgba(63,232,232,.28),transparent 60%),radial-gradient(380px 240px at 100% 110%,rgba(108,92,231,.42),transparent 60%),linear-gradient(150deg,#0d2f45,#12142a 72%);border:1px solid rgba(63,232,232,.4);box-shadow:0 16px 38px rgba(13,47,69,.32)}" +
+      ".ec-about-creator *{box-sizing:border-box}.ec-creator-badge{flex:none;text-align:center}.ec-creator-badge img{width:84px;height:84px;border-radius:20px;object-fit:cover;display:block;margin:0 auto 10px;border:1px solid rgba(143,216,232,.5)}.ec-creator-badge>span{font:800 .92rem/1.2 system-ui,sans-serif;color:#fff}.ec-creator-badge>span span{color:#3fe8e8}" +
+      ".ec-creator-body{min-width:0}.ec-creator-eyebrow{margin:0 0 6px;font:700 .7rem/1.3 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8fd8e8}.ec-about-creator h2{margin:0;font-size:1.65rem;line-height:1.15;color:#fff}.ec-creator-role{display:inline-block;margin:10px 0 0;padding:5px 12px;border-radius:999px;background:rgba(63,232,232,.14);border:1px solid rgba(63,232,232,.45);color:#bff3f3;font:700 .8rem/1.3 system-ui,sans-serif}.ec-creator-bio{margin:14px 0 0;line-height:1.65;color:#d7e7f0}" +
+      ".ec-creator-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.ec-creator-actions a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:700 .92rem/1 system-ui,sans-serif;text-decoration:none}.ec-creator-linkedin{background:#0a66c2;color:#fff;box-shadow:0 8px 20px rgba(10,102,194,.4)}.ec-creator-linkedin:hover{background:#0958a6;color:#fff}.ec-creator-contact{border:1px solid rgba(255,255,255,.55);color:#fff}.ec-creator-contact:hover{background:rgba(255,255,255,.12);color:#fff}.ec-creator-actions a:focus-visible{outline:2px solid #3fe8e8;outline-offset:2px}" +
+      "@media(max-width:560px){.ec-about-creator{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}.ec-creator-badge{display:flex;align-items:center;gap:12px;text-align:left}.ec-creator-badge img{width:60px;height:60px;margin:0;border-radius:15px}.ec-about-creator h2{font-size:1.4rem}.ec-creator-actions a{flex:1;justify-content:center}}" +
       ".ec-creator-credit{margin-top:8px;font-size:.85rem;color:var(--ink-dim,#666);text-align:center}" +
-      ".ec-owner-card{box-sizing:border-box;max-width:880px;margin:28px auto;padding:22px;border-radius:16px;background:#0d2f45;color:#eef6fb;border:1px solid rgba(63,232,232,.35);box-shadow:0 8px 24px rgba(0,0,0,.18)}" +
+      ".ec-owner-card{box-sizing:border-box;max-width:880px;margin:28px auto;padding:22px;border-radius:16px;background:radial-gradient(420px 220px at 8% 0%,rgba(63,232,232,.25),transparent 60%),linear-gradient(150deg,#0d2f45,#12142a 75%);color:#eef6fb;border:1px solid rgba(63,232,232,.4);box-shadow:0 14px 34px rgba(13,47,69,.3)}" +
       ".ec-owner-card *{box-sizing:border-box}.ec-owner-eyebrow{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8fd8e8;font-weight:700}" +
       ".ec-owner-card h2{margin:6px 0 2px;font-size:1.35rem;line-height:1.25;color:#fff}.ec-owner-role{margin:0 0 10px;color:#b9d4e4;font-weight:600}" +
       ".ec-owner-card p{line-height:1.55;color:#d7e7f0}.ec-owner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}" +
