@@ -282,3 +282,89 @@ body .ec-snow-toggle[aria-pressed="false"]{opacity:.5;filter:grayscale(.7)}
    dark-mode colour override above still wins in night mode. */
 .back-link{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--amber-deep);text-decoration:none}
 .back-link:hover{text-decoration:underline}
+
+/* ===== Text-layout audit fixes (2026-12-27) =====
+   Whole-site audit (503 pages): tables, b+small/span run-togethers,
+   classes defined nowhere in linked CSS, list spacing.
+   body prefix raises specificity above single-class rules in
+   later-loaded page sheets (common-blocks loads BEFORE the page
+   .inline.css on 276 pages). Component blocks below are copied
+   value-for-value from the identical copies already shipped in
+   10-28 posts' .inline.css, so pages that already define them are
+   visually unchanged; only pages missing the definitions change. */
+
+/* Infographic images: class defined nowhere, no max-width anywhere,
+   natural width 900-1280px on 21 posts -> clipped on mobile by
+   body overflow-x:hidden. Only content <img> class on the site. */
+body img.infographic{max-width:100%;height:auto;display:block;margin:0 auto 26px}
+
+/* Step ladder (sld-*): used on 6 posts, definitions missing on
+   chiller-machine-parts + scada + lv-panel-types, where badge,
+   title and description ran together inline ("1CompressorDraws..."). */
+body .sld-ladder{display:flex;flex-direction:column;gap:8px;margin:0 0 26px}
+body .sld-step{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+body .sld-badge{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy,#0A1930);color:var(--steel);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:11.5px;margin-top:1px}
+body .sld-step div b{display:block;font-family:var(--font-display);font-size:14.5px;margin-bottom:3px;color:var(--ink)}
+body .sld-step div span{font-size:13px;line-height:1.55;color:var(--ink-dim)}
+
+/* Device cards (device-*): used on 23 posts, definitions missing on
+   lv-panel-types (no .inline.css at all) -> 10 cards unstyled. */
+body .device-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 26px}
+@media(min-width:640px){body .device-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){body .device-grid{grid-template-columns:1fr 1fr 1fr}}
+body .device-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:15px 16px 16px}
+body .device-card-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+body .device-icon{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy-3),var(--brass-dim,#9C7A22));display:flex;align-items:center;justify-content:center;color:#fff}
+body .device-icon svg{width:20px;height:20px}
+body .device-name{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--ink);margin:0}
+body .device-full{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-faint);letter-spacing:.02em;text-transform:uppercase;margin-top:1px}
+body .device-desc{font-size:13px;line-height:1.6;color:var(--ink-dim);margin:0}
+
+/* Cause list (fm-causes): used on 21 posts, definitions missing on
+   ingress-protection-ip-rating -> default bullets/40px indent. */
+body .fm-causes{margin:0 0 10px;padding:0;list-style:none}
+body .fm-causes li{font-size:13.5px;color:var(--ink-dim);line-height:1.5;padding:3px 0 3px 18px;position:relative}
+body .fm-causes li:before{content:"\2192";position:absolute;left:0;color:var(--cyan-dim);font-weight:700;font-size:12px}
+
+/* Rule box: used on 11 posts, definitions missing on
+   critical-path-method-cpm -> title/text ran together, no panel. */
+body .rule-box{background:var(--navy,#0A1930);border-radius:12px;padding:22px;margin:18px 0 26px;color:#f6f1e4}
+body .rule-box b{display:block;font-family:var(--font-display);font-size:15px;color:var(--violet,#9B8CF2);margin-bottom:8px}
+body .rule-box span{font-size:13.5px;line-height:1.65;color:#c7d0dd}
+
+/* Post lede: used on 34 posts, definitions missing on lv-panel-types. */
+body .post-lede{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);margin:0 0 20px}
+body .post-body h2+.post-lede{font-size:13.5px;color:var(--ink-dim);margin:0 0 20px;font-family:var(--font-mono)}
+
+/* Every b+small adjacency on the site (24/24, no whitespace) intends
+   a stacked title+note; 12 were already block via component CSS,
+   12 ran together. Stack the rest. */
+body .post-body b+small{display:block}
+
+/* Bare lists: 44 post-body ul + 10 lab-wrap ol + 2 ul.plain had no
+   margin/padding rule at all (browser default 1em/40px, inconsistent
+   with site lists). Classed lists (takeaways/checklist/...) untouched. */
+body .post-body ul:not([class]),body .post-body ol:not([class]),
+body .lab-wrap ul:not([class]),body .lab-wrap ol:not([class]),
+body ul.plain{margin:0 0 18px;padding-left:22px}
+body .post-body ul:not([class])>li,body .post-body ol:not([class])>li,
+body .lab-wrap ul:not([class])>li,body .lab-wrap ol:not([class])>li,
+body ul.plain>li{margin:0 0 6px;line-height:1.65}
+
+/* Flex label/value rows with space-between but no gap: long labels
+   touch the value on narrow screens. */
+body .result-line,body .clock-legend-row,body .cp-ctl-head{gap:12px}
+
+/* Verdict text under comparison tables (process/comparisons, 8x):
+   class defined nowhere, text touched the table above it. */
+body .cmp-verdict{margin:0 16px 16px;font-size:13.5px;line-height:1.65;color:var(--ink-dim)}
+
+/* The only unwrapped wide tables on the site (5 total; other 579 are
+   in overflow-x:auto wrappers or self-scroll). On mobile let these
+   two scroll like the rest instead of squeezing 4-5 columns. */
+@media(max-width:640px){
+  body table.concordance,body table.cp-ref-table{
+    display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  }
+  body table.concordance thead th,body table.cp-ref-table th{white-space:nowrap}
+}
