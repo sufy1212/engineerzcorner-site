@@ -318,9 +318,9 @@ var btn=e.target.closest?e.target.closest('[data-part]'):null;
 if(btn&&mode==='inside'&&entered)goPart(btn.getAttribute('data-part'));
 });
 
-/* ---------- Modes + 360 alive ---------- */
-var lastTouch=Date.now(),auto=true;
-['pointerdown','wheel','touchstart'].forEach(function(ev){stage.addEventListener(ev,function(){lastTouch=Date.now();},{passive:true});});
+/* ---------- Modes ---------- */
+/* No auto-rotate (sir, 2026-12-27): model stays still until the visitor
+   drags / pinches / scrolls, or presses the model's Rotate button. */
 function setMode(m){mode=m;
 bar.querySelector('#lab-mode-machine').classList.toggle('sel',m==='machine');
 bar.querySelector('#lab-mode-inside').classList.toggle('sel',m==='inside');
@@ -341,7 +341,6 @@ function curl(handObj,k){handObj.userData.fingers.forEach(function(f,i){f.rotati
 (function animate(){requestAnimationFrame(animate);
  if(document.hidden||!stageVisible){clock.getDelta();return;} /* mobile battery/perf */
  var dt=Math.min(clock.getDelta(),.05);t+=dt;
- if(!reduced&&auto&&Date.now()-lastTouch>6000&&L.rotate)L.rotate(dt*.12);
  if(person.visible){
   ring.material.opacity=.5+.3*Math.sin(t*3);ring.scale.setScalar(1+.06*Math.sin(t*3));
   person.rotation.y=dampAngle(person.rotation.y,desiredRy,walking?7:4.5,dt);
