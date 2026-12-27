@@ -178,7 +178,7 @@
     setText('bfSizingCheck', (sizingOK? 'OK — ':'FAILS — ') + fmt(ib,1) + ' ≤ ' + inRating + ' ≤ ' + fmt(iz,1) + ' A');
     setText('bfI2', fmt(i2,1) + ' A');
     setText('bfProtectionCheck', (protectionOK? 'OK — ':'FAILS — ') + fmt(i2,1) + ' ≤ ' + fmt(1.45*iz,1) + ' A');
-    setText('bfMagBand', MAG_BANDS[device] + (device!=='fuse' ? ' (' + Math.round(3*inRating) + '–' + Math.round((device==='mcbD'?20:device==='mcbC'?10:5)*inRating) + ' A)' : ''));
+    setText('bfMagBand', MAG_BANDS[device] + (device!=='fuse' ? ' (' + Math.round((device==='mcbD'?10:device==='mcbC'?5:3)*inRating) + '–' + Math.round((device==='mcbD'?20:device==='mcbC'?10:5)*inRating) + ' A)' : ''));
 
     var banner = el('bfValidation');
     if(!sizingOK){
