@@ -229,7 +229,8 @@
     var dbIn = db * MM_TO_IN;
     var factor = db <= 19 ? 25 : 20;
 
-    var ldIn = fyPsi * psiT * psiE / (factor * lambda * Math.sqrt(fcPsi)) * dbIn;
+    var psiG = fy<=420?1.0:(fy<=550?1.15:1.3);
+    var ldIn = fyPsi * Math.min(psiT*psiE,1.7) * psiG / (factor * lambda * Math.sqrt(fcPsi)) * dbIn;
     var ldMm = ldIn * 25.4;
     ldMm = Math.max(ldMm, 300);
     setText('rbLd', fmt(ldMm,0) + ' mm');
