@@ -246,6 +246,12 @@
 .card-grid-v2 .c-games .card-icon svg circle:nth-child(4){animation-delay:.6s}
 @keyframes gamesBlink{0%,100%{opacity:.4}50%{opacity:1}}
 
+/* ---------- LEARNING NOTES ---------- */
+.card-grid-v2 .c-notes .card-face{background:linear-gradient(150deg,#2b1a04 0%,#6b4208 50%,#241503 100%)}
+.card-grid-v2 .c-notes{--glow:#FBBF24}
+.card-grid-v2 .c-notes .orb1{width:190px;height:190px;background:#FBBF24;bottom:-50px;right:-30px;opacity:.32;animation:notesOrb 6s ease-in-out infinite}
+@keyframes notesOrb{0%,100%{transform:translate(0,0)}50%{transform:translate(-10px,-8px)}}
+
 @media(prefers-reduced-motion:reduce){.card-grid-v2 *{animation:none!important}}
 
 /* ===== Start here — popular tools & posts ===== */
@@ -320,6 +326,7 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
     <a href="calculators" class="cnav-featured">Calculators</a>
     <a href="formulas" class="cnav-featured">Formulas</a>
     <a href="learning-paths" class="cnav-featured">Learning Paths</a>
+    <a href="notes/" class="cnav-featured">Notes</a>
     <a href="3d-lab/" class="cnav-featured">3D Lab</a>
     <a href="electrical/">Electrical</a>
     <a href="mechanical/">Mechanical</a>
@@ -788,6 +795,22 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
         </div>
       </div>
     </a>
+
+    <a class="card c-notes" href="notes/">
+      <div class="card-ring"></div>
+      <div class="card-face">
+        <div class="orb orb1"></div>
+        <div class="shine"></div>
+        <span class="status">Active</span>
+        <span class="card-num">14</span>
+        <div class="card-inner">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path><path d="M8 7h8M8 11h5"></path></svg></div>
+          <div class="card-title">Learning Notes</div>
+          <div class="card-desc">Plain-language notes by discipline — electrical, mechanical, HVAC, automation, civil, solar, process and study abroad.</div>
+          <div class="card-cta">Read notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+        </div>
+      </div>
+    </a>
   </div>
 
 
@@ -819,6 +842,7 @@ html[data-theme="dark"] .popular-cta{color:var(--amber)}
     <a class="popular-all" href="quiz">🧠 Daily Quiz — 70 questions →</a>
     <a class="popular-all" href="my-tools">★ My Tools — saved &amp; recent →</a>
     <a class="popular-all" href="3d-lab/">🧊 3D Lab — 10 live models →</a>
+    <a class="popular-all" href="notes/">📒 Learning Notes — by discipline →</a>
   </div>
   <p class="popular-sub">New here? Start with the calculators engineers reach for most, plus our latest deep-dive posts.</p>
   <div class="popular-grid">
