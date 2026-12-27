@@ -69,8 +69,12 @@ html[data-theme="dark"] .post-related a{color:var(--blue)}
 }
 
 /* About page: the creator card must stack full-width on mobile
-   instead of squeezing beside the section heading. */
-body .ec-about-creator{flex-wrap:wrap;box-sizing:border-box;max-width:100%;background:var(--sheet);color:var(--ink)}
+   instead of squeezing beside the section heading.
+   Do NOT set background/color here: creator.js gives the card a dark
+   themed background with light text in both light and night mode.
+   background:var(--sheet) here outranked it (body .class > .class)
+   and made white text sit on a white card in light mode. */
+body .ec-about-creator{flex-wrap:wrap;box-sizing:border-box;max-width:100%}
 .step-head:has(> .ec-about-creator){flex-wrap:wrap}
 .step-head > .ec-about-creator{flex:1 1 100%}
 @media (max-width:640px){
