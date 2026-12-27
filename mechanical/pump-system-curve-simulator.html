@@ -107,7 +107,7 @@
     <div class="stat-grid">
       <div class="stat"><div class="slabel2">Operating flow</div><div class="sval2 amber" id="pcQ">–</div></div>
       <div class="stat"><div class="slabel2">Operating head</div><div class="sval2" id="pcHead">–</div></div>
-      <div class="stat"><div class="slabel2">Hydraulic power</div><div class="sval2" id="pcPower">–</div></div>
+      <div class="stat"><div class="slabel2">Shaft power</div><div class="sval2" id="pcPower">–</div></div>
     </div>
     <div role="status" aria-live="polite" class="status-banner ok" id="pcBanner"><span class="status-dot"></span><span id="pcBannerText">Adjust the controls above — updates live.</span></div>
 
@@ -119,7 +119,7 @@
         System curve: <b>H<sub>sys</sub>(Q) = H<sub>static</sub> + KQ&sup2;</b>, with K = (friction loss at BEP flow) / Q<sub>bep</sub>&sup2;.<br>
         Operating point: solved analytically where the two curves intersect, (b+K)Q&sup2; + arQ + (H<sub>static</sub> − r&sup2;H&#8320;) = 0.<br>
         Efficiency at the operating point: a parabola peaking at BEP efficiency, η(Q) = η<sub>bep</sub>·[1 − ((Q−Q<sub>bep</sub>)/Q<sub>bep</sub>)&sup2;], floored near zero.<br>
-        Hydraulic power: <b>P = ρgQH / η</b> (Q in m&sup3;/s), shown in kW.
+        Shaft power: <b>P = ρgQH / η</b> (hydraulic power ρgQH divided by pump efficiency) (Q in m&sup3;/s), shown in kW.
       </div>
       <div class="hint" style="margin-top:8px;">Simplified quadratic pump-curve fit and parabolic efficiency model for quick sizing/teaching, not a substitute for manufacturer curve data and a full system hydraulic study (fittings, elevation profile, control valve losses).</div>
     </details>

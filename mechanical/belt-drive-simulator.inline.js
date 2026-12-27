@@ -72,7 +72,7 @@
 
     n1Txt.textContent = Math.round(n1) + ' RPM';
     n2Txt.textContent = Math.round(actualN2) + ' RPM';
-    statRatio.textContent = (d1/Math.max(d2,1)).toFixed(2) + ' : 1';
+    statRatio.textContent = (Math.max(d2,1)/Math.max(d1,1)).toFixed(2) + ' : 1';
     statIdeal.textContent = Math.round(idealN2) + ' RPM';
     statActual.textContent = Math.round(actualN2) + ' RPM';
     statBeltSpeed.textContent = beltSpeed.toFixed(2) + ' m/s';
