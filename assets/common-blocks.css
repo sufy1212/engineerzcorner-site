@@ -401,3 +401,89 @@ html[data-theme="dark"] body .article-page .step,html[data-theme="dark"] body .s
   body .article-page .step,body .step{border-radius:15px}
   body .intro{padding:14px 15px}
 }
+
+/* ===== Proactive visual quality pass 2026-12-27 (sir: "Why everything
+   i need to say u") — plain heroes/cards, night contrast, overflow.
+   Appended last; body-prefixed selectors outrank per-page inline CSS. */
+
+/* Contrast tokens: faint small text was 3.06:1 light; amber-deep was
+   never remapped for night (2.24:1, 1.40:1 where pages pin it
+   !important in :root — html[data-theme] specificity beats :root). */
+html:root{--ink-faint:#646B82}
+html[data-theme="dark"]{--ink-faint:#A8AAC4;--amber-deep:#B3A6FF!important;--amber:#9D8FFF!important}
+
+/* Study-abroad calculators pin .step cream !important with no dark
+   rule: night ink on cream was 1.05:1 (invisible). */
+html[data-theme="dark"] body .step{background:var(--sheet,#1A1D33)!important}
+html[data-theme="dark"] body .concordance td{background:var(--sheet,#1A1D33)}
+
+/* Newsletter label/input were fixed dark-on-white at night (1.11:1). */
+body .nl-box .entry__label{color:var(--ink)!important}
+body .nl-box input.input{background:var(--sheet,#fff);color:var(--ink)}
+
+/* No bare image may overflow mobile, ever. */
+body img{max-width:100%;height:auto}
+
+/* Last unwrapped wide tables: scroll on mobile instead of clipping
+   inside overflow:hidden .step. */
+@media(max-width:640px){
+  body table.cmp-table,body table.trip-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  body table.cmp-table th,body table.trip-table th{white-space:nowrap}
+}
+
+/* Plain heroes -> themed banner (calculators/formulas/learning-paths/
+   my-tools/notes/quiz/flashcards were bare text on white). */
+body .calc-hero,body .formula-hero,body .lp-hero,body .mt-hero,
+body .nt-hero,body .qz-hero,body .fc-hero{
+  background:linear-gradient(155deg,var(--plate,#181B2E),#045566);
+  border-radius:18px;padding:26px 24px;margin:14px 0 22px;
+  box-shadow:0 14px 34px rgba(24,27,46,.22);text-align:left;
+}
+body .calc-hero h1,body .formula-hero h1,body .lp-hero h1,body .mt-hero h1,
+body .nt-hero h1,body .qz-hero h1,body .fc-hero h1{color:#F8F8FF}
+body .calc-hero p,body .formula-hero p,body .lp-hero p,body .mt-hero p,
+body .nt-hero p,body .qz-hero p,body .fc-hero p,
+body .nt-hero-sub,body .qz-hero-sub,body .fc-hero-sub{color:#C9E4E4}
+body .calc-eyebrow,body .formula-eyebrow,body .lp-eyebrow,body .mt-eyebrow,
+body .qz-hero-eyebrow,body .fc-hero-eyebrow{color:#5EEAD4}
+body .calc-hero a,body .formula-hero a,body .lp-hero a,body .mt-hero a,
+body .nt-hero a,body .qz-hero a,body .fc-hero a{color:#7DD3FC;text-decoration:underline}
+body .calc-hero strong,body .lp-hero strong,body .mt-hero strong{color:#fff}
+body .mt-stats span,body .quiz-bank-line{color:#C9E4E4}
+@media(max-width:560px){
+  body .calc-hero,body .formula-hero,body .lp-hero,body .mt-hero,
+  body .nt-hero,body .qz-hero,body .fc-hero{padding:20px 17px;border-radius:15px}
+}
+
+/* Plain white cards -> tinted, accent bar, real shadow. */
+body .calc-card,body .formula-card,body .mt-card,body .nt-card,
+body .quiz-card,body .home-intro,body .nl-box{
+  background:linear-gradient(160deg,var(--sheet,#fff),var(--sheet-2,#F7F8FC));
+  border:1px solid var(--line,#E1E3F0);border-radius:16px;
+  box-shadow:0 8px 24px rgba(24,27,46,.09);
+}
+body .calc-card,body .formula-card,body .nt-card{position:relative;overflow:hidden}
+body .calc-card:before,body .formula-card:before,body .nt-card:before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--amber,#6C5CE7),var(--blue,#0D9488));
+}
+body .nt-card{border-left:4px solid var(--blue,#0D9488)}
+body .nt-next,body .ec-next{
+  background:linear-gradient(135deg,rgba(108,92,231,.09),rgba(13,148,136,.09));
+  border:1px solid var(--line,#E1E3F0);border-radius:14px;
+}
+html[data-theme="dark"] body .calc-card,html[data-theme="dark"] body .formula-card,
+html[data-theme="dark"] body .mt-card,html[data-theme="dark"] body .nt-card,
+html[data-theme="dark"] body .quiz-card,html[data-theme="dark"] body .home-intro,
+html[data-theme="dark"] body .nl-box{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+
+/* Article/policy steps (About author sections): tinted body, not
+   flat white; keep readable header (no dark bar over injected card). */
+body .article-page .step{
+  background:linear-gradient(165deg,var(--sheet,#fff),var(--sheet-2,#F7F8FC));
+}
+body .home-intro{border-left:4px solid var(--amber,#6C5CE7);padding:16px 18px}
+
+/* Search modal plain white box -> themed surface. */
+body .ec-search-modal{background:var(--sheet,#fff);color:var(--ink);
+  border:1px solid var(--line,#E1E3F0);box-shadow:0 24px 60px rgba(24,27,46,.28)}

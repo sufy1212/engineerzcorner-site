@@ -16,7 +16,7 @@
      on the dark night background). Do not rely on inherited page colours. */
   var css = [
     'body .ec-comments{max-width:880px;margin:28px auto;padding:0 16px;color:#172033}',
-    'body .ec-comments .ecc-card{border:1px solid #b8c4d6;border-radius:16px;padding:20px;background:#ffffff;color:#172033;box-shadow:0 8px 28px rgba(15,23,42,.10)}',
+    'body .ec-comments .ecc-card{border:1px solid #b8c4d6;border-radius:16px;padding:20px;background:linear-gradient(165deg,#ffffff,#F4F7FC);color:#172033;box-shadow:0 10px 30px rgba(15,23,42,.12);border-top:4px solid #6C5CE7}',
     'body .ec-comments h2{margin:0 0 6px;font-size:22px;color:#101827}',
     'body .ec-comments .ecc-sub{margin:0 0 16px;font-size:14px;line-height:1.5;color:#3f4c63}',
     'body .ec-comments label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:#25324a}',
@@ -24,8 +24,8 @@
     'body .ec-comments input[type=text]::placeholder,body .ec-comments textarea::placeholder{color:#5b6b82;opacity:1}',
     'body .ec-comments input[type=text]:focus,body .ec-comments textarea:focus{outline:3px solid rgba(2,132,199,.35);border-color:#0284c7;background:#ffffff}',
     'body .ec-comments textarea{min-height:96px;resize:vertical}',
-    'body .ec-comments button{background:#0369a1;color:#ffffff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;margin-top:14px}',
-    'body .ec-comments button:hover,body .ec-comments button:focus-visible{background:#075985;color:#ffffff}',
+    'body .ec-comments button{background:linear-gradient(135deg,#6C5CE7,#0D9488);color:#ffffff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;margin-top:14px}',
+    'body .ec-comments button:hover,body .ec-comments button:focus-visible{background:linear-gradient(135deg,#4C3FC7,#0B7A6E);color:#ffffff}',
     'body .ec-comments .ecc-msg{font-size:14px;margin-left:12px;color:#25324a}',
     'body .ec-comments .ecc-list{margin-top:18px;display:grid;gap:12px;color:#172033}',
     'body .ec-comments .ecc-item{border:1px solid #c3cedd;border-radius:12px;padding:12px 14px;background:#f8fafc;color:#172033}',
@@ -48,7 +48,7 @@
     'html[data-theme="dark"] body .ec-comments input[type=text],html[data-theme="dark"] body .ec-comments textarea{border-color:#5b7aa6;background:#0b1524;color:#f4f8ff;caret-color:#38bdf8}',
     'html[data-theme="dark"] body .ec-comments input[type=text]::placeholder,html[data-theme="dark"] body .ec-comments textarea::placeholder{color:#a9bdd6;opacity:1}',
     'html[data-theme="dark"] body .ec-comments input[type=text]:focus,html[data-theme="dark"] body .ec-comments textarea:focus{outline:3px solid rgba(56,189,248,.45);border-color:#38bdf8;background:#0d1a2d}',
-    'html[data-theme="dark"] body .ec-comments button{background:#0369a1;color:#ffffff}',
+    'html[data-theme="dark"] body .ec-comments button{background:linear-gradient(135deg,#6C5CE7,#0D9488);color:#ffffff}',
     'html[data-theme="dark"] body .ec-comments button:hover,html[data-theme="dark"] body .ec-comments button:focus-visible{background:#075985;color:#ffffff}',
     'html[data-theme="dark"] body .ec-comments .ecc-msg{color:#dbeafe}',
     'html[data-theme="dark"] body .ec-comments .ecc-list{color:#eef4ff}',
