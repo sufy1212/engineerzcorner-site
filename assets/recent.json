@@ -1,5 +1,25 @@
 [
   {
+    "t": "Arc Flash Incident Energy",
+    "u": "electrical/arc-flash-incident-energy",
+    "d": "2026-12-27"
+  },
+  {
+    "t": "Breaker / Fuse Sizing Calculator",
+    "u": "electrical/breaker-fuse-sizing-calculator",
+    "d": "2026-12-27"
+  },
+  {
+    "t": "Busbar & Enclosure Sizing",
+    "u": "electrical/busbar-enclosure-sizing",
+    "d": "2026-12-27"
+  },
+  {
+    "t": "Earthing Rod Resistance",
+    "u": "electrical/earthing-rod-resistance",
+    "d": "2026-12-27"
+  },
+  {
     "t": "Gear Ratio, Speed & Torque",
     "u": "mechanical/gear-ratio-calculator",
     "d": "2026-12-26"
@@ -27,26 +47,6 @@
   {
     "t": "Cut & Fill Volume (Average End Area)",
     "u": "civil/cut-fill-volume",
-    "d": "2026-12-26"
-  },
-  {
-    "t": "Footing Bearing Sizing",
-    "u": "civil/footing-sizing",
-    "d": "2026-12-26"
-  },
-  {
-    "t": "Grade / Slope Calculator",
-    "u": "civil/grade-slope",
-    "d": "2026-12-26"
-  },
-  {
-    "t": "Circular Pipe Flow Capacity (Manning's Equation)",
-    "u": "civil/pipe-flow-capacity",
-    "d": "2026-12-26"
-  },
-  {
-    "t": "Rebar Development Length & Weight",
-    "u": "civil/rebar-development",
     "d": "2026-12-26"
   }
 ]
