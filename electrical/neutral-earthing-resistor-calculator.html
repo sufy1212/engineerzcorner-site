@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutral Earthing Resistor (NER / NGR) Sizing Calculator — Engineerz CorneR</title>
+<meta name="description" content="Size a neutral earthing resistor: resistance from system voltage and earth fault current, fault power, energy and time rating, with a worked 11 kV example.">
+<link rel="canonical" href="https://www.engineerzcorner.com/electrical/neutral-earthing-resistor-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Neutral Earthing Resistor (NER / NGR) Sizing Calculator","url":"https://www.engineerzcorner.com/electrical/neutral-earthing-resistor-calculator","applicationCategory":"EngineeringApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Resistance, fault power, energy and time rating for a neutral earthing resistor from system voltage and chosen earth fault current."}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f5ef;--card:#ffffff;--text:#17202a;--muted:#46545f;--line:#d8dee3;--accent:#0b5cad;--panel:#0f2a3d;--panel2:#16425e;--good:#0d6b3a;--warn:#8a4b00}
+body.night{--bg:#0d151c;--card:#16222c;--text:#eef4f8;--muted:#b9c8d2;--line:#334653;--accent:#6db9f2;--panel:#081c2b;--panel2:#0f2a3d;--good:#5fd598;--warn:#ffc36b}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent)}
+.top{background:var(--panel);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.top a{color:#fff;text-decoration:none;font-weight:bold}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.top nav a{font-weight:normal}
+button{font:inherit;cursor:pointer}
+.toggle{background:#fff;color:#0f2a3d;border:0;border-radius:999px;padding:7px 14px;font-weight:bold}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 48px}
+.crumb{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,var(--panel),var(--panel2));color:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.hero h1{margin:0 0 10px;font-size:2rem;line-height:1.2}
+.hero p{margin:0;max-width:760px;color:#e6f0f7}
+.sheet{display:inline-block;background:#f2b33d;color:#17202a;font-weight:bold;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.card h2{margin-top:0}
+label{display:block;font-weight:bold;margin:16px 0 6px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.help{color:var(--muted);font-size:.93rem;margin-top:5px}
+.result{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.result span{color:var(--muted)}
+.result strong{text-align:right;white-space:nowrap}
+.spec{background:var(--panel);color:#fff;border-radius:12px;padding:16px;margin-top:16px;overflow-wrap:anywhere}
+.spec strong{color:#f2b33d}
+.note{border-left:5px solid #f2b33d}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border:1px solid var(--line);padding:10px;text-align:left}
+th{background:var(--panel);color:#fff}
+.swipe{color:var(--muted);font-size:.9rem}
+footer{color:var(--muted);margin-top:28px;font-size:.95rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero h1{font-size:1.55rem}.result{flex-direction:column;gap:2px}.result strong{text-align:left}}
+</style>
+</head>
+<body>
+<header class="top">
+<a href="/">Engineerz CorneR</a>
+<nav aria-label="Main">
+<a href="/electrical/">Electrical</a>
+<a href="/calculators">Calculators</a>
+<a href="/posts/">Posts</a>
+<a href="/notes/">Notes</a>
+<a href="/games">Games</a>
+</nav>
+<button class="toggle" type="button" id="nightBtn">Night mode</button>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/electrical/">Electrical</a> &rsaquo; Neutral Earthing Resistor Calculator</p>
+<section class="hero">
+<span class="sheet">SH.37 &middot; Electrical</span>
+<h1>Neutral Earthing Resistor (NER / NGR) Sizing Calculator</h1>
+<p>A neutral earthing resistor sits between the transformer or generator neutral and earth. It limits earth fault current to a value protection can detect and clear, instead of letting the full fault current flow. This sheet works out the resistance, the heat the resistor must take, and the time rating to ask for.</p>
+</section>
+
+<div class="grid">
+<section class="card" aria-labelledby="inputs">
+<h2 id="inputs">Inputs</h2>
+<label for="vll">System voltage, line-to-line (kV)</label>
+<input id="vll" type="number" min="0.1" step="0.1" value="11">
+<p class="help">For example 3.3, 6.6, 11 or 33 kV. During an earth fault the resistor sees the line-to-neutral voltage, not the full line voltage.</p>
+
+<label for="ig">Earth fault current to limit to (A)</label>
+<input id="ig" type="number" min="1" step="1" value="400">
+<p class="help">This comes from your protection study. High-resistance earthing is often 10 A or less and may run with a first fault under alarm. Low-resistance earthing is commonly a few hundred amps and trips the faulted feeder.</p>
+
+<label for="time">Time rating (seconds)</label>
+<input id="time" type="number" min="0.1" step="0.5" value="10">
+<p class="help">How long the resistor must carry the fault current. It must outlast the slowest protection stage that clears the fault. 10 s and 60 s are common short-time ratings.</p>
+
+<label for="ic">System capacitive charging current (A, optional)</label>
+<input id="ic" type="number" min="0" step="0.1" value="0">
+<p class="help">If you know it from the cable and network study, enter it. The resistive current should be at least this value, so arcing-ground overvoltages are damped.</p>
+</section>
+
+<section class="card" aria-labelledby="results">
+<h2 id="results">Results</h2>
+<div class="result"><span>Line-to-neutral voltage</span><strong id="vln">–</strong></div>
+<div class="result"><span>Resistor value</span><strong id="res">–</strong></div>
+<div class="result"><span>Power during fault</span><strong id="power">–</strong></div>
+<div class="result"><span>Energy for the time rating</span><strong id="energy">–</strong></div>
+<div class="result"><span>I&sup2;t for the time rating</span><strong id="i2t">–</strong></div>
+<div class="result"><span>Charging-current check</span><strong id="check">–</strong></div>
+<div class="spec" id="spec"></div>
+<p class="help">The resistance is the cold value to specify. The maker&rsquo;s measured cold resistance on the test certificate is the figure of record, and resistance rises as the element heats during a fault.</p>
+</section>
+</div>
+
+<section class="card" style="margin-top:18px">
+<h2>How this is calculated</h2>
+<p><strong>Line-to-neutral voltage:</strong> V<sub>LN</sub> = V<sub>LL</sub> &divide; &radic;3</p>
+<p><strong>Resistance:</strong> R = V<sub>LN</sub> &divide; I<sub>g</sub>, where I<sub>g</sub> is the earth fault current you want to limit to.</p>
+<p><strong>Power during fault:</strong> P = I<sub>g</sub>&sup2; &times; R</p>
+<p><strong>Energy:</strong> E = P &times; t, where t is the time rating in seconds.</p>
+<p>This is a first sizing only. It ignores source and earth-grid impedance in series with the resistor, so the real fault current will be a little lower. Final selection also needs the protection settings, step and touch voltage check, insulation level for the full system voltage, enclosure and heat clearance, and the maker&rsquo;s temperature-rise limits. IEEE Std 32 is the design standard usually named for neutral grounding resistors.</p>
+</section>
+
+<section class="card" style="margin-top:18px">
+<h2>Worked example: 11 kV, 400 A, 10 s</h2>
+<p>Line-to-neutral voltage is 11,000 &divide; &radic;3 = <strong>6,351 V</strong>. Resistance is 6,351 &divide; 400 = <strong>15.88 &Omega;</strong>. Power during the fault is 400&sup2; &times; 15.88 = <strong>2.54 MW</strong>, and over 10 s the resistor must absorb <strong>25.4 MJ</strong>. So the enquiry line reads: 11 kV system, 400 A for 10 s, 15.88 &Omega; cold.</p>
+<p class="swipe">On a phone, swipe the table sideways.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>System voltage</th><th>Line-to-neutral</th><th>R at 100 A</th><th>R at 400 A</th></tr></thead>
+<tbody>
+<tr><td>3.3 kV</td><td>1,905 V</td><td>19.05 &Omega;</td><td>4.76 &Omega;</td></tr>
+<tr><td>6.6 kV</td><td>3,811 V</td><td>38.11 &Omega;</td><td>9.53 &Omega;</td></tr>
+<tr><td>11 kV</td><td>6,351 V</td><td>63.51 &Omega;</td><td>15.88 &Omega;</td></tr>
+<tr><td>33 kV</td><td>19,053 V</td><td>190.53 &Omega;</td><td>47.63 &Omega;</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card note" style="margin-top:18px">
+<h2>Before you order one</h2>
+<ul>
+<li>Confirm the fault current and clearing time with the protection study, including backup protection if the first relay or breaker fails.</li>
+<li>Ask whether a continuous current rating is also needed for standing neutral current on a healthy system. It is a separate figure from the short-time rating.</li>
+<li>Check step and touch voltages with the earth grid. Limiting current helps, but it does not replace the earthing study.</li>
+<li>Give the maker the system voltage, current, time, resistance, insulation level, enclosure duty and where it will be installed.</li>
+</ul>
+<p>Related reading: <a href="/posts/33-11kv-substation-diagram-equipment-overview">33/11 kV substation SLD overview</a> and the <a href="/electrical/guides">electrical engineering guides</a>.</p>
+</section>
+
+<footer>
+<p>For learning and first estimates only. Verify against the project protection and earthing studies, the applicable standards and the resistor maker&rsquo;s data before design or purchase. Created and maintained by Engineerz CorneR.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var ids=['vll','ig','time','ic'];
+  function num(id){return parseFloat(document.getElementById(id).value);}
+  function fmt(x,d){return x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function calc(){
+    var vll=num('vll'), ig=num('ig'), t=num('time'), ic=num('ic');
+    var out={vln:'–',res:'–',power:'–',energy:'–',i2t:'–',check:'–'};
+    if(!(vll>0&&ig>0&&t>0)){
+      Object.keys(out).forEach(function(k){document.getElementById(k).textContent=out[k];});
+      document.getElementById('spec').textContent='Enter a voltage, fault current and time above zero.';
+      return;
+    }
+    var vln=vll*1000/Math.sqrt(3), r=vln/ig, p=ig*ig*r, e=p*t;
+    document.getElementById('vln').textContent=fmt(vln,0)+' V';
+    document.getElementById('res').textContent=fmt(r,2)+' Ω';
+    document.getElementById('power').textContent=(p>=1e6?fmt(p/1e6,2)+' MW':fmt(p/1000,1)+' kW');
+    document.getElementById('energy').textContent=(e>=1e6?fmt(e/1e6,2)+' MJ':fmt(e/1000,1)+' kJ');
+    document.getElementById('i2t').textContent=fmt(ig*ig*t,0)+' A²s';
+    document.getElementById('check').textContent=(ic>0?(ig>=ic?'Pass — '+fmt(ig,0)+' A ≥ '+fmt(ic,1)+' A':'Check — resistive current is below charging current'):'Not entered');
+    document.getElementById('spec').innerHTML='<strong>Enquiry line:</strong> '+fmt(vll,1)+' kV system, '+fmt(ig,0)+' A for '+fmt(t,1)+' s, '+fmt(r,2)+' Ω cold, line-to-neutral voltage '+fmt(vln,0)+' V.';
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+  document.getElementById('nightBtn').addEventListener('click',function(){
+    document.body.classList.toggle('night');
+    this.textContent=document.body.classList.contains('night')?'Light mode':'Night mode';
+  });
+})();
+</script>
+</body>
+</html>
