@@ -1,5 +1,10 @@
 [
   {
+    "t": "Chilled Water Flow Rate",
+    "u": "hvac/chilled-water-flow-rate-calculator",
+    "d": "2026-12-29"
+  },
+  {
     "t": "Helical Compression Spring",
     "u": "mechanical/helical-compression-spring-calculator",
     "d": "2026-12-29"
@@ -42,11 +47,6 @@
   {
     "t": "Busbar & Enclosure Sizing",
     "u": "electrical/busbar-enclosure-sizing",
-    "d": "2026-12-27"
-  },
-  {
-    "t": "Earthing Rod Resistance",
-    "u": "electrical/earthing-rod-resistance",
     "d": "2026-12-27"
   }
 ]
