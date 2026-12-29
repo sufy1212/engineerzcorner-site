@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chilled Water Flow Rate Calculator — Engineerz CorneR</title>
+<meta name="description" content="Chilled water flow rate calculator: water flow in L/s, m3/h and US gpm from cooling load in kW or tons and the supply and return water temperatures.">
+<link rel="canonical" href="https://www.engineerzcorner.com/hvac/chilled-water-flow-rate-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Chilled Water Flow Rate Calculator — Engineerz CorneR">
+<meta property="og:description" content="Water flow needed for a cooling load, from the temperature difference between supply and return.">
+<meta property="og:url" content="https://www.engineerzcorner.com/hvac/chilled-water-flow-rate-calculator">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-hvac.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chilled Water Flow Rate Calculator — Engineerz CorneR">
+<meta name="twitter:description" content="Water flow needed for a cooling load, from the temperature difference between supply and return.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-hvac.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231B2530'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1' fill='none' stroke='%235AA9D6' stroke-width='2'/%3E%3Cline x1='9' y1='16' x2='23' y2='16' stroke='%235AA9D6' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.engineerzcorner.com/"},{"@type":"ListItem","position":2,"name":"HVAC","item":"https://www.engineerzcorner.com/hvac/"},{"@type":"ListItem","position":3,"name":"Chilled Water Flow Rate Calculator","item":"https://www.engineerzcorner.com/hvac/chilled-water-flow-rate-calculator"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chilled Water Flow Rate Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in browser)","description":"Chilled water flow in L/s, m3/h and US gpm from cooling load and supply and return temperatures.","url":"https://www.engineerzcorner.com/hvac/chilled-water-flow-rate-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">HVAC</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Chilled Water Flow Rate Calculator</span></div></nav>
+<a class="skip-link" href="#mainContent">Skip to sheet content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="/">Home</a>
+  <a href="/electrical/">Electrical</a>
+  <a href="/mechanical/">Mechanical</a>
+  <a href="/hvac/" class="current">HVAC</a>
+  <a href="/civil/">Civil</a>
+  <a href="/automation/">Automation</a>
+  <a href="/process/">Process</a>
+  <a href="/solar/">Solar</a>
+  <a href="/pm/">Project Management</a>
+  <a href="/general/">General Tools</a>
+  <a href="/study-abroad/">Study Abroad</a>
+  <a href="/interview/">Interview Prep</a>
+  <a href="/calculators">Calculators</a>
+  <a href="/formulas">Formulas</a>
+  <a href="/my-tools">My Tools</a>
+  <a href="/learning-paths">Learning Paths</a>
+  <a href="/3d-lab/">3D Lab</a>
+</div>
+</nav>
+<main id="mainContent">
+<div class="wrap page active" id="page-hvac-chw-flow">
+<div class="pagehero">
+<div class="hero-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><h1>Chilled Water Flow Rate</h1><div class="hero-sub">HV.17 — water flow from cooling load and supply and return temperatures</div></div>
+</div>
+<div class="intro">Enter the cooling load and the chilled water supply and return temperatures. You get the water flow needed to carry that load. A bigger temperature difference needs less flow for the same load, which is why coils, valves and balancing all matter to pump energy.</div>
+<div class="step">
+<div class="step-head"><span class="step-num">1</span><h2>Cooling Load and Water Temperatures</h2></div>
+<div class="row2">
+<div class="field"><label for="chwQ">Cooling load, Q <span class="unit">kW</span></label><input type="number" id="chwQ" value="100" step="1" min="0.01"><div class="hint">1 ton of refrigeration (TR) = 3.517 kW, so 100 kW is about 28.4 TR.</div></div>
+<div class="field"><label for="chwTs">Supply temperature <span class="unit">°C</span></label><input type="number" id="chwTs" value="7" step="0.5"></div>
+<div class="field"><label for="chwTr">Return temperature <span class="unit">°C</span></label><input type="number" id="chwTr" value="12" step="0.5"><div class="hint">Return must be warmer than supply for cooling.</div></div>
+<div class="field"><label for="chwCp">Specific heat of water, cp <span class="unit">kJ/kg·K</span></label><input type="number" id="chwCp" value="4.186" step="0.001" min="0.1"><div class="hint">Plain water is about 4.186. Glycol mixes carry less heat per kilogram — use the fluid maker value.</div></div>
+<div class="field"><label for="chwRho">Water density <span class="unit">kg/m³</span></label><input type="number" id="chwRho" value="1000" step="1" min="1"><div class="hint">1000 kg/m³ is close enough for chilled water sizing checks.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">✓</span><h2>Results</h2></div>
+<div class="result-line"><span class="rlabel">Water flow</span><span class="rval" id="chwLs">—</span></div>
+<div class="stat-grid" style="margin:0 16px 16px;">
+<div class="stat"><div class="slabel">Flow</div><div class="sval amber" id="chwM3h">—</div></div>
+<div class="stat"><div class="slabel">Flow</div><div class="sval" id="chwGpm">—</div></div>
+<div class="stat"><div class="slabel">Mass flow</div><div class="sval" id="chwMass">—</div></div>
+<div class="stat"><div class="slabel">Temperature difference, ΔT</div><div class="sval" id="chwDt">—</div></div>
+<div class="stat"><div class="slabel">Cooling load</div><div class="sval" id="chwTrOut">—</div></div>
+<div class="stat"><div class="slabel">Flow per ton</div><div class="sval" id="chwPerTr">—</div></div>
+</div>
+<div class="hint" style="margin:0 16px 16px;" id="chwNote"></div>
+<details><summary>How this is calculated</summary><div class="formula-note">Q = m · cp · ΔT &nbsp;→&nbsp; m = Q ÷ (cp · ΔT)</div>
+<div class="hint" style="margin-top:8px;">Worked check with the values above: m = 100 ÷ (4.186 × 5) = 4.78 kg/s. At 1000 kg/m³ that is 4.78 L/s, 17.20 m³/h or 75.7 US gpm. The same 100 kW at a 4 K difference needs 5.97 L/s, and at 8 K only 2.99 L/s. This is the flow for the stated load and temperatures only. Pipe size, pump head, coil selection, valve authority and part-load control still need their own checks.</div></details>
+</div>
+<footer>Flow estimate for plain water at the stated temperatures — confirm fluid properties, coil duty and pump head for the actual system before finalising.</footer>
+<div class="reftable-section">
+<h2>About the Chilled Water Flow Rate Calculator</h2>
+<p class="reftable-note">Chilled water carries cooling from the chiller to the coils. The heat it picks up depends on three things: how much water flows, how much heat each kilogram can hold, and how much warmer the water gets on its way through the coil. That is the whole formula above. If the return water comes back only slightly warmer than it left, the system must push far more water to move the same cooling, and the pumps work harder for no extra cooling. Engineers call that low delta-T, and it is a common reason a plant runs its pumps and chillers harder than the design intended.</p>
+<p class="reftable-note">Use this sheet to check a design flow, a pump duty or a measured flow against the load. Related tools: <a href="chiller-capacity-calculator">chiller capacity</a>, <a href="cooling-load-calculator">sensible and latent cooling load</a> and <a href="pipe-insulation-heat-loss-calculator">pipe insulation heat loss</a>.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+function num(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calc(){
+var Q=num('chwQ'),Ts=num('chwTs'),Tr=num('chwTr'),cp=num('chwCp'),rho=num('chwRho');
+var ids=['chwLs','chwM3h','chwGpm','chwMass','chwDt','chwTrOut','chwPerTr'];
+var dt=Tr-Ts;
+if([Q,Ts,Tr,cp,rho].some(function(v){return isNaN(v);})||Q<=0||cp<=0||rho<=0||dt<=0){
+ids.forEach(function(id){setText(id,'—');});
+setText('chwNote','Enter a positive cooling load, with return temperature warmer than supply temperature.');
+return;
+}
+var m=Q/(cp*dt);
+var ls=m/rho*1000;
+var tr=Q/3.51685;
+setText('chwLs',fmt(ls,2)+' <small>L/s</small>');
+setText('chwM3h',fmt(ls*3.6,2)+' m³/h');
+setText('chwGpm',fmt(ls*15.850323,1)+' US gpm');
+setText('chwMass',fmt(m,2)+' kg/s');
+setText('chwDt',fmt(dt,1)+' K');
+setText('chwTrOut',fmt(tr,1)+' TR');
+setText('chwPerTr',fmt(ls/tr,3)+' L/s per TR');
+var note='At this temperature difference, each ton of cooling needs '+fmt(ls/tr,3)+' L/s of water.';
+if(dt<4)note+=' A difference under 4 K means high flow for the load — check coil selection, valve control and balancing.';
+if(dt>10)note+=' A difference over 10 K is unusual for chilled water — check the design temperatures before using this flow.';
+setText('chwNote',note);
+}
+['chwQ','chwTs','chwTr','chwCp','chwRho'].forEach(function(id){
+var e=document.getElementById(id);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}
+});
+calc();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
