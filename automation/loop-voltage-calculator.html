@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4–20 mA Loop Voltage Calculator — Engineerz CorneR</title>
+<meta name="description" content="4-20mA loop voltage calculator: voltage left at a loop-powered transmitter after receiver, cable and barrier drops, with the maximum loop resistance and cable length.">
+<link rel="canonical" href="https://www.engineerzcorner.com/automation/loop-voltage-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="4–20 mA Loop Voltage Calculator — Engineerz CorneR">
+<meta property="og:description" content="Check that a loop-powered transmitter still gets enough voltage at full-scale current.">
+<meta property="og:url" content="https://www.engineerzcorner.com/automation/loop-voltage-calculator">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-automation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4–20 mA Loop Voltage Calculator — Engineerz CorneR">
+<meta name="twitter:description" content="Check that a loop-powered transmitter still gets enough voltage at full-scale current.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-automation.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23C1662B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.engineerzcorner.com/"},{"@type":"ListItem","position":2,"name":"Automation","item":"https://www.engineerzcorner.com/automation/"},{"@type":"ListItem","position":3,"name":"4–20 mA Loop Voltage Calculator","item":"https://www.engineerzcorner.com/automation/loop-voltage-calculator"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"4–20 mA Loop Voltage Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in browser)","description":"Voltage left at a loop-powered transmitter after receiver, cable and barrier or isolator drops, with maximum loop resistance and cable length.","url":"https://www.engineerzcorner.com/automation/loop-voltage-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Automation</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">4–20 mA Loop Voltage Calculator</span></div></nav>
+<a class="skip-link" href="#mainContent">Skip to sheet content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="/">Home</a>
+  <a href="/electrical/">Electrical</a>
+  <a href="/mechanical/">Mechanical</a>
+  <a href="/hvac/">HVAC</a>
+  <a href="/civil/">Civil</a>
+  <a href="/automation/" class="current">Automation</a>
+  <a href="/process/">Process</a>
+  <a href="/solar/">Solar</a>
+  <a href="/pm/">Project Management</a>
+  <a href="/general/">General Tools</a>
+  <a href="/study-abroad/">Study Abroad</a>
+  <a href="/interview/">Interview Prep</a>
+  <a href="/calculators">Calculators</a>
+  <a href="/formulas">Formulas</a>
+  <a href="/my-tools">My Tools</a>
+  <a href="/learning-paths">Learning Paths</a>
+  <a href="/3d-lab/">3D Lab</a>
+</div>
+</nav>
+<main id="mainContent">
+<div class="wrap page active" id="page-loop-voltage">
+<div class="pagehero">
+<div class="hero-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path></svg></div>
+<div><h1>4–20 mA Loop Voltage</h1><div class="hero-sub">AT.21 — will the transmitter still get enough voltage at full scale?</div></div>
+</div>
+<div class="intro">A loop-powered transmitter takes its power from the same two wires that carry the signal. Every device in the loop drops some voltage, and the drop is biggest at the top of the range. Enter the supply, the receiver resistance, the cable run and any barrier or isolator drop, and this sheet shows the voltage left at the transmitter at full-scale current.</div>
+<div class="step">
+<div class="step-head"><span class="step-num">1</span><h2>Supply and Transmitter</h2></div>
+<div class="row2">
+<div class="field"><label for="lvSupply">Loop supply voltage <span class="unit">V DC</span></label><input type="number" id="lvSupply" value="24" step="0.5" min="0.1"><div class="hint">Use the lowest supply voltage you expect, not the best case. A nominal 24 V supply may sit lower under load.</div></div>
+<div class="field"><label for="lvMinTx">Minimum transmitter voltage <span class="unit">V</span></label><input type="number" id="lvMinTx" value="12" step="0.5" min="0"><div class="hint">From the transmitter datasheet. Many loop-powered transmitters need about 12 V at their terminals, but always check the actual device.</div></div>
+<div class="field"><label for="lvCurrent">Check current <span class="unit">mA</span></label><input type="number" id="lvCurrent" value="20" step="0.5" min="0.1"><div class="hint">20 mA is full scale. Use 21 mA or so if the transmitter can drive an upscale fault current and you want the worst case.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">2</span><h2>Receiver, Cable and Other Drops</h2></div>
+<div class="row2">
+<div class="field"><label for="lvReceiver">Receiver / input resistance <span class="unit">Ω</span></label><input type="number" id="lvReceiver" value="250" step="10" min="0"><div class="hint">250 Ω is common for a PLC analog input or a 1–5 V conversion resistor. Add any other series resistance here.</div></div>
+<div class="field"><label for="lvLength">Cable length, one way <span class="unit">m</span></label><input type="number" id="lvLength" value="300" step="10" min="0"><div class="hint">Distance from the panel to the transmitter. The sheet doubles it for the go and return conductors.</div></div>
+<div class="field"><label for="lvCableRes">Cable resistance per conductor <span class="unit">Ω/km</span></label><input type="number" id="lvCableRes" value="12" step="0.5" min="0"><div class="hint">About 12 Ω/km for 1.5 mm² copper, about 18 Ω/km for 1.0 mm². Use the cable datasheet value at working temperature if you have it.</div></div>
+<div class="field"><label for="lvOther">Barrier / isolator / other drop <span class="unit">V</span></label><input type="number" id="lvOther" value="2" step="0.1" min="0"><div class="hint">Fixed voltage drop of anything else in the loop, such as a safety barrier or isolator, at the check current. Enter 0 if there is nothing else.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">✓</span><h2>Results</h2></div>
+<div class="result-line"><span class="rlabel">Voltage left at the transmitter</span><span class="rval" id="lvLeft">—</span></div>
+<div class="stat-grid" style="margin:0 16px 16px;">
+<div class="stat"><div class="slabel">Margin above minimum</div><div class="sval amber" id="lvMargin">—</div></div>
+<div class="stat"><div class="slabel">Receiver drop</div><div class="sval" id="lvRecvDrop">—</div></div>
+<div class="stat"><div class="slabel">Cable loop resistance</div><div class="sval" id="lvCableR">—</div></div>
+<div class="stat"><div class="slabel">Cable drop</div><div class="sval" id="lvCableDrop">—</div></div>
+<div class="stat"><div class="slabel">Maximum total loop resistance</div><div class="sval" id="lvMaxR">—</div></div>
+<div class="stat"><div class="slabel">Maximum cable length, one way</div><div class="sval" id="lvMaxLen">—</div></div>
+</div>
+<div class="hint" style="margin:0 16px 16px;" id="lvNote"></div>
+<details><summary>How this is calculated</summary><div class="formula-note">Cable loop resistance = 2 × length × Ω/km ÷ 1000 &nbsp;·&nbsp; Each drop = current × resistance &nbsp;·&nbsp; Voltage at transmitter = supply − receiver drop − cable drop − other drop</div>
+<div class="hint" style="margin-top:8px;">Worked check with the values above, at 20 mA (0.020 A): cable loop resistance = 2 × 300 × 12 ÷ 1000 = 7.2 Ω, so the cable drop is 0.020 × 7.2 = 0.14 V. The receiver drop is 0.020 × 250 = 5.00 V. Voltage left at the transmitter = 24 − 5.00 − 0.14 − 2.00 = 16.86 V, which is 4.86 V above the 12 V minimum, so this loop passes. The maximum total loop resistance is (24 − 12 − 2) ÷ 0.020 = 500 Ω. After the 250 Ω receiver, 250 Ω is left for cable, which at 12 Ω/km per conductor allows about 10,417 m one way on voltage alone — in practice, noise, capacitance and installation rules limit real runs well before that.</div></details>
+</div>
+<footer>Voltage check only — it does not cover intrinsic safety entity limits, cable capacitance, noise or earthing. Confirm the minimum voltage and barrier drop from the actual datasheets.</footer>
+<div class="reftable-section">
+<h2>About the 4–20 mA Loop Voltage Calculator</h2>
+<p class="reftable-note">A loop that works at 4 mA can still fail near full scale. The receiver and cable drops grow with current, so the transmitter is left with the least voltage exactly when the measurement is at its highest. If the voltage falls below the transmitter minimum, the reading saturates or drops out at high values while looking normal at low values. Checking the loop at 20 mA, with the lowest expected supply voltage, catches this before commissioning.</p>
+<p class="reftable-note">Related tools: <a href="signal-scaling">signal scaling</a>, <a href="is-entity-loop-calculator">IS loop / entity checker</a> and <a href="level-transmitter">DP level transmitter ranging</a>.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+function num(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calc(){
+var Vs=num('lvSupply'),Vmin=num('lvMinTx'),mA=num('lvCurrent'),Rr=num('lvReceiver'),L=num('lvLength'),rk=num('lvCableRes'),Vo=num('lvOther');
+var ids=['lvLeft','lvMargin','lvRecvDrop','lvCableR','lvCableDrop','lvMaxR','lvMaxLen'];
+if([Vs,Vmin,mA,Rr,L,rk,Vo].some(function(v){return isNaN(v);})||Vs<=0||Vmin<0||mA<=0||Rr<0||L<0||rk<0||Vo<0){
+ids.forEach(function(id){setText(id,'—');});
+setText('lvNote','Enter a positive supply voltage and check current, and zero or positive values for the rest.');
+return;
+}
+var I=mA/1000;
+var cableR=2*L*rk/1000;
+var recvDrop=I*Rr;
+var cableDrop=I*cableR;
+var left=Vs-recvDrop-cableDrop-Vo;
+var margin=left-Vmin;
+var maxR=(Vs-Vmin-Vo)/I;
+setText('lvLeft',fmt(left,2)+' <small>V</small>');
+setText('lvMargin',fmt(margin,2)+' V');
+setText('lvRecvDrop',fmt(recvDrop,2)+' V');
+setText('lvCableR',fmt(cableR,2)+' Ω');
+setText('lvCableDrop',fmt(cableDrop,2)+' V');
+setText('lvMaxR',maxR>0?fmt(maxR,0)+' Ω':'—');
+if(rk>0&&maxR>Rr){setText('lvMaxLen',fmt((maxR-Rr)*1000/(2*rk),0)+' m');}
+else{setText('lvMaxLen','—');}
+var note;
+if(margin>=2){note='PASS — at '+fmt(mA,1)+' mA the transmitter gets '+fmt(left,2)+' V, which is '+fmt(margin,2)+' V above its minimum. There is comfortable room for supply variation and extra devices.';}
+else if(margin>=0){note='PASS, but tight — at '+fmt(mA,1)+' mA the transmitter gets '+fmt(left,2)+' V, only '+fmt(margin,2)+' V above its minimum. A lower supply voltage or one more device in the loop could push it under.';}
+else{note='FAIL — at '+fmt(mA,1)+' mA the transmitter gets only '+fmt(left,2)+' V, which is '+fmt(-margin,2)+' V below its minimum. Raise the supply, reduce the receiver resistance, shorten or thicken the cable, or remove a drop from the loop.';}
+setText('lvNote',note);
+}
+['lvSupply','lvMinTx','lvCurrent','lvReceiver','lvLength','lvCableRes','lvOther'].forEach(function(id){
+var e=document.getElementById(id);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}
+});
+calc();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
