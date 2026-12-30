@@ -141,16 +141,6 @@
       </div>
       <div class="tool-card-desc">Required airflow from room volume and air-change rate (or entered directly), sized into a circular or rectangular duct at a target velocity.</div>
     </a>
-    <a class="tool-card reveal" href="duct-pressure-drop-calculator">
-      <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"></rect><path d="M7 10h10M7 14h6"></path></svg></div>
-        <div>
-          <div class="tool-card-num">HV.16</div>
-          <div class="tool-card-title">Duct Pressure Drop</div>
-        </div>
-      </div>
-      <div class="tool-card-desc">Friction loss and fitting loss in pascals for a circular or rectangular duct run, from airflow, duct size, length and total fitting K.</div>
-    </a>
     <a class="tool-card reveal" href="cooling-load-calculator">
       <div class="tool-card-head">
         <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 22v-6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"></path></svg></div>
@@ -171,36 +161,35 @@
       </div>
       <div class="tool-card-desc">Compressor input power and condenser heat rejection from a cooling duty and COP, plus a refrigerant-side mass flow estimate.</div>
     </a>
-    <a class="tool-card reveal" href="chilled-water-flow-rate-calculator">
+    <a class="tool-card reveal" href="notes">
       <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></div>
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
         <div>
-          <div class="tool-card-num">HV.17</div>
-          <div class="tool-card-title">Chilled Water Flow Rate</div>
+          <div class="tool-card-num">HV.04</div>
+          <div class="tool-card-title">Learning Notes</div>
         </div>
       </div>
-      <div class="tool-card-desc">Water flow in L/s, m³/h and US gpm from cooling load and supply and return temperatures.</div>
+      <div class="tool-card-desc">Reference-only theory notes on psychrometrics, air distribution, heating &amp; cooling equipment, controls, indoor air quality, energy, standards and safety — not a calculator.</div>
     </a>
-    <a class="tool-card reveal" href="heat-pump-balance-point-calculator">
+    <a class="tool-card reveal" href="sensible-heat-airflow-calculator">
       <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"></path></svg></div>
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"></path><path d="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4"></path></svg></div>
         <div>
-          <div class="tool-card-num">HV.11</div>
-          <div class="tool-card-title">Heat Pump Balance Point</div>
+          <div class="tool-card-num">HV.05</div>
+          <div class="tool-card-title">Sensible Heat / Supply Airflow</div>
         </div>
       </div>
-      <div class="tool-card-desc">The outdoor temperature where heat pump output stops covering building heat loss, plus backup heat sizing at design temperature.</div>
+      <div class="tool-card-desc">Required supply CFM to offset a sensible cooling load at a chosen supply-air ΔT.</div>
     </a>
-    <a class="tool-card reveal" href="psychrometric-chart-simulator">
-      <span class="tool-card-badge">Simulator</span>
+    <a class="tool-card reveal" href="pipe-insulation-heat-loss-calculator">
       <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s7 8.5 7 13a7 7 0 0 1-14 0c0-4.5 7-13 7-13z"></path></svg></div>
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg></div>
         <div>
-          <div class="tool-card-num">HV.10</div>
-          <div class="tool-card-title">Psychrometric Chart Simulator</div>
+          <div class="tool-card-num">HV.06</div>
+          <div class="tool-card-title">Pipe Insulation Heat Loss</div>
         </div>
       </div>
-      <div class="tool-card-desc">Drag sliders for dry-bulb temperature, relative humidity and altitude — watch the state point, humidity ratio, wet-bulb, dew point and enthalpy update live.</div>
+      <div class="tool-card-desc">Radial conduction heat loss through a cylindrical pipe insulation layer.</div>
     </a>
     <a class="tool-card reveal" href="symbols">
       <div class="tool-card-head">
@@ -232,35 +221,26 @@
       </div>
       <div class="tool-card-desc">Eight equipment comparisons — VAV vs CAV, chilled water vs DX, RTU vs split vs VRF, and more.</div>
     </a>
-    <a class="tool-card reveal" href="sensible-heat-airflow-calculator">
+    <a class="tool-card reveal" href="psychrometric-chart-simulator">
+      <span class="tool-card-badge">Simulator</span>
       <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"></path><path d="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4"></path></svg></div>
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s7 8.5 7 13a7 7 0 0 1-14 0c0-4.5 7-13 7-13z"></path></svg></div>
         <div>
-          <div class="tool-card-num">HV.05</div>
-          <div class="tool-card-title">Sensible Heat / Supply Airflow</div>
+          <div class="tool-card-num">HV.10</div>
+          <div class="tool-card-title">Psychrometric Chart Simulator</div>
         </div>
       </div>
-      <div class="tool-card-desc">Required supply CFM to offset a sensible cooling load at a chosen supply-air ΔT.</div>
+      <div class="tool-card-desc">Drag sliders for dry-bulb temperature, relative humidity and altitude — watch the state point, humidity ratio, wet-bulb, dew point and enthalpy update live.</div>
     </a>
-    <a class="tool-card reveal" href="pipe-insulation-heat-loss-calculator">
+    <a class="tool-card reveal" href="heat-pump-balance-point-calculator">
       <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg></div>
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"></path></svg></div>
         <div>
-          <div class="tool-card-num">HV.06</div>
-          <div class="tool-card-title">Pipe Insulation Heat Loss</div>
+          <div class="tool-card-num">HV.11</div>
+          <div class="tool-card-title">Heat Pump Balance Point</div>
         </div>
       </div>
-      <div class="tool-card-desc">Radial conduction heat loss through a cylindrical pipe insulation layer.</div>
-    </a>
-    <a class="tool-card reveal" href="air-changes-per-hour-calculator">
-      <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 21l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div>
-        <div>
-          <div class="tool-card-num">HV.15</div>
-          <div class="tool-card-title">Air Changes per Hour</div>
-        </div>
-      </div>
-      <div class="tool-card-desc">Room ACH from volume and airflow, plus the airflow needed to hit a target ACH.</div>
+      <div class="tool-card-desc">The outdoor temperature where heat pump output stops covering building heat loss, plus backup heat sizing at design temperature.</div>
     </a>
     <a class="tool-card reveal" href="refrigerant-charge-superheat-subcooling-calculator">
       <div class="tool-card-head">
@@ -292,15 +272,35 @@
       </div>
       <div class="tool-card-desc">FSP and FTP from inlet/outlet duct static pressure and velocity readings, per the standard AMCA field-test relationship.</div>
     </a>
-    <a class="tool-card reveal" href="notes">
+    <a class="tool-card reveal" href="air-changes-per-hour-calculator">
       <div class="tool-card-head">
-        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 21l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div>
         <div>
-          <div class="tool-card-num">HV.04</div>
-          <div class="tool-card-title">Learning Notes</div>
+          <div class="tool-card-num">HV.15</div>
+          <div class="tool-card-title">Air Changes per Hour</div>
         </div>
       </div>
-      <div class="tool-card-desc">Reference-only theory notes on psychrometrics, air distribution, heating &amp; cooling equipment, controls, indoor air quality, energy, standards and safety — not a calculator.</div>
+      <div class="tool-card-desc">Room ACH from volume and airflow, plus the airflow needed to hit a target ACH.</div>
+    </a>
+    <a class="tool-card reveal" href="duct-pressure-drop-calculator">
+      <div class="tool-card-head">
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"></rect><path d="M7 10h10M7 14h6"></path></svg></div>
+        <div>
+          <div class="tool-card-num">HV.16</div>
+          <div class="tool-card-title">Duct Pressure Drop</div>
+        </div>
+      </div>
+      <div class="tool-card-desc">Friction loss and fitting loss in pascals for a circular or rectangular duct run, from airflow, duct size, length and total fitting K.</div>
+    </a>
+    <a class="tool-card reveal" href="chilled-water-flow-rate-calculator">
+      <div class="tool-card-head">
+        <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></div>
+        <div>
+          <div class="tool-card-num">HV.17</div>
+          <div class="tool-card-title">Chilled Water Flow Rate</div>
+        </div>
+      </div>
+      <div class="tool-card-desc">Water flow in L/s, m³/h and US gpm from cooling load and supply and return temperatures.</div>
     </a>
   </div>
   <footer>Seventeen standalone sheets, all on one page — use the cards above to jump between them. <a href="../">← All Disciplines</a></footer>
