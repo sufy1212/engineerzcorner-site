@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Performance Ratio Calculator — Engineerz CorneR</title>
+<meta name="description" content="Solar performance ratio calculator: performance ratio, specific yield and capacity factor from energy produced, installed kWp and sunlight received on the panels.">
+<link rel="canonical" href="https://www.engineerzcorner.com/solar/performance-ratio-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Solar Performance Ratio Calculator — Engineerz CorneR">
+<meta property="og:description" content="Check how well a solar system performs against the sunlight it receives.">
+<meta property="og:url" content="https://www.engineerzcorner.com/solar/performance-ratio-calculator">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-solar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solar Performance Ratio Calculator — Engineerz CorneR">
+<meta name="twitter:description" content="Check how well a solar system performs against the sunlight it receives.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-solar.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231B2530'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1' fill='none' stroke='%23F0B429' stroke-width='2'/%3E%3Cline x1='9' y1='16' x2='23' y2='16' stroke='%23F0B429' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.engineerzcorner.com/"},{"@type":"ListItem","position":2,"name":"Solar","item":"https://www.engineerzcorner.com/solar/"},{"@type":"ListItem","position":3,"name":"Solar Performance Ratio Calculator","item":"https://www.engineerzcorner.com/solar/performance-ratio-calculator"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Solar Performance Ratio Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in browser)","description":"Performance ratio, specific yield and capacity factor from energy produced, installed kWp and sunlight received.","url":"https://www.engineerzcorner.com/solar/performance-ratio-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Solar</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Solar Performance Ratio Calculator</span></div></nav>
+<a class="skip-link" href="#mainContent">Skip to sheet content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="/">Home</a>
+  <a href="/electrical/">Electrical</a>
+  <a href="/mechanical/">Mechanical</a>
+  <a href="/hvac/">HVAC</a>
+  <a href="/civil/">Civil</a>
+  <a href="/automation/">Automation</a>
+  <a href="/process/">Process</a>
+  <a href="/solar/" class="current">Solar</a>
+  <a href="/pm/">Project Management</a>
+  <a href="/general/">General Tools</a>
+  <a href="/study-abroad/">Study Abroad</a>
+  <a href="/interview/">Interview Prep</a>
+  <a href="/calculators">Calculators</a>
+  <a href="/formulas">Formulas</a>
+  <a href="/my-tools">My Tools</a>
+  <a href="/learning-paths">Learning Paths</a>
+  <a href="/3d-lab/">3D Lab</a>
+</div>
+</nav>
+<main id="mainContent">
+<div class="wrap page active" id="page-solar-performance-ratio">
+<div class="pagehero">
+<div class="hero-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></div>
+<div><h1>Solar Performance Ratio</h1><div class="hero-sub">SO.17 — how well the system performs against the sunlight it receives</div></div>
+</div>
+<div class="intro">Enter the energy the system produced, the installed panel capacity, and the sunlight that fell on the panels over the same period. You get the performance ratio, the specific yield, and the capacity factor. Two systems in different places can then be compared fairly, because the sunlight each one received is already allowed for.</div>
+<div class="step">
+<div class="step-head"><span class="step-num">1</span><h2>Energy, Capacity and Sunlight</h2></div>
+<div class="row2">
+<div class="field"><label for="prEnergy">Energy produced <span class="unit">kWh</span></label><input type="number" id="prEnergy" value="7500" step="1" min="0.01"><div class="hint">Use the AC energy from the inverter or meter, for one full year if you have it.</div></div>
+<div class="field"><label for="prKwp">Installed capacity <span class="unit">kWp</span></label><input type="number" id="prKwp" value="5" step="0.1" min="0.01"><div class="hint">Panel nameplate total. For example, ten 500 W panels make 5 kWp.</div></div>
+<div class="field"><label for="prIrr">Sunlight on the panels <span class="unit">kWh/m²</span></label><input type="number" id="prIrr" value="1800" step="10" min="0.01"><div class="hint">In-plane irradiation over the same period as the energy. Use a site sensor, or a solar database value for the panel tilt and direction.</div></div>
+<div class="field"><label for="prDays">Period <span class="unit">days</span></label><input type="number" id="prDays" value="365" step="1" min="1"><div class="hint">365 for a year, 30 for a month. The energy and sunlight values must cover this same period.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">✓</span><h2>Results</h2></div>
+<div class="result-line"><span class="rlabel">Performance ratio</span><span class="rval" id="prRatio">—</span></div>
+<div class="stat-grid" style="margin:0 16px 16px;">
+<div class="stat"><div class="slabel">Specific yield</div><div class="sval amber" id="prYield">—</div></div>
+<div class="stat"><div class="slabel">Reference yield</div><div class="sval" id="prRef">—</div></div>
+<div class="stat"><div class="slabel">Capacity factor</div><div class="sval" id="prCf">—</div></div>
+<div class="stat"><div class="slabel">Average energy per day</div><div class="sval" id="prDaily">—</div></div>
+<div class="stat"><div class="slabel">Energy at 80% performance ratio</div><div class="sval" id="prAt80">—</div></div>
+<div class="stat"><div class="slabel">Losses against nameplate</div><div class="sval" id="prLoss">—</div></div>
+</div>
+<div class="hint" style="margin:0 16px 16px;" id="prNote"></div>
+<details><summary>How this is calculated</summary><div class="formula-note">Specific yield = energy ÷ kWp &nbsp;·&nbsp; Reference yield = sunlight ÷ 1 kW/m² &nbsp;·&nbsp; Performance ratio = specific yield ÷ reference yield</div>
+<div class="hint" style="margin-top:8px;">Worked check with the values above: specific yield = 7500 ÷ 5 = 1500 kWh/kWp. Reference yield = 1800 kWh/m² ÷ 1 kW/m² = 1800 hours. Performance ratio = 1500 ÷ 1800 = 83.3%. Capacity factor = 7500 ÷ (5 × 8760) = 17.1%. The performance ratio covers all losses together — panel temperature, inverter, cables, dirt, shading and downtime. It does not say which loss is the biggest, so a low value still needs checking item by item.</div></details>
+</div>
+<footer>Performance check for the stated period only — confirm the sunlight value is for the panel plane, and check meter and inverter readings before acting on a low result.</footer>
+<div class="reftable-section">
+<h2>About the Solar Performance Ratio Calculator</h2>
+<p class="reftable-note">A solar system in a sunny place will always produce more energy than the same system in a cloudy place. That alone does not mean it is the better system. The performance ratio removes the weather from the comparison. It asks a simple question: from the sunlight that actually fell on the panels, how much of the nameplate promise did the system deliver? A well-built rooftop system commonly lands somewhere around 75% to 85% over a year. Hot roofs, dirty panels, long cable runs and inverter downtime all pull the number down.</p>
+<p class="reftable-note">Use this sheet after a month or a year of running, and again after cleaning or repairs, to see whether the system improved. Related tools: <a href="solar-sizing-calculator">solar sizing</a>, <a href="shading-soiling-loss-calculator">shading and soiling loss</a> and <a href="solar-payback-calculator">payback and ROI</a>.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+function num(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calc(){
+var E=num('prEnergy'),P=num('prKwp'),H=num('prIrr'),D=num('prDays');
+var ids=['prRatio','prYield','prRef','prCf','prDaily','prAt80','prLoss'];
+if([E,P,H,D].some(function(v){return isNaN(v);})||E<=0||P<=0||H<=0||D<=0){
+ids.forEach(function(id){setText(id,'—');});
+setText('prNote','Enter positive values for energy, installed capacity, sunlight and period.');
+return;
+}
+var yf=E/P;
+var yr=H/1;
+var pr=yf/yr*100;
+var cf=E/(P*24*D)*100;
+setText('prRatio',fmt(pr,1)+' <small>%</small>');
+setText('prYield',fmt(yf,0)+' kWh/kWp');
+setText('prRef',fmt(yr,0)+' h');
+setText('prCf',fmt(cf,1)+'%');
+setText('prDaily',fmt(E/D,1)+' kWh/day');
+setText('prAt80',fmt(P*yr*0.8,0)+' kWh');
+setText('prLoss',fmt(100-pr,1)+'%');
+var note='This system delivered '+fmt(pr,1)+'% of its nameplate promise for the sunlight it received.';
+if(pr>90)note+=' Above 90% is unusually high — check the sunlight value and the energy reading before trusting it.';
+else if(pr>=75)note+=' That is in the normal range for a well-built system.';
+else if(pr>=65)note+=' That is on the low side — check panel temperature, dirt, shading and inverter downtime.';
+else note+=' That is low — check for shading, faults, downtime, or a wrong sunlight value.';
+setText('prNote',note);
+}
+['prEnergy','prKwp','prIrr','prDays'].forEach(function(id){
+var e=document.getElementById(id);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}
+});
+calc();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
