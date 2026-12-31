@@ -7,7 +7,7 @@
 //   2. Absolute or root-relative URLs to a directory page without the
 //      trailing slash (/electrical -> /electrical/ is a redirect).
 //   3. Relative href="dir" links to a directory page without the slash.
-//   4. sitemap.xml entries that are noindex, redirect, or have no page.
+//   4. sitemap.xml entries that are noindex, redirect, or have no page. 5. Flat-page links with trailing slash (games/ for games.html) 404; use games.
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "..");
 const SKIP = new Set(["scripts", "assets", ".git", "node_modules", ".github"]);
 const problems = [];
@@ -31,8 +31,8 @@ for (const f of files) {
   if (f.endsWith(".html")) {
     for (const m of s.matchAll(/href="([^"#?:]+)"/g)) {
       const u = m[1];
-      if (u.startsWith("//") || /\.[a-z0-9]+$/i.test(u) || u.endsWith("/")) continue;
-      const abs = u.startsWith("/") ? u : path.posix.join("/" + path.dirname(f).split(path.sep).join("/"), u);
+      if (u.startsWith("//") || /\.[a-z0-9]+$/i.test(u)) continue;
+      const abs = u.startsWith("/") ? u : path.posix.join("/" + path.dirname(f).split(path.sep).join("/"), u); if (u.endsWith("/")) { const b = abs.slice(0, -1); if (b && !isDirPage(b) && fs.existsSync(path.join(ROOT, b.slice(1) + ".html"))) problems.push(f + ": flat page trailing slash href=" + u + " (use " + u.slice(0, -1) + ")"); continue; }
       if (!fs.existsSync(path.join(ROOT, abs.replace(/^\//, "") + ".html")) && isDirPage(abs))
         problems.push(`${f}: link to directory without trailing slash -> href="${u}"`);
     }
