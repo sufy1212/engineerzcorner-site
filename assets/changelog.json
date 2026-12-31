@@ -1,5 +1,12 @@
 [
  {
+  "t": "Residence Time & Liquid Holdup",
+  "u": "process/residence-time-calculator",
+  "d": "2026-12-31",
+  "c": "Process",
+  "a": "added"
+ },
+ {
   "t": "Solar Performance Ratio",
   "u": "solar/performance-ratio-calculator",
   "d": "2026-12-30",
@@ -2088,13 +2095,6 @@
  {
   "t": "Gas Detector Types & Working Principles Explained",
   "u": "posts/gas-detector-types-working-principles-explained",
-  "d": "2026-12-20",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Gas Insulated Substation (GIS) Explained",
-  "u": "posts/gas-insulated-substation-gis-explained",
   "d": "2026-12-20",
   "c": "Blog",
   "a": "added"
