@@ -1,52 +1,52 @@
 [
   {
-    "t": "Solar Performance Ratio",
-    "u": "solar/performance-ratio-calculator",
+    "t": "Cable Sizing",
+    "u": "electrical/cable-sizing-calculator",
     "d": "2026-12-30"
   },
   {
-    "t": "Chilled Water Flow Rate",
-    "u": "hvac/chilled-water-flow-rate-calculator",
-    "d": "2026-12-29"
+    "t": "Bearing L10 Life",
+    "u": "mechanical/bearing-life-calculator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Belt / Pulley Drive",
+    "u": "mechanical/belt-drive-calculator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Belt & Pulley Drive Simulator",
+    "u": "mechanical/belt-drive-simulator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Fastener Torque Calculator",
+    "u": "mechanical/bolt-torque-calculator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Duct Sizing & Air Changes",
+    "u": "mechanical/duct-sizing-calculator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Gear Ratio, Speed & Torque",
+    "u": "mechanical/gear-ratio-calculator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Sensible Heat Load",
+    "u": "mechanical/heat-load-calculator",
+    "d": "2026-12-30"
+  },
+  {
+    "t": "Heat Load / Cooling Simulator",
+    "u": "mechanical/heat-load-simulator",
+    "d": "2026-12-30"
   },
   {
     "t": "Helical Compression Spring",
     "u": "mechanical/helical-compression-spring-calculator",
-    "d": "2026-12-29"
-  },
-  {
-    "t": "Neutral Earthing Resistor (NER / NGR) Sizing Calculator",
-    "u": "electrical/neutral-earthing-resistor-calculator",
-    "d": "2026-12-28"
-  },
-  {
-    "t": "GPA / CGPA Converter",
-    "u": "study-abroad/gpa-converter",
-    "d": "2026-12-27"
-  },
-  {
-    "t": "HVAC MEP Thumb Rules & Formulas: Quick Reference for Engineers",
-    "u": "posts/hvac-mep-thumb-rules-formulas-quick-reference",
-    "d": "2026-12-27"
-  },
-  {
-    "t": "Pump System Curve Simulator",
-    "u": "mechanical/pump-system-curve-simulator",
-    "d": "2026-12-27"
-  },
-  {
-    "t": "Rebar Development Length & Weight",
-    "u": "civil/rebar-development",
-    "d": "2026-12-27"
-  },
-  {
-    "t": "Arc Flash Incident Energy",
-    "u": "electrical/arc-flash-incident-energy",
-    "d": "2026-12-27"
-  },
-  {
-    "t": "Breaker / Fuse Sizing Calculator",
-    "u": "electrical/breaker-fuse-sizing-calculator",
-    "d": "2026-12-27"
+    "d": "2026-12-30"
   }
 ]
