@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residence Time & Liquid Holdup Calculator — Engineerz CorneR</title>
+<meta name="description" content="Residence time calculator: liquid holdup from flow and residence time, total vessel volume, and first diameter and length from L/D.">
+<link rel="canonical" href="https://www.engineerzcorner.com/process/residence-time-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="Residence Time & Liquid Holdup Calculator — Engineerz CorneR">
+<meta property="og:description" content="Work out the liquid holdup a vessel needs for a given flow and residence time.">
+<meta property="og:url" content="https://www.engineerzcorner.com/process/residence-time-calculator">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-process.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Residence Time & Liquid Holdup Calculator — Engineerz CorneR">
+<meta name="twitter:description" content="Work out the liquid holdup a vessel needs for a given flow and residence time.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-process.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%23C1662B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.engineerzcorner.com/"},{"@type":"ListItem","position":2,"name":"Process","item":"https://www.engineerzcorner.com/process/"},{"@type":"ListItem","position":3,"name":"Residence Time & Liquid Holdup Calculator","item":"https://www.engineerzcorner.com/process/residence-time-calculator"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Residence Time & Liquid Holdup Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in browser)","description":"Liquid holdup volume from flow rate and residence time, total vessel volume from the liquid fraction, and first vessel diameter and length from a length-to-diameter ratio.","url":"https://www.engineerzcorner.com/process/residence-time-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Process</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">Residence Time &amp; Liquid Holdup Calculator</span></div></nav>
+<a class="skip-link" href="#mainContent">Skip to sheet content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="/">Home</a>
+  <a href="/electrical/">Electrical</a>
+  <a href="/mechanical/">Mechanical</a>
+  <a href="/hvac/">HVAC</a>
+  <a href="/civil/">Civil</a>
+  <a href="/automation/">Automation</a>
+  <a href="/process/" class="current">Process</a>
+  <a href="/solar/">Solar</a>
+  <a href="/pm/">Project Management</a>
+  <a href="/general/">General Tools</a>
+  <a href="/study-abroad/">Study Abroad</a>
+  <a href="/interview/">Interview Prep</a>
+  <a href="/calculators">Calculators</a>
+  <a href="/formulas">Formulas</a>
+  <a href="/my-tools">My Tools</a>
+  <a href="/learning-paths">Learning Paths</a>
+  <a href="/3d-lab/">3D Lab</a>
+</div>
+</nav>
+<main id="mainContent">
+<div class="wrap page active" id="page-residence-time">
+<div class="pagehero">
+<div class="hero-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></div>
+<div><h1>Residence Time &amp; Liquid Holdup</h1><div class="hero-sub">PR.17 — how much liquid volume does the vessel need?</div></div>
+</div>
+<div class="intro">Residence time is the average time liquid spends inside a vessel. It is the liquid holdup volume divided by the liquid flow rate, so the holdup you need is simply flow multiplied by time. Enter the flow and the residence time you want, and this sheet gives the liquid volume, the total vessel volume for your normal liquid level, and a first vessel diameter and length to start from.</div>
+<div class="step">
+<div class="step-head"><span class="step-num">1</span><h2>Flow and Residence Time</h2></div>
+<div class="row2">
+<div class="field"><label for="rtFlow">Liquid flow rate <span class="unit">m³/h</span></label><input type="number" id="rtFlow" value="50" step="1" min="0.01"><div class="hint">Use the normal operating flow. Check the maximum flow as well, because residence time falls as flow rises.</div></div>
+<div class="field"><label for="rtTime">Residence time wanted <span class="unit">minutes</span></label><input type="number" id="rtTime" value="10" step="0.5" min="0.01"><div class="hint">Set by the process need: settling, reaction, degassing or surge capacity. There is no single correct value for every service.</div></div>
+<div class="field"><label for="rtDensity">Liquid density <span class="unit">kg/m³</span></label><input type="number" id="rtDensity" value="850" step="10" min="1"><div class="hint">Only used for the liquid mass in the vessel. Water is about 1000 kg/m³; many hydrocarbon liquids are lower.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">2</span><h2>Vessel Shape</h2></div>
+<div class="row2">
+<div class="field"><label for="rtFraction">Liquid holdup as share of total volume <span class="unit">%</span></label><input type="number" id="rtFraction" value="50" step="5" min="1" max="100"><div class="hint">If the normal liquid level holds half the vessel volume, enter 50. The rest is vapour space and level room above and below.</div></div>
+<div class="field"><label for="rtLD">Length-to-diameter ratio, L/D <span class="unit">—</span></label><input type="number" id="rtLD" value="3" step="0.5" min="0.5"><div class="hint">A starting proportion only. Horizontal separators often start around L/D 3 to 5, but the final size also depends on vapour load, internals and layout.</div></div>
+</div>
+</div>
+<div class="step">
+<div class="step-head"><span class="step-num">✓</span><h2>Results</h2></div>
+<div class="result-line"><span class="rlabel">Liquid holdup volume needed</span><span class="rval" id="rtHoldup">—</span></div>
+<div class="stat-grid" style="margin:0 16px 16px;">
+<div class="stat"><div class="slabel">Total vessel volume</div><div class="sval amber" id="rtTotal">—</div></div>
+<div class="stat"><div class="slabel">First diameter, from L/D</div><div class="sval" id="rtDia">—</div></div>
+<div class="stat"><div class="slabel">First length, from L/D</div><div class="sval" id="rtLen">—</div></div>
+<div class="stat"><div class="slabel">Liquid mass in vessel</div><div class="sval" id="rtMass">—</div></div>
+<div class="stat"><div class="slabel">Flow in litres per second</div><div class="sval" id="rtLps">—</div></div>
+<div class="stat"><div class="slabel">Holdup in litres</div><div class="sval" id="rtLitres">—</div></div>
+</div>
+<div class="hint" style="margin:0 16px 16px;" id="rtNote"></div>
+<details><summary>How this is calculated</summary><div class="formula-note">Holdup volume = flow × residence time ÷ 60 &nbsp;·&nbsp; Total volume = holdup ÷ liquid share &nbsp;·&nbsp; Diameter from V = (π/4) × D² × L with L = (L/D) × D</div>
+<div class="hint" style="margin-top:8px;">Worked check with the values above: holdup = 50 × 10 ÷ 60 = 8.33 m³. At a 50% liquid share the total vessel volume is 8.33 ÷ 0.50 = 16.67 m³. With L/D = 3, the diameter is the cube root of (4 × 16.67 ÷ (π × 3)), which is 1.92 m, and the length is 3 × 1.92 = 5.76 m. The liquid mass is 8.33 × 850 = about 7,083 kg. Dished heads, boots and internals are not included, so treat the diameter and length as a first size for checking, not a fabrication size.</div></details>
+</div>
+<footer>Preliminary sizing only. A real separator or surge vessel also needs vapour capacity, droplet settling, level control range, nozzle and internals checks against the project standard.</footer>
+<div class="reftable-section">
+<h2>About the Residence Time Calculator</h2>
+<p class="reftable-note">Residence time matters because the liquid needs enough time in the vessel to do its job. In a separator, too little time means droplets carry over with the vapour or gas breaks out with the liquid. In a surge vessel, too little holdup means the level swings quickly and the downstream pump or control valve cannot keep up. The calculation itself is simple, but the residence time you choose must come from the process requirement for that service.</p>
+<p class="reftable-note">Related tools: <a href="vessel-volume-level">vessel/tank volume and level</a>, <a href="npsh-available-calculator">NPSH available calculator</a> and <a href="line-sizing-velocity">process line sizing</a>.</p>
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+<div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
+<div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+function num(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calc(){
+var Q=num('rtFlow'),t=num('rtTime'),rho=num('rtDensity'),frac=num('rtFraction'),ld=num('rtLD');
+var ids=['rtHoldup','rtTotal','rtDia','rtLen','rtMass','rtLps','rtLitres'];
+if([Q,t,rho,frac,ld].some(function(v){return isNaN(v);})||Q<=0||t<=0||rho<=0||frac<=0||frac>100||ld<=0){
+ids.forEach(function(id){setText(id,'—');});
+setText('rtNote','Enter positive values, with the liquid share between 1% and 100%.');
+return;
+}
+var hold=Q*t/60;
+var total=hold/(frac/100);
+var D=Math.cbrt(4*total/(Math.PI*ld));
+var L=ld*D;
+setText('rtHoldup',fmt(hold,2)+' <small>m³</small>');
+setText('rtTotal',fmt(total,2)+' m³');
+setText('rtDia',fmt(D,2)+' m');
+setText('rtLen',fmt(L,2)+' m');
+setText('rtMass',fmt(hold*rho,0)+' kg');
+setText('rtLps',fmt(Q*1000/3600,2)+' L/s');
+setText('rtLitres',fmt(hold*1000,0)+' L');
+setText('rtNote','At '+fmt(Q,1)+' m³/h, a '+fmt(t,1)+' minute residence time needs '+fmt(hold,2)+' m³ of liquid holdup. With the liquid taking '+fmt(frac,0)+'% of the vessel, the total volume is '+fmt(total,2)+' m³, about '+fmt(D,2)+' m diameter by '+fmt(L,2)+' m long at L/D '+fmt(ld,1)+', before heads and internals.');
+}
+['rtFlow','rtTime','rtDensity','rtFraction','rtLD'].forEach(function(id){
+var e=document.getElementById(id);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}
+});
+calc();
+})();
+</script>
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage"><span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="ecr-home-fab-label">Home</span></a>
+<script src="../assets/sidebars.js" defer></script>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+</body>
+</html>
