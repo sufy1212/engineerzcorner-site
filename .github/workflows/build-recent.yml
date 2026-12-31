@@ -43,8 +43,8 @@ jobs:
           python-version: "3.x"
 
       # ---- 1. Fail-fast checks (stop here if any of these fail) ----
-      - name: Check for broken internal links
-        run: node scripts/check-broken-links.js
+      - name: Check for broken internal links and clean URL form
+        run: node scripts/check-broken-links.js && node scripts/check-clean-urls.js
 
       - name: Check every page has exactly one H1
         run: node scripts/check-h1.js
