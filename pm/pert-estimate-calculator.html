@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD2HFL7ZME"></script>
+<script src="../assets/common-blocks.js"></script>
+<script src="../assets/creator.js" defer></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERT Three-Point Estimate Calculator — Engineerz CorneR</title>
+<meta name="description" content="Free PERT calculator: expected duration, standard deviation and chance of meeting a target from optimistic, most likely and pessimistic values.">
+<link rel="canonical" href="https://www.engineerzcorner.com/pm/pert-estimate-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engineerz CorneR">
+<meta property="og:title" content="PERT Three-Point Estimate Calculator — Engineerz CorneR">
+<meta property="og:description" content="Free PERT calculator: expected duration, standard deviation and chance of meeting a target from optimistic, most likely and pessimistic values.">
+<meta property="og:url" content="https://www.engineerzcorner.com/pm/pert-estimate-calculator">
+<meta property="og:image" content="https://www.engineerzcorner.com/assets/og/og-pm.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PERT Three-Point Estimate Calculator — Engineerz CorneR">
+<meta name="twitter:description" content="Free PERT calculator: expected duration, standard deviation and chance of meeting a target from optimistic, most likely and pessimistic values.">
+<meta name="twitter:image" content="https://www.engineerzcorner.com/assets/og/og-pm.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326282A'/%3E%3Cpath d='M17 5 8 18h6l-2 9 11-14h-7z' fill='%237CA5C4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.engineerzcorner.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Pm",
+      "item": "https://www.engineerzcorner.com/pm/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PERT Three-Point Estimate Calculator",
+      "item": "https://www.engineerzcorner.com/pm/pert-estimate-calculator"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PERT Three-Point Estimate Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "description": "Free PERT calculator: expected duration, standard deviation and chance of meeting a target from optimistic, most likely and pessimistic values.",
+  "url": "https://www.engineerzcorner.com/pm/pert-estimate-calculator",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../assets/sidebars.css">
+</head>
+<body>
+<link rel="stylesheet" href="../assets/common-blocks.css">
+<nav class="ec-crumb-bar" aria-label="Breadcrumb"><div class="ec-crumb-inner"><a href="../">Home</a><span class="ec-crumb-sep">/</span><a href="./">Project Management</a><span class="ec-crumb-sep">/</span><span class="ec-crumb-current">PERT Three-Point Estimate Calculator</span></div></nav>
+
+
+
+<a class="skip-link" href="#mainContent">Skip to sheet content</a>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+  <a href="/">Home</a>
+  <a href="/electrical/">Electrical</a>
+  <a href="/mechanical/">Mechanical</a>
+  <a href="/hvac/">HVAC</a>
+  <a href="/civil/">Civil</a>
+  <a href="/automation/">Automation</a>
+  <a href="/process/">Process</a>
+  <a href="/solar/">Solar</a>
+  <a href="/pm/" class="current">Project Management</a>
+  <a href="/general/">General Tools</a>
+  <a href="/study-abroad/">Study Abroad</a>
+  <a href="/interview/">Interview Prep</a>
+  <a href="/calculators">Calculators</a>
+  <a href="/formulas">Formulas</a>
+  <a href="/my-tools">My Tools</a>
+  <a href="/learning-paths">Learning Paths</a>
+  <a href="/3d-lab/">3D Lab</a>
+</div>
+</nav>
+
+
+<main id="mainContent">
+<div class="wrap page active" id="page-pm-pert">
+  <div class="pagehero">
+    <div class="hero-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"></path><path d="M4 20c3-9 5-13 8-13s5 4 8 13"></path></svg></div>
+    <div><h1>PERT Three-Point Estimate Calculator</h1><div class="hero-sub">Optimistic, most likely and pessimistic values in — expected duration and spread out</div></div>
+  </div>
+  <div class="mech-tabs">
+    <a href="./">PM Index</a>
+    <a href="raci-matrix">PM.01 RACI Matrix</a>
+    <a href="risk-register">PM.02 Risk Register</a>
+    <a href="task-tracker">PM.03 Task Tracker</a>
+    <a href="meeting-minutes">PM.04 Meeting Minutes</a>
+    <a href="evm">PM.05 EVM</a>
+    <a href="team-directory">PM.06 Team Directory</a>
+    <a href="commercial-terms">PM.07 Commercial Terms</a>
+    <a href="incoterms">PM.08 Incoterms</a>
+    <a href="pmp-pmbok-reference">PM.09 PMP / PMBOK</a>
+    <a href="punch-list">PM.10 Punch List</a>
+    <a href="permit-to-work">PM.11 Permit to Work</a>
+    <a href="glossary">PM.12 Glossary</a>
+    <a href="cost-contingency-calculator">PM.13 Contingency &amp; Reserve</a>
+    <a href="meeting-cost-calculator">PM.14 Meeting Cost</a>
+    <a href="change-order-impact-calculator">PM.15 Change Order Impact</a>
+    <a href="resource-loading-calculator">PM.16 Resource Loading</a>
+    <a href="rfi-log">PM.17 RFI Log</a>
+    <a href="pert-estimate-calculator" class="current">PM.18 PERT Estimate</a>
+  </div>
+  <div class="intro">Use this when one duration is too certain for the job. Enter the best realistic case, the most likely case and the worst realistic case, all in the same unit. The result gives an expected value that weights the most likely case four times, plus a spread so you can judge how much buffer the date needs.</div>
+  <div role="status" aria-live="polite" class="validation-banner neutral" id="pertValidation"><span class="vdot"></span><span>Calculating…</span></div>
+
+  <div class="step">
+    <div class="step-head"><span class="step-num">1</span><h2>Inputs</h2></div>
+    <div class="row2">
+      <div class="field">
+        <label for="pertUnit">Unit</label>
+        <select id="pertUnit">
+          <option value="days" selected>Days</option>
+          <option value="hours">Hours</option>
+          <option value="weeks">Weeks</option>
+        </select>
+        <div class="hint">Use the same unit for every value below.</div>
+      </div>
+      <div class="field">
+        <label for="pertOptimistic">Optimistic (O)</label>
+        <input type="number" id="pertOptimistic" value="10" step="any" min="0">
+        <div class="hint">Best realistic case, with no major delay.</div>
+      </div>
+      <div class="field">
+        <label for="pertMostLikely">Most likely (M)</label>
+        <input type="number" id="pertMostLikely" value="16" step="any" min="0">
+        <div class="hint">The duration you would expect on a normal run.</div>
+      </div>
+      <div class="field">
+        <label for="pertPessimistic">Pessimistic (P)</label>
+        <input type="number" id="pertPessimistic" value="34" step="any" min="0">
+        <div class="hint">Worst realistic case, allowing for known risks.</div>
+      </div>
+      <div class="field">
+        <label for="pertTarget">Target to finish within</label>
+        <input type="number" id="pertTarget" value="22" step="any" min="0">
+        <div class="hint">Optional date commitment you want to test, in the same unit.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><span class="step-num">✓</span><h2>Results</h2></div>
+    <div class="result-line">
+      <span class="rlabel">EXPECTED DURATION</span>
+      <span class="rval" id="pertExpected">—</span>
+    </div>
+    <div class="stat-grid" style="margin:0 16px 16px;">
+      <div class="stat"><div class="slabel">Standard deviation</div><div class="sval amber" id="pertSd">—</div></div>
+      <div class="stat"><div class="slabel">Variance</div><div class="sval" id="pertVariance">—</div></div>
+      <div class="stat"><div class="slabel">Expected ± 1 SD (about 68%)</div><div class="sval" id="pertRange1">—</div></div>
+      <div class="stat"><div class="slabel">Expected ± 2 SD (about 95%)</div><div class="sval" id="pertRange2">—</div></div>
+      <div class="stat"><div class="slabel">Chance of finishing within target</div><div class="sval amber" id="pertChance">—</div></div>
+    </div>
+    <div class="hint" id="pertNote" style="margin:8px 16px 0;">—</div>
+    <details style="margin-top:12px;" open>
+      <summary>How this is calculated, with a worked example</summary>
+      <div class="formula-note">
+        Expected duration = (O + 4M + P) / 6<br>
+        Standard deviation = (P − O) / 6<br>
+        Variance = standard deviation squared
+      </div>
+      <div class="hint" style="margin-top:8px;">Worked example, the values loaded above: O = 10 days, M = 16 days and P = 34 days. Expected duration = (10 + 64 + 34) / 6 = 18.0 days. Standard deviation = (34 − 10) / 6 = 4.0 days, so the variance is 16.0. Expected ± 1 SD is 14.0 to 22.0 days, and ± 2 SD is 10.0 to 26.0 days. A 22-day target is one standard deviation above the expected value, which gives about an 84% chance of finishing within it.</div>
+      <div class="hint" style="margin-top:8px;">The chance figure treats the result as a normal distribution around the expected value. It is a planning guide for one activity, not a promise. For a full programme, add the variances of the activities on the critical path first, then take the square root for the combined standard deviation. Do not add standard deviations directly.</div>
+    </details>
+  </div>
+  <footer>Learning and planning aid only. Check the estimate against the project programme, resources and contract dates before committing to it. <a href="./">← PM Index</a></footer>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div>Engineerz CorneR — reference calculators, used at your own judgement; verify against applicable codes.</div>
+  <div><a href="../about">About</a> &nbsp;·&nbsp; <a href="../privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="../terms">Terms &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="../changelog">Changelog</a> &nbsp;·&nbsp; <a href="../feed.xml">RSS</a></div>
+</footer>
+
+<script src="../assets/app.js"></script>
+
+
+<a href="../" class="ecr-home-fab" aria-label="Go to homepage">
+  <span class="ecr-home-fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+  <span class="ecr-home-fab-label">Home</span>
+</a>
+<script src="../assets/sidebars.js" defer></script>
+<script type="text/javascript">aclib.runBanner({zoneId: '12056222'});</script>
+<script>
+(function(){
+  var ids=['pertUnit','pertOptimistic','pertMostLikely','pertPessimistic','pertTarget'];
+  function num(id){return parseFloat(document.getElementById(id).value);}
+  function fmt(v){return (Math.round(v*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2});}
+  function normalCdf(z){
+    var t=1/(1+0.2316419*Math.abs(z));
+    var d=0.3989422804014327*Math.exp(-z*z/2);
+    var p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+    return z>0?1-p:p;
+  }
+  function calc(){
+    var unit=document.getElementById('pertUnit').value;
+    var o=num('pertOptimistic'), m=num('pertMostLikely'), p=num('pertPessimistic'), target=num('pertTarget');
+    var banner=document.getElementById('pertValidation');
+    var msg='';
+    if([o,m,p].some(function(v){return !isFinite(v)||v<0;})) msg='Enter zero or positive numbers for O, M and P.';
+    else if(!(o<=m&&m<=p)) msg='Check the order: optimistic must be no more than most likely, and most likely no more than pessimistic.';
+    else if(!isFinite(target)||target<0) msg='Enter a zero or positive target, or the chance figure cannot be worked out.';
+    if(msg){
+      banner.innerHTML='<span class="vdot"></span><span>'+msg+'</span>';
+      ['pertExpected','pertSd','pertVariance','pertRange1','pertRange2','pertChance'].forEach(function(id){document.getElementById(id).textContent='—';});
+      document.getElementById('pertNote').textContent='Fix the inputs above and the results will update.';
+      return;
+    }
+    var expected=(o+4*m+p)/6, sd=(p-o)/6, variance=sd*sd;
+    document.getElementById('pertExpected').textContent=fmt(expected)+' '+unit;
+    document.getElementById('pertSd').textContent=fmt(sd)+' '+unit;
+    document.getElementById('pertVariance').textContent=fmt(variance);
+    document.getElementById('pertRange1').textContent=fmt(Math.max(0,expected-sd))+' to '+fmt(expected+sd)+' '+unit;
+    document.getElementById('pertRange2').textContent=fmt(Math.max(0,expected-2*sd))+' to '+fmt(expected+2*sd)+' '+unit;
+    var chance = sd===0 ? (target>=expected?100:0) : normalCdf((target-expected)/sd)*100;
+    document.getElementById('pertChance').textContent=fmt(chance)+'%';
+    banner.innerHTML='<span class="vdot"></span><span>Expected '+fmt(expected)+' '+unit+', with a standard deviation of '+fmt(sd)+' '+unit+'.</span>';
+    document.getElementById('pertNote').textContent='A wider gap between optimistic and pessimistic means more uncertainty, so the same target date carries more risk.';
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
