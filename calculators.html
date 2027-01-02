@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engineerz CorneR">
 <meta property="og:title" content="All Engineering Calculators | Engineerz CorneR">
-<meta property="og:description" content="Every free engineering calculator, simulator and tool in one searchable index across nine disciplines.">
+<meta property="og:description" content="Every free engineering calculator, simulator and tool in one searchable index across ten sections.">
 <meta property="og:url" content="https://www.engineerzcorner.com/calculators">
 <meta property="og:image" content="https://www.engineerzcorner.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="All Engineering Calculators | Engineerz CorneR">
-<meta name="twitter:description" content="Every free engineering calculator, simulator and tool in one searchable index across nine disciplines.">
+<meta name="twitter:description" content="Every free engineering calculator, simulator and tool in one searchable index across ten sections.">
 <meta name="twitter:image" content="https://www.engineerzcorner.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@
   "url": "https://www.engineerzcorner.com/calculators",
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 147,
+    "numberOfItems": 158,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -942,6 +942,72 @@
         "position": 147,
         "name": "PERT Three-Point Estimate Calculator",
         "url": "https://www.engineerzcorner.com/pm/pert-estimate-calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 148,
+        "name": "Score Calculator",
+        "url": "https://www.engineerzcorner.com/study-abroad/score-calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 149,
+        "name": "Cost of Living Calculator",
+        "url": "https://www.engineerzcorner.com/study-abroad/cost-of-living-calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 150,
+        "name": "Education Loan EMI Calculator",
+        "url": "https://www.engineerzcorner.com/study-abroad/education-loan-emi-calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 151,
+        "name": "Visa Points Calculator",
+        "url": "https://www.engineerzcorner.com/study-abroad/visa-points-calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 152,
+        "name": "University Fee Comparison",
+        "url": "https://www.engineerzcorner.com/study-abroad/university-fee-comparison"
+      },
+      {
+        "@type": "ListItem",
+        "position": 153,
+        "name": "Currency Converter",
+        "url": "https://www.engineerzcorner.com/study-abroad/currency-converter"
+      },
+      {
+        "@type": "ListItem",
+        "position": 154,
+        "name": "SOP Word Checker",
+        "url": "https://www.engineerzcorner.com/study-abroad/sop-word-checker"
+      },
+      {
+        "@type": "ListItem",
+        "position": 155,
+        "name": "Application Timeline Planner",
+        "url": "https://www.engineerzcorner.com/study-abroad/application-timeline-planner"
+      },
+      {
+        "@type": "ListItem",
+        "position": 156,
+        "name": "GPA / CGPA Converter",
+        "url": "https://www.engineerzcorner.com/study-abroad/gpa-converter"
+      },
+      {
+        "@type": "ListItem",
+        "position": 157,
+        "name": "Proof of Funds Calculator",
+        "url": "https://www.engineerzcorner.com/study-abroad/proof-of-funds-calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 158,
+        "name": "IELTS Overall Band Calculator",
+        "url": "https://www.engineerzcorner.com/study-abroad/ielts-band-calculator"
       }
     ]
   }
@@ -975,8 +1041,8 @@
   <header class="calc-hero">
     <div class="calc-eyebrow">Engineerz CorneR Toolkit</div>
     <h1>All Engineering Calculators</h1>
-    <p>Every calculator, simulator and tool across nine disciplines — one searchable page. Bookmark it and get straight to the sheet you need. Looking for the equation itself? Try the <a href="formulas">Formula Finder</a>. Your saved and recent tools are in <a href="my-tools">My Tools</a>.</p>
-    <div class="calc-stats"><span><b data-count="all"></b> tools</span><span><b>9</b> disciplines</span><span>Free · No signup</span></div>
+    <p>Every calculator, simulator and tool across ten sections — one searchable page. Bookmark it and get straight to the sheet you need. Looking for the equation itself? Try the <a href="formulas">Formula Finder</a>. Your saved and recent tools are in <a href="my-tools">My Tools</a>.</p>
+    <div class="calc-stats"><span><b data-count="all"></b> tools</span><span><b>10</b> sections</span><span>Free · No signup</span></div>
   </header>
   <div class="calc-controls">
     <label class="calc-search-label" for="calcSearch">Search calculators</label>
@@ -992,6 +1058,7 @@
 <button type="button" class="calc-pill" data-filter="solar" aria-pressed="false">Solar <span class="calc-pill-count" data-count="solar"></span></button>
 <button type="button" class="calc-pill" data-filter="pm" aria-pressed="false">Project Management <span class="calc-pill-count" data-count="pm"></span></button>
 <button type="button" class="calc-pill" data-filter="general" aria-pressed="false">General Tools <span class="calc-pill-count" data-count="general"></span></button>
+<button type="button" class="calc-pill" data-filter="study-abroad" aria-pressed="false">Study Abroad <span class="calc-pill-count" data-count="study-abroad"></span></button>
     </div>
     <p class="calc-status" id="calcStatus" role="status" aria-live="polite"></p>
   </div>
@@ -1703,6 +1770,61 @@
 <span class="calc-card-top"><span class="calc-num">GT.14</span><span class="calc-tag">General Tools</span></span>
 <span class="calc-title">Text Case Converter</span>
 <span class="calc-desc">UPPERCASE, lowercase, Title, Sentence, camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE — all live, with a copy button on each.</span>
+</a>
+<a class="calc-card" href="study-abroad/score-calculator" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.01</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Score Calculator</span>
+<span class="calc-desc">Convert between IELTS, PTE Academic, TOEFL iBT and CEFR levels.</span>
+</a>
+<a class="calc-card" href="study-abroad/cost-of-living-calculator" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.02</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Cost of Living Calculator</span>
+<span class="calc-desc">Rent, food, transport and utilities by city, accommodation type and lifestyle.</span>
+</a>
+<a class="calc-card" href="study-abroad/education-loan-emi-calculator" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.03</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Education Loan EMI Calculator</span>
+<span class="calc-desc">Monthly EMI and total interest for an education loan, moratorium included.</span>
+</a>
+<a class="calc-card" href="study-abroad/visa-points-calculator" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.04</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Visa Points Calculator</span>
+<span class="calc-desc">A simplified PR points estimate from age, education, experience and language score.</span>
+</a>
+<a class="calc-card" href="study-abroad/university-fee-comparison" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.05</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">University Fee Comparison</span>
+<span class="calc-desc">Compare tuition, living costs and scholarships across three universities.</span>
+</a>
+<a class="calc-card" href="study-abroad/currency-converter" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.06</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Currency Converter</span>
+<span class="calc-desc">Convert amounts both ways with a live fetched exchange rate.</span>
+</a>
+<a class="calc-card" href="study-abroad/sop-word-checker" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.07</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">SOP Word Checker</span>
+<span class="calc-desc">Word count, sentence length and reading time for a statement of purpose.</span>
+</a>
+<a class="calc-card" href="study-abroad/application-timeline-planner" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.08</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Application Timeline Planner</span>
+<span class="calc-desc">Work backward from a programme start date to each application deadline.</span>
+</a>
+<a class="calc-card" href="study-abroad/gpa-converter" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.09</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">GPA / CGPA Converter</span>
+<span class="calc-desc">Convert between percentage, 10-point CGPA, 4.0 GPA and 4.3 GPA.</span>
+</a>
+<a class="calc-card" href="study-abroad/proof-of-funds-calculator" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.10</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">Proof of Funds Calculator</span>
+<span class="calc-desc">Estimate funds to show for a student visa, with dependents and a safety buffer.</span>
+</a>
+<a class="calc-card" href="study-abroad/ielts-band-calculator" data-disc="study-abroad">
+<span class="calc-card-top"><span class="calc-num">SA.11</span><span class="calc-tag">Study Abroad</span></span>
+<span class="calc-title">IELTS Overall Band Calculator</span>
+<span class="calc-desc">Overall IELTS band from the four section scores, with target gap and minimum check.</span>
 </a>
   </div>
   <p class="calc-empty" id="calcEmpty" hidden>No calculators match your search. Try a shorter word or another discipline.</p>
