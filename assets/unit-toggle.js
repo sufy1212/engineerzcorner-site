@@ -113,7 +113,7 @@
     el.dataset.ecUsText = out;
     convertingOutput = false;
   }
-  function watchOutputs() {
+  function convertNpshNote(el) { if (!el || mode !== 'us') return; var text = el.textContent; var out = text.replace(/(-?[\d,]*\.?\d+)\s*m\b/g, function (mm, v) { return fmt(toUS('m_ft', parseFloat(v.replace(/,/g, ''))), 2) + ' ft'; }); if (out !== text) { convertingOutput = true; el.textContent = out; convertingOutput = false; } } function watchOutputs() {
     (cfg.outputs || []).forEach(function (o) {
       var el = document.getElementById(o.id);
       if (!el || !window.MutationObserver) return;
@@ -123,26 +123,26 @@
     });
   }
 
-  /* --- inputs: visitor types US, calculator reads metric --- */
+  var noteEl = document.getElementById('ppNpshStatus'); if (noteEl && window.MutationObserver) { new MutationObserver(function () { if (!convertingOutput) convertNpshNote(noteEl); }).observe(noteEl, { childList: true, characterData: true, subtree: true }); } /* --- inputs: visitor types US, calculator reads metric --- */
   var fieldById = {};
   cfg.fields.forEach(function (f) { fieldById[f.id] = f; });
 
-  function onCapture(e) {
+  var pendingRestore = null; function restoreUsDisplay() { if (!pendingRestore) return; var saved = pendingRestore; pendingRestore = null; if (mode !== 'us') return; saved.forEach(function (s) { if (s.el.value === s.metric) s.el.value = s.us; }); } function onCapture(e) {
     if (mode !== 'us') return;
-    var f = fieldById[e.target && e.target.id];
-    if (!f) return;
-    var typed = e.target.value;
-    var v = parseFloat(typed);
-    if (!isFinite(v)) return; // partial typing: let calculator show its own error
-    var metric = String(toMetric(f.type, v));
-    e.target.value = metric;
-    e.target.dataset.ecMetric = metric;
-    setTimeout(function () {
-      if (mode === 'us' && e.target.value === metric) e.target.value = typed;
-    }, 0);
+    var t = e.target; if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName || '')) return; if (pendingRestore) restoreUsDisplay();
+    var saved = []; cfg.fields.forEach(function (f) { var el = fieldEl(f); if (!el) return; var us = el.value; var v = parseFloat(us); if (!isFinite(v)) return; var metric = String(toMetric(f.type, v)); saved.push({ el: el, us: us, metric: metric }); el.value = metric; el.dataset.ecMetric = metric; }); if (!saved.length) return; pendingRestore = saved; setTimeout(restoreUsDisplay, 0);
+    /* all configured fields converted above; US display restored after the calculator runs */
+    /* (old single-field conversion removed) */
+    /* (old single-field conversion removed) */
+    /* (old single-field conversion removed) */
+    /* (old single-field conversion removed) */
+    /* (old single-field conversion removed) */
+    /* (old single-field conversion removed) */
+      /* US display restored by restoreUsDisplay */
+    /* (old single-field conversion removed) */
   }
   document.addEventListener('input', onCapture, true);
-  document.addEventListener('change', onCapture, true);
+  document.addEventListener('change', onCapture, true); document.addEventListener('input', restoreUsDisplay, false); document.addEventListener('change', restoreUsDisplay, false);
 
   function setMode(next, initial) {
     var prev = mode;
@@ -182,7 +182,7 @@
     });
 
     if (next === 'us') {
-      (cfg.outputs || []).forEach(convertOutput);
+      (cfg.outputs || []).forEach(convertOutput); convertNpshNote(document.getElementById('ppNpshStatus'));
     } else if (prev === 'us') {
       /* re-run the calculator so results return to exact metric text */
       var first = cfg.fields.map(fieldEl).filter(Boolean)[0];
@@ -217,7 +217,7 @@
     if (mode === 'us') {
       /* calculator may write results after us; observer covers it,
          but convert whatever is already there */
-      (cfg.outputs || []).forEach(convertOutput);
+      (cfg.outputs || []).forEach(convertOutput); convertNpshNote(document.getElementById('ppNpshStatus'));
     }
   }
   if (document.readyState === 'loading') {
