@@ -77,6 +77,76 @@
   "a": "added"
  },
  {
+  "t": "Gear Ratio, Speed & Torque",
+  "u": "mechanical/gear-ratio-calculator",
+  "d": "2027-01-02",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Orifice Plate (DP Flow) Sizing",
+  "u": "automation/orifice-flow-sizing",
+  "d": "2027-01-02",
+  "c": "Automation",
+  "a": "updated"
+ },
+ {
+  "t": "Concrete Volume & Material Estimator",
+  "u": "civil/concrete-volume-estimator",
+  "d": "2027-01-02",
+  "c": "Civil",
+  "a": "updated"
+ },
+ {
+  "t": "Heat Exchanger Sizing (LMTD)",
+  "u": "process/heat-exchanger-lmtd-sizing",
+  "d": "2027-01-02",
+  "c": "Process",
+  "a": "updated"
+ },
+ {
+  "t": "Fastener Torque Calculator",
+  "u": "mechanical/bolt-torque-calculator",
+  "d": "2027-01-02",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Pipe Flow & Head Loss",
+  "u": "mechanical/pipe-flow-head-loss-calculator",
+  "d": "2027-01-02",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Pump Power & NPSH",
+  "u": "mechanical/pump-power-npsh-calculator",
+  "d": "2027-01-02",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Thermal Expansion of Piping",
+  "u": "mechanical/thermal-expansion-calculator",
+  "d": "2027-01-02",
+  "c": "Mechanical",
+  "a": "updated"
+ },
+ {
+  "t": "Chilled Water Flow Rate",
+  "u": "hvac/chilled-water-flow-rate-calculator",
+  "d": "2027-01-02",
+  "c": "HVAC",
+  "a": "updated"
+ },
+ {
+  "t": "Duct Sizing & Air Changes",
+  "u": "hvac/duct-sizing-calculator",
+  "d": "2027-01-02",
+  "c": "HVAC",
+  "a": "added"
+ },
+ {
   "t": "RFI Log",
   "u": "pm/rfi-log",
   "d": "2027-01-01",
@@ -245,13 +315,6 @@
   "a": "updated"
  },
  {
-  "t": "Gear Ratio, Speed & Torque",
-  "u": "mechanical/gear-ratio-calculator",
-  "d": "2026-12-30",
-  "c": "Mechanical",
-  "a": "updated"
- },
- {
   "t": "Alarm Setpoint Band Calculator",
   "u": "automation/alarm-setpoints",
   "d": "2026-12-30",
@@ -347,13 +410,6 @@
   "u": "general/date-calculator",
   "d": "2026-12-30",
   "c": "General Tools",
-  "a": "updated"
- },
- {
-  "t": "Orifice Plate (DP Flow) Sizing",
-  "u": "automation/orifice-flow-sizing",
-  "d": "2026-12-30",
-  "c": "Automation",
   "a": "updated"
  },
  {
@@ -455,13 +511,6 @@
   "a": "updated"
  },
  {
-  "t": "Concrete Volume & Material Estimator",
-  "u": "civil/concrete-volume-estimator",
-  "d": "2026-12-30",
-  "c": "Civil",
-  "a": "updated"
- },
- {
   "t": "Slab-on-Grade Quick Thickness",
   "u": "civil/slab-on-grade-thickness",
   "d": "2026-12-30",
@@ -501,13 +550,6 @@
   "u": "civil/retaining-wall",
   "d": "2026-12-30",
   "c": "Civil",
-  "a": "updated"
- },
- {
-  "t": "Heat Exchanger Sizing (LMTD)",
-  "u": "process/heat-exchanger-lmtd-sizing",
-  "d": "2026-12-30",
-  "c": "Process",
   "a": "updated"
  },
  {
@@ -616,13 +658,6 @@
   "a": "added"
  },
  {
-  "t": "Fastener Torque Calculator",
-  "u": "mechanical/bolt-torque-calculator",
-  "d": "2026-12-30",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
   "t": "Duct Sizing & Air Changes",
   "u": "mechanical/duct-sizing-calculator",
   "d": "2026-12-30",
@@ -644,13 +679,6 @@
   "a": "added"
  },
  {
-  "t": "Pipe Flow & Head Loss",
-  "u": "mechanical/pipe-flow-head-loss-calculator",
-  "d": "2026-12-30",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
   "t": "Pump / Fan Affinity Laws",
   "u": "mechanical/pump-fan-affinity-laws-calculator",
   "d": "2026-12-30",
@@ -658,22 +686,8 @@
   "a": "added"
  },
  {
-  "t": "Pump Power & NPSH",
-  "u": "mechanical/pump-power-npsh-calculator",
-  "d": "2026-12-30",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
   "t": "Shaft Diameter Sizing Calculator",
   "u": "mechanical/shaft-diameter-calculator",
-  "d": "2026-12-30",
-  "c": "Mechanical",
-  "a": "added"
- },
- {
-  "t": "Thermal Expansion of Piping",
-  "u": "mechanical/thermal-expansion-calculator",
   "d": "2026-12-30",
   "c": "Mechanical",
   "a": "added"
@@ -704,13 +718,6 @@
   "u": "solar/battery-soc-simulator",
   "d": "2026-12-30",
   "c": "Solar",
-  "a": "added"
- },
- {
-  "t": "Chilled Water Flow Rate",
-  "u": "hvac/chilled-water-flow-rate-calculator",
-  "d": "2026-12-29",
-  "c": "HVAC",
   "a": "added"
  },
  {
@@ -2088,13 +2095,6 @@
  {
   "t": "Facility Management: Monthly Invoice Processing",
   "u": "posts/facility-management-monthly-invoice-processing",
-  "d": "2026-12-20",
-  "c": "Blog",
-  "a": "added"
- },
- {
-  "t": "Fire Pump Room: 10 Common Installation & Commissioning Mistakes",
-  "u": "posts/fire-pump-room-installation-commissioning-mistakes",
   "d": "2026-12-20",
   "c": "Blog",
   "a": "added"
