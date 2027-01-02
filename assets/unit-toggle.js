@@ -130,7 +130,7 @@
   var pendingRestore = null; function restoreUsDisplay() { if (!pendingRestore) return; var saved = pendingRestore; pendingRestore = null; if (mode !== 'us') return; saved.forEach(function (s) { if (s.el.value === s.metric) s.el.value = s.us; }); } function onCapture(e) {
     if (mode !== 'us') return;
     var t = e.target; if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName || '')) return; if (pendingRestore) restoreUsDisplay();
-    var saved = []; cfg.fields.forEach(function (f) { var el = fieldEl(f); if (!el) return; var us = el.value; var v = parseFloat(us); if (!isFinite(v)) return; var metric = String(toMetric(f.type, v)); saved.push({ el: el, us: us, metric: metric }); el.value = metric; el.dataset.ecMetric = metric; }); if (!saved.length) return; pendingRestore = saved; setTimeout(restoreUsDisplay, 0);
+    var saved = []; cfg.fields.forEach(function (f) { var el = fieldEl(f); if (!el) return; var us = el.value; var v = parseFloat(us); if (!isFinite(v)) return; var metric = String(toMetric(f.type, v)); saved.push({ el: el, us: us, metric: metric }); el.value = metric; if (el === t || !el.dataset.ecMetric) el.dataset.ecMetric = metric; }); if (!saved.length) return; pendingRestore = saved; setTimeout(restoreUsDisplay, 0);
     /* all configured fields converted above; US display restored after the calculator runs */
     /* (old single-field conversion removed) */
     /* (old single-field conversion removed) */
