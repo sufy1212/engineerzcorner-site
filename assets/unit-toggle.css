@@ -1,0 +1,9 @@
+/* Metric/US unit toggle — uses the site theme variables so it
+   follows light and night mode like the rest of the page. */
+.ec-unit-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
+.ec-unit-toggle-label{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim,#5B6470);}
+.ec-unit-toggle button{appearance:none;border:1px solid var(--line,#E3E6E9);background:var(--sheet,#FFFFFF);color:var(--ink,#1A1F26);font:inherit;font-size:13.5px;font-weight:600;padding:8px 16px;min-height:40px;border-radius:999px;cursor:pointer;}
+.ec-unit-toggle button:hover{border-color:var(--amber-deep,#4C3FC7);}
+.ec-unit-toggle button.active{background:var(--amber-deep,#4C3FC7);border-color:var(--amber-deep,#4C3FC7);color:#FFFFFF;}
+.ec-unit-toggle button:focus-visible{outline:2px solid var(--amber-deep,#4C3FC7);outline-offset:2px;}
+@media (max-width:480px){.ec-unit-toggle button{flex:1 1 0;}}
